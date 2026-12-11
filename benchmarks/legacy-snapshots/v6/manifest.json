@@ -1,0 +1,201 @@
+{
+  "countries": [
+    "USA",
+    "CHN",
+    "RUS"
+  ],
+  "gdp_billion_usd": [
+    30769.7,
+    19498.03939,
+    2561.31017
+  ],
+  "ppp_billion_intl": [
+    30769.7,
+    41259.82353,
+    7235.55038
+  ],
+  "electricity_demand_twh": [
+    4536.0,
+    10573.0,
+    1176.0
+  ],
+  "arrivals_million_h100e_US_CN": [
+    19.4,
+    2.78
+  ],
+  "dates": "GDP, PPP, electricity demand 2025; accelerator data 2026; mixed dates, not a measured installed inventory",
+  "sources": [
+    "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+    "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.CD",
+    "https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions/",
+    "https://epoch.ai/data/ai-chip-imports",
+    "https://www.comnews.ru/content/245257/2026-05-14/2026-w20/1008/vychislitelnyy-tupik-pochemu-rossiyskiy-ii-ostaetsya-bez-moschnostey"
+  ],
+  "base": {
+    "p": [
+      0.9,
+      0.55
+    ],
+    "common": 0.0,
+    "uplift": 0.2,
+    "consent_cap": 0.99,
+    "comp": 0.12,
+    "over": [
+      0.005,
+      0.025,
+      0.22
+    ],
+    "switch": 0.04,
+    "center_accept": [
+      0.94,
+      0.9
+    ],
+    "center_execute": [
+      0.92,
+      0.89
+    ],
+    "other_execute": 0.94,
+    "persistence": 0.85,
+    "inertia": 0.0,
+    "fund": 0.02,
+    "ordinary": 0.2,
+    "rd": 0.04,
+    "re": 0.07,
+    "amort": 0.12,
+    "discount": 0.97,
+    "active_fraction": 0.5,
+    "russia_stock": 0.01,
+    "energy_share": 0.025,
+    "energy_intensity": 8.76,
+    "chip_floor": 25.0,
+    "energy_cost": 5.0,
+    "research_cost": 10.0,
+    "research_fraction": 0.25,
+    "supply0": 6.0,
+    "supply_growth": 0.06,
+    "access": [
+      1.0,
+      1.0,
+      0.02
+    ],
+    "external_access": [
+      1.0,
+      1.0,
+      0.25
+    ],
+    "jumps": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "research_scale": 30.0,
+    "capital_ratio": 5.0,
+    "domestic_price": true,
+    "base_growth": 0.01,
+    "grid_growth": 0.02
+  },
+  "environments": {
+    "base": {},
+    "cheap_comp": {
+      "comp": 0.06
+    },
+    "costly_comp": {
+      "comp": 0.24
+    },
+    "weak_comp": {
+      "uplift": 0.1,
+      "consent_cap": 0.95
+    },
+    "switch_10": {
+      "switch": 0.1
+    },
+    "switch_20": {
+      "switch": 0.2
+    },
+    "correlated": {
+      "common": 0.5
+    },
+    "weak_center": {
+      "center_accept": [
+        0.75,
+        0.6
+      ]
+    },
+    "sticky_center": {
+      "inertia": 0.4
+    },
+    "no_jumps": {
+      "jumps": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expensive_credit": {
+      "rd": 0.12,
+      "re": 0.18
+    },
+    "small_fund": {
+      "fund": 0.005
+    },
+    "big_fund": {
+      "fund": 0.05
+    },
+    "russia_low": {
+      "russia_stock": 0.0015,
+      "access": [
+        1.0,
+        1.0,
+        0.002
+      ]
+    },
+    "russia_high": {
+      "russia_stock": 0.015,
+      "access": [
+        1.0,
+        1.0,
+        0.1
+      ]
+    },
+    "equal_access": {
+      "access": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "external_access": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "low_active": {
+      "active_fraction": 0.25
+    },
+    "high_active": {
+      "active_fraction": 0.8
+    },
+    "tight_power": {
+      "energy_share": 0.01
+    },
+    "loose_power": {
+      "energy_share": 0.06
+    },
+    "nominal_costs": {
+      "domestic_price": false
+    },
+    "cheap_chip": {
+      "chip_floor": 10.0
+    },
+    "expensive_chip": {
+      "chip_floor": 50.0
+    },
+    "low_supply": {
+      "supply0": 3.0
+    },
+    "high_supply": {
+      "supply0": 12.0
+    }
+  },
+  "sha256": "92eb3bab63f1387317edd32b0e66577e4dbcc0b03cc19657e0cb3bf24e461deb"
+}

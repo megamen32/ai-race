@@ -1,0 +1,142 @@
+{
+  "config": {
+    "p": [
+      0.9,
+      0.55
+    ],
+    "central": [
+      0.86,
+      0.8
+    ],
+    "overhead": [
+      0.005,
+      0.025,
+      0.22
+    ],
+    "compensation": [
+      0.0,
+      0.12,
+      0.0
+    ],
+    "switch": 0.04,
+    "persistence": 0.85,
+    "rd": 0.04,
+    "re": 0.07,
+    "amort": 0.12,
+    "debt_cap": 0.6,
+    "annual_cap": 0.12,
+    "domestic_cap": 0.1,
+    "external_cap": 0.06,
+    "world_external_cap": 0.04,
+    "gains": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "discount": 0.97,
+    "scale": [
+      2.0,
+      1.0
+    ]
+  },
+  "environments": {
+    "baseline": {},
+    "easy_agreement": {
+      "p": [
+        0.99,
+        0.97
+      ]
+    },
+    "hard_agreement": {
+      "p": [
+        0.6,
+        0.35
+      ]
+    },
+    "expensive_switch": {
+      "switch": 0.3
+    },
+    "expensive_credit": {
+      "rd": 0.12,
+      "re": 0.18
+    },
+    "no_threshold_jumps": {
+      "gains": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "grid": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      4,
+      8,
+      16
+    ],
+    [
+      0,
+      0.015,
+      0.04,
+      0.08,
+      0.15
+    ],
+    [
+      0,
+      0.03,
+      0.06,
+      0.09,
+      0.12
+    ],
+    [
+      -0.06,
+      -0.03,
+      0,
+      0.03,
+      0.06,
+      0.12
+    ],
+    [
+      -0.06,
+      -0.03,
+      0,
+      0.03,
+      0.06,
+      0.12
+    ],
+    [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  ],
+  "minutes": 180.0,
+  "workers": 4,
+  "source_sha256": "3cc9dbbee6ba3ef939847b93cb88b84e182fe5783dae03645e06d9ef23de2459",
+  "objective": "discounted relative log GDP, synthetic model; report absolute growth and welfare",
+  "scope": "parameterized state-dependent modes and domestic/external credit; no reserve/equity"
+}

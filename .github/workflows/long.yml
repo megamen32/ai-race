@@ -1,0 +1,47 @@
+name: Long experiments
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Model version
+        type: choice
+        options: [v5, v6, v7]
+        default: v7
+      minutes:
+        description: Search budget in minutes
+        type: choice
+        options: ['15', '60', '120']
+        default: '60'
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Run experiment
+        run: |
+          mkdir -p out
+          case "${{ inputs.version }}" in
+            v5) python -u versions/v5/optimize.py --minutes "${{ inputs.minutes }}" --workers 2; cp -a versions/v5/results out/ ;;
+            v6) python -u versions/v6/country_model.py --minutes "${{ inputs.minutes }}" --workers 2; cp -a versions/v6/results out/ ;;
+            v7) python -u versions/v7/study.py --minutes "${{ inputs.minutes }}" --workers 2 --out out/study ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: study-${{ inputs.version }}-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            out/
+            versions/${{ inputs.version }}/results/
+          retention-days: 90
