@@ -27,3 +27,11 @@ python -m solvers.country_exhaustive --out runs/country-exhaustive/run-001 --pat
 ```
 
 Ключи `--version v6|v7`, `--countries 2|3`, `--objective growth|relative|consumption`, `--environment`, `--ppp`, `--v7-fixed` позволяют воспроизводить отдельные постановки. В `--v7-fixed` доступна только общая конституция 0.51/0.25. Результаты реальных стран не являются прогнозом.
+
+## Независимый полный аудит
+
+После завершения обучения можно проверить все односторонние отклонения выбранных чистых профилей на новой выборке. Это не переоптимизация на контрольных данных. Скрипт проверяет хеши исходников и точное соответствие пространства стратегий.
+
+\`\`\`bash
+python -m solvers.country_validate --run runs/country-exhaustive/run-001 --out runs/country-exhaustive/heldout-001 --paths 4096 --workers 16
+\`\`\`
