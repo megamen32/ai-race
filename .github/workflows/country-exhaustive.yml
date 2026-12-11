@@ -1,0 +1,49 @@
+name: Country exhaustive search
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        type: choice
+        options: [both, v6, v7]
+        default: both
+      countries:
+        type: choice
+        options: [both, "2", "3"]
+        default: both
+      paths:
+        type: choice
+        options: ["64", "256", "1024"]
+        default: "64"
+      objective:
+        type: choice
+        options: [both, growth, relative, consumption]
+        default: both
+permissions:
+  contents: read
+jobs:
+  country:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      VERSION: ${{ inputs.version }}
+      COUNTRIES: ${{ inputs.countries }}
+      PATHS: ${{ inputs.paths }}
+      OBJECTIVE: ${{ inputs.objective }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-solver.txt
+      - run: python -m pip install -r requirements-solver.txt
+      - run: python -m unittest solvers.test_country -v -b
+      - run: python -m solvers.country_exhaustive --out out/country --version "$VERSION" --countries "$COUNTRIES" --paths "$PATHS" --objective "$OBJECTIVE" --workers 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: country-exhaustive-${{ github.sha }}-${{ github.run_id }}
+          path: out/country/
+          retention-days: 90
