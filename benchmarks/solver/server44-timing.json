@@ -1,0 +1,127 @@
+{
+  "seed": 20261211,
+  "repeats": 3,
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+  "numpy": "1.26.4",
+  "logical_cpus": 88,
+  "source_sha256": {
+    "versions/v5/optimize.py": "3cc9dbbee6ba3ef939847b93cb88b84e182fe5783dae03645e06d9ef23de2459",
+    "solvers/kernel.cpp": "c58738f509a28479b82a2aaee5fa2ae8eac8f9b6b2d10738dd81c3e4bbe70cfd",
+    "solvers/fast_v5.py": "055f10eab79329834b185fc001fb6a8e5ed98408ae2cf0f44e856af4fd5d3428"
+  },
+  "records": [
+    {
+      "paths": 64,
+      "years": 100,
+      "pairs": 24,
+      "reference_seconds": 1.9637186848558486,
+      "reference_pairs_per_second": 12.221709853395716,
+      "reference_raw_times": [
+        2.0691711250692606,
+        1.9637186848558486,
+        1.9431529031135142
+      ],
+      "compiled": [
+        {
+          "workers": 1,
+          "seconds": 0.047145658172667027,
+          "pairs_per_second": 509.06066285260056,
+          "speedup_vs_serial_full_report": 41.65216397369814,
+          "raw_times": [
+            0.047145658172667027,
+            0.04759277403354645,
+            0.04659156035631895
+          ]
+        },
+        {
+          "workers": 8,
+          "seconds": 0.012701714411377907,
+          "pairs_per_second": 1889.508709037053,
+          "speedup_vs_serial_full_report": 154.60264821391308,
+          "raw_times": [
+            0.0087714740075171,
+            0.012701714411377907,
+            0.014050544239580631
+          ]
+        }
+      ],
+      "max_abs_payoff_error": 3.3306690738754696e-16
+    },
+    {
+      "paths": 256,
+      "years": 100,
+      "pairs": 24,
+      "reference_seconds": 2.7243578992784023,
+      "reference_pairs_per_second": 8.809415241058032,
+      "reference_raw_times": [
+        2.7243578992784023,
+        2.709224537946284,
+        2.760740752797574
+      ],
+      "compiled": [
+        {
+          "workers": 1,
+          "seconds": 0.194393468555063,
+          "pairs_per_second": 123.46093816007954,
+          "speedup_vs_serial_full_report": 14.014657588697293,
+          "raw_times": [
+            0.18657064018771052,
+            0.205300182569772,
+            0.194393468555063
+          ]
+        },
+        {
+          "workers": 8,
+          "seconds": 0.10407111886888742,
+          "pairs_per_second": 230.61153046923684,
+          "speedup_vs_serial_full_report": 26.177847695772805,
+          "raw_times": [
+            0.10407111886888742,
+            0.18050582986325026,
+            0.08017258113250136
+          ]
+        }
+      ],
+      "max_abs_payoff_error": 3.885780586188048e-16
+    },
+    {
+      "paths": 1024,
+      "years": 100,
+      "pairs": 24,
+      "reference_seconds": 5.131221798248589,
+      "reference_pairs_per_second": 4.677248605428006,
+      "reference_raw_times": [
+        5.131221798248589,
+        5.007756864186376,
+        5.170633755158633
+      ],
+      "compiled": [
+        {
+          "workers": 1,
+          "seconds": 0.79849141696468,
+          "pairs_per_second": 30.056678744565144,
+          "speedup_vs_serial_full_report": 6.426145214877821,
+          "raw_times": [
+            0.8619870152324438,
+            0.7779120872728527,
+            0.79849141696468
+          ]
+        },
+        {
+          "workers": 8,
+          "seconds": 0.35568326991051435,
+          "pairs_per_second": 67.47576293379812,
+          "speedup_vs_serial_full_report": 14.42637940080663,
+          "raw_times": [
+            0.6411897987127304,
+            0.35568326991051435,
+            0.30029180040583014
+          ]
+        }
+      ],
+      "max_abs_payoff_error": 1.1102230246251565e-15
+    }
+  ],
+  "scope": "Same policies, environment, Monte Carlo paths and horizon. Reference builds a full economic report; compiled search kernel computes the payoff only. Compilation excluded. Timings are local measurements, not universal hardware claims."
+}
