@@ -1,0 +1,46 @@
+name: Exhaustive strategy search
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: Fixed Monte Carlo paths
+        type: choice
+        options: ["32", "64", "256"]
+        default: "64"
+      minutes:
+        description: Search budget in minutes
+        type: choice
+        options: ["15", "60", "120"]
+        default: "60"
+permissions:
+  contents: read
+jobs:
+  exhaustive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 145
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PATH_COUNT: ${{ inputs.paths }}
+      TIME_BUDGET: ${{ inputs.minutes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-solver.txt
+      - run: python -m pip install -r requirements-solver.txt
+      - name: Validate the solver
+        run: python -m unittest discover -s solvers -v -b
+      - name: Enumerate the complete declared policy class
+        run: |
+          python -m solvers.exhaustive \
+            --out out/exhaustive --paths "$PATH_COUNT" --minutes "$TIME_BUDGET" \
+            --workers 2 --years 100 --chunk-size 2048 --check-simple-pair
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exhaustive-${{ github.sha }}-${{ github.run_id }}
+          path: out/exhaustive/
+          retention-days: 90
