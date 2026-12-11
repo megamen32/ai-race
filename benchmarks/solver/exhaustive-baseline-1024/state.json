@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "fingerprint": "4944e8973be31c5ad360617bf1a71541466887281f1396700e00796225807101",
+  "status": "certified_finite_sample",
+  "round": 1,
+  "A": [
+    0,
+    101,
+    202,
+    909,
+    1111,
+    1313,
+    1717,
+    1818,
+    1919,
+    1379,
+    1380,
+    1356,
+    1352,
+    1317
+  ],
+  "B": [
+    0,
+    101,
+    202,
+    909,
+    1111,
+    1313,
+    1717,
+    1818,
+    1919,
+    1379,
+    1380,
+    1356,
+    1352,
+    1317
+  ],
+  "latest_full_certificate": {
+    "round": 1,
+    "lower": 0.2857100234347109,
+    "upper": 0.2857100234347109,
+    "gap": 0.0,
+    "epsilon": 0.0001,
+    "complete_response_scans": true,
+    "canonical_policies_per_player": 497404,
+    "raw_policies_per_player": 1822500,
+    "best_response_A": 1352,
+    "best_response_B": 1317,
+    "mix_A": [
+      {
+        "index": 1352,
+        "weight": 1.0,
+        "policy": [
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.12,
+          0.0,
+          -0.03,
+          0.25
+        ],
+        "complexity": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "mix_B": [
+      {
+        "index": 1317,
+        "weight": 1.0,
+        "policy": [
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.12,
+          0.25
+        ],
+        "complexity": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "simplest_response_A": {
+      "index": 1357,
+      "policy": [
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.12,
+        0.0,
+        0.0,
+        0.25
+      ],
+      "complexity": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "value": 0.2857100234347109,
+      "loss_to_best_response": 0.0,
+      "tolerance": 0.001,
+      "scope": "Response to this opponent mixture, not a new equilibrium"
+    },
+    "simplest_response_B": {
+      "index": 1357,
+      "policy": [
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.12,
+        0.0,
+        0.0,
+        0.25
+      ],
+      "complexity": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "value": 0.2857100234347109,
+      "loss_to_best_response": 0.0,
+      "tolerance": 0.001,
+      "scope": "Response to this opponent mixture, not a new equilibrium"
+    },
+    "scope": "All declared policies, fixed finite Monte Carlo sample; numerical floating-point bounds",
+    "stochastic_population_certificate": false
+  },
+  "epsilon": 0.0001,
+  "scope": "Finite v5 policy grid on fixed Monte Carlo paths"
+}

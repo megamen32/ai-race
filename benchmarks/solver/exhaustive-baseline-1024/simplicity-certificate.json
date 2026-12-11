@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "certified_finite_sample_simplicity",
+  "conditions": {
+    "complete_coverage": true,
+    "source_and_environment_fingerprints_match": true,
+    "independently_verified_lexicographic_minima": true,
+    "candidate_set_A_contains_all_epsilon_secure_pure_policies": true,
+    "candidate_set_B_contains_all_epsilon_secure_pure_policies": true,
+    "chosen_pure_pair_is_epsilon_secure": true
+  },
+  "complete_coverage": true,
+  "fingerprint": "4944e8973be31c5ad360617bf1a71541466887281f1396700e00796225807101",
+  "source_sha256": "3148f7d23e918c33f405760c03ed1683a6c363b583d29f3c3c56f0d8ba1c2ec9",
+  "policy_space_sha256": "2c1255e90e08290814285a56a5b26833354d29e82e7511ce0acee3bb0db52eb2",
+  "env": "baseline",
+  "paths": 1024,
+  "seed": 20261211,
+  "years": 100,
+  "round": 1,
+  "epsilon": 0.0001,
+  "numerical_guard": 1e-10,
+  "numerical_guard_is_proved_error_bound": false,
+  "numerical_interpretation": "Floating-point certificate with declared guard; no interval-arithmetic proof",
+  "mixed_lower": 0.2857100234347109,
+  "mixed_upper": 0.2857100234347109,
+  "mixed_gap": 0.0,
+  "pure_lower": 0.2857100234347109,
+  "pure_upper": 0.2857100234347109,
+  "pure_gap": 0.0,
+  "selected_A": {
+    "index": 1357,
+    "tolerance": 0.001,
+    "payoff": 0.2857100234347109,
+    "loss": 0.0,
+    "complexity": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "eligible_count": 15,
+    "minimum_complexity_count": 1
+  },
+  "selected_B": {
+    "index": 1357,
+    "tolerance": 0.001,
+    "payoff": 0.2857100234347109,
+    "loss": 0.0,
+    "complexity": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "eligible_count": 76,
+    "minimum_complexity_count": 1
+  },
+  "complexity_names": [
+    "observed_factors",
+    "institution_modes",
+    "credit_levels",
+    "funding_channels"
+  ],
+  "scans": [
+    {
+      "player": 0,
+      "canonical_covered": 497404,
+      "raw_covered": 1822500,
+      "fingerprint": "22fdb98df791c8f96962b025c457bc2a4c086f3dd8bb485662280e41146b1fae",
+      "scores_sha256": "897d286c9ded3212e49d1b253046588e5ed598ec23c54b00b110ef0366a3c9f6",
+      "journal_sha256": "f0973e04684418827fe6b18bf19c25aca62d370212bef3747b2bcc0f3fb3dfcc"
+    },
+    {
+      "player": 1,
+      "canonical_covered": 497404,
+      "raw_covered": 1822500,
+      "fingerprint": "246390719b74d4ef5100a490393deab78a429eebea9623a78a29ff12b31f6527",
+      "scores_sha256": "e157b8244b1cf7969945e20c505315078d6fa9acba935dab454f523b1a6f121d",
+      "journal_sha256": "f56b1be71a687e9a857923b5d73f69d9a07c089082f1bee2539b06f85ce25644"
+    },
+    {
+      "player": 0,
+      "canonical_covered": 497404,
+      "raw_covered": 1822500,
+      "fingerprint": "579051676b2c990fcfdbef0726688da9a42ed3b09a4e27019757b81cdfeb2137",
+      "scores_sha256": "99b34b5249e06d4a883aca44d29c32a4b25351c62f18f2cace1a697fa0100069",
+      "journal_sha256": "f03f2e68c686cd54d4a6ca705dd8174a44518aa2addc407fdddcd939d6f8f71a"
+    },
+    {
+      "player": 1,
+      "canonical_covered": 497404,
+      "raw_covered": 1822500,
+      "fingerprint": "2b506e4d8410bd6555f20ec5d1f05e5e95d989d11650a2ae9283130b17fe486f",
+      "scores_sha256": "e157b8244b1cf7969945e20c505315078d6fa9acba935dab454f523b1a6f121d",
+      "journal_sha256": "c133dab418bdf5a99c70830d1e745c8153ce049505720eb6b7521ccf97f9518d"
+    }
+  ],
+  "claim": "Componentwise least lexicographic complexity among all pure pairs in the declared finite game with total exploitability <= epsilon",
+  "scope": "Complete declared finite v5 GRID, fixed Monte Carlo sample, pure strategies, declared lexicographic complexity",
+  "stochastic_population_certificate": false,
+  "all_societal_rules_certificate": false,
+  "all_mixed_equilibria_simplicity_certificate": false,
+  "verification": "Audits stored exhaustive payoff arrays and journals; does not rerun simulation payoffs"
+}

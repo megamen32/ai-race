@@ -57,3 +57,5 @@ python -m solvers.exhaustive --out runs/exhaustive/baseline-001 --paths 64 --yea
 ### Полный поиск для США, Китая и России
 
 [Описание v6/v7](docs/country-exhaustive.md). Новый C++ решатель проверяет все односторонние правила; для трёх стран отдельно проверяются Nash-отклонения. Полный эксперимент: `python -m solvers.country_exhaustive --out runs/country-exhaustive/run-001 --paths 1024 --workers 16`.
+
+Результаты: [v5, 1024 траектории](benchmarks/solver/exhaustive-baseline-1024/README.md) · [v6/v7, восемь полных постановок](benchmarks/solver/country-baseline-1024/README.md).
