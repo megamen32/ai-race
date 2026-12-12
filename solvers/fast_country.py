@@ -40,6 +40,7 @@ def library():
     return lib
 METRICS=("own","consumption","gdp","J","B","Y","acceptance","execution_probability","pause_fraction","intelligence","active_compute","control_changes_per_path")
 class CountryEvaluator:
+    metrics = METRICS
     def __init__(self,version="v6",n=2,env="base",paths=1024,seed=20261211,years=60,workers=4,
                  politics=None,nominal=True,analytic=True):
         if version not in ("v6","v7") or n not in (2,3) or min(paths,years,workers)<1:raise ValueError("invalid study")
@@ -86,7 +87,7 @@ class CountryEvaluator:
         self.tape=rng.random((years,3,paths,n))
         self.projects=np.random.default_rng(seed+103991).random((years,paths,n))
         self.lib=library();self.actual_workers=workers if self.lib.country_openmp() else 1
-    def outcomes(self,profiles,pathwise=False):
+    def _profiles(self,profiles):
         a=np.ascontiguousarray(profiles,dtype=np.float64)
         if a.ndim==2:a=a[None,:,:]
         if a.ndim!=3 or a.shape[1]!=self.n or a.shape[2] not in (7,8):raise ValueError("profile shape")
@@ -99,14 +100,19 @@ class CountryEvaluator:
         if self.games:
             if np.any((a[:,:,7]<0)|(a[:,:,7]>=len(self.games))):raise ValueError("invalid constitution")
         elif np.any(a[:,:,7]!=-1):raise ValueError("constitution unavailable")
-        out=np.zeros((len(a),self.paths,self.n,len(METRICS)) if pathwise else (len(a),self.n,len(METRICS)))
+        return a
+    def outcomes(self,profiles,pathwise=False):
+        a=self._profiles(profiles)
+        out=np.zeros((len(a),self.paths,self.n,len(self.metrics)) if pathwise else (len(a),self.n,len(self.metrics)))
         if not len(a):return out
-        status=self.lib.evaluate_country(a,len(a),self.n,self.paths,self.years,self.workers,
+        status=self._invoke_kernel(a,pathwise,out)
+        if status or not np.isfinite(out).all():raise ArithmeticError("country evaluator invariant failed")
+        return out
+    def _invoke_kernel(self,a,pathwise,out):
+        return self.lib.evaluate_country(a,len(a),self.n,self.paths,self.years,self.workers,
             self.constants,self.country,self.supply,self.growth,self.gridcap,self.weights,self.targets,
             self.initial,self.tape,self.projects,self.S,self.P,self.choices,self.transitions,self.cdf,self.game_initial,
             int(self.analytic),int(pathwise),out)
-        if status or not np.isfinite(out).all():raise ArithmeticError("country evaluator invariant failed")
-        return out
     def payoffs(self,profiles,objective):
         r=self.outcomes(profiles)
         if objective=="growth":return r[:,:,0]

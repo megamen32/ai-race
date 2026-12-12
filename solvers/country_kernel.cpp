@@ -7,7 +7,7 @@
 #include <limits>
 #include <array>
 namespace {
-constexpr int NMAX=3, FIELDS=10, METRICS=12;
+constexpr int NMAX=3, FIELDS=10, METRICS=12, DYNAMIC_METRICS=15;
 enum Const { FUND, COMP, SWITCH, INERTIA, RD, RE, AMORT, PERSIST, DEBTCAP,
   RESEARCH_COST, RESEARCH_FRAC, RESEARCH_SCALE, FLOOR, JUMP0, JUMP1, JUMP2,
   OVER0, OVER1, OVER2, ALPHA0, EXEC0=25 };
@@ -15,6 +15,7 @@ enum Field { GDP, PPP, K0, HINIT, EINIT, EC, ACCESS, EXTACCESS, ORDINARY, POWER 
 struct Tables {
     int S,P; const int8_t *choices; const int32_t *transitions;
     const double *cdf; const int32_t *initial;
+    int memory=1; const double *rule_fees=nullptr; const int32_t *rule_changed=nullptr;
 };
 inline double demand(double p,const double *w,const double *a,const double *cap,
                      const double *ec,int n) {
@@ -81,12 +82,15 @@ inline int run_path(const double *pol,int n,int paths,int years,int path,
     double ld[NMAX]={},le[NMAX]={},U[NMAX]={},Csum[NMAX]={};
     double totalY[NMAX]={},Jsum[NMAX]={},Bsum[NMAX]={},Asum[NMAX]={},
       Rsum[NMAX]={},pausecount[NMAX]={},changes[NMAX]={},streak[NMAX]={},final[NMAX];
-    int z[NMAX],prev[NMAX],pstate[NMAX]={},constitution[NMAX];
+    const bool dynamic=tables.memory==2;
+    const int metrics=dynamic?DYNAMIC_METRICS:METRICS;
+    double rule_changes[NMAX]={},rule_spending[NMAX]={},central_count[NMAX]={};
+    int z[NMAX],lastz[NMAX],prev[NMAX],pstate[NMAX]={},constitution[NMAX];
     double credit[NMAX][2],ec[NMAX];
     for(int j=0;j<n;++j) {
         const double *v=country+j*FIELDS,*p=pol+j*8;
         K[j]=v[K0];H[j]=v[HINIT];E[j]=v[EINIT];final[j]=v[GDP];
-        z[j]=initial[path*n+j];constitution[j]=(int)p[7];
+        z[j]=initial[path*n+j];lastz[j]=z[j];constitution[j]=(int)p[7];
         prev[j]=constitution[j]>=0?0:-1;
         if(constitution[j]>=0)pstate[j]=tables.initial[constitution[j]];
         ec[j]=v[EC];
@@ -95,7 +99,7 @@ inline int run_path(const double *pol,int n,int paths,int years,int path,
     }
     for(int t=0;t<years;++t) {
         double Y[NMAX],frontier[NMAX],B0[NMAX],ordinary[NMAX],request[NMAX];
-        double pd[NMAX],pe[NMAX],sd[NMAX],se[NMAX],nd[NMAX],ne[NMAX],J[NMAX];
+        double pd[NMAX],pe[NMAX],sd[NMAX],se[NMAX],nd[NMAX],ne[NMAX],J[NMAX],rule_fee[NMAX]={};
         int mode[NMAX],project[NMAX]={};bool pause[NMAX]={},change[NMAX],accepted[NMAX],executed[NMAX];
         size_t off=((size_t)t*3*paths+path)*n;
         double ext_total=0,pool=0;
@@ -118,7 +122,14 @@ inline int run_path(const double *pol,int n,int paths,int years,int path,
                 int k=0;
                 for(;k<tables.P-1&&r>tables.cdf[base+k];++k){}
                 project[j]=k;
-                size_t index=(((((size_t)g*3+t%3)*2+z[j])*tables.S+s)*3+prev[j])*tables.P+k;
+                size_t state=((size_t)g*3+t%3)*2+z[j];
+                if(dynamic) {
+                    state=state*2+lastz[j];
+                    const size_t ci=((size_t)g*2+z[j])*2+lastz[j];
+                    rule_fee[j]=tables.rule_fees[ci];
+                    rule_changes[j]+=tables.rule_changed[ci];
+                }
+                size_t index=((state*tables.S+s)*3+prev[j])*tables.P+k;
                 int chosen=tables.choices[index];
                 pause[j]=chosen==3;mode[j]=pause[j]?prev[j]:chosen;
             }
@@ -143,6 +154,13 @@ inline int run_path(const double *pol,int n,int paths,int years,int path,
             ne[j]*=ratio;
             double B=B0[j]+nd[j]+ne[j]-sd[j]-se[j];
             double O=pause[j]?0.:std::min(B,(c[OVER0+mode[j]]+c[SWITCH]*change[j])*B0[j]);
+            if(dynamic) {
+                double institutional=std::min(B,rule_fee[j]*B0[j]);
+                double execution=pause[j]?0.:(c[OVER0+mode[j]]+c[SWITCH]*change[j])*B0[j];
+                O=std::min(B,institutional+execution);
+                rule_spending[j]+=institutional;
+                central_count[j]+=(mode[j]==2)&&!pause[j];
+            }
             double transfer=accepted[j]*(mode[j]==1)*std::min(c[COMP]*B,std::max(B-O,0.));
             J[j]=executed[j]*std::max(B-O-transfer,0.);
             double refund=B-O-transfer-J[j];
@@ -178,19 +196,41 @@ inline int run_path(const double *pol,int n,int paths,int years,int path,
             final[j]=v[GDP]*std::pow(K[j]/v[K0],.65)*F[j]*growth[t+1];
             U[j]+=weights[t]*std::log(final[j]/v[GDP]);
             streak[j]=mode[j]==2?streak[j]+1:std::max(0.,streak[j]-1);
-            prev[j]=mode[j];
+            prev[j]=mode[j];lastz[j]=z[j];
             if(!(tape[off+2*(size_t)paths*n+j]<c[PERSIST]))z[j]=1-z[j];
         }
         if(qsum-supply[t]>1e-7)return 1;
     }
     for(int j=0;j<n;++j) {
-        double *r=out+j*METRICS;
+        double *r=out+j*metrics;
         r[0]=U[j];r[1]=Csum[j];r[2]=final[j];r[3]=Jsum[j];r[4]=Bsum[j];r[5]=totalY[j];
         r[6]=Asum[j]/years;r[7]=Rsum[j]/years;r[8]=pausecount[j]/years;
         r[9]=std::log1p(D[j]/c[RESEARCH_SCALE]);r[10]=std::min(H[j],E[j]);r[11]=changes[j];
+        if(dynamic) {r[12]=rule_changes[j];r[13]=rule_spending[j];r[14]=central_count[j]/years;}
     }
     return 0;
 }
+}
+int evaluate_impl(const double *policies,int64_t profiles,int n,int paths,int years,int workers,
+ const double *c,const double *country,const double *supply,const double *growth,const double *gridcap,
+ const double *weights,const double *targets,const int32_t *initial,const double *tape,const double *projects,
+ const Tables &tables,int analytic,int pathwise,double *output) {
+    const int metrics=tables.memory==2?DYNAMIC_METRICS:METRICS;
+    int status=0;
+    #pragma omp parallel for num_threads(workers) schedule(static) reduction(max:status)
+    for(int64_t i=0;i<profiles;++i) {
+        double sums[NMAX*DYNAMIC_METRICS]={};
+        for(int p=0;p<paths;++p) {
+            double result[NMAX*DYNAMIC_METRICS];
+            int failed=run_path(policies+i*n*8,n,paths,years,p,c,country,supply,growth,gridcap,
+                     weights,targets,initial,tape,projects,tables,analytic,result);
+            status=std::max(status,failed);if(failed)continue;
+            if(pathwise)std::copy(result,result+n*metrics,output+(i*paths+p)*n*metrics);
+            else for(int j=0;j<n*metrics;++j)sums[j]+=result[j];
+        }
+        if(!pathwise)for(int j=0;j<n*metrics;++j)output[i*n*metrics+j]=sums[j]/paths;
+    }
+    return status;
 }
 extern "C" int evaluate_country(const double *policies,int64_t profiles,int n,int paths,int years,int workers,
  const double *c,const double *country,const double *supply,const double *growth,const double *gridcap,
@@ -198,21 +238,18 @@ extern "C" int evaluate_country(const double *policies,int64_t profiles,int n,in
  int states,int nprojects,const int8_t *choices,const int32_t *transitions,const double *cdf,
  const int32_t *game_initial,int analytic,int pathwise,double *output) {
     Tables tables{states,nprojects,choices,transitions,cdf,game_initial};
-    int status=0;
-    #pragma omp parallel for num_threads(workers) schedule(static) reduction(max:status)
-    for(int64_t i=0;i<profiles;++i) {
-        double sums[NMAX*METRICS]={};
-        for(int p=0;p<paths;++p) {
-            double result[NMAX*METRICS];
-            int failed=run_path(policies+i*n*8,n,paths,years,p,c,country,supply,growth,gridcap,
-                     weights,targets,initial,tape,projects,tables,analytic,result);
-            status=std::max(status,failed);if(failed)continue;
-            if(pathwise)std::copy(result,result+n*METRICS,output+(i*paths+p)*n*METRICS);
-            else for(int j=0;j<n*METRICS;++j)sums[j]+=result[j];
-        }
-        if(!pathwise)for(int j=0;j<n*METRICS;++j)output[i*n*METRICS+j]=sums[j]/paths;
-    }
-    return status;
+    return evaluate_impl(policies,profiles,n,paths,years,workers,c,country,supply,growth,gridcap,
+        weights,targets,initial,tape,projects,tables,analytic,pathwise,output);
+}
+extern "C" int evaluate_dynamic_country(const double *policies,int64_t profiles,int n,int paths,int years,int workers,
+ const double *c,const double *country,const double *supply,const double *growth,const double *gridcap,
+ const double *weights,const double *targets,const int32_t *initial,const double *tape,const double *projects,
+ int states,int nprojects,const int8_t *choices,const int32_t *transitions,const double *cdf,
+ const int32_t *game_initial,const double *rule_fees,const int32_t *rule_changed,
+ int analytic,int pathwise,double *output) {
+    Tables tables{states,nprojects,choices,transitions,cdf,game_initial,2,rule_fees,rule_changed};
+    return evaluate_impl(policies,profiles,n,paths,years,workers,c,country,supply,growth,gridcap,
+        weights,targets,initial,tape,projects,tables,analytic,pathwise,output);
 }
 extern "C" int country_openmp() {
 #ifdef _OPENMP
