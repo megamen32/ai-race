@@ -30,11 +30,22 @@ let session;
 let articleUrl;
 let id = 0;
 let stderr = '';
+const stderrLimit = 1024 * 1024;
+let stderrTruncated = false;
 let startupError;
 const pending = new Map();
 const errors = [];
 const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 const receipt = {status: 'running', checks: [], captures: [], page_errors: errors};
+
+function loopbackDevTools(candidate) {
+  try {
+    const url = new URL(candidate);
+    return url.protocol === 'ws:' && ['127.0.0.1', '[::1]'].includes(url.hostname) && url.port &&
+      !url.username && !url.password && !url.search && !url.hash &&
+      /^\/devtools\/browser\/[A-Za-z0-9-]+$/.test(url.pathname) ? url.href : null;
+  } catch { return null; }
+}
 
 async function serveBuild() {
   const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -339,16 +350,30 @@ try {
     '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
   // Subscribe before any shutdown request. "close" also waits for stdio to finish.
   browserClosed = new Promise(resolve => browser.once('close', resolve));
-  browser.stderr.on('data', chunk => { stderr += chunk.toString(); });
+  browser.stderr.on('data', chunk => {
+    stderr += chunk.toString();
+    if (stderr.length > stderrLimit) { stderr = stderr.slice(-stderrLimit); stderrTruncated = true; }
+  });
   browser.once('error', error => { startupError = error; });
-  let port;
-  for (let attempt = 0; attempt < 200; attempt++) {
+  const startupStarted = Date.now();
+  const startupDeadline = startupStarted + 30000;
+  let endpoint;
+  while (Date.now() < startupDeadline) {
     if (startupError) throw startupError;
-    try { port = (await fs.readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).trim().split('\n'); break; }
-    catch { if (browser.exitCode !== null) throw new Error(stderr); await sleep(50); }
+    if (browser.exitCode !== null || browser.signalCode !== null)
+      throw new Error('Chromium exited before exposing DevTools: ' + (browser.signalCode || browser.exitCode));
+    endpoint = loopbackDevTools(stderr.match(/DevTools listening on (ws:\/\/\S+)/)?.[1]);
+    if (endpoint) { receipt.browser_startup_source = 'stderr'; break; }
+    try {
+      const [port, route] = (await fs.readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).trim().split(/\r?\n/);
+      endpoint = loopbackDevTools('ws://127.0.0.1:' + port + route);
+    } catch { /* The private profile file may not exist yet or may still be incomplete. */ }
+    if (endpoint) { receipt.browser_startup_source = 'profile-file'; break; }
+    await sleep(Math.max(0, Math.min(100, startupDeadline - Date.now())));
   }
-  if (!port) throw new Error('Chromium did not expose its isolated debugging port. ' + stderr.slice(-500));
-  socket = new WebSocket('ws://127.0.0.1:' + port[0] + port[1]);
+  receipt.browser_startup_ms = Date.now() - startupStarted;
+  if (!endpoint) throw new Error('Chromium did not expose its isolated loopback DevTools endpoint within 30 seconds; see browser-stderr.log.');
+  socket = new WebSocket(endpoint);
   await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, {once: true}); socket.addEventListener('error', reject, {once: true}); });
   socket.addEventListener('message', event => {
     const message = JSON.parse(event.data);
@@ -415,6 +440,11 @@ try {
   await cleanup(async () => { if (socket) socket.close(); });
   await cleanup(async () => { if (server) { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); } });
   if (browserStopped) await cleanup(() => fs.rm(profile, {recursive: true, force: true, maxRetries: 5, retryDelay: 200}));
+  if (receipt.status === 'failed') await cleanup(async () => {
+    await fs.writeFile(path.join(output, 'browser-stderr.log'),
+      (stderrTruncated ? '[Earlier stderr omitted; retained the last ' + stderrLimit + ' characters.]\n' : '') + stderr);
+    receipt.browser_stderr = {file: 'browser-stderr.log', truncated: stderrTruncated, character_limit: stderrLimit};
+  });
   await fs.writeFile(path.join(output, 'qa.json'), JSON.stringify(receipt, null, 2));
 }
 console.log(JSON.stringify(receipt));
