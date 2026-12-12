@@ -1,0 +1,2949 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "title": "Гонка ИИ: кто может выполнить выгодный план",
+    "model": "v9",
+    "sourceCommit": "9eded757eb9cac619eedad71f05ca494b5c02b54",
+    "studyDate": "2026-12-12",
+    "language": "ru",
+    "countryLabels": {
+      "USA": "США",
+      "CHN": "Китай",
+      "RUS": "Россия"
+    },
+    "modeLabels": [
+      "Распределённо",
+      "С компенсацией",
+      "Через координатора",
+      "Пауза"
+    ],
+    "controlMeaning": "Распоряжение ресурсами",
+    "moneyUnit": "Годовой стратегический фонд",
+    "scope": "Страны и группы представлены упрощённой моделью. Политические доли условны.",
+    "method": "Интерактивная иллюстрация сохранённых расчётов."
+  },
+  "veto": {
+    "scope": "Exact local affine voting analysis; macro project values remain conditional numerical forecasts",
+    "scenario": "initial",
+    "country": "USA",
+    "synthetic_state": false,
+    "observed_macro_state": [
+      [
+        153848.5,
+        9.7,
+        10.67,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        97490.19695000001,
+        1.39,
+        1.529,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        12806.550850000001,
+        0.01,
+        0.011000000000000001,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "macro_stock_columns": [
+      "K",
+      "H",
+      "E",
+      "D",
+      "F",
+      "domestic_debt",
+      "external_debt"
+    ],
+    "control": [
+      5,
+      3,
+      2
+    ],
+    "project": [
+      0,
+      1
+    ],
+    "control_interpretation": "Abstract 5/3/2 allocation, not an empirical estimate of US, Chinese or Russian political groups",
+    "rotation": 0,
+    "speaking_order": [
+      0,
+      1,
+      2
+    ],
+    "climate": 0,
+    "previous_modes": [
+      0,
+      0,
+      0
+    ],
+    "constitution": {
+      "id": 0,
+      "quorum": 0.51,
+      "authority": 0.0
+    },
+    "finance_policy": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "forecast": {
+      "horizon": 12,
+      "includes_current_period": true,
+      "future_mode": "compensated",
+      "future_execution": "deterministic_success",
+      "future_finance": "current_policy",
+      "current_rivals": "compensated_deterministic_success",
+      "future_rule_changes": false,
+      "current_events": "exact_reject_accept_fail_execute",
+      "future_random_tape_access": false,
+      "terminal_salvage": 0.0,
+      "scope": "Conditional technical scenario, not an expectation over future political equilibria"
+    },
+    "political_horizon": 6,
+    "influence_reference": 1.0,
+    "current_budget_billion_usd": 615.394,
+    "cash_per_fund": [
+      0.45100540845827436,
+      0.6758386800306158,
+      0.39953878094594286,
+      0.0
+    ],
+    "expected_transfer_per_fund": [
+      0.0,
+      0.2258182932890543,
+      0.0,
+      0.0
+    ],
+    "current_productive_probability": [
+      0.6660727200000001,
+      0.9118092598441198,
+      0.8648
+    ],
+    "public_best_mode": 1,
+    "public_best_mode_name": "compensated",
+    "public_net_gain_per_fund": 0.6758386800306158,
+    "public_net_gain_billion_usd": 415.90706865876075,
+    "reference_vote": {
+      "outcome": 3,
+      "outcome_name": "pause",
+      "votes": [
+        3,
+        0,
+        0
+      ]
+    },
+    "floating_reference_outcome": 3,
+    "vote_at_zero": {
+      "outcome": 1,
+      "outcome_name": "compensated",
+      "votes": [
+        1,
+        0,
+        1
+      ]
+    },
+    "veto_groups": [
+      {
+        "player": 0,
+        "control_units": 5,
+        "required_units": 6,
+        "other_groups_units": 5,
+        "unilateral_veto": true,
+        "influence": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal": 1.0
+        },
+        "project_minus_pause_utility": [
+          {
+            "numerator": "-5541937217533685",
+            "denominator": "36028797018963968",
+            "decimal": -0.1538196574983243
+          },
+          {
+            "numerator": "-1232880242798265",
+            "denominator": "18014398509481984",
+            "decimal": -0.06843860160800436
+          },
+          {
+            "numerator": "-5273289149540611",
+            "denominator": "18014398509481984",
+            "decimal": -0.29272635146629983
+          }
+        ],
+        "strictly_prefers_pause": true,
+        "weakly_prefers_pause_region": {
+          "lower": {
+            "numerator": "8121404018116951",
+            "denominator": "9354284260915216",
+            "decimal": 0.8682015418379384
+          },
+          "upper": null
+        },
+        "binding_modes_at_lower_bound": [
+          1
+        ],
+        "binding_mode_names_at_lower_bound": [
+          "compensated"
+        ],
+        "public_best_mode": 1,
+        "additional_net_cash_per_fund": {
+          "numerator": "1232880242798265",
+          "denominator": "18014398509481984",
+          "decimal": 0.06843860160800436
+        },
+        "additional_net_cash_billion_usd": 42.11670479795623,
+        "compensation_scope": "Utility-equivalent extra net cash at fixed project NPV; actual additional compensation changes financing and productive investment and must be recomputed"
+      }
+    ],
+    "partition": {
+      "nonnegative_roots": 11,
+      "maximum_pair_roots": 18,
+      "ballot_trees_solved": 24,
+      "maximum_ballot_trees": 38,
+      "roots": [
+        {
+          "influence": {
+            "numerator": "665421515451",
+            "denominator": "343439986589215",
+            "decimal": 0.0019375190468048317
+          },
+          "pairs": [
+            {
+              "player": 1,
+              "outcomes": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "556284202767725",
+            "denominator": "4443841810186176",
+            "decimal": 0.12518091924258198
+          },
+          "pairs": [
+            {
+              "player": 1,
+              "outcomes": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "3598725409976421",
+            "denominator": "8872014559517032",
+            "decimal": 0.40562663483414363
+          },
+          "pairs": [
+            {
+              "player": 0,
+              "outcomes": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "8124591157899051",
+            "denominator": "13666528375432736",
+            "decimal": 0.5944882953965106
+          },
+          "pairs": [
+            {
+              "player": 0,
+              "outcomes": [
+                0,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "8121404018116951",
+            "denominator": "9354284260915216",
+            "decimal": 0.8682015418379384
+          },
+          "pairs": [
+            {
+              "player": 0,
+              "outcomes": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "8118216878334851",
+            "denominator": "5042040146397696",
+            "decimal": 1.610105560967209
+          },
+          "pairs": [
+            {
+              "player": 0,
+              "outcomes": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "2878980327981137",
+            "denominator": "1594203646235928",
+            "decimal": 1.805904995123235
+          },
+          "pairs": [
+            {
+              "player": 2,
+              "outcomes": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "1080912877887159",
+            "denominator": "560287406226944",
+            "decimal": 1.9292114473287592
+          },
+          "pairs": [
+            {
+              "player": 2,
+              "outcomes": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "6499672926319241",
+            "denominator": "2455725159302240",
+            "decimal": 2.6467428171668983
+          },
+          "pairs": [
+            {
+              "player": 2,
+              "outcomes": [
+                0,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "90939576420085",
+            "denominator": "21664643111226",
+            "decimal": 4.197603253984032
+          },
+          "pairs": [
+            {
+              "player": 2,
+              "outcomes": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "2261339304070265",
+            "denominator": "241134850699092",
+            "decimal": 9.377903266633785
+          },
+          "pairs": [
+            {
+              "player": 0,
+              "outcomes": [
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "permanent_ties": [],
+      "points": [
+        {
+          "influence": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal": 0.0
+          },
+          "ties": [],
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "665421515451",
+            "denominator": "343439986589215",
+            "decimal": 0.0019375190468048317
+          },
+          "ties": [
+            {
+              "player": 1,
+              "outcomes": [
+                0,
+                1
+              ]
+            }
+          ],
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "556284202767725",
+            "denominator": "4443841810186176",
+            "decimal": 0.12518091924258198
+          },
+          "ties": [
+            {
+              "player": 1,
+              "outcomes": [
+                0,
+                2
+              ]
+            }
+          ],
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "3598725409976421",
+            "denominator": "8872014559517032",
+            "decimal": 0.40562663483414363
+          },
+          "ties": [
+            {
+              "player": 0,
+              "outcomes": [
+                2,
+                3
+              ]
+            }
+          ],
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "8124591157899051",
+            "denominator": "13666528375432736",
+            "decimal": 0.5944882953965106
+          },
+          "ties": [
+            {
+              "player": 0,
+              "outcomes": [
+                0,
+                3
+              ]
+            }
+          ],
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "8121404018116951",
+            "denominator": "9354284260915216",
+            "decimal": 0.8682015418379384
+          },
+          "ties": [
+            {
+              "player": 0,
+              "outcomes": [
+                1,
+                3
+              ]
+            }
+          ],
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "8118216878334851",
+            "denominator": "5042040146397696",
+            "decimal": 1.610105560967209
+          },
+          "ties": [
+            {
+              "player": 0,
+              "outcomes": [
+                0,
+                1
+              ]
+            }
+          ],
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "2878980327981137",
+            "denominator": "1594203646235928",
+            "decimal": 1.805904995123235
+          },
+          "ties": [
+            {
+              "player": 2,
+              "outcomes": [
+                2,
+                3
+              ]
+            }
+          ],
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "1080912877887159",
+            "denominator": "560287406226944",
+            "decimal": 1.9292114473287592
+          },
+          "ties": [
+            {
+              "player": 2,
+              "outcomes": [
+                1,
+                3
+              ]
+            }
+          ],
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "6499672926319241",
+            "denominator": "2455725159302240",
+            "decimal": 2.6467428171668983
+          },
+          "ties": [
+            {
+              "player": 2,
+              "outcomes": [
+                0,
+                3
+              ]
+            }
+          ],
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "90939576420085",
+            "denominator": "21664643111226",
+            "decimal": 4.197603253984032
+          },
+          "ties": [
+            {
+              "player": 2,
+              "outcomes": [
+                1,
+                2
+              ]
+            }
+          ],
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "influence": {
+            "numerator": "2261339304070265",
+            "denominator": "241134850699092",
+            "decimal": 9.377903266633785
+          },
+          "ties": [
+            {
+              "player": 0,
+              "outcomes": [
+                1,
+                2
+              ]
+            }
+          ],
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        }
+      ],
+      "intervals": [
+        {
+          "left": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal": 0.0
+          },
+          "right": {
+            "numerator": "665421515451",
+            "denominator": "343439986589215",
+            "decimal": 0.0019375190468048317
+          },
+          "sample": {
+            "numerator": "665421515451",
+            "denominator": "686879973178430",
+            "decimal": 0.0009687595234024158
+          },
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "left": {
+            "numerator": "665421515451",
+            "denominator": "343439986589215",
+            "decimal": 0.0019375190468048317
+          },
+          "right": {
+            "numerator": "556284202767725",
+            "denominator": "4443841810186176",
+            "decimal": 0.12518091924258198
+          },
+          "sample": {
+            "numerator": "194007267090098232108005691251",
+            "denominator": "3052385943389866390044767383680",
+            "decimal": 0.06355921914469341
+          },
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "left": {
+            "numerator": "556284202767725",
+            "denominator": "4443841810186176",
+            "decimal": 0.12518091924258198
+          },
+          "right": {
+            "numerator": "3598725409976421",
+            "denominator": "8872014559517032",
+            "decimal": 0.40562663483414363
+          },
+          "sample": {
+            "numerator": "2615940998302148510640432193537",
+            "denominator": "9856457310040569097835140737408",
+            "decimal": 0.2654037770383628
+          },
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "left": {
+            "numerator": "3598725409976421",
+            "denominator": "8872014559517032",
+            "decimal": 0.40562663483414363
+          },
+          "right": {
+            "numerator": "8124591157899051",
+            "denominator": "13666528375432736",
+            "decimal": 0.5944882953965106
+          },
+          "sample": {
+            "numerator": "15157946746729660707036475331811",
+            "denominator": "30312409681222971054052540589888",
+            "decimal": 0.5000574651153271
+          },
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "left": {
+            "numerator": "8124591157899051",
+            "denominator": "13666528375432736",
+            "decimal": 0.5944882953965106
+          },
+          "right": {
+            "numerator": "8121404018116951",
+            "denominator": "9354284260915216",
+            "decimal": 0.8682015418379384
+          },
+          "sample": {
+            "numerator": "11686945853540923253660842485497",
+            "denominator": "15980073910457704810898175863872",
+            "decimal": 0.7313449186172245
+          },
+          "outcome": 1,
+          "outcome_name": "compensated",
+          "votes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "left": {
+            "numerator": "8121404018116951",
+            "denominator": "9354284260915216",
+            "decimal": 0.8682015418379384
+          },
+          "right": {
+            "numerator": "8118216878334851",
+            "denominator": "5042040146397696",
+            "decimal": 1.610105560967209
+          },
+          "sample": {
+            "numerator": "7305534592260323865923203371107",
+            "denominator": "5895584598043827400961309217792",
+            "decimal": 1.2391535514025738
+          },
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "left": {
+            "numerator": "8118216878334851",
+            "denominator": "5042040146397696",
+            "decimal": 1.610105560967209
+          },
+          "right": {
+            "numerator": "2878980327981137",
+            "denominator": "1594203646235928",
+            "decimal": 1.805904995123235
+          },
+          "sample": {
+            "numerator": "29335497161052960886732178405",
+            "denominator": "17175296550972519608672930816",
+            "decimal": 1.708005278045222
+          },
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "left": {
+            "numerator": "2878980327981137",
+            "denominator": "1594203646235928",
+            "decimal": 1.805904995123235
+          },
+          "right": {
+            "numerator": "1080912877887159",
+            "denominator": "560287406226944",
+            "decimal": 1.9292114473287592
+          },
+          "sample": {
+            "numerator": "417031458966753380756231100485",
+            "denominator": "223303056486766178853533611008",
+            "decimal": 1.8675582212259971
+          },
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "left": {
+            "numerator": "1080912877887159",
+            "denominator": "560287406226944",
+            "decimal": 1.9292114473287592
+          },
+          "right": {
+            "numerator": "6499672926319241",
+            "denominator": "2455725159302240",
+            "decimal": 2.6467428171668983
+          },
+          "sample": {
+            "numerator": "196753432326630770872354242677",
+            "denominator": "85994492494481306883882972160",
+            "decimal": 2.287977132247829
+          },
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "left": {
+            "numerator": "6499672926319241",
+            "denominator": "2455725159302240",
+            "decimal": 2.6467428171668983
+          },
+          "right": {
+            "numerator": "90939576420085",
+            "denominator": "21664643111226",
+            "decimal": 4.197603253984032
+          },
+          "sample": {
+            "numerator": "182067850039747873097234194933",
+            "denominator": "53202409155541645268870946240",
+            "decimal": 3.422173035575465
+          },
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "left": {
+            "numerator": "90939576420085",
+            "denominator": "21664643111226",
+            "decimal": 4.197603253984032
+          },
+          "right": {
+            "numerator": "2261339304070265",
+            "denominator": "241134850699092",
+            "decimal": 9.377903266633785
+          },
+          "sample": {
+            "numerator": "1313329817754931988811747365",
+            "denominator": "193485203039799759556044696",
+            "decimal": 6.787753260308909
+          },
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "left": {
+            "numerator": "2261339304070265",
+            "denominator": "241134850699092",
+            "decimal": 9.377903266633785
+          },
+          "right": null,
+          "sample": {
+            "numerator": "2502474154769357",
+            "denominator": "241134850699092",
+            "decimal": 10.377903266633785
+          },
+          "outcome": 3,
+          "outcome_name": "pause",
+          "votes": [
+            3,
+            0,
+            0
+          ]
+        }
+      ],
+      "money": [
+        [
+          {
+            "numerator": "8124591157899051",
+            "denominator": "36028797018963968",
+            "decimal": 0.22550270422913718
+          },
+          {
+            "numerator": "2437377347369715",
+            "denominator": "18014398509481984",
+            "decimal": 0.1353016225374823
+          },
+          {
+            "numerator": "6499672926319241",
+            "denominator": "72057594037927936",
+            "decimal": 0.09020108169165487
+          }
+        ],
+        [
+          {
+            "numerator": "8121404018116951",
+            "denominator": "18014398509481984",
+            "decimal": 0.45082848665983505
+          },
+          {
+            "numerator": "2432053975246107",
+            "denominator": "18014398509481984",
+            "decimal": 0.13500611602246843
+          },
+          {
+            "numerator": "3242738633661477",
+            "denominator": "36028797018963968",
+            "decimal": 0.09000407734831231
+          }
+        ],
+        [
+          {
+            "numerator": "3598725409976421",
+            "denominator": "18014398509481984",
+            "decimal": 0.19976939047297143
+          },
+          {
+            "numerator": "4318470491971705",
+            "denominator": "36028797018963968",
+            "decimal": 0.11986163428378285
+          },
+          {
+            "numerator": "2878980327981137",
+            "denominator": "36028797018963968",
+            "decimal": 0.07990775618918858
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal": 0.0
+          }
+        ]
+      ],
+      "power": [
+        [
+          {
+            "numerator": "5447649185466949",
+            "denominator": "2251799813685248",
+            "decimal": 2.4192422223143546
+          },
+          {
+            "numerator": "4469909830429187",
+            "denominator": "2251799813685248",
+            "decimal": 1.985038724696325
+          },
+          {
+            "numerator": "5239122513614277",
+            "denominator": "4503599627370496",
+            "decimal": 1.163318888689319
+          }
+        ],
+        [
+          {
+            "numerator": "5132521676317093",
+            "denominator": "2251799813685248",
+            "decimal": 2.2792974957739767
+          },
+          {
+            "numerator": "2406674908509201",
+            "denominator": "1125899906842624",
+            "decimal": 2.1375567169716456
+          },
+          {
+            "numerator": "5182497558735563",
+            "denominator": "4503599627370496",
+            "decimal": 1.1507456229543773
+          }
+        ],
+        [
+          {
+            "numerator": "2596402694495933",
+            "denominator": "1125899906842624",
+            "decimal": 2.306068842102545
+          },
+          {
+            "numerator": "4747649943565823",
+            "denominator": "2251799813685248",
+            "decimal": 2.1083801120828407
+          },
+          {
+            "numerator": "649166235036397",
+            "denominator": "562949953421312",
+            "decimal": 1.1531508815146143
+          }
+        ],
+        [
+          {
+            "numerator": "6301807208931495",
+            "denominator": "2251799813685248",
+            "decimal": 2.798564584041816
+          },
+          {
+            "numerator": "7078020791472885",
+            "denominator": "4503599627370496",
+            "decimal": 1.5716363302937542
+          },
+          {
+            "numerator": "5392605336070667",
+            "denominator": "4503599627370496",
+            "decimal": 1.197398921364427
+          }
+        ]
+      ],
+      "proof": [
+        "For a fixed observed state, rule and project: U_i(m,lambda)=money_i(m)+lambda*power_i(m).",
+        "Each player's ordering can change only when two of its four affine utilities are equal. There are at most 3*C(4,2)=18 non-identical pairs with a nonnegative indifference root.",
+        "Between consecutive distinct roots every player's strict ordering and permanent ties are unchanged. Backward induction with the fixed first-action tie convention therefore selects the same outcome throughout that interval.",
+        "Solve the full 64-leaf ballot tree once inside every open interval and separately at every root, including zero. The last unbounded interval is covered too; monotonicity of the selected outcome is not assumed.",
+        "Arithmetic is exact for the stored binary-float coefficient table, not a proof of exact physical forecasts. An implementation rounding utilities in floating point can differ infinitesimally close to indifference boundaries.",
+        "This is a local fixed-state game. It proves neither a global equilibrium over time nor an optimal constitution."
+      ]
+    },
+    "private_utility_vs_pause_at_reference": [
+      [
+        -0.1538196574983243,
+        0.5487040169400532,
+        0.056121049016547034
+      ],
+      [
+        -0.06843860160800436,
+        0.7009265027003599,
+        0.043350778938262696
+      ],
+      [
+        -0.29272635146629983,
+        0.6566054160728694,
+        0.03565971633937595
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "note": "Control groups are abstract, not identified real individuals. Currency values are model units in billion constant 2025 US dollars. Lambda measures the specified value of influence, not an observed political statistic.",
+    "source_sha256": {
+      "scripts/project_veto_regimes.py": "65a7c6df2532c97e71747066c2eed181cca8af6838e842dd64745a0cf197e62b",
+      "versions/v9/politics.py": "6afc63a040518799c38b46d2ef2db0c01be009b2a4fca927e50d33e677c7c33b",
+      "solvers/project_country.py": "b69b274999d07c903a443ae68b219c1927c49aa55b8cbbec3e5dd77f0eb5f1a9",
+      "solvers/project_economy.py": "8c980dee1e19d2ecf31ab623762f72d54b71e2333a5d9dd11e3b69f5c5972ffe",
+      "solvers/project_kernel.cpp": "165c51fcdb35db78fa159b79f46d041e7caa834a649e406eed57871a5a2102d7",
+      "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+    },
+    "commit": "9eded757eb9cac619eedad71f05ca494b5c02b54"
+  },
+  "sharedRules": {
+    "label": "Общее правило для всех стран",
+    "simulationYears": 60,
+    "horizons": [
+      6,
+      12,
+      24
+    ],
+    "fees": [
+      0.0,
+      0.02,
+      0.1
+    ],
+    "defaultN": 3,
+    "defaultHorizon": 12,
+    "defaultFee": 0,
+    "objective": "Суммарный конечный ВВП",
+    "unit": "млрд постоянных долларов 2025 года",
+    "feeUnit": "Доля годового стратегического фонда",
+    "candidateRules": 225,
+    "constantRules": 9,
+    "scope": "Одно правило применяется во всех странах; сравниваются 225 вариантов общего правила.",
+    "intervalDefinition": "Разница средних ± 1,96 парной стандартной ошибки, в процентах от среднего постоянного варианта.",
+    "noiseDefinition": "Приближённый интервал включает ноль; малое отличие не отделяется от случайного шума.",
+    "cells": [
+      {
+        "horizon": 6,
+        "fee": 0,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "n": 3,
+        "candidateMean": 167119.2394547733,
+        "baselineMean": 155964.9636334043,
+        "difference": 11154.275821369045,
+        "standardError": 330.59132830561333,
+        "gainPercent": 7.151783042496119,
+        "ciPercent": [
+          6.736331399778443,
+          7.567234685213792
+        ],
+        "noise": false,
+        "selectedConstant": false,
+        "bestRule": {
+          "feature": "hhi_reduces",
+          "label": "Контроль становится менее сосредоточенным",
+          "off": {
+            "id": 0,
+            "quorum": 0.51,
+            "authority": 0.0,
+            "requiredVotes": 6,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 5,
+            "quorum": 0.67,
+            "authority": 0.5,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 5,
+            "quorum": 0.67,
+            "authority": 0.5,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "robustness-h6-20261212",
+        "case": "macro-project-cost-0p0-3"
+      },
+      {
+        "horizon": 6,
+        "fee": 0.02,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "n": 3,
+        "candidateMean": 169147.66431289248,
+        "baselineMean": 155964.9636334043,
+        "difference": 13182.700679488182,
+        "standardError": 369.0550789707272,
+        "gainPercent": 8.452347483934998,
+        "ciPercent": [
+          7.988558734249617,
+          8.91613623362038
+        ],
+        "noise": false,
+        "selectedConstant": false,
+        "bestRule": {
+          "feature": "hhi_reduces",
+          "label": "Контроль становится менее сосредоточенным",
+          "off": {
+            "id": 0,
+            "quorum": 0.51,
+            "authority": 0.0,
+            "requiredVotes": 6,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 4,
+            "quorum": 0.67,
+            "authority": 0.25,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 5,
+            "quorum": 0.67,
+            "authority": 0.5,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 5,
+            "quorum": 0.67,
+            "authority": 0.5,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "robustness-h6-20261212",
+        "case": "macro-project-cost-0p02-3"
+      },
+      {
+        "horizon": 6,
+        "fee": 0.1,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "n": 3,
+        "candidateMean": 170092.57872826746,
+        "baselineMean": 155964.9636334043,
+        "difference": 14127.615094863188,
+        "standardError": 360.06205058702824,
+        "gainPercent": 9.058197921983396,
+        "ciPercent": [
+          8.605710643616588,
+          9.510685200350206
+        ],
+        "noise": false,
+        "selectedConstant": false,
+        "bestRule": {
+          "feature": "hhi_reduces",
+          "label": "Контроль становится менее сосредоточенным",
+          "off": {
+            "id": 0,
+            "quorum": 0.51,
+            "authority": 0.0,
+            "requiredVotes": 6,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 5,
+            "quorum": 0.67,
+            "authority": 0.5,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 5,
+            "quorum": 0.67,
+            "authority": 0.5,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "robustness-h6-20261212",
+        "case": "macro-project-cost-0p1-3"
+      },
+      {
+        "horizon": 12,
+        "fee": 0,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "n": 3,
+        "candidateMean": 325144.6876754922,
+        "baselineMean": 318566.170608563,
+        "difference": 6578.517066929233,
+        "standardError": 223.50648541779077,
+        "gainPercent": 2.0650394404283943,
+        "ciPercent": [
+          1.9275255573371635,
+          2.202553323519625
+        ],
+        "noise": false,
+        "selectedConstant": false,
+        "bestRule": {
+          "feature": "donor_largest",
+          "label": "Проект уменьшает контроль крупнейшего держателя",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 5,
+            "quorum": 0.67,
+            "authority": 0.5,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "coordination-256-20261212",
+        "case": "macro-project-cost-0p0-3"
+      },
+      {
+        "horizon": 12,
+        "fee": 0.02,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "n": 3,
+        "candidateMean": 322786.84848338075,
+        "baselineMean": 318566.170608563,
+        "difference": 4220.677874817753,
+        "standardError": 223.48505129128114,
+        "gainPercent": 1.3248983301506596,
+        "ciPercent": [
+          1.1873976345513335,
+          1.4623990257499861
+        ],
+        "noise": false,
+        "selectedConstant": false,
+        "bestRule": {
+          "feature": "donor_largest",
+          "label": "Проект уменьшает контроль крупнейшего держателя",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 5,
+            "quorum": 0.67,
+            "authority": 0.5,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "robustness-h12-20261212",
+        "case": "macro-project-cost-0p02-3"
+      },
+      {
+        "horizon": 12,
+        "fee": 0.1,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "n": 3,
+        "candidateMean": 318566.170608563,
+        "baselineMean": 318566.170608563,
+        "difference": 0,
+        "standardError": 0,
+        "gainPercent": 0.0,
+        "ciPercent": [
+          0.0,
+          0.0
+        ],
+        "noise": false,
+        "selectedConstant": true,
+        "bestRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "robustness-h12-20261212",
+        "case": "macro-project-cost-0p1-3"
+      },
+      {
+        "horizon": 24,
+        "fee": 0,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "n": 3,
+        "candidateMean": 354726.699897299,
+        "baselineMean": 354672.06550386304,
+        "difference": 54.63439343593225,
+        "standardError": 37.233364143336985,
+        "gainPercent": 0.015404199752330702,
+        "ciPercent": [
+          -0.005171819849682647,
+          0.035980219354344055
+        ],
+        "noise": true,
+        "selectedConstant": false,
+        "bestRule": {
+          "feature": "hhi_reduces",
+          "label": "Контроль становится менее сосредоточенным",
+          "off": {
+            "id": 4,
+            "quorum": 0.67,
+            "authority": 0.25,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 7,
+            "quorum": 1.0,
+            "authority": 0.25,
+            "requiredVotes": 10,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "robustness-h24-20261212",
+        "case": "macro-project-cost-0p0-3"
+      },
+      {
+        "horizon": 24,
+        "fee": 0.02,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "n": 3,
+        "candidateMean": 354672.06550386304,
+        "baselineMean": 354672.06550386304,
+        "difference": 0,
+        "standardError": 0,
+        "gainPercent": 0.0,
+        "ciPercent": [
+          0.0,
+          0.0
+        ],
+        "noise": false,
+        "selectedConstant": true,
+        "bestRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "robustness-h24-20261212",
+        "case": "macro-project-cost-0p02-3"
+      },
+      {
+        "horizon": 24,
+        "fee": 0.1,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "n": 3,
+        "candidateMean": 354672.06550386304,
+        "baselineMean": 354672.06550386304,
+        "difference": 0,
+        "standardError": 0,
+        "gainPercent": 0.0,
+        "ciPercent": [
+          0.0,
+          0.0
+        ],
+        "noise": false,
+        "selectedConstant": true,
+        "bestRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "robustness-h24-20261212",
+        "case": "macro-project-cost-0p1-3"
+      },
+      {
+        "horizon": 12,
+        "fee": 0,
+        "countries": [
+          "USA",
+          "CHN"
+        ],
+        "n": 2,
+        "candidateMean": 320799.4694333728,
+        "baselineMean": 310632.21552502585,
+        "difference": 10167.253908346938,
+        "standardError": 263.2018983569308,
+        "gainPercent": 3.273084181292143,
+        "ciPercent": [
+          3.1070113482127866,
+          3.4391570143715
+        ],
+        "noise": false,
+        "selectedConstant": false,
+        "bestRule": {
+          "feature": "donor_largest",
+          "label": "Проект уменьшает контроль крупнейшего держателя",
+          "off": {
+            "id": 3,
+            "quorum": 0.67,
+            "authority": 0.0,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 2,
+            "quorum": 0.51,
+            "authority": 0.5,
+            "requiredVotes": 6,
+            "totalVotes": 10
+          }
+        },
+        "constantRule": {
+          "feature": "constant",
+          "label": "Одно правило для всех проектов",
+          "off": {
+            "id": 4,
+            "quorum": 0.67,
+            "authority": 0.25,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          },
+          "on": {
+            "id": 4,
+            "quorum": 0.67,
+            "authority": 0.25,
+            "requiredVotes": 7,
+            "totalVotes": 10
+          }
+        },
+        "selectionPaths": 256,
+        "heldoutPaths": 4096,
+        "run": "coordination-256-20261212",
+        "case": "macro-project-cost-0p0-2"
+      }
+    ]
+  },
+  "threshold": {
+    "label": "Цена одного проекта около технологического порога",
+    "country": "USA",
+    "mode": "compensated",
+    "modeLabel": "С компенсацией держателю",
+    "defaults": {
+      "offset": -1.0,
+      "horizon": 12
+    },
+    "offsets": [
+      -10.0,
+      -5.0,
+      -2.5,
+      -2.0,
+      -1.0,
+      -0.2,
+      -1e-06
+    ],
+    "horizons": [
+      6,
+      12,
+      24
+    ],
+    "environmentLabels": {
+      "base": "Со скачками",
+      "no_jumps": "Без скачков"
+    },
+    "unit": "Годовой стратегический фонд до заимствований",
+    "valueDefinition": "Добавочное потребление относительно паузы, с учётом времени, затрат и вероятности исполнения.",
+    "offsetDefinition": "Расстояние до первого порога, в единицах накопленных исследований.",
+    "scope": "Искусственно выбранные состояния модели США с одинаковыми ресурсами в обоих вариантах.",
+    "forecast": "В дальнейшем выполняется одна и та же техническая программа; стоимость активов на конце окна не начисляется.",
+    "rows": [
+      {
+        "environment": "base",
+        "horizon": 6,
+        "offset": -10.0,
+        "research": 41.54845485377136,
+        "value": 0.024245307428943076,
+        "successValue": 0.03176651917521255,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 6,
+        "offset": -5.0,
+        "research": 46.54845485377136,
+        "value": 1.1685564762458267,
+        "successValue": 1.286734911660911,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 6,
+        "offset": -2.5,
+        "research": 49.04845485377136,
+        "value": 1.163029979709801,
+        "successValue": 1.2806719030848122,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 6,
+        "offset": -2.0,
+        "research": 49.54845485377136,
+        "value": 1.7968231125120688,
+        "successValue": 1.9757475972269123,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 6,
+        "offset": -1.0,
+        "research": 50.54845485377136,
+        "value": 1.7940935620799676,
+        "successValue": 1.9727532741741087,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 6,
+        "offset": -0.2,
+        "research": 51.34845485377136,
+        "value": 1.791947480214304,
+        "successValue": 1.9703990124453388,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 6,
+        "offset": -1e-06,
+        "research": 51.54845385377136,
+        "value": 1.791416067134966,
+        "successValue": 1.96981604915162,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 12,
+        "offset": -10.0,
+        "research": 41.54845485377136,
+        "value": 2.985145363120917,
+        "successValue": 3.27738043786865,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 12,
+        "offset": -5.0,
+        "research": 46.54845485377136,
+        "value": 4.100345891186699,
+        "successValue": 4.5003702678870905,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 12,
+        "offset": -2.5,
+        "research": 49.04845485377136,
+        "value": 4.085169951136063,
+        "successValue": 4.483723645769607,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 12,
+        "offset": -2.0,
+        "research": 49.54845485377136,
+        "value": 4.684178734677526,
+        "successValue": 5.140624997311025,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 12,
+        "offset": -1.0,
+        "research": 50.54845485377136,
+        "value": 4.677856709616678,
+        "successValue": 5.133690381157714,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 12,
+        "offset": -0.2,
+        "research": 51.34845485377136,
+        "value": 4.672892903288989,
+        "successValue": 5.128245577497496,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 12,
+        "offset": -1e-06,
+        "research": 51.54845385377136,
+        "value": 4.6716647025862645,
+        "successValue": 5.1268983609988386,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 24,
+        "offset": -10.0,
+        "research": 41.54845485377136,
+        "value": 7.380383454046438,
+        "successValue": 8.094884277587813,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 24,
+        "offset": -5.0,
+        "research": 46.54845485377136,
+        "value": 8.349484569808762,
+        "successValue": 9.15757894134566,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 24,
+        "offset": -2.5,
+        "research": 49.04845485377136,
+        "value": 8.31250603202371,
+        "successValue": 9.117022146419892,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 24,
+        "offset": -2.0,
+        "research": 49.54845485377136,
+        "value": 8.856199045532549,
+        "successValue": 9.713225515851589,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 24,
+        "offset": -1.0,
+        "research": 50.54845485377136,
+        "value": 8.841588537605313,
+        "successValue": 9.697201166967156,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 24,
+        "offset": -0.2,
+        "research": 51.34845485377136,
+        "value": 8.8301172947493,
+        "successValue": 9.684619836904174,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "base",
+        "horizon": 24,
+        "offset": -1e-06,
+        "research": 51.54845385377136,
+        "value": 8.827279019035437,
+        "successValue": 9.681506893528006,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 6,
+        "offset": -10.0,
+        "research": 41.54845485377136,
+        "value": -0.4864929124520813,
+        "successValue": -0.528370608592429,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 6,
+        "offset": -5.0,
+        "research": 46.54845485377136,
+        "value": -0.49032596440654697,
+        "successValue": -0.5325785740770655,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 6,
+        "offset": -2.5,
+        "research": 49.04845485377136,
+        "value": -0.49201187913307,
+        "successValue": -0.5344295581726585,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 6,
+        "offset": -2.0,
+        "research": 49.54845485377136,
+        "value": -0.49233256825424515,
+        "successValue": -0.5347816596357354,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 6,
+        "offset": -1.0,
+        "research": 50.54845485377136,
+        "value": -0.4929583197397408,
+        "successValue": -0.5354687183053648,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 6,
+        "offset": -0.2,
+        "research": 51.34845485377136,
+        "value": -0.4934443692415919,
+        "successValue": -0.5360024003699048,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 6,
+        "offset": -1e-06,
+        "research": 51.54845385377136,
+        "value": -0.49356391261085986,
+        "successValue": -0.5361336606496876,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 12,
+        "offset": -10.0,
+        "research": 41.54845485377136,
+        "value": 0.32853010048094644,
+        "successValue": 0.36389345912801313,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 12,
+        "offset": -5.0,
+        "research": 46.54845485377136,
+        "value": 0.31247789539153864,
+        "successValue": 0.3462823978251385,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 12,
+        "offset": -2.5,
+        "research": 49.04845485377136,
+        "value": 0.30528348328245436,
+        "successValue": 0.33838903696728656,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 12,
+        "offset": -2.0,
+        "research": 49.54845485377136,
+        "value": 0.3039045742182322,
+        "successValue": 0.336876142126599,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 12,
+        "offset": -1.0,
+        "research": 50.54845485377136,
+        "value": 0.3012038003862823,
+        "successValue": 0.33391291753339236,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 12,
+        "offset": -0.2,
+        "research": 51.34845485377136,
+        "value": 0.29909641869972925,
+        "successValue": 0.33160072774022253,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 12,
+        "offset": -1e-06,
+        "research": 51.54845385377136,
+        "value": 0.29857679118366365,
+        "successValue": 0.3310305967902466,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 24,
+        "offset": -10.0,
+        "research": 41.54845485377136,
+        "value": 1.4719435192525308,
+        "successValue": 1.615352990064012,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 24,
+        "offset": -5.0,
+        "research": 46.54845485377136,
+        "value": 1.4182795160463693,
+        "successValue": 1.5564936178497455,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 24,
+        "offset": -2.5,
+        "research": 49.04845485377136,
+        "value": 1.3937899444719404,
+        "successValue": 1.5296327097502638,
+        "transfer": 0.2258182932890543,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 24,
+        "offset": -2.0,
+        "research": 49.54845485377136,
+        "value": 1.3890625714875966,
+        "successValue": 1.5244475497183825,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 24,
+        "offset": -1.0,
+        "research": 50.54845485377136,
+        "value": 1.3797707870812563,
+        "successValue": 1.5142559394432753,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 24,
+        "offset": -0.2,
+        "research": 51.34845485377136,
+        "value": 1.3724898406773565,
+        "successValue": 1.5062698679934132,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      },
+      {
+        "environment": "no_jumps",
+        "horizon": 24,
+        "offset": -1e-06,
+        "research": 51.54845385377136,
+        "value": 1.3706903256770913,
+        "successValue": 1.5042960742782558,
+        "transfer": 0.22581829328905434,
+        "productiveProbability": 0.9118092598441198
+      }
+    ]
+  },
+  "risk": {
+    "label": "Средний выигрыш и отдельные траектории",
+    "comparison": "Цена смены правила повышается при одном и том же заранее выбранном правиле.",
+    "costs": [
+      0,
+      0.1
+    ],
+    "horizon": 6,
+    "simulationYears": 60,
+    "paths": 4096,
+    "seed": 21252448,
+    "counts": {
+      "positive": 975,
+      "negative": 2886,
+      "unchanged": 235
+    },
+    "percentages": {
+      "positive": 23.8037109375,
+      "negative": 70.458984375,
+      "unchanged": 5.7373046875
+    },
+    "unchangedTolerance": 1e-08,
+    "baselineMean": 167119.2394547733,
+    "candidateMean": 170092.57872826746,
+    "difference": 2973.3392734941435,
+    "standardError": 233.22694636563742,
+    "meanGainPercent": 1.7791723341936365,
+    "ciPercent": [
+      1.5056402044591912,
+      2.0527044639280825
+    ],
+    "rule": {
+      "feature": "hhi_reduces",
+      "label": "Контроль становится менее сосредоточенным",
+      "off": {
+        "id": 0,
+        "quorum": 0.51,
+        "authority": 0.0,
+        "requiredVotes": 6,
+        "totalVotes": 10
+      },
+      "on": {
+        "id": 3,
+        "quorum": 0.67,
+        "authority": 0.0,
+        "requiredVotes": 7,
+        "totalVotes": 10
+      }
+    },
+    "countries": [
+      "USA",
+      "CHN",
+      "RUS"
+    ],
+    "outcome": "Суммарный конечный ВВП трёх модельных стран",
+    "interpretation": "Положительное среднее может складываться из редких крупных выигрышей и множества небольших потерь."
+  },
+  "execution": {
+    "label": "Три разных препятствия",
+    "country": "USA",
+    "horizon": 6,
+    "fee": 0,
+    "paths": 4096,
+    "simulationYears": 60,
+    "rule": {
+      "feature": "hhi_reduces",
+      "label": "Контроль становится менее сосредоточенным",
+      "off": {
+        "id": 0,
+        "quorum": 0.51,
+        "authority": 0.0,
+        "requiredVotes": 6,
+        "totalVotes": 10
+      },
+      "on": {
+        "id": 3,
+        "quorum": 0.67,
+        "authority": 0.0,
+        "requiredVotes": 7,
+        "totalVotes": 10
+      }
+    },
+    "metrics": [
+      {
+        "id": "blockedPositive",
+        "label": "Выгодные предложения заблокированы",
+        "numerator": 17832,
+        "denominator": 97256,
+        "percent": 18.335115571275807,
+        "unit": "события за год страны",
+        "numeratorMeaning": "Годы с выгодным предложением, когда выбрана пауза",
+        "denominatorMeaning": "Все годы с выгодным предложением",
+        "sourceMetricNumerator": "positive_value_blocked_fraction",
+        "sourceMetricDenominator": "positive_value_fraction",
+        "sourceMeanNumerator": 0.07255859375000105,
+        "sourceMeanDenominator": 0.39573567708333424,
+        "countReconstruction": {
+          "observations": 245760,
+          "tolerance": 1e-06,
+          "residuals": [
+            2.582964953035116e-10,
+            2.1827872842550278e-10
+          ]
+        }
+      },
+      {
+        "id": "largestExecuted",
+        "label": "Проекты крупнейших держателей исполнены",
+        "numerator": 20574,
+        "denominator": 103863,
+        "percent": 19.80878657462234,
+        "unit": "события за год страны",
+        "numeratorMeaning": "Исполненные проекты, уменьшающие контроль крупнейшего держателя",
+        "denominatorMeaning": "Все предложения, уменьшающие контроль крупнейшего держателя",
+        "sourceMetricNumerator": "largest_donor_executed_fraction",
+        "sourceMetricDenominator": "largest_donor_fraction",
+        "sourceMeanNumerator": 0.08371582031250066,
+        "sourceMeanDenominator": 0.42261962890625787,
+        "countReconstruction": {
+          "observations": 245760,
+          "tolerance": 1e-06,
+          "residuals": [
+            1.6370904631912708e-10,
+            1.9354047253727913e-09
+          ]
+        },
+        "note": "В неисполненные входят отказ и технический срыв после согласия."
+      },
+      {
+        "id": "fundInvested",
+        "label": "Доступный фонд дошёл до вложений",
+        "numerator": 26276.362522236646,
+        "denominator": 65958.24264727993,
+        "percent": 39.83787540058159,
+        "unit": "млрд постоянных долларов 2025 года, в среднем на траекторию",
+        "numeratorMeaning": "Суммарные продуктивные вложения J за весь прогон",
+        "denominatorMeaning": "Суммарный доступный фонд B с новым кредитом и за вычетом обслуживания долга",
+        "sourceMetricNumerator": "J",
+        "sourceMetricDenominator": "B",
+        "note": "B = исходный фонд + новый кредит − обслуживание долга. Процент равен отношению сумм."
+      }
+    ],
+    "scope": "Счётчики относятся к модели США в бесплатном варианте отдельного парного эксперимента."
+  },
+  "technology": {
+    "label": "Интеллект растёт с убывающей отдачей",
+    "researchScale": 30.0,
+    "smoothBase": 1,
+    "smoothSlope": 0.1,
+    "jumps": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "noJumps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "intelligenceThresholds": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "thresholds": [
+      51.548454853771354,
+      191.6716829679195,
+      572.5661076956301
+    ],
+    "intelligenceFormula": "ln(1 + исследования / researchScale)",
+    "frontierFormula": "smoothBase + smoothSlope × интеллект + достигнутые скачки",
+    "researchUnit": "млн эквивалентных ускоритель-лет",
+    "frontierLabel": "Доступная производительность",
+    "jumpMeaning": "Каждый пройденный порог добавляет свой скачок к доступной производительности.",
+    "defaultResearch": 50.548454853771354,
+    "researchRange": [
+      0,
+      629.8227184651931
+    ],
+    "annualFundFractionOfGDP": 0.02,
+    "discount": 0.97,
+    "scope": "Логарифм и размеры скачков заданы как допущения модели."
+  },
+  "equilibrium": {
+    "label": "Хочет ли отдельная страна сменить стратегию",
+    "epsilon": 0.0001,
+    "classes": [
+      {
+        "id": "constant",
+        "label": "Постоянные правила",
+        "rules": 9,
+        "cases": 8,
+        "confirmed": 8,
+        "pureNotPassed": 0,
+        "pureUnavailable": 0
+      },
+      {
+        "id": "climate",
+        "label": "Правила по обстановке",
+        "rules": 81,
+        "cases": 8,
+        "confirmed": 0,
+        "pureNotPassed": 7,
+        "pureUnavailable": 1
+      },
+      {
+        "id": "project",
+        "label": "Правила по проекту и контролю",
+        "rules": 225,
+        "cases": 8,
+        "confirmed": 0,
+        "pureNotPassed": 8,
+        "pureUnavailable": 0
+      }
+    ],
+    "cases": [
+      {
+        "case": "constant-constant-cost-0p0-2/relative",
+        "valuation": "constant",
+        "ruleClass": "constant",
+        "n": 2,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "certified_finite_sample",
+        "trainingGap": 0,
+        "heldoutGap": 0,
+        "heldoutPassed": true,
+        "regrets": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "constant-constant-cost-0p0-2/growth",
+        "valuation": "constant",
+        "ruleClass": "constant",
+        "n": 2,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0,
+        "heldoutPassed": true,
+        "regrets": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "constant-constant-cost-0p0-3/relative",
+        "valuation": "constant",
+        "ruleClass": "constant",
+        "n": 3,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0,
+        "heldoutPassed": true,
+        "regrets": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": "constant-constant-cost-0p0-3/growth",
+        "valuation": "constant",
+        "ruleClass": "constant",
+        "n": 3,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0,
+        "heldoutPassed": true,
+        "regrets": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": "constant-climate-cost-0p0-2/relative",
+        "valuation": "constant",
+        "ruleClass": "climate",
+        "n": 2,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "certified_finite_sample",
+        "trainingGap": 0,
+        "heldoutGap": 0.0003738238594075405,
+        "heldoutPassed": false,
+        "regrets": [
+          0.0003738238594075405,
+          0
+        ]
+      },
+      {
+        "case": "constant-climate-cost-0p0-2/growth",
+        "valuation": "constant",
+        "ruleClass": "climate",
+        "n": 2,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.00035286134492690246,
+        "heldoutPassed": false,
+        "regrets": [
+          0.00035286134492690246,
+          0
+        ]
+      },
+      {
+        "case": "constant-climate-cost-0p0-3/relative",
+        "valuation": "constant",
+        "ruleClass": "climate",
+        "n": 3,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.0033680672614709306,
+        "heldoutPassed": false,
+        "regrets": [
+          0.0033680672614709306,
+          0.0006903477169323269,
+          0.00031301079198398085
+        ]
+      },
+      {
+        "case": "constant-climate-cost-0p0-3/growth",
+        "valuation": "constant",
+        "ruleClass": "climate",
+        "n": 3,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.003159953995018616,
+        "heldoutPassed": false,
+        "regrets": [
+          0.003159953995018616,
+          0.0007130733368081454,
+          0.0003072248967408986
+        ]
+      },
+      {
+        "case": "constant-project-cost-0p0-2/relative",
+        "valuation": "constant",
+        "ruleClass": "project",
+        "n": 2,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "certified_finite_sample",
+        "trainingGap": 0,
+        "heldoutGap": 0.0005141708959817137,
+        "heldoutPassed": false,
+        "regrets": [
+          0,
+          0.0005141708959817137
+        ]
+      },
+      {
+        "case": "constant-project-cost-0p0-2/growth",
+        "valuation": "constant",
+        "ruleClass": "project",
+        "n": 2,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.000756754250536118,
+        "heldoutPassed": false,
+        "regrets": [
+          0,
+          0.000756754250536118
+        ]
+      },
+      {
+        "case": "constant-project-cost-0p0-3/relative",
+        "valuation": "constant",
+        "ruleClass": "project",
+        "n": 3,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.006120232291358718,
+        "heldoutPassed": false,
+        "regrets": [
+          0,
+          0.006120232291358718,
+          0.00034677887108891525
+        ]
+      },
+      {
+        "case": "constant-project-cost-0p0-3/growth",
+        "valuation": "constant",
+        "ruleClass": "project",
+        "n": 3,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.006063747086799798,
+        "heldoutPassed": false,
+        "regrets": [
+          0,
+          0.006063747086799798,
+          0.00042448134108036273
+        ]
+      },
+      {
+        "case": "macro-constant-cost-0p0-2/relative",
+        "valuation": "macro",
+        "ruleClass": "constant",
+        "n": 2,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "certified_finite_sample",
+        "trainingGap": 0,
+        "heldoutGap": 0,
+        "heldoutPassed": true,
+        "regrets": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "macro-constant-cost-0p0-2/growth",
+        "valuation": "macro",
+        "ruleClass": "constant",
+        "n": 2,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0,
+        "heldoutPassed": true,
+        "regrets": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "macro-constant-cost-0p0-3/relative",
+        "valuation": "macro",
+        "ruleClass": "constant",
+        "n": 3,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0,
+        "heldoutPassed": true,
+        "regrets": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": "macro-constant-cost-0p0-3/growth",
+        "valuation": "macro",
+        "ruleClass": "constant",
+        "n": 3,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0,
+        "heldoutPassed": true,
+        "regrets": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": "macro-climate-cost-0p0-2/relative",
+        "valuation": "macro",
+        "ruleClass": "climate",
+        "n": 2,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "certified_finite_sample",
+        "trainingGap": 4.5102810375396984e-17,
+        "heldoutGap": null,
+        "heldoutPassed": null,
+        "regrets": null
+      },
+      {
+        "case": "macro-climate-cost-0p0-2/growth",
+        "valuation": "macro",
+        "ruleClass": "climate",
+        "n": 2,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.0031165603569749956,
+        "heldoutPassed": false,
+        "regrets": [
+          0.0031165603569749956,
+          0
+        ]
+      },
+      {
+        "case": "macro-climate-cost-0p0-3/relative",
+        "valuation": "macro",
+        "ruleClass": "climate",
+        "n": 3,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.00010742019517223644,
+        "heldoutPassed": false,
+        "regrets": [
+          0,
+          0.00010742019517223644,
+          0
+        ]
+      },
+      {
+        "case": "macro-climate-cost-0p0-3/growth",
+        "valuation": "macro",
+        "ruleClass": "climate",
+        "n": 3,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.000682949826881607,
+        "heldoutPassed": false,
+        "regrets": [
+          0.000682949826881607,
+          0.00010326720443842863,
+          0
+        ]
+      },
+      {
+        "case": "macro-project-cost-0p0-2/relative",
+        "valuation": "macro",
+        "ruleClass": "project",
+        "n": 2,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "certified_finite_sample",
+        "trainingGap": 0,
+        "heldoutGap": 0.0004324840793590301,
+        "heldoutPassed": false,
+        "regrets": [
+          0,
+          0.0004324840793590301
+        ]
+      },
+      {
+        "case": "macro-project-cost-0p0-2/growth",
+        "valuation": "macro",
+        "ruleClass": "project",
+        "n": 2,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.0005324816895105888,
+        "heldoutPassed": false,
+        "regrets": [
+          0,
+          0.0005324816895105888
+        ]
+      },
+      {
+        "case": "macro-project-cost-0p0-3/relative",
+        "valuation": "macro",
+        "ruleClass": "project",
+        "n": 3,
+        "objective": "relative",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.0025155038445134337,
+        "heldoutPassed": false,
+        "regrets": [
+          0,
+          0.0025155038445134337,
+          0
+        ]
+      },
+      {
+        "case": "macro-project-cost-0p0-3/growth",
+        "valuation": "macro",
+        "ruleClass": "project",
+        "n": 3,
+        "objective": "growth",
+        "fee": 0.0,
+        "trainingStatus": "pure_nash_certified_finite_sample",
+        "trainingGap": null,
+        "heldoutGap": 0.004572826497120874,
+        "heldoutPassed": false,
+        "regrets": [
+          0,
+          0.004572826497120874,
+          0
+        ]
+      }
+    ],
+    "mixtures": [
+      {
+        "case": "macro-climate-cost-0p0-2/relative",
+        "paths": 256,
+        "selectionFrozen": true,
+        "gap": 0.0017018492916142667,
+        "regrets": [
+          0.0013038671968471686,
+          0.0003979820947670981
+        ],
+        "epsilon": 0.0001,
+        "passed": false
+      }
+    ],
+    "valuationLabels": {
+      "macro": "По ценности проекта",
+      "constant": "Постоянная отдача"
+    },
+    "objectiveLabels": {
+      "growth": "Собственный рост",
+      "relative": "Относительный результат"
+    },
+    "gapDefinition": "Выгода лучшего одностороннего отклонения на новой выборке, в единицах целевой функции.",
+    "mixtureGapDefinition": "Общий разрыв смешанной стратегии; проверка хранится отдельно от проверки чистых стратегий.",
+    "scope": "Неподтверждённая устойчивость найденной стратегии оставляет существование других равновесий открытым."
+  },
+  "provenance": {
+    "exporter": {
+      "path": "scripts/build_site_data.py",
+      "sha256": "e2d562b61b090fe5cad9b69ac9338d6d3819ff1eb9ec724706478e5a93066fd6"
+    },
+    "sources": [
+      {
+        "path": "benchmarks/solver/project-valued-20261212/README.md",
+        "sha256": "e2f459cef5e8afce3039b24e288676c586af14de65329d9348757b05656a54cf",
+        "bytes": 14161
+      },
+      {
+        "path": "benchmarks/solver/project-valued-20261212/cost-mechanism.json",
+        "sha256": "049797d4094d8f3a11157729424fec9c4ee1d27e3ec66180997c321205efcec7",
+        "bytes": 19478
+      },
+      {
+        "path": "benchmarks/solver/project-valued-20261212/local-veto.json",
+        "sha256": "d75ae406e3ca5d0479c1a0a174c8bb494abbe6100b2d335ca72d7a5ccdc64dfe",
+        "bytes": 27009
+      },
+      {
+        "path": "benchmarks/solver/project-valued-20261212/mechanism.json",
+        "sha256": "beeb01379ee374492366c162fb0f5a9b5617f8f9c7065fa1aa634755721fd80d",
+        "bytes": 62141
+      },
+      {
+        "path": "benchmarks/solver/project-valued-20261212/summary.json",
+        "sha256": "3052be59eb979261b00a141eb52dcf7961eaaf1d07f22bf892447764c5e4f628",
+        "bytes": 77662
+      },
+      {
+        "path": "benchmarks/solver/project-valued-20261212/threshold-values.csv",
+        "sha256": "94e0f7a511910393a9fea2d7e234e14e31ef95ab94bb6de58b596b91d36c2dc8",
+        "bytes": 14647
+      },
+      {
+        "path": "scripts/project_cost_mechanism.py",
+        "sha256": "b08f510ce47920dadd4a347f82d853995b28c0f71700a59c8f0f0e01c06e16a0",
+        "bytes": 11208
+      },
+      {
+        "path": "versions/v7/economy.py",
+        "sha256": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+        "bytes": 13837
+      },
+      {
+        "path": "versions/v9/politics.py",
+        "sha256": "82f8036ea71bb18a9e99c159b6a5580a4a3218514ec2b2a40d5945932d27a23b",
+        "bytes": 17184
+      }
+    ],
+    "command": "python scripts/build_site_data.py",
+    "checkCommand": "python scripts/build_site_data.py --check",
+    "checks": {
+      "exactFractionObjects": 88,
+      "localVetoPreserved": true,
+      "thresholdCsvMatchesJson": true,
+      "economyMatchesRecordedConfig": true,
+      "integerEventCountsReconstructed": true
+    },
+    "noNewSimulations": true
+  }
+}

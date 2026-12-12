@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101117">
+  <title>Страна выиграет. Вы потеряете власть. | AI Race</title>
+  <meta name="description" content="Интерактивное исследование гонки ИИ: ресурсы, политические правила и группы влияния. Меняйте параметры, проверяйте голосование и исследуйте результаты расчётов.">
+  <meta property="og:title" content="Страна выиграет. Вы потеряете власть.">
+  <meta property="og:description" content="Почему разумные люди могут остановить полезный проект. Интерактивные модели экономики, контроля и политических решений.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#resources">Перейти к моделям</a>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="AI Race: начало"><span class="brand-mark" aria-hidden="true">↗</span> AI RACE <span class="brand-caption">ЛАБОРАТОРИЯ ВЛАСТИ</span></a>
+    <nav aria-label="Разделы исследования"><a href="#resources">Ресурсы</a><a href="#control">Контроль</a><a href="#veto">Интересы</a><a href="#results">Результаты</a></nav>
+    <a class="source-link" href="https://github.com/megamen32/ai-race" target="_blank" rel="noopener">Код ↗</a>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> ГОНКА ИИ / ИНТЕРАКТИВНОЕ ИССЛЕДОВАНИЕ</p>
+        <h1 id="hero-title">Страна<br>выиграет.<br><span>Вы потеряете<br>власть.</span></h1>
+        <p class="hero-deck">У вас пять голосов из десяти. ИИ предлагает выгодный проект. После исполнения у вас останется четыре.<br><strong>Вы точно хотите, чтобы он состоялся?</strong></p>
+        <a class="button primary" href="#veto">Посчитать свой интерес <span aria-hidden="true">↓</span></a>
+        <p class="hero-note">Экономика, политические правила и интересы групп<br>в одной исследовательской модели.</p>
+      </div>
+      <div class="hero-experiment">
+        <div class="panel-kicker"><span>ОДИН ПРОЕКТ</span><span class="tiny-tag">ДВА ИНТЕРЕСА</span></div>
+        <div class="perspective-tabs" role="group" aria-label="Чью выгоду показать">
+          <button type="button" data-perspective="country" aria-pressed="true">Страна</button>
+          <button type="button" data-perspective="holder" aria-pressed="false">Держатель ресурсов</button>
+        </div>
+        <div class="hero-number" id="hero-number">+0,676</div>
+        <p class="hero-number-label" id="hero-number-label">бюджета проекта: расчётная выгода страны</p>
+        <div class="hero-scale" aria-hidden="true"><div class="hero-scale-zero"></div><div class="hero-scale-bar" id="hero-scale-bar"></div></div>
+        <div class="control-preview">
+          <div class="micro-label">КОНТРОЛЬ ДО ПРОЕКТА</div>
+          <div class="unit-strip" aria-label="До: пять, три и две единицы контроля"><i class="group-a"></i><i class="group-a"></i><i class="group-a"></i><i class="group-a"></i><i class="group-a"></i><i class="group-b"></i><i class="group-b"></i><i class="group-b"></i><i class="group-c"></i><i class="group-c"></i></div>
+          <div class="transfer-label"><span>Одна единица переходит от A к B</span><span aria-hidden="true">↓</span></div>
+          <div class="unit-strip" aria-label="После: четыре, четыре и две единицы контроля"><i class="group-a"></i><i class="group-a"></i><i class="group-a"></i><i class="group-a"></i><i class="group-b transferred"></i><i class="group-b"></i><i class="group-b"></i><i class="group-b"></i><i class="group-c"></i><i class="group-c"></i></div>
+          <div class="group-legend"><span><i class="group-a"></i> Группа A</span><span><i class="group-b"></i> Группа B</span><span><i class="group-c"></i> Группа C</span></div>
+        </div>
+        <p class="panel-caption" id="hero-caption">Одни и те же расчёты могут дать противоположные причины для решения.</p>
+      </div>
+    </section>
+
+    <div class="wrap data-error" id="data-error" hidden role="alert">Не удалось загрузить результаты. <button type="button" id="reload">Повторить</button></div>
+    <noscript><p class="wrap">Для интерактивных моделей нужен JavaScript. <a href="https://github.com/megamen32/ai-race/blob/main/article.md">Прочитать текстовую версию с графиками.</a></p></noscript>
+
+    <section class="chapter wrap" id="resources" aria-labelledby="resources-title">
+      <div class="section-heading"><p class="eyebrow">01 / ФИЗИКА РЕСУРСОВ</p><h2 id="resources-title">Денег на <span id="resource-title-budget">10</span>.<br>Работает <span id="resource-title-capacity">3</span>.</h2><p>Деньги не включат четвёртый дата-центр, если для него нет электричества. Попробуйте увеличить не тот ресурс.</p></div>
+      <div class="lab-grid">
+        <div class="control-panel">
+          <div class="field"><label for="money">Деньги <output id="money-value" for="money">10</output></label><input id="money" type="range" min="1" max="20" value="10" step="1"><small>на столько одинаковых центров</small></div>
+          <div class="field"><label for="chips">Чипы <output id="chips-value" for="chips">8</output></label><input id="chips" type="range" min="1" max="20" value="8" step="1"></div>
+          <div class="field"><label for="power">Электричество <output id="power-value" for="power">3</output></label><input id="power" type="range" min="1" max="20" value="3" step="1"></div>
+          <div class="button-row"><button type="button" class="button secondary" id="more-money">Ещё денег</button><button type="button" class="button primary compact" id="fix-bottleneck">Снять ограничение</button></div>
+        </div>
+        <div class="visual-panel"><div class="visual-topline"><span>Обеспеченная мощность</span><span class="unit-label">дата-центров</span></div><div class="chart" id="resource-chart"></div><div class="live-summary" id="resource-summary" role="status">Узкое место: электричество.</div></div>
+      </div>
+      <details class="math-note"><summary>Почему именно минимум?</summary><p>Для одного работающего центра нужны сразу деньги, чипы и питание. Поэтому <code>работающие центры = min(деньги, чипы, электричество)</code>. Это учебный пример ограничения, которое используется и в большой модели для чипов и энергии.</p></details>
+    </section>
+
+    <section class="chapter wrap" id="control" aria-labelledby="control-title">
+      <div class="section-heading"><p class="eyebrow">02 / У РЕСУРСОВ ЕСТЬ ХОЗЯЕВА</p><h2 id="control-title">Кто может сказать «нет»?</h2><p>Распределите десять единиц контроля. Поменяйте порог голосования. Нажмите на группы, чтобы собрать коалицию.</p></div>
+      <div class="lab-grid">
+        <div class="control-panel">
+          <div class="field"><label for="control-a">Контроль группы A <output id="control-a-value">5</output></label><input id="control-a" type="range" min="1" max="8" value="5" step="1"></div>
+          <div class="field"><label for="control-b">Контроль группы B <output id="control-b-value">3</output></label><input id="control-b" type="range" min="1" max="4" value="3" step="1"></div>
+          <div class="derived-line">Группе C остаётся <strong id="control-c-value">2</strong></div>
+          <fieldset class="choice-field"><legend>Сколько голосов нужно?</legend><div class="segmented" id="quorum-options"><button type="button" data-quorum="6" aria-pressed="true">6 из 10</button><button type="button" data-quorum="7" aria-pressed="false">7 из 10</button><button type="button" data-quorum="10" aria-pressed="false">Все 10</button></div></fieldset>
+          <div class="pair-fields"><div class="field"><label for="donor">Кто уступает?</label><select id="donor"><option value="0">Группа A</option><option value="1">Группа B</option><option value="2">Группа C</option></select></div><div class="field"><label for="recipient">Кому?</label><select id="recipient"><option value="1">Группе B</option><option value="0">Группе A</option><option value="2">Группе C</option></select></div></div>
+        </div>
+        <div class="visual-panel"><div class="visual-topline"><span>Нажмите: поддержать / отказать</span><span class="unit-label">вес голоса = контроль</span></div><div id="coalition-groups" class="coalition-groups"></div><div id="coalition-meter" class="coalition-meter"></div><div class="live-summary" id="coalition-result" role="status"></div><div class="control-comparison"><div><span>Концентрация сейчас</span><strong id="hhi-before">0,38</strong></div><span class="comparison-arrow" aria-hidden="true">→</span><div><span>Если передать</span><strong id="hhi-after">0,36</strong></div></div><p class="panel-caption" id="veto-rights"></p></div>
+      </div>
+      <details class="math-note"><summary>Что здесь означает власть?</summary><p>Доли показывают контроль над решениями о ресурсах. Личное богатство участников здесь не измеряется. Если остальные группы вместе не набирают нужных голосов, у участника есть единоличное право вето. <code>Концентрация = доля A² + доля B² + доля C²</code>. Чем больше концентрация, тем сильнее контроль сосредоточен у немногих. В этой песочнице голоса выбираете вы; следующий опыт считает стратегический выбор самих групп.</p></details>
+    </section>
+
+    <section class="chapter wrap chapter-veto" id="veto" aria-labelledby="veto-title">
+      <div class="section-heading"><p class="eyebrow">03 / РАЦИОНАЛЬНЫЙ ОТКАЗ</p><h2 id="veto-title">Он всё правильно посчитал.<br>Поэтому отказался.</h2><p>У страны и держателя ресурсов разные интересы. Меняйте ценность влияния и смотрите, когда выгодный проект перестаёт проходить.</p></div>
+      <p class="case-label">Фиксированный случай: контроль 5 / 3 / 2, для решения нужны 6 голосов. ИИ уже нашёл выгодный план. Уговаривать держателей ресурсов он не умеет.</p>
+      <div class="veto-control"><div class="field"><label for="influence">Насколько дорого участники ценят влияние <output id="influence-value">1,00</output></label><input id="influence" type="range" min="0" max="2" step="0.001" value="1"><div class="range-endpoints"><span>Важнее деньги</span><span>Важнее власть</span></div></div><button type="button" class="button secondary" id="exact-threshold">Встать на границу отказа</button></div>
+      <div class="chart wide-chart" id="veto-chart"></div>
+      <div class="veto-outcomes"><div class="result-number"><span>Ценность проекта для страны</span><strong class="positive" id="public-gain">+0,676</strong><small>бюджета проекта</small></div><div class="result-number"><span>Выгода решающего держателя</span><strong id="private-gain">−0,068</strong><small>денежный эквивалент с учётом власти</small></div><div class="decision-result" id="veto-decision" role="status"></div></div>
+      <details class="math-note"><summary>Это просто нарисованная линия или решённая игра?</summary><p>Здесь заново решается последовательное голосование трёх групп: четыре действия у каждой, 64 конечных сочетания. Денежные оценки и будущая ценность контроля взяты из опубликованного расчёта. Меняется только цена влияния. Для крупнейшего держателя <code>выигрыш ≈ 0,451 − 0,519 × цена влияния</code>. На самой границе используется сохранённое правило разрешения равенства. Макроэкономический прогноз в этом опыте фиксирован.</p><div id="veto-ballot-detail"></div><a href="https://github.com/megamen32/ai-race/blob/main/benchmarks/solver/project-valued-20261212/local-veto.json" target="_blank" rel="noopener">Коэффициенты и точные границы ↗</a></details>
+    </section>
+
+    <section class="chapter wrap" id="finance" aria-labelledby="finance-title">
+      <div class="section-heading"><p class="eyebrow">04 / ДЕНЬГИ ДОЛЖНЫ ДОЙТИ ДО РАБОТЫ</p><h2 id="finance-title">Бюджет есть.<br>Сколько превратится во вложения?</h2><p>Кредит увеличивает доступные средства. Старые долги, исполнение и компенсации забирают свою часть. Соберите бюджет проекта.</p></div>
+      <div class="lab-grid">
+        <div class="control-panel">
+          <div class="field"><label for="gdp">Годовой ВВП <output id="gdp-value">5 000</output></label><input id="gdp" type="range" min="1000" max="10000" step="100" value="5000"><small>условных денежных единиц</small></div>
+          <div class="field"><label for="fund-share">Стратегический фонд <output id="fund-share-value">2%</output></label><input id="fund-share" type="range" min="1" max="5" step="0.5" value="2"><small>доля ВВП</small></div>
+          <div class="field"><label for="credit">Запрошенный кредит <output id="credit-value">50%</output></label><input id="credit" type="range" min="0" max="100" step="5" value="50"><small>от базового фонда</small></div>
+          <div class="field"><label for="debt-service">Платежи по старому долгу <output id="debt-service-value">20%</output></label><input id="debt-service" type="range" min="0" max="80" step="5" value="20"><small>от базового фонда</small></div>
+          <div class="field"><label for="compensation">Компенсация держателю <output id="compensation-value">25%</output></label><input id="compensation" type="range" min="0" max="50" step="5" value="25"><small>от доступного фонда; расходы исполнения: 5% базового</small></div>
+        </div>
+        <div class="visual-panel"><fieldset class="choice-field"><legend>Что произошло с проектом?</legend><div class="segmented finance-options" id="finance-options"><button type="button" data-finance="executed" aria-pressed="true">Исполнили</button><button type="button" data-finance="failed" aria-pressed="false">Согласились, сорвали</button><button type="button" data-finance="pause" aria-pressed="false">Пауза</button></div></fieldset><div class="chart finance-chart" id="finance-chart"></div><div class="budget-totals"><div><span>Доступный фонд</span><strong id="budget-available">130</strong></div><div><span>Продуктивные вложения</span><strong id="budget-investment">92,5</strong></div></div><div class="live-summary" id="finance-summary" role="status"></div></div>
+      </div>
+      <details class="math-note"><summary>Что считает эта бюджетная песочница?</summary><p><code>Фонд = ВВП × доля фонда + выданный кредит − платежи по долгу.</code> Из него отдельно учитываются издержки, компенсация, продуктивные вложения и остаток. ВВП здесь означает стоимость произведённых за год конечных товаров и услуг; перепродажа старой вещи сама по себе его не увеличивает. Новый кредит выдаётся при исполнении. Компенсация может быть выплачена и при срыве после согласия. Это разбор одного бюджета с внутренним кредитом; полный прогноз роста экономики находится в результатах ниже.</p></details>
+    </section>
+
+    <section class="chapter wrap" id="technology" aria-labelledby="technology-title">
+      <div class="section-heading"><p class="eyebrow">05 / ЦЕНА СЛЕДУЮЩЕГО УРОВНЯ</p><h2 id="technology-title">Интеллект дорожает.<br>Прорыв меняет отдачу.</h2><p>В модели способности растут логарифмически. На заданных уровнях добавляются скачки производительности. Подведите исследования к следующему порогу.</p></div>
+      <div class="technology-grid"><div class="visual-panel"><div class="field"><label for="research">Накопленные исследования <output id="research-value">1,5</output></label><input id="research" type="range" min="0" max="22" step="0.05" value="1.5"><small>в единицах масштаба исследований</small></div><div class="chart" id="frontier-chart"></div><div class="live-summary" id="frontier-summary"></div><button type="button" class="button secondary" id="next-milestone">Дойти до следующего уровня</button></div><div class="visual-panel"><div class="visual-topline"><span>Цена одного проекта около порога</span><span class="unit-label">сохранённый расчёт</span></div><fieldset class="choice-field"><legend>Сколько будущего учитываем?</legend><div class="segmented" id="threshold-horizons"><button type="button" data-horizon="6" aria-pressed="true">6 лет</button><button type="button" data-horizon="12" aria-pressed="false">12 лет</button><button type="button" data-horizon="24" aria-pressed="false">24 года</button></div></fieldset><div class="chart" id="threshold-chart"></div><p class="panel-caption" id="threshold-explanation"></p></div></div>
+      <details class="math-note"><summary>Откуда берутся скачки?</summary><p>Логарифм и уровни скачков заданы как допущения исследования. Левый график показывает технологический потенциал до внедрения, не ВВП. Справа сравнивается один и тот же проект в искусственно выбранном состоянии: до первого порога не хватает одной модельной единицы исследований. Начальные запасы одинаковы, меняется наличие скачков. После текущего решения обе ветви продолжают инвестировать.</p></details>
+    </section>
+
+    <section class="chapter wrap" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><p class="eyebrow">06 / ПРОВЕРКА НА БОЛЬШОЙ МОДЕЛИ</p><h2 id="results-title">Гибрид выигрывает.<br>До определённого момента.</h2><p>225 простых общих правил. 60 лет экономики. Нажмите на клетку: изменятся выигрыш, неопределённость и выбранное устройство.</p></div>
+      <div class="results-grid"><div class="heatmap-panel"><div class="visual-topline"><span>Цена изменения порядка, % бюджета</span></div><div class="heatmap" id="rule-heatmap" role="group" aria-label="Преимущество общего правила по окну оценки и цене изменений"></div><p class="panel-caption">Строки: окно оценки проекта. Столбцы: цена переключения. Проценты: прибавка к суммарному годовому ВВП в конце 60-летнего прогона.</p></div><div class="result-focus"><p class="micro-label" id="selected-regime">12 ЛЕТ / БЕСПЛАТНАЯ СМЕНА</p><div class="large-result" id="rule-gain">+2,07<span>%</span></div><p id="rule-gain-meaning">к конечному суммарному ВВП</p><div class="chart interval-chart" id="interval-chart"></div><div class="selected-rule" id="selected-rule"></div><p class="panel-caption" id="rule-confidence"></p></div></div>
+      <div class="research-scale"><div><strong>225</strong><span>общих правил в заданном классе</span></div><div><strong>256</strong><span>историй для выбора</span></div><div><strong>4 096</strong><span>новых историй для проверки</span></div></div>
+      <details class="math-note"><summary>Что здесь означает «лучшее правило»?</summary><p>Одно и то же правило применяется ко всем трём модельным странам. Сравнение идёт с лучшим постоянным общим правилом при том же финансировании. Это полный перебор заданных 225 вариантов, не всех возможных обществ. Ноль означает, что поиск выбрал постоянное правило. Интервал отражает случайность траекторий; неопределённость самих допущений модели в него не входит.</p><p>Денежная оценка обрывается на выбранном окне: дальнейшие доходы, платежи и остаточная стоимость активов не учитываются. Добавочные полномочия действуют один период; затем правило применяется заново.</p><a href="https://github.com/megamen32/ai-race/blob/main/benchmarks/solver/project-valued-20261212/README.md" target="_blank" rel="noopener">Исследование и проверки ↗</a></details>
+    </section>
+
+    <section class="chapter wrap" id="risk" aria-labelledby="risk-title">
+      <div class="section-heading"><p class="eyebrow">07 / ЛОВУШКА СРЕДНЕГО</p><h2 id="risk-title">В среднем стало лучше.<br>Большинству историй стало хуже.</h2><p>Для одного фиксированного правила подняли цену переключений с нуля до 10% бюджета. Средний конечный ВВП вырос. Посмотрите, из каких исходов сложилось это среднее.</p></div>
+      <p class="case-label">Отдельный опыт: три страны, 60 лет, окно оценки 6 лет. Одно и то же условное правило: если контроль рассредоточивается, нужны 7 голосов; иначе 6. Временных полномочий нет.</p>
+      <div class="risk-grid"><div class="waffle-panel"><div class="visual-topline"><span>4 096 парных историй</span><span class="unit-label">одна клетка = одна история</span></div><canvas id="risk-waffle" role="img" aria-label="Из 4096 историй 2886 ухудшились, 975 улучшились, 235 не изменились"></canvas><div class="risk-legend" id="risk-filters"><button type="button" data-risk="all" aria-pressed="true">Все исходы</button><button type="button" data-risk="negative" aria-pressed="false"><i class="swatch negative-bg"></i> Хуже</button><button type="button" data-risk="positive" aria-pressed="false"><i class="swatch positive-bg"></i> Лучше</button><button type="button" data-risk="unchanged" aria-pressed="false"><i class="swatch neutral-bg"></i> Без изменений</button></div></div><div class="risk-copy"><p class="micro-label">СРЕДНИЙ КОНЕЧНЫЙ ВВП</p><div class="large-result positive" id="risk-mean">+1,78<span>%</span></div><div class="risk-detail" id="risk-detail" role="status"></div><p>Крупные выигрыши меньшинства перевесили проигрыши большинства. «Больше в среднем» и «чаще лучше» дают разные ответы.</p></div></div>
+      <details class="math-note"><summary>Значит, полезно тратить деньги на смену правил?</summary><p>Цена меняет решения участников. В одной разобранной истории повторение прежних решений с новой ценой уменьшило ВВП. Расход сам по себе не создавал выигрыш. Клетки сгруппированы по исходу; их положение не изображает время или величину выигрыша.</p><a href="https://github.com/megamen32/ai-race/blob/main/benchmarks/solver/project-valued-20261212/cost-mechanism.json" target="_blank" rel="noopener">Данные парного сравнения ↗</a></details>
+    </section>
+
+    <section class="chapter wrap" id="metrics" aria-labelledby="metrics-title">
+      <div class="section-heading"><p class="eyebrow">08 / ЧТО МЫ НАУЧИЛИСЬ ИЗМЕРЯТЬ</p><h2 id="metrics-title">Политическая воля<br>раскладывается на числа.</h2><p>Выберите показатель. У каждого свой смысл, знаменатель и предел того, что по нему можно утверждать.</p></div>
+      <div class="metrics-layout"><div class="metric-selector" id="metric-selector" role="group" aria-label="Показатели исполнения"></div><div class="metric-spotlight"><p class="micro-label" id="metric-name"></p><div class="large-result" id="metric-value"></div><div class="metric-ratio" id="metric-ratio"></div><div class="metric-meter" id="metric-meter"></div><p id="metric-description"></p><p class="panel-caption" id="metric-context"></p></div></div>
+      <div class="feedback-loop" aria-labelledby="loop-title"><h3 id="loop-title">Здесь экономика и власть замыкаются в одну систему</h3><div class="loop-grid"><a href="#finance"><span>01</span><strong>Экономика</strong><small>Сколько ресурсов можно направить</small></a><a href="#control"><span>02</span><strong>Правила</strong><small>Чьи голоса необходимы</small></a><a href="#veto"><span>03</span><strong>Интересы групп</strong><small>Кому выгодно исполнить или остановить</small></a><a href="#technology"><span>04</span><strong>Новый результат</strong><small>Другие мощности, выпуск и контроль</small></a></div><div class="loop-return"><span aria-hidden="true">↳</span> Меняются ресурсы и вес участников следующего решения <span aria-hidden="true">↰</span></div></div>
+      <details class="math-note"><summary>А страны согласятся соблюдать общее правило?</summary><p>Это отдельная проверка: каждой стране разрешают выбрать свою стратегию, затем перебирают её односторонние отклонения при неизменных стратегиях остальных. Если выгода смены положительна, соглашение неустойчиво. В расширенном классе найденные решения пока не прошли независимую проверку устойчивости. Выгодное общее устройство и устойчивый договор стран являются разными задачами.</p></details>
+    </section>
+
+    <section class="closing wrap"><p class="eyebrow">ГЛАВНЫЙ ТЕСТ</p><h2>Кого система<br>позволяет обрезать?</h2><p>Теперь этот вопрос можно разбирать по шагам: где находится ресурс, кто его контролирует, кому выгодно отказать и какое правило меняет решение.</p><div class="button-row"><a class="button primary" href="#control">Собрать другую систему ↑</a><a class="button secondary" href="https://github.com/megamen32/ai-race/blob/main/article.md" target="_blank" rel="noopener">Прочитать статью ↗</a></div></section>
+  </main>
+  <footer class="wrap footer"><div><a class="brand" href="#top">AI RACE</a><p>Исследование механизма на модели.<br>Политические группы условные; это не рейтинг режимов США, Китая и России.</p></div><div class="footer-links"><a href="https://github.com/megamen32/ai-race" target="_blank" rel="noopener">Исходный код</a><a href="https://github.com/megamen32/ai-race/blob/main/docs/project-valued-institutions.md" target="_blank" rel="noopener">Уравнения</a><a href="https://github.com/megamen32/ai-race/releases/tag/experiment-project-valued-20261212" target="_blank" rel="noopener">Исходные прогоны</a><a href="./data/research.json" download>Данные этого сайта</a></div><p class="footer-method">Малые модели пересчитываются в браузере. Результаты 60-летних прогонов загружаются из опубликованного исследования v9. Код, данные и проверки открыты.</p></footer>
+</body>
+</html>
