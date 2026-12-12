@@ -70,7 +70,8 @@ export function articleChartData(research, countryResult) {
       displayGain: Number(gainPercent.toFixed(digits)),
       label: gainPercent === 0 ? '0%' : `${signed(gainPercent, digits)}%`,
       noise: cell.noise, selectedConstant: cell.selectedConstant,
-      heldoutPaths: cell.heldoutPaths};
+      heldoutPaths: cell.heldoutPaths, bestRule: cell.bestRule, constantRule: cell.constantRule,
+      selectionPaths: cell.selectionPaths};
   }));
   if (cells.length !== 9) throw new Error('Review the article layout for the changed rule grid.');
   if (countryResult.version !== 'v7' || countryResult.countries.join(',') !== 'USA,CHN,RUS' || countryResult.years !== 60) {
@@ -81,7 +82,7 @@ export function articleChartData(research, countryResult) {
   const countries = countryResult.countries.map((code, i) => ({
     code, label: research.metadata.countryLabels[code], multiple: finite(growth[i]),
   }));
-  return {sources: chartSources, winningRule, veto, cells, countries,
+  return {sources: chartSources, winningRule, veto, vetoGame: v, cells, countries,
     horizons: rules.horizons, fees: rules.fees,
     defaultHorizon: rules.defaultHorizon, defaultFee: rules.defaultFee,
     simulationYears: rules.simulationYears};
