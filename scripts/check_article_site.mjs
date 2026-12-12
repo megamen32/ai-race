@@ -24,6 +24,7 @@ await fs.mkdir(output, {recursive: true});
 const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'ai-race-qa-'));
 let server;
 let browser;
+let browserClosed;
 let socket;
 let session;
 let articleUrl;
@@ -336,6 +337,8 @@ try {
   browser = spawn(binary, ['--headless', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run',
     '--no-default-browser-check', '--disable-background-networking', '--remote-debugging-address=127.0.0.1',
     '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
+  // Subscribe before any shutdown request. "close" also waits for stdio to finish.
+  browserClosed = new Promise(resolve => browser.once('close', resolve));
   browser.stderr.on('data', chunk => { stderr += chunk.toString(); });
   browser.once('error', error => { startupError = error; });
   let port;
@@ -377,13 +380,41 @@ try {
     }
   }
 } finally {
-  if (socket) { try { await call('Browser.close', {}, null); } catch { /* Process cleanup below is authoritative. */ } socket.close(); }
-  if (browser && browser.exitCode === null) {
-    browser.kill('SIGTERM');
-    await new Promise(resolve => { browser.once('exit', resolve); setTimeout(resolve, 3000); });
-  }
-  if (server) { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
+  receipt.test_status = receipt.status;
+  const cleanup = async action => {
+    try { await action(); }
+    catch (error) {
+      (receipt.cleanup_errors ||= []).push(String(error));
+      receipt.status = 'failed'; process.exitCode = 1;
+    }
+  };
+  const waitForClose = async milliseconds => {
+    let timer;
+    try {
+      return await Promise.race([browserClosed.then(() => true),
+        new Promise(resolve => { timer = setTimeout(() => resolve(false), milliseconds); })]);
+    } finally { clearTimeout(timer); }
+  };
+  let browserStopped = !browser;
+  await cleanup(async () => {
+    if (!browser) return;
+    // Completion is the process close event, not the CDP acknowledgement.
+    try {
+      if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({id: ++id, method: 'Browser.close'}));
+      else if (browser.exitCode === null && browser.signalCode === null) browser.kill('SIGTERM');
+    } catch { browser.kill('SIGTERM'); }
+    if (!(await waitForClose(3000))) {
+      browser.kill('SIGTERM');
+      if (!(await waitForClose(3000))) {
+        browser.kill('SIGKILL');
+        if (!(await waitForClose(3000))) throw new Error('Chromium did not close after SIGKILL; profile retained at ' + profile);
+      }
+    }
+    browserStopped = true;
+  });
+  await cleanup(async () => { if (socket) socket.close(); });
+  await cleanup(async () => { if (server) { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); } });
+  if (browserStopped) await cleanup(() => fs.rm(profile, {recursive: true, force: true, maxRetries: 5, retryDelay: 200}));
   await fs.writeFile(path.join(output, 'qa.json'), JSON.stringify(receipt, null, 2));
-  await fs.rm(profile, {recursive: true, force: true});
 }
 console.log(JSON.stringify(receipt));
