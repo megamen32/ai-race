@@ -318,6 +318,9 @@ def main(argv=None):
         args.out.parent.mkdir(parents=True, exist_ok=True); write_json(args.out, report)
         print(json.dumps({k: v for k, v in report.items() if k != "results"}, ensure_ascii=False))
         return 0 if report["integrity_passed"] and report["all_cases_certified"] else 2
+    if args.repo.resolve() != REPO.resolve():
+        parser.error("a different --repo source tree is supported only with --audit; "
+                     "run calculations from the checkout matching the training source hashes")
     if min(args.workers, args.chunk, args.paths if args.paths is not None else 1) < 1:
         parser.error("paths/workers/chunk must be positive")
     try: root, cases, snapshot = discover(args.run, args.include_pure, args.cases, args.repo)

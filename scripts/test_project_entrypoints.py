@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts import project_benchmark
+from scripts import project_benchmark, validate_project_mixtures
 from solvers import project_exhaustive
 
 
@@ -29,6 +29,17 @@ class ProjectEntrypointTests(unittest.TestCase):
             out = Path(tmp) / "run"
             with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 project_exhaustive.main(["--out", str(out), "--environment", "unknown-environment"])
+            self.assertFalse(out.exists())
+
+    def test_mixture_calculation_cannot_verify_one_tree_and_execute_another(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp); out = folder / "validation"
+            with patch.object(validate_project_mixtures, "discover") as discover:
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                    validate_project_mixtures.main(["--run", str(folder / "training"),
+                                                   "--repo", str(folder / "frozen-source"),
+                                                   "--out", str(out)])
+                discover.assert_not_called()
             self.assertFalse(out.exists())
 
 
