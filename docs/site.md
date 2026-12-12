@@ -49,7 +49,7 @@ python tests/site-ui.py
 
 ## Обновить данные
 
-Экспорт использует опубликованные файлы из `benchmarks/solver/project-valued-20261212/`: `local-veto.json`, `summary.json`, `mechanism.json`, `threshold-values.csv`, `cost-mechanism.json` и `README.md`. Определения экономических параметров и конституций читаются из `versions/v7/economy.py` и `versions/v9/politics.py`; правило подсчёта неизменившихся траекторий — из `scripts/project_cost_mechanism.py`. Экспортёр не запускает исследовательские модели.
+Экспорт использует опубликованные файлы из `benchmarks/solver/project-valued-stable-20261212/`: `local-veto.json`, `summary.json`, `mechanism.json`, `threshold-values.csv`, `cost-mechanism.json` и `README.md`. Определения экономических параметров и конституций читаются из `versions/v7/economy.py` и `versions/v9/politics.py`; правило подсчёта неизменившихся траекторий — из `scripts/project_cost_mechanism.py`. Экспортёр не запускает исследовательские модели.
 
 После намеренного изменения источников:
 

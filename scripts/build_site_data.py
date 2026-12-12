@@ -20,7 +20,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path("benchmarks/solver/project-valued-20261212")
+SOURCE = Path("benchmarks/solver/project-valued-stable-20261212")
 OUTPUT = Path("site/data/research.json")
 HORIZONS = (6, 12, 24)
 FEES = (0.0, 0.02, 0.1)
@@ -363,18 +363,44 @@ def technology(sources: Sources, cost: dict, mechanism: dict, threshold: dict) -
 
 def equilibrium(summary: dict) -> dict:
     cases = []
+    tolerances = set()
+    if 'equilibrium_epsilon' in summary:
+        tolerances.add(summary['equilibrium_epsilon'])
     pattern = re.compile(r"^(constant|macro)-(constant|climate|project)-cost-(\d+p\d+)-(\d+)/(relative|growth)$")
     for row in summary["equilibria"]:
         match = pattern.fullmatch(row["case"])
         require(match is not None, f"Unknown equilibrium case: {row['case']}")
         valuation, family, fee, n, objective = match.groups()
+        if 'solution' in row:
+            solution = row['solution']
+            validation = row.get('heldout')
+            response = validation['full_response'] if validation else {}
+            if 'epsilon' in response:
+                tolerances.add(response['epsilon'])
+            training_status = solution['status']
+            training_gap = solution.get('global_gap', solution.get('equilibrium', {}).get('max_regret'))
+            heldout_gap = validation['bound'] if validation else None
+            heldout_passed = validation['passed'] if validation else None
+            regrets = response.get('regrets')
+            require(not validation or validation['selection_frozen'], 'Independent validation refitted its profile')
+        else:
+            training_status, training_gap = row['solution_status'], row['solution_gap']
+            heldout_gap, heldout_passed = row['heldout_bound'], row['heldout_passed']
+            regrets = row['regrets']
         cases.append({
             "case": row["case"], "valuation": valuation, "ruleClass": family,
             "n": int(n), "objective": objective, "fee": float(fee.replace("p", ".")),
-            "trainingStatus": row["solution_status"], "trainingGap": row["solution_gap"],
-            "heldoutGap": row["heldout_bound"], "heldoutPassed": row["heldout_passed"],
-            "regrets": row["regrets"],
+            "trainingStatus": training_status, "trainingGap": training_gap,
+            "heldoutGap": heldout_gap, "heldoutPassed": heldout_passed,
+            "regrets": regrets,
         })
+    expected_cases = {(valuation, family, n, objective)
+                      for valuation in ('constant', 'macro')
+                      for family in CLASS_SIZES for n in (2, 3)
+                      for objective in ('growth', 'relative')}
+    require(len(cases) == len(expected_cases)
+            and {(r['valuation'], r['ruleClass'], r['n'], r['objective']) for r in cases} == expected_cases,
+            'The public equilibrium panel requires all 24 declared cases')
     classes = []
     for family, size in CLASS_SIZES.items():
         selected = [r for r in cases if r["ruleClass"] == family]
@@ -386,14 +412,18 @@ def equilibrium(summary: dict) -> dict:
                  "gap": row["statistics"]["global_gap"], "regrets": row["statistics"]["regrets"],
                  "epsilon": row["statistics"]["epsilon"], "passed": row["statistics"]["passed"]}
                 for row in summary["mixture_results"]]
-    epsilon = {row["epsilon"] for row in mixtures}
-    require(len(epsilon) == 1, "Expected one documented equilibrium tolerance")
-    tolerance = epsilon.pop()
+    tolerances.update(row['epsilon'] for row in mixtures)
+    require(len(tolerances) == 1, "Expected one documented equilibrium tolerance")
+    tolerance = tolerances.pop()
+    require(math.isfinite(tolerance) and tolerance >= 0, 'Invalid equilibrium tolerance')
+    require(all(row['selectionFrozen'] and row['passed'] == (row['gap'] <= tolerance)
+                for row in mixtures), 'Mixed validation classification mismatch')
     require(all(row["heldoutPassed"] == (row["heldoutGap"] <= tolerance)
                 for row in cases if row["heldoutGap"] is not None), "Heldout classification mismatch")
     return {
         "label": "Хочет ли отдельная страна сменить стратегию", "epsilon": tolerance,
         "classes": classes, "cases": cases, "mixtures": mixtures,
+        "mixtureStatus": summary.get('mixture_status', 'finished' if mixtures else 'no_genuine_mixtures_selected'),
         "valuationLabels": {"macro": "По ценности проекта", "constant": "Постоянная отдача"},
         "objectiveLabels": {"growth": "Собственный рост", "relative": "Относительный результат"},
         "gapDefinition": "Выгода лучшего одностороннего отклонения на новой выборке, в единицах целевой функции.",
@@ -420,6 +450,9 @@ def build() -> dict:
         "metadata": {
             "title": "Гонка ИИ: кто может выполнить выгодный план",
             "model": "v9", "sourceCommit": summary["model_source_commit"],
+            "numericalVersion": summary.get('numerical_version', 'historical-binary64'),
+            "sourceTreeSha256": summary.get('source_tree_sha256'),
+            "researchSource": str(SOURCE),
             "studyDate": "2026-12-12", "language": "ru",
             "countryLabels": {"USA": "США", "CHN": "Китай", "RUS": "Россия"},
             "modeLabels": ["Распределённо", "С компенсацией", "Через координатора", "Пауза"],

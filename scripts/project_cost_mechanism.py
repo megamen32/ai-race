@@ -6,6 +6,7 @@ recommendation. The traced path is selected for mechanism, not effect size.
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -15,6 +16,8 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from solvers.project_country import ProjectCountryEvaluator
+from solvers.project_exhaustive import source_hashes
+from versions.v9.exact import rates
 
 POL=np.zeros((3,8));POL[:,4]=1.
 RULE=[dict(feature='hhi_reduces',off=0,on=3)]
@@ -25,12 +28,12 @@ def build(cost,args):
         rules=RULE,rule_cost=cost,forecast_horizon=args.forecast_horizon)
 
 
-def run(e,path=5,replay=None):
+def run(e,path=5,replay=None,decision_tape=None):
     g=e.politics;c=e.config;n=e.n
     state=e.economy.initial_state();previous=np.zeros(n,dtype=int)
     z=e.initial[path].copy();control=np.full(n,e.initial_control,dtype=int)
     lastcid=np.full(n,-1,dtype=int);streak=np.zeros(n)
-    alpha,execution=e.ref.rates(c)
+    alpha,execution=rates(c)
     history=[];max_error=0.;cash_error=0.
     for t in range(e.years):
         modes=np.zeros(n,dtype=int);project=np.zeros(n,dtype=int);cid=np.zeros(n,dtype=int)
@@ -40,16 +43,24 @@ def run(e,path=5,replay=None):
             s=int(control[j]);r=int(np.sum(e.projects[t,path,j]>g.cdf[s]));project[j]=r
             cid[j]=g.current_constitution(0,int(z[j]),s,r)
             fees[j]=g.fee_fraction(cid[j],lastcid[j])
-            v=e.project_values(state,t,previous,POL,j,fees[j],int(z[j]),streak[j],compiled=True)
+            vote=e.current_decision(state,t,previous,POL,j,int(z[j]),float(streak[j]),s,r,
+                                    previous_constitution=int(lastcid[j]))
+            if vote['constitution']!=cid[j] or vote['fee_fraction']!=fees[j]:
+                raise ArithmeticError('trace disagrees with the canonical constitution or fee')
+            v=vote['valuation']
             args=(0,t%3,int(z[j]),s,int(previous[j]),r)
             cash=np.r_[v['cash'],v['pause_cash']];transfer=np.r_[v['transfer'],0.]
             money=g.current_values(*args,cash,transfer,v['success'],influence=0.)
             power=g.power_outcome_values(*args,v['success'])
             cash_error=max(cash_error,float(np.max(abs(money.sum(axis=1)-cash))))
-            optimal=g.choose_current(*args,cash,transfer,v['success'])
+            optimal=int(vote['mode'])
             modes[j]=optimal if replay is None else replay[t]['modes'][j]
+            if decision_tape is not None:
+                actual=np.array([optimal,s,r,cid[j]],dtype=np.int32)
+                if not np.array_equal(actual,decision_tape[t,j]):
+                    raise ArithmeticError(f'trace/kernel decision mismatch at year {t}, country {j}')
             mode=int(previous[j] if modes[j]==3 else modes[j])
-            a=alpha[z[j],mode]*(1-c['inertia']*(-np.expm1(-streak[j]/8)) if mode==2 else 1.)
+            a=alpha[z[j],mode]*(1-c['inertia']*(-math.expm1(-float(streak[j])/8)) if mode==2 else 1.)
             accepted[j]=modes[j]!=3 and e.tape[t,0,path,j]<a
             executed[j]=accepted[j] and e.tape[t,1,path,j]<execution[z[j],mode]
             obs.append(dict(country=e.ref.COUNTRIES[j],control=g.states[s].tolist(),control_index=s,
@@ -76,7 +87,8 @@ def run(e,path=5,replay=None):
             lastcid[j]=cid[j]
         state=step['state'];previous=step['previous']
         z=np.where(e.tape[t,2,path]<c['persistence'],z,1-z)
-    return dict(cost=e.rule_cost,path=path,replayed_modes=replay is not None,history=history,
+    return dict(cost=e.rule_cost,path=path,replayed_modes=replay is not None,
+                kernel_decisions_verified=decision_tape is not None,history=history,
                 final_gdp=e.economy.output(state,e.years).tolist(),
                 max_resource_identity_error=max_error,max_private_cash_additivity_error=cash_error)
 
@@ -85,12 +97,15 @@ def same_state(e,record,country,fee):
     o=record['observed'][country];g=e.politics
     state=np.array(record['observed_macro_state']);prev=np.array(record['previous_modes'])
     t=record['year']-1
-    v=e.project_values(state,t,prev,POL,country,fee,o['climate'],o['streak'],compiled=True)
+    vote=e.current_decision(state,t,prev,POL,country,o['climate'],o['streak'],
+                            o['control_index'],o['project_index'],
+                            previous_constitution=o['previous_constitution'],fee_override=fee)
+    v=vote['valuation']
     args=(0,t%3,o['climate'],o['control_index'],int(prev[country]),o['project_index'])
     cash=np.r_[v['cash'],v['pause_cash']];transfer=np.r_[v['transfer'],0.]
     money=g.current_values(*args,cash,transfer,v['success'],influence=0.)
     power=g.power_outcome_values(*args,v['success'])
-    return dict(fee=fee,mode=int(g.choose_current(*args,cash,transfer,v['success'])),
+    return dict(fee=fee,mode=int(vote['mode']),
                 cash=cash.tolist(),transfer=transfer.tolist(),money=money.tolist(),
                 power=power.tolist(),utility=(money+power).tolist(),baseline_pv=v['baseline_pv'],
                 branch_pv=v['branch_pv'].tolist())
@@ -113,14 +128,18 @@ def main(argv=None):
         p.error('trace path must be in the sample')
     out=args.out;out.mkdir(parents=True,exist_ok=False)
     a,b=build(0.,args),build(args.cost,args)
-    raw=[]
+    raw=[];decisions=[]
     for label,e in [('cost0',a),('cost_high',b)]:
-        values=e.outcomes(POL,pathwise=True)[0];raw.append(values)
+        audit=e.audit_outcomes(POL)
+        values=audit['outcomes'][0];raw.append(values)
+        decisions.append(audit['decisions'][0])
         np.save(out/f'paths-{label}.npy',values)
+        np.save(out/f'decisions-{label}.npy',decisions[-1])
     difference=raw[1][:,:,2].sum(axis=1)-raw[0][:,:,2].sum(axis=1)
     positive=np.flatnonzero(difference>1e-8)
     selected=int(args.trace_path if args.trace_path is not None else (positive[0] if len(positive) else 0))
-    lo,hi=run(a,path=selected),run(b,path=selected)
+    lo,hi=run(a,path=selected,decision_tape=decisions[0][selected]),run(
+        b,path=selected,decision_tape=decisions[1][selected])
     replay=run(b,path=selected,replay=lo['history'])
     alltraces=dict(cost0=lo,cost_high=hi,cost_high_replay_zero_cost_modes=replay)
     for name,value in alltraces.items():
@@ -142,6 +161,7 @@ def main(argv=None):
         final_aggregate={k:float(sum(v['final_gdp'])) for k,v in alltraces.items()},
         max_resource_identity_error=max(v['max_resource_identity_error'] for v in alltraces.values()),
         max_private_cash_additivity_error=max(v['max_private_cash_additivity_error'] for v in alltraces.values()),
+        kernel_decisions_verified=lo['kernel_decisions_verified'] and hi['kernel_decisions_verified'],
         replay_preserves_modes=all(l['modes']==r['modes'] for l,r in zip(lo['history'],replay['history'])),
         replay_preserves_projects_and_rules=all(
             a['project']==b['project'] and a['constitution']==b['constitution']
@@ -156,15 +176,21 @@ def main(argv=None):
         paired_standard_error=float(difference.std(ddof=1)/np.sqrt(args.paths)) if args.paths>1 else None,
         positive_paths=int((difference>1e-8).sum()),negative_paths=int((difference< -1e-8).sum()),
         unchanged_paths=int((abs(difference)<=1e-8).sum()),means_by_cost=[x.mean(axis=0).tolist() for x in raw])
-    names=['scripts/project_cost_mechanism.py','solvers/project_country.py','solvers/project_economy.py',
-           'solvers/project_kernel.cpp','versions/v9/politics.py','solvers/fast_country.py','versions/v7/economy.py']
+    hashes=source_hashes()
+    hashes['scripts/project_cost_mechanism.py']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     provenance=dict(commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
-        source_sha256={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in names},
+        source_sha256=hashes,
         compiler=subprocess.check_output([os.environ.get('CXX','g++'),'--version'],text=True).splitlines()[0],
         numpy_version=np.__version__,python_version=sys.version,config=a.config,forecast=a.forecast_spec,
         random_sha256={name:hashlib.sha256(getattr(a,name).tobytes()).hexdigest() for name in ['initial','tape','projects']},
         country_sha256=hashlib.sha256(a.country.tobytes()).hexdigest(),
-        power_values_sha256=hashlib.sha256(a.politics.power_values.tobytes()).hexdigest())
+        power_values_sha256=hashlib.sha256(a.politics.power_values.tobytes()).hexdigest(),
+        numerical_contract=a.numerical_contract,
+        decision_semantics='Canonical binary64 macro valuation atoms, exact rational political continuation and current comparison; not an ideal-real-arithmetic macro certificate.',
+        precision_stats_by_cost=[dict(e.precision_stats) for e in (a,b)],
+        decision_tape_channels=['mode','control_before','project','constitution'],
+        decision_sha256={label:hashlib.sha256((out/f'decisions-{label}.npy').read_bytes()).hexdigest()
+                         for label in ('cost0','cost_high')})
     for name,value in [('trace-summary.json',summary),('paired-summary.json',paired),('provenance.json',provenance)]:
         (out/name).write_text(json.dumps(value,indent=2)+'\n')
     print(json.dumps(dict(output=str(out),aggregate_gdp=paired['aggregate_mean_final_gdp'],

@@ -6,7 +6,12 @@ import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {spawn} from 'node:child_process';
+import {readArticleChartData, ru, signed} from './article_chart_data.mjs';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const charts=await readArticleChartData(root);
+const expectedGain=lambda=>signed(charts.veto.intercept+lambda*charts.veto.slope,3);
+const expectedCell=charts.cells.find(c=>c.horizon===6&&c.fee===.1);
+const expectedCountry=signed((charts.countries[0].multiple-1)*100,1)+'%';
 const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1];};
 const binary=arg('--browser',process.env.CHROME_BIN);
 if(!binary)throw new Error('Pass --browser with the installed Chromium executable path.');
@@ -86,11 +91,11 @@ try{
     check(await evaluate(`document.getElementById('toc-details').open===${width>760}`),'correct table-of-contents default',checks);
     if(width<=760){await click('.toc-mobile-summary');check(await evaluate("document.getElementById('toc-details').open"),'mobile contents opens',checks);await click('.toc-mobile-summary');}
     await click('[data-control-state=after]');check(await txt('[data-control-index]')==='0,36','control updates',checks);
-    await key('#influence-price','Home','Home',36);check(await txt('[data-gain]')==='+0,451','range keyboard: positive payoff',checks);
-    await key('#influence-price','End','End',35);check(await txt('[data-gain]')==='−0,588','range keyboard: negative payoff',checks);
-    await click('[data-horizon="6"][data-cost="10"]');check(await txt('[data-rule-output]')==='+9,06%','matrix selected gain',checks);check((await txt('[data-rule-note]')).includes('не доказательство'),'cost mechanism caveat',checks);
+    await key('#influence-price','Home','Home',36);check(await txt('[data-gain]')===expectedGain(0),'range keyboard: positive payoff',checks);
+    await key('#influence-price','End','End',35);check(await txt('[data-gain]')===expectedGain(2),'range keyboard: negative payoff',checks);
+    await click('[data-horizon="6"][data-cost="10"]');check(await txt('[data-rule-output]')===expectedCell.label,'matrix selected gain',checks);check((await txt('[data-rule-note]')).includes('не доказательство'),'cost mechanism caveat',checks);
     await click('[data-horizon="24"][data-cost="0"]');check((await txt('[data-rule-note]')).includes('неотличима от шума'),'noise caveat',checks);
-    await click('[data-country-mode=growth]');check(await txt('[data-country-value]')==='+317,4%','country growth mode',checks);
+    await click('[data-country-mode=growth]');check(await txt('[data-country-value]')===expectedCountry,'country growth mode',checks);
     await key('#capacity-money','Home','Home',36);check(await txt('[data-running-label]')==='дата-центр можно запустить','one plural',checks);
     await key('#capacity-money','ArrowRight','ArrowRight',39);check(await txt('[data-running-label]')==='дата-центра можно запустить','two plural',checks);
     check(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'no horizontal page overflow',checks);
@@ -107,6 +112,6 @@ finally{
   if(socket){try{await call('Browser.close',{},null);}catch{}socket.close();}
   if(browser.exitCode===null){browser.kill('SIGTERM');await new Promise(resolve=>{browser.once('exit',resolve);setTimeout(resolve,3000);});}
   await fs.writeFile(path.join(output,'qa.json'),JSON.stringify(receipt,null,2));
-  await fs.rm(profile,{recursive:true,force:true});
+  await fs.rm(profile,{recursive:true,force:true,maxRetries:10,retryDelay:200});
 }
 console.log(JSON.stringify(receipt));
