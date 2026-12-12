@@ -1,0 +1,97 @@
+{
+  "version": "v6",
+  "countries": [
+    "USA",
+    "CHN"
+  ],
+  "objective": "growth",
+  "paths": 1024,
+  "seed": 20261211,
+  "years": 60,
+  "workers": 16,
+  "environment": "base",
+  "nominal": true,
+  "config": {
+    "p": [
+      0.9,
+      0.55
+    ],
+    "common": 0.0,
+    "uplift": 0.2,
+    "consent_cap": 0.99,
+    "comp": 0.12,
+    "over": [
+      0.005,
+      0.025,
+      0.22
+    ],
+    "switch": 0.04,
+    "center_accept": [
+      0.94,
+      0.9
+    ],
+    "center_execute": [
+      0.92,
+      0.89
+    ],
+    "other_execute": 0.94,
+    "persistence": 0.85,
+    "inertia": 0.0,
+    "fund": 0.02,
+    "ordinary": 0.2,
+    "rd": 0.04,
+    "re": 0.07,
+    "amort": 0.12,
+    "discount": 0.97,
+    "active_fraction": 0.5,
+    "russia_stock": 0.01,
+    "energy_share": 0.025,
+    "energy_intensity": 8.76,
+    "chip_floor": 25.0,
+    "energy_cost": 5.0,
+    "research_cost": 10.0,
+    "research_fraction": 0.25,
+    "supply0": 6.0,
+    "supply_growth": 0.06,
+    "access": [
+      1.0,
+      1.0,
+      0.02
+    ],
+    "external_access": [
+      1.0,
+      1.0,
+      0.25
+    ],
+    "jumps": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "research_scale": 30.0,
+    "capital_ratio": 5.0,
+    "domestic_price": false,
+    "base_growth": 0.01,
+    "grid_growth": 0.02
+  },
+  "politics": null,
+  "raw_policies_per_player": 3888,
+  "canonical_policies_per_player": 3726,
+  "source_sha256": {
+    "versions/v6/country_model.py": "92eb3bab63f1387317edd32b0e66577e4dbcc0b03cc19657e0cb3bf24e461deb",
+    "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+    "versions/v7/politics.py": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c",
+    "solvers/country_exhaustive.py": "1f91f41c3dd1646b972865f69127568f98157fe86ece19b9eb78e07ef86bbb3a",
+    "solvers/fast_country.py": "00488633fdfbb4c8bd94640e4547bf4c09bdf98ce862759979a9f30034bf6926",
+    "solvers/country_kernel.cpp": "36599effc75d61aeae01042f15a623169999115af9666903b41f2688d0f65e6f"
+  },
+  "epsilon": 0.0001,
+  "simplicity_tolerance": 0.001,
+  "complexity": [
+    "observed_factors",
+    "distinct_modes",
+    "credit_request_levels",
+    "funding_channels"
+  ],
+  "scope": "Finite grid and sample; constitutional choice per country extends v7 shared constitution setting"
+}
