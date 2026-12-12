@@ -1,6 +1,8 @@
 """Focused checks of the local affine proof and its macro-valued example."""
 from fractions import Fraction
 import itertools
+import json
+from pathlib import Path
 import unittest
 
 import numpy as np
@@ -115,7 +117,19 @@ class LocalAffineRegimeTests(unittest.TestCase):
         np.testing.assert_allclose([float(sum(row)) for row in m], x['cash_per_fund'], atol=1e-14)
         v = x['veto_groups'][0]
         cutoff = decode(v['weakly_prefers_pause_region']['lower'])
-        self.assertAlmostEqual(float(cutoff), .8682015418379384, places=10)
+        # Live macro/power coefficients can differ at continuation-game ties
+        # across numerical runtimes. Their algebraic cutoff must still be exact.
+        player = v['player']
+        dm = m[1][player]-m[3][player]
+        dp = p[1][player]-p[3][player]
+        self.assertGreater(dm, 0)
+        self.assertLess(dp, 0)
+        self.assertEqual(cutoff, -dm/dp)
+        self.assertGreater(cutoff, 0)
+        self.assertLess(cutoff, 1)
+        for mode in range(3):
+            self.assertLessEqual(m[mode][player]-m[3][player]
+                                 +cutoff*(p[mode][player]-p[3][player]), 0)
         self.assertEqual(v['binding_modes_at_lower_bound'], [1])
         b = ballots(x['control'])
         self.assertEqual(exact_ballot(m, p, b, x['rotation'], cutoff)['outcome'], 1)
@@ -123,6 +137,26 @@ class LocalAffineRegimeTests(unittest.TestCase):
         for interval in x['partition']['intervals']:
             sample = decode(interval['sample'])
             self.assertEqual(interval['outcome'], 1 if sample < cutoff else 3)
+
+    def test_published_frozen_coefficients_certify_all_exact_regimes(self):
+        # This pins the published numerical example, independently of NumPy's
+        # live continuation calculations. No floating forecast is recomputed.
+        path = (Path(__file__).resolve().parents[1] / 'benchmarks/solver'
+                / 'project-valued-20261212/local-veto.json')
+        x = json.loads(path.read_text())
+        stored = x['partition']
+        m = [[decode(v) for v in row] for row in stored['money']]
+        p = [[decode(v) for v in row] for row in stored['power']]
+        v = x['veto_groups'][0]
+        cutoff = decode(v['weakly_prefers_pause_region']['lower'])
+        self.assertEqual(cutoff, Fraction(8121404018116951, 9354284260915216))
+        player = v['player']
+        self.assertEqual(cutoff, -(m[1][player]-m[3][player])/(p[1][player]-p[3][player]))
+        result = partition_regimes(m, p, ballots(x['control'], v['required_units']), x['rotation'])
+        self.assertEqual(result['nonnegative_roots'], 11)
+        self.assertEqual(result['roots'], stored['roots'])
+        self.assertEqual(result['points'], stored['points'])
+        self.assertEqual(result['intervals'], stored['intervals'])
 
 
 if __name__ == '__main__':
