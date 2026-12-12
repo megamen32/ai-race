@@ -75,7 +75,10 @@ class EconomicModel:
         pool=.5*B0.sum()
         ne*=min(1.,pool/ne.sum()) if ne.sum()>0 else 1.
         B=B0+nd+ne-sd-se
-        institution=np.minimum(B,fees*B0)
+        # The rule is installed before voting and borrowing. Its payable
+        # fee is shared by pause/rejection/execution, independent of credit.
+        unborrowed_available=np.maximum(B0-sd-se,0.)
+        institution=np.minimum(unborrowed_available,fees*B0)
         O=np.minimum(B,institution+np.where(pause,0.,(np.asarray(c['over'])[m]+c['switch']*(m!=previous))*B0))
         transfer=a*(m==1)*np.minimum(c['comp']*B,np.maximum(B-O,0))
         J=ex*np.maximum(B-O-transfer,0)

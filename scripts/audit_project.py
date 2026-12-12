@@ -25,6 +25,7 @@ SCOPE = ("Independent full rule-table/finance enumeration and saved-array checks
          "No resimulation, no proof over arbitrary state policies, no full macro Bellman solution, "
          "and no independent LP-bound or minimum-complexity proof.")
 CRITERIA = {"sum_log_growth": "own", "sum_final_gdp": "gdp", "sum_consumption": "consumption"}
+REQUIRED_SOURCE = "solvers/project_kernel.cpp"
 
 
 def sha(path):
@@ -56,30 +57,54 @@ def independent_table(rule, grid=10):
     return table
 
 
-def expected_rule_tables(family):
+def expected_rule_catalog(family):
     require(family in ("constant", "climate", "project"), "Unknown rule class")
     rules = [dict(feature="constant", off=i, on=i) for i in range(9)]
     features = [] if family == "constant" else ["climate"]
     if family == "project": features += ["donor_largest", "hhi_reduces"]
     rules += [dict(feature=f, off=a, on=b) for f in features for a in range(9) for b in range(9) if a != b]
-    return {independent_table(r).tobytes() for r in rules}
+    # Preserve the first complete table representative in generation order.
+    result, seen = [], set()
+    for rule in rules:
+        signature = independent_table(rule).tobytes()
+        if signature not in seen:
+            result.append(rule); seen.add(signature)
+    return result
+
+
+def expected_rule_tables(family):
+    return {independent_table(r).tobytes() for r in expected_rule_catalog(family)}
+
+
+def verify_project_sources(digests, source_root, cache):
+    require(isinstance(digests, dict) and REQUIRED_SOURCE in digests,
+            "Required source hash missing: solvers/project_kernel.cpp")
+    # Every declared file must match this explicit tree. No fallback to another
+    # checkout, and no importing/executing code from the supplied source root.
+    verify_sources(digests, source_root, cache)
 
 
 def audit_space(folder, manifest):
-    wanted = expected_rule_tables(manifest["rule_class"])
+    canonical_rules = expected_rule_catalog(manifest["rule_class"])
+    wanted = {independent_table(r).tobytes() for r in canonical_rules}
     rules = manifest["rules"]
     tables = np.array([independent_table(r) for r in rules], dtype=np.int8)
     actual = [t.tobytes() for t in tables]
     require(len(actual) == len(set(actual)) and set(actual) == wanted,
             "Missing or duplicated complete institutional selection table")
+    require(rules == canonical_rules, "Noncanonical institutional catalog ordering")
     finance = manifest["finance"]
     require(finance in ("fixed", "grid"), "Unknown financing class")
     triples = [(1., 0., 0.)] if finance == "fixed" else list(itertools.product(
         (0., .25, .5, 1.), (0., .25, .5, 1.), (0., .5, 1.)))
-    fund = Counter()
+    fund = Counter(); representatives = {}
     for base, extra, foreign in triples:
         rates = (base, min(base + extra, 2.))
-        fund[(rates, foreign if any(rates) else 0.)] += 1
+        key = rates, foreign if any(rates) else 0.
+        fund[key] += 1
+        rank = (extra != 0, foreign != 0, base, extra, foreign)
+        if key not in representatives or rank < representatives[key][0]:
+            representatives[key] = rank, (base, extra, foreign)
     expected = {(gid, rates, foreign): multiplicity for gid in range(len(rules))
                 for (rates, foreign), multiplicity in fund.items()}
     count, raw = len(expected), len(rules) * len(triples)
@@ -95,6 +120,11 @@ def audit_space(folder, manifest):
     require(np.isfinite(p).all() and np.isfinite(mult).all() and np.isfinite(c).all()
             and np.all(p[:, :4] == 0) and np.all(mult > 0) and np.all(mult == np.floor(mult))
             and int(mult.sum()) == raw, "Invalid strategy contents/multiplicity")
+    ordered_keys = sorted(expected)
+    canonical_rows = np.array([(0., 0., 0., 0., *representatives[(rates, foreign)][1], float(gid))
+                               for gid, rates, foreign in ordered_keys], dtype=float)
+    require(np.array_equal(p, canonical_rows), "Noncanonical policy row ordering or representative")
+    require(np.array_equal(mult, [expected[key] for key in ordered_keys]), "Noncanonical multiplicity ordering")
     seen = {}
     for row, multiplicity, complexity in zip(p, mult, c):
         base, extra, foreign, gid = row[4:]
@@ -144,6 +174,8 @@ def expected_cases(manifest):
 
 
 def audit_equilibrium(folder, result, manifest, policies, raw):
+    for key in ("paths", "heldout_paths", "seed", "heldout_seed", "years", "metrics"):
+        require(result.get(key) == manifest[key], f"Case/family sample configuration mismatch: {key}")
     n = len(manifest["countries"]); count = len(policies); objective = result["objective"]
     scans = {phase: audit_scan_folder(folder / phase, count=count, raw=raw, n=n, objective=objective,
                                       expected_count=result[phase + "_complete_scans"])
@@ -243,7 +275,9 @@ def check_paired(a, b, metrics, recorded):
         if name == "gdp": near(r["ratio_of_means_minus_one"], x.mean(axis=0)/y.mean(axis=0)-1, "paired GDP ratio")
 
 
-def audit_run(run, repo=REPO):
+def audit_run(run, repo=REPO, *, source_root=None):
+    source_root = Path(repo if source_root is None else source_root).resolve()
+    require(source_root.is_dir(), "Source root must be an existing directory")
     manifest = read_json(run / "manifest.json"); expected = expected_cases(manifest)
     summary = read_json(run / "summary.json"); finish = read_json(run / "completed.json")
     require(len(summary) == len(expected) and finish.get("status") == "finished" and finish.get("all_cases_run") is True
@@ -252,7 +286,7 @@ def audit_run(run, repo=REPO):
     require(len(names) == len(set(names)) and set(names) == set(expected), "Missing or duplicated cases")
     pattern = "*/*/result.json" if manifest["kind"] == "equilibrium" else "*/result.json"
     require({str(p.parent.relative_to(run)) for p in run.glob(pattern)} == set(expected), "Missing or unexpected case files")
-    cache = {}; verify_sources(manifest["source_sha256"], repo, cache)
+    cache = {}; verify_project_sources(manifest["source_sha256"], source_root, cache)
     families, rows, by_name = {}, [], {}
     for summary_row in summary:
         name = summary_row["case"]; family, valuation, cls, cost, n, objective = expected[name]
@@ -262,7 +296,7 @@ def audit_run(run, repo=REPO):
                     and fm["valuation"] == valuation and fm["rule_class"] == cls and fm["rule_cost"] == cost
                     and fm["countries"] == ["USA", "CHN", "RUS"][:n], "Incorrect family label/configuration")
             require(fm["source_sha256"] == manifest["source_sha256"], "Frozen sources changed during run")
-            verify_sources(fm["source_sha256"], repo, cache)
+            verify_project_sources(fm["source_sha256"], source_root, cache)
             for key in ("finance", "paths", "heldout_paths", "seed", "years", "nominal", "environment", "political_base", "forecast_horizon", "forecast_credit"):
                 require(fm[key] == manifest[key], f"Family/root configuration mismatch: {key}")
             require(fm["heldout_seed"] == manifest["seed"] + 991237, "Wrong independent seed")
@@ -299,6 +333,7 @@ def audit_run(run, repo=REPO):
             check_paired(x, y, a["metrics"], pair); pairs_checked += 1
     return dict(integrity_passed=True, all_cases_certified=all(r["certified"] for r in rows),
                 kind=manifest["kind"], cases=len(rows), source_files_checked=len(cache),
+                source_root=str(source_root),
                 families_checked=len(families), paired_comparisons_checked=pairs_checked,
                 skipped_cases=[r["case"] for r in rows if r.get("reason") == "No selected pure profile"],
                 uncertified_cases=[r["case"] for r in rows if not r["certified"]], results=rows, scope=SCOPE)
@@ -307,8 +342,10 @@ def audit_run(run, repo=REPO):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True); parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--repo", type=Path, default=REPO); args = parser.parse_args(argv)
-    try: result = audit_run(args.run, args.repo)
+    parser.add_argument("--source-root", "--repo", dest="source_root", type=Path, default=REPO,
+                        help="Frozen model source tree: every declared hash must match; no code is imported from it")
+    args = parser.parse_args(argv)
+    try: result = audit_run(args.run, source_root=args.source_root)
     except (AuditError, OSError, KeyError, ValueError, TypeError) as exc:
         result = dict(integrity_passed=False, all_cases_certified=False, error=str(exc), scope=SCOPE)
     args.out.parent.mkdir(parents=True, exist_ok=True)

@@ -164,7 +164,22 @@ class ProjectPoliticalTables:
         probability = np.empty((self.S, self.P))
         for r, (donor, recipient) in enumerate(self.projects):
             probability[:, r] = self.weights[:, donor]*self.weights[:, recipient]**bias
-        probability /= probability.sum(axis=1, keepdims=True)
+        totals = probability.sum(axis=1, keepdims=True)
+        unstable = (~np.isfinite(totals[:, 0])) | (totals[:, 0] <= 0.)
+        if unstable.any():
+            # Keep the ordinary path bitwise unchanged. With extreme bias all
+            # direct weights can underflow, so normalize those rows in logs.
+            # Center recipient logs before multiplying even for huge finite bias.
+            log_weights = np.log(self.weights[unstable])
+            donors, recipients = np.asarray(self.projects).T
+            recipient_logs = log_weights[:, recipients]
+            recipient_logs = recipient_logs-recipient_logs.max(axis=1, keepdims=True)
+            with np.errstate(over='ignore', under='ignore'):
+                log_probability = log_weights[:, donors]+bias*recipient_logs
+                log_probability -= log_probability.max(axis=1, keepdims=True)
+                probability[unstable] = np.exp(log_probability)
+            totals[unstable] = probability[unstable].sum(axis=1, keepdims=True)
+        probability /= totals
         self.project_probability = np.ascontiguousarray(probability)
         self.cdf = np.ascontiguousarray(np.cumsum(probability, axis=1))
         self.cdf[:, -1] = 1.

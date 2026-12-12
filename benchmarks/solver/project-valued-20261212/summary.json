@@ -1,0 +1,3516 @@
+{
+  "coordination": [
+    {
+      "run": "coordination-256-20261212",
+      "case": "constant-project-cost-0p0-2",
+      "horizon": 12,
+      "fee": 0,
+      "valuation": "constant",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 10.62290263408795,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "aggregate": {
+            "candidate_mean": 0.839431807650691,
+            "baseline_mean": 0.8000566760955166,
+            "mean_difference": 0.03937513155517441,
+            "paired_standard_error": 0.0009535715321522758
+          },
+          "gdp_by_country": null,
+          "best_index": 157,
+          "static_index": 0
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "aggregate": {
+            "candidate_mean": 257480.54824418094,
+            "baseline_mean": 239006.21507007006,
+            "mean_difference": 18474.33317411087,
+            "paired_standard_error": 420.90276735034763
+          },
+          "gdp_by_country": null,
+          "best_index": 157,
+          "static_index": 0
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 4
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "aggregate": {
+            "candidate_mean": 2.58414406668604,
+            "baseline_mean": 2.5068652601094876,
+            "mean_difference": 0.07727880657655237,
+            "paired_standard_error": 0.0013661063821446642
+          },
+          "gdp_by_country": null,
+          "best_index": 156,
+          "static_index": 0
+        }
+      }
+    },
+    {
+      "run": "coordination-256-20261212",
+      "case": "constant-project-cost-0p0-3",
+      "horizon": 12,
+      "fee": 0,
+      "valuation": "constant",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 14.793428739067167,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 0,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "aggregate": {
+            "candidate_mean": 1.1722218500499701,
+            "baseline_mean": 1.1257870565052528,
+            "mean_difference": 0.04643479354471754,
+            "paired_standard_error": 0.000826292960312063
+          },
+          "gdp_by_country": null,
+          "best_index": 85,
+          "static_index": 0
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 0,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "aggregate": {
+            "candidate_mean": 265413.3169155422,
+            "baseline_mean": 246237.16023451745,
+            "mean_difference": 19176.156681024706,
+            "paired_standard_error": 376.8421558195919
+          },
+          "gdp_by_country": null,
+          "best_index": 85,
+          "static_index": 0
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 4
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "aggregate": {
+            "candidate_mean": 3.6980787570755247,
+            "baseline_mean": 3.6222671351354823,
+            "mean_difference": 0.07581162194004228,
+            "paired_standard_error": 0.0013378150837521053
+          },
+          "gdp_by_country": null,
+          "best_index": 156,
+          "static_index": 0
+        }
+      }
+    },
+    {
+      "run": "coordination-256-20261212",
+      "case": "macro-project-cost-0p0-2",
+      "horizon": 12,
+      "fee": 0,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 42.562548988033086,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 2
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 0.913001026984282,
+            "baseline_mean": 0.896301557282193,
+            "mean_difference": 0.016699469702089152,
+            "paired_standard_error": 0.0006343408830599514
+          },
+          "gdp_by_country": null,
+          "best_index": 107,
+          "static_index": 5
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 2
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 4,
+            "on": 4
+          },
+          "aggregate": {
+            "candidate_mean": 320799.4694333728,
+            "baseline_mean": 310632.21552502585,
+            "mean_difference": 10167.253908346938,
+            "paired_standard_error": 263.2018983569308
+          },
+          "gdp_by_country": null,
+          "best_index": 107,
+          "static_index": 4
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 2
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 4,
+            "on": 4
+          },
+          "aggregate": {
+            "candidate_mean": 2.7298851395083354,
+            "baseline_mean": 2.693187714807258,
+            "mean_difference": 0.03669742470107812,
+            "paired_standard_error": 0.0012256517691608987
+          },
+          "gdp_by_country": null,
+          "best_index": 107,
+          "static_index": 4
+        }
+      }
+    },
+    {
+      "run": "coordination-256-20261212",
+      "case": "macro-project-cost-0p0-3",
+      "horizon": 12,
+      "fee": 0,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 86.13324226811528,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 1.2150950198377761,
+            "baseline_mean": 1.2049610775687989,
+            "mean_difference": 0.01013394226897726,
+            "paired_standard_error": 0.0005655561729078483
+          },
+          "gdp_by_country": null,
+          "best_index": 109,
+          "static_index": 5
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 325144.6876754922,
+            "baseline_mean": 318566.170608563,
+            "mean_difference": 6578.517066929233,
+            "paired_standard_error": 223.50648541779077
+          },
+          "gdp_by_country": null,
+          "best_index": 109,
+          "static_index": 3
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 3.8289685313202755,
+            "baseline_mean": 3.8041788269929286,
+            "mean_difference": 0.0247897043273463,
+            "paired_standard_error": 0.0010342577686554845
+          },
+          "gdp_by_country": null,
+          "best_index": 109,
+          "static_index": 3
+        }
+      }
+    },
+    {
+      "run": "robustness-h6-20261212",
+      "case": "macro-project-cost-0p0-3",
+      "horizon": 6,
+      "fee": 0,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 44.93616363592446,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 4
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 0.9342684630825482,
+            "baseline_mean": 0.919558585442406,
+            "mean_difference": 0.014709877640142267,
+            "paired_standard_error": 0.0004737723704291633
+          },
+          "gdp_by_country": null,
+          "best_index": 156,
+          "static_index": 5
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 167119.2394547733,
+            "baseline_mean": 155964.9636334043,
+            "mean_difference": 11154.275821369045,
+            "paired_standard_error": 330.59132830561333
+          },
+          "gdp_by_country": null,
+          "best_index": 155,
+          "static_index": 5
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 4
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 3.3496596116639914,
+            "baseline_mean": 3.3268839476259466,
+            "mean_difference": 0.022775664038044437,
+            "paired_standard_error": 0.000714129875326899
+          },
+          "gdp_by_country": null,
+          "best_index": 156,
+          "static_index": 5
+        }
+      }
+    },
+    {
+      "run": "robustness-h6-20261212",
+      "case": "macro-project-cost-0p02-3",
+      "horizon": 6,
+      "fee": 0.02,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 43.02416924899444,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 4
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 0.937048966050984,
+            "baseline_mean": 0.919558585442406,
+            "mean_difference": 0.01749038060857816,
+            "paired_standard_error": 0.0005140424082479043
+          },
+          "gdp_by_country": null,
+          "best_index": 156,
+          "static_index": 5
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 4
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 169147.66431289248,
+            "baseline_mean": 155964.9636334043,
+            "mean_difference": 13182.700679488182,
+            "paired_standard_error": 369.0550789707272
+          },
+          "gdp_by_country": null,
+          "best_index": 156,
+          "static_index": 5
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 4
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 3.3531284248385758,
+            "baseline_mean": 3.3268839476259466,
+            "mean_difference": 0.026244477212628944,
+            "paired_standard_error": 0.0007756169466790962
+          },
+          "gdp_by_country": null,
+          "best_index": 156,
+          "static_index": 5
+        }
+      }
+    },
+    {
+      "run": "robustness-h6-20261212",
+      "case": "macro-project-cost-0p1-3",
+      "horizon": 6,
+      "fee": 0.1,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 43.82253566803411,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 0.939271047248474,
+            "baseline_mean": 0.919558585442406,
+            "mean_difference": 0.019712461806067977,
+            "paired_standard_error": 0.0005248250585116728
+          },
+          "gdp_by_country": null,
+          "best_index": 155,
+          "static_index": 5
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 170092.57872826746,
+            "baseline_mean": 155964.9636334043,
+            "mean_difference": 14127.615094863188,
+            "paired_standard_error": 360.06205058702824
+          },
+          "gdp_by_country": null,
+          "best_index": 155,
+          "static_index": 5
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 4
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 3.3536825052672734,
+            "baseline_mean": 3.3268839476259466,
+            "mean_difference": 0.026798557641326406,
+            "paired_standard_error": 0.0007946195178580145
+          },
+          "gdp_by_country": null,
+          "best_index": 156,
+          "static_index": 5
+        }
+      }
+    },
+    {
+      "run": "robustness-h12-20261212",
+      "case": "macro-project-cost-0p02-3",
+      "horizon": 12,
+      "fee": 0.02,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 80.4664473333396,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 1.2118658409732301,
+            "baseline_mean": 1.2049610775687989,
+            "mean_difference": 0.006904763404431171,
+            "paired_standard_error": 0.0005643298721791521
+          },
+          "gdp_by_country": null,
+          "best_index": 109,
+          "static_index": 5
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 322786.84848338075,
+            "baseline_mean": 318566.170608563,
+            "mean_difference": 4220.677874817753,
+            "paired_standard_error": 223.48505129128114
+          },
+          "gdp_by_country": null,
+          "best_index": 109,
+          "static_index": 3
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 3.820847689546385,
+            "baseline_mean": 3.8041788269929286,
+            "mean_difference": 0.016668862553456038,
+            "paired_standard_error": 0.0010336664014545948
+          },
+          "gdp_by_country": null,
+          "best_index": 109,
+          "static_index": 3
+        }
+      }
+    },
+    {
+      "run": "robustness-h12-20261212",
+      "case": "macro-project-cost-0p1-3",
+      "horizon": 12,
+      "fee": 0.1,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 80.68433202523738,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "aggregate": {
+            "candidate_mean": 1.2049610775687989,
+            "baseline_mean": 1.2049610775687989,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          },
+          "gdp_by_country": null,
+          "best_index": 5,
+          "static_index": 5
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 318566.170608563,
+            "baseline_mean": 318566.170608563,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          },
+          "gdp_by_country": null,
+          "best_index": 3,
+          "static_index": 3
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 3.8041788269929286,
+            "baseline_mean": 3.8041788269929286,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          },
+          "gdp_by_country": null,
+          "best_index": 3,
+          "static_index": 3
+        }
+      }
+    },
+    {
+      "run": "robustness-h24-20261212",
+      "case": "macro-project-cost-0p0-3",
+      "horizon": 24,
+      "fee": 0,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 152.49352131597698,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 4,
+            "on": 7
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 1.314092253064717,
+            "baseline_mean": 1.31286504994541,
+            "mean_difference": 0.0012272031193070266,
+            "paired_standard_error": 0.0001093033821435012
+          },
+          "gdp_by_country": null,
+          "best_index": 191,
+          "static_index": 3
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 4,
+            "on": 7
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 354726.699897299,
+            "baseline_mean": 354672.06550386304,
+            "mean_difference": 54.63439343593225,
+            "paired_standard_error": 37.233364143336985
+          },
+          "gdp_by_country": null,
+          "best_index": 191,
+          "static_index": 3
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "hhi_reduces",
+            "off": 4,
+            "on": 7
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 3.9896359277952476,
+            "baseline_mean": 3.9889091171941495,
+            "mean_difference": 0.000726810601098032,
+            "paired_standard_error": 0.00018093264954702814
+          },
+          "gdp_by_country": null,
+          "best_index": 191,
+          "static_index": 3
+        }
+      }
+    },
+    {
+      "run": "robustness-h24-20261212",
+      "case": "macro-project-cost-0p02-3",
+      "horizon": 24,
+      "fee": 0.02,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 149.6264074849896,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "climate",
+            "off": 3,
+            "on": 0
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 1.3130149634002433,
+            "baseline_mean": 1.31286504994541,
+            "mean_difference": 0.00014991345483325933,
+            "paired_standard_error": 0.00013645202467770046
+          },
+          "gdp_by_country": null,
+          "best_index": 33,
+          "static_index": 3
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 354672.06550386304,
+            "baseline_mean": 354672.06550386304,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          },
+          "gdp_by_country": null,
+          "best_index": 3,
+          "static_index": 3
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 3.9889091171941495,
+            "baseline_mean": 3.9889091171941495,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          },
+          "gdp_by_country": null,
+          "best_index": 3,
+          "static_index": 3
+        }
+      }
+    },
+    {
+      "run": "robustness-h24-20261212",
+      "case": "macro-project-cost-0p1-3",
+      "horizon": 24,
+      "fee": 0.1,
+      "valuation": "macro",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "paths": 256,
+      "heldout_paths": 4096,
+      "elapsed_seconds": 147.96463067596778,
+      "validation": {
+        "sum_log_growth": {
+          "best_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 1.31286504994541,
+            "baseline_mean": 1.31286504994541,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          },
+          "gdp_by_country": null,
+          "best_index": 3,
+          "static_index": 3
+        },
+        "sum_final_gdp": {
+          "best_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 354672.06550386304,
+            "baseline_mean": 354672.06550386304,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          },
+          "gdp_by_country": null,
+          "best_index": 3,
+          "static_index": 3
+        },
+        "sum_consumption": {
+          "best_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "static_rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "aggregate": {
+            "candidate_mean": 3.9889091171941495,
+            "baseline_mean": 3.9889091171941495,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          },
+          "gdp_by_country": null,
+          "best_index": 3,
+          "static_index": 3
+        }
+      }
+    }
+  ],
+  "equilibria": [
+    {
+      "case": "constant-constant-cost-0p0-2/relative",
+      "selected_policies": [
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "certified_finite_sample",
+      "solution_gap": 0,
+      "mixture": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "heldout_bound": 0,
+      "heldout_passed": true,
+      "regrets": [
+        0,
+        0
+      ],
+      "gdp": [
+        133249.73574330373,
+        105808.38053484874
+      ],
+      "elapsed_seconds": 0.8684664997272193
+    },
+    {
+      "case": "constant-constant-cost-0p0-2/growth",
+      "selected_policies": [
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0,
+      "heldout_passed": true,
+      "regrets": [
+        0,
+        0
+      ],
+      "gdp": [
+        133249.73574330373,
+        105808.38053484874
+      ],
+      "elapsed_seconds": 0.24834154220297933
+    },
+    {
+      "case": "constant-constant-cost-0p0-3/relative",
+      "selected_policies": [
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0,
+      "heldout_passed": true,
+      "regrets": [
+        0,
+        0,
+        0
+      ],
+      "gdp": [
+        133273.19629490722,
+        103190.37031468865,
+        7449.863831738945
+      ],
+      "elapsed_seconds": 1.800166870933026
+    },
+    {
+      "case": "constant-constant-cost-0p0-3/growth",
+      "selected_policies": [
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 0,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 0,
+            "on": 0
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0,
+      "heldout_passed": true,
+      "regrets": [
+        0,
+        0,
+        0
+      ],
+      "gdp": [
+        133273.19629490722,
+        103190.37031468865,
+        7449.863831738945
+      ],
+      "elapsed_seconds": 0.5054632760584354
+    },
+    {
+      "case": "constant-climate-cost-0p0-2/relative",
+      "selected_policies": [
+        {
+          "index": 11,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            11
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 0,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 19,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            19
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 1,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "certified_finite_sample",
+      "solution_gap": 0,
+      "mixture": [
+        [
+          11
+        ],
+        [
+          1
+        ],
+        [
+          19
+        ],
+        [
+          1
+        ]
+      ],
+      "heldout_bound": 0.0003738238594075405,
+      "heldout_passed": false,
+      "regrets": [
+        0.0003738238594075405,
+        0
+      ],
+      "gdp": [
+        132325.67871730152,
+        105941.23773521346
+      ],
+      "elapsed_seconds": 2.6926113357767463
+    },
+    {
+      "case": "constant-climate-cost-0p0-2/growth",
+      "selected_policies": [
+        {
+          "index": 11,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            11
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 0,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 19,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            19
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 1,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.00035286134492690246,
+      "heldout_passed": false,
+      "regrets": [
+        0.00035286134492690246,
+        0
+      ],
+      "gdp": [
+        132325.67871730152,
+        105941.23773521346
+      ],
+      "elapsed_seconds": 0.2729911250062287
+    },
+    {
+      "case": "constant-climate-cost-0p0-3/relative",
+      "selected_policies": [
+        {
+          "index": 11,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            11
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 0,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 11,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            11
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 0,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 19,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            19
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 1,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.0033680672614709306,
+      "heldout_passed": false,
+      "regrets": [
+        0.0033680672614709306,
+        0.0006903477169323269,
+        0.00031301079198398085
+      ],
+      "gdp": [
+        132785.0494938596,
+        104913.72940387108,
+        7447.115938945595
+      ],
+      "elapsed_seconds": 8.447894505690783
+    },
+    {
+      "case": "constant-climate-cost-0p0-3/growth",
+      "selected_policies": [
+        {
+          "index": 11,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            11
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 0,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 11,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            11
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 0,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 19,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            19
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 1,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.003159953995018616,
+      "heldout_passed": false,
+      "regrets": [
+        0.003159953995018616,
+        0.0007130733368081454,
+        0.0003072248967408986
+      ],
+      "gdp": [
+        132785.0494938596,
+        104913.72940387108,
+        7447.115938945595
+      ],
+      "elapsed_seconds": 0.6040234290994704
+    },
+    {
+      "case": "constant-project-cost-0p0-2/relative",
+      "selected_policies": [
+        {
+          "index": 85,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            85
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 157,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            157
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "certified_finite_sample",
+      "solution_gap": 0,
+      "mixture": [
+        [
+          85
+        ],
+        [
+          1
+        ],
+        [
+          157
+        ],
+        [
+          1
+        ]
+      ],
+      "heldout_bound": 0.0005141708959817137,
+      "heldout_passed": false,
+      "regrets": [
+        0,
+        0.0005141708959817137
+      ],
+      "gdp": [
+        143075.82687510515,
+        115607.11980872984
+      ],
+      "elapsed_seconds": 6.745072353631258
+    },
+    {
+      "case": "constant-project-cost-0p0-2/growth",
+      "selected_policies": [
+        {
+          "index": 85,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            85
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 157,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            157
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.000756754250536118,
+      "heldout_passed": false,
+      "regrets": [
+        0,
+        0.000756754250536118
+      ],
+      "gdp": [
+        143075.82687510515,
+        115607.11980872984
+      ],
+      "elapsed_seconds": 0.3683627350255847
+    },
+    {
+      "case": "constant-project-cost-0p0-3/relative",
+      "selected_policies": [
+        {
+          "index": 85,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            85
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 157,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            157
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 157,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            157
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.006120232291358718,
+      "heldout_passed": false,
+      "regrets": [
+        0,
+        0.006120232291358718,
+        0.00034677887108891525
+      ],
+      "gdp": [
+        143275.23086779888,
+        112888.9596995747,
+        7493.37188198568
+      ],
+      "elapsed_seconds": 19.807041733991355
+    },
+    {
+      "case": "constant-project-cost-0p0-3/growth",
+      "selected_policies": [
+        {
+          "index": 85,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            85
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 157,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            157
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        },
+        {
+          "index": 157,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            157
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "constant",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.006063747086799798,
+      "heldout_passed": false,
+      "regrets": [
+        0,
+        0.006063747086799798,
+        0.00042448134108036273
+      ],
+      "gdp": [
+        143275.23086779888,
+        112888.9596995747,
+        7493.37188198568
+      ],
+      "elapsed_seconds": 0.5634544179774821
+    },
+    {
+      "case": "macro-constant-cost-0p0-2/relative",
+      "selected_policies": [
+        {
+          "index": 3,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 5,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "certified_finite_sample",
+      "solution_gap": 0,
+      "mixture": [
+        [
+          3
+        ],
+        [
+          1
+        ],
+        [
+          5
+        ],
+        [
+          1
+        ]
+      ],
+      "heldout_bound": 0,
+      "heldout_passed": true,
+      "regrets": [
+        0,
+        0
+      ],
+      "gdp": [
+        181801.510334886,
+        129411.19262485096
+      ],
+      "elapsed_seconds": 5.7587153213098645
+    },
+    {
+      "case": "macro-constant-cost-0p0-2/growth",
+      "selected_policies": [
+        {
+          "index": 3,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 5,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0,
+      "heldout_passed": true,
+      "regrets": [
+        0,
+        0
+      ],
+      "gdp": [
+        181801.510334886,
+        129411.19262485096
+      ],
+      "elapsed_seconds": 1.6706586028449237
+    },
+    {
+      "case": "macro-constant-cost-0p0-3/relative",
+      "selected_policies": [
+        {
+          "index": 3,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 5,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 2,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 2,
+            "on": 2
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0,
+      "heldout_passed": true,
+      "regrets": [
+        0,
+        0,
+        0
+      ],
+      "gdp": [
+        183460.8720571225,
+        129047.31802509543,
+        7046.802474146545
+      ],
+      "elapsed_seconds": 15.292806494049728
+    },
+    {
+      "case": "macro-constant-cost-0p0-3/growth",
+      "selected_policies": [
+        {
+          "index": 3,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 5,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 2,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 2,
+            "on": 2
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0,
+      "heldout_passed": true,
+      "regrets": [
+        0,
+        0,
+        0
+      ],
+      "gdp": [
+        183460.8720571225,
+        129047.31802509543,
+        7046.802474146545
+      ],
+      "elapsed_seconds": 4.29295499343425
+    },
+    {
+      "case": "macro-climate-cost-0p0-2/relative",
+      "selected_policies": null,
+      "solution_status": "certified_finite_sample",
+      "solution_gap": 4.5102810375396984e-17,
+      "mixture": [
+        [
+          3,
+          36
+        ],
+        [
+          0.5832257332088805,
+          0.4167742667911195
+        ],
+        [
+          5,
+          52
+        ],
+        [
+          0.8300177831421451,
+          0.16998221685785486
+        ]
+      ],
+      "heldout_bound": null,
+      "heldout_passed": null,
+      "regrets": null,
+      "gdp": null,
+      "elapsed_seconds": 6.658928771037608
+    },
+    {
+      "case": "macro-climate-cost-0p0-2/growth",
+      "selected_policies": [
+        {
+          "index": 3,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 5,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.0031165603569749956,
+      "heldout_passed": false,
+      "regrets": [
+        0.0031165603569749956,
+        0
+      ],
+      "gdp": [
+        181801.510334886,
+        129411.19262485096
+      ],
+      "elapsed_seconds": 14.832794580142945
+    },
+    {
+      "case": "macro-climate-cost-0p0-3/relative",
+      "selected_policies": [
+        {
+          "index": 3,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 5,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 12,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            12
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 0,
+            "on": 4
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.00010742019517223644,
+      "heldout_passed": false,
+      "regrets": [
+        0,
+        0.00010742019517223644,
+        0
+      ],
+      "gdp": [
+        183452.76839197113,
+        129126.1633813896,
+        7136.403991327566
+      ],
+      "elapsed_seconds": 64.77158377505839
+    },
+    {
+      "case": "macro-climate-cost-0p0-3/growth",
+      "selected_policies": [
+        {
+          "index": 3,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 3,
+            "on": 3
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 5,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5
+          ],
+          "complexity": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "constant",
+            "off": 5,
+            "on": 5
+          },
+          "constant_rule": true,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 12,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            12
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "climate",
+            "off": 0,
+            "on": 4
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.000682949826881607,
+      "heldout_passed": false,
+      "regrets": [
+        0.000682949826881607,
+        0.00010326720443842863,
+        0
+      ],
+      "gdp": [
+        183452.76839197113,
+        129126.1633813896,
+        7136.403991327566
+      ],
+      "elapsed_seconds": 7.024057408329099
+    },
+    {
+      "case": "macro-project-cost-0p0-2/relative",
+      "selected_policies": [
+        {
+          "index": 107,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            107
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 2
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 108,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            108
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 4
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "certified_finite_sample",
+      "solution_gap": 0,
+      "mixture": [
+        [
+          107
+        ],
+        [
+          1
+        ],
+        [
+          108
+        ],
+        [
+          1
+        ]
+      ],
+      "heldout_bound": 0.0004324840793590301,
+      "heldout_passed": false,
+      "regrets": [
+        0,
+        0.0004324840793590301
+      ],
+      "gdp": [
+        191404.59729057972,
+        131144.12735128967
+      ],
+      "elapsed_seconds": 47.10919993603602
+    },
+    {
+      "case": "macro-project-cost-0p0-2/growth",
+      "selected_policies": [
+        {
+          "index": 107,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            107
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 2
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 108,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            108
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 4
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.0005324816895105888,
+      "heldout_passed": false,
+      "regrets": [
+        0,
+        0.0005324816895105888
+      ],
+      "gdp": [
+        191404.59729057972,
+        131144.12735128967
+      ],
+      "elapsed_seconds": 8.459495046641678
+    },
+    {
+      "case": "macro-project-cost-0p0-3/relative",
+      "selected_policies": [
+        {
+          "index": 107,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            107
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 2
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 108,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            108
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 4
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 155,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            155
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.0025155038445134337,
+      "heldout_passed": false,
+      "regrets": [
+        0,
+        0.0025155038445134337,
+        0
+      ],
+      "gdp": [
+        190834.62146960778,
+        130690.86783904755,
+        7136.578219277531
+      ],
+      "elapsed_seconds": 157.75965923815966
+    },
+    {
+      "case": "macro-project-cost-0p0-3/growth",
+      "selected_policies": [
+        {
+          "index": 107,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            107
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 2
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 109,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            109
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "donor_largest",
+            "off": 3,
+            "on": 5
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        },
+        {
+          "index": 155,
+          "policy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            155
+          ],
+          "complexity": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "rule": {
+            "feature": "hhi_reduces",
+            "off": 0,
+            "on": 3
+          },
+          "constant_rule": false,
+          "request_per_fund": [
+            1,
+            1
+          ],
+          "foreign_share": 0,
+          "valuation": "macro",
+          "rule_cost": 0
+        }
+      ],
+      "solution_status": "pure_nash_certified_finite_sample",
+      "solution_gap": null,
+      "mixture": null,
+      "heldout_bound": 0.004572826497120874,
+      "heldout_passed": false,
+      "regrets": [
+        0,
+        0.004572826497120874,
+        0
+      ],
+      "gdp": [
+        190834.52065839604,
+        130218.57191856163,
+        7136.517941054248
+      ],
+      "elapsed_seconds": 88.15222853422165
+    }
+  ],
+  "mixture_progress": {
+    "status": "finished",
+    "completed": 1,
+    "total": 1
+  },
+  "mixture_results": [
+    {
+      "status": "finished",
+      "case": "macro-climate-cost-0p0-2/relative",
+      "classification": "mixed_support",
+      "frozen_mixture": {
+        "supports": [
+          [
+            3,
+            36
+          ],
+          [
+            5,
+            52
+          ]
+        ],
+        "weights": [
+          [
+            0.5832257332088805,
+            0.4167742667911195
+          ],
+          [
+            0.8300177831421451,
+            0.16998221685785486
+          ]
+        ],
+        "exact_zero_entries_removed": [
+          0,
+          0
+        ],
+        "classification": "mixed_support",
+        "weight_sums": [
+          1,
+          1
+        ],
+        "renormalized": false,
+        "scope": "All strictly positive training weights retained exactly as stored"
+      },
+      "statistics": {
+        "value": 0.003852304772176777,
+        "lower": 0.003454322677409679,
+        "upper": 0.0051561719690239455,
+        "global_gap": 0.0017018492916142667,
+        "regrets": [
+          0.0013038671968471686,
+          0.0003979820947670981
+        ],
+        "best_indices": [
+          37,
+          5
+        ],
+        "epsilon": 0.0001,
+        "passed": false
+      },
+      "complete_scans": 4,
+      "support_profiles": 4,
+      "kernel_profiles": 328,
+      "value_standard_error": 0.002174938911276817,
+      "standard_error_scope": "Monte Carlo error of the mixture value, with strategy randomization integrated exactly",
+      "selection_frozen": true,
+      "paths": 256,
+      "seed": 21252448,
+      "files_sha256": {
+        "response-0-component-0000.npy": "415989d21f95bdf9be05d9b160f7ce522013e2bf153b7bf3de16579cdd797857",
+        "response-0-component-0001.npy": "9ebe91d349fde561e83f95322e45022f006f322285fdba1b97b9ae14bd85a3ed",
+        "response-1-component-0000.npy": "fc6350bfb68b0037391d168568cd76851a10db49c5db5c45304aa9bae5aa886a",
+        "response-1-component-0001.npy": "64bb4e8d4645a3a7da02a60214413de840aef92236d43f4237bf8e0f6615228d",
+        "weighted-response-0.npy": "8a8476e0ce44714c6ca618d063bbefdf215afe3c0bdfc99d02143619483c9fe1",
+        "weighted-response-1.npy": "42e7a9ac189f7994c83c01c83d1d1c0b782e864ff868cfbc148cc6c4c5e0092c",
+        "support-outcomes.npy": "b9f1a0d1a9ec04cbe27354ce1672f4238ea3d7d050cf8a8b7e76a7ba4ac512df",
+        "support-payoffs.npy": "deb61a9bfe2c11875d307180bd0dee8d5d3b87629dba9969d0faabc85fd0af14",
+        "mixture-pathwise-payoff.npy": "1a28efd6a04ceb04b951ae02f1e14a001c9ea6842c65c9b8f146e475ed1d379a"
+      },
+      "elapsed_seconds": 21.549284484237432,
+      "scope": "All deviations against every positive-weight opponent support strategy on one independent finite sample. Training probabilities are frozen, never refitted on held-out paths. This is not a pure-policy, population-wide, or arbitrary-policy optimality proof. Mixtures independently randomize over whole country policies before the simulated race, not over annual actions."
+    }
+  ],
+  "model_source_commit": "9eded757eb9cac619eedad71f05ca494b5c02b54"
+}

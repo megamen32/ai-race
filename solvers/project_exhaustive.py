@@ -245,6 +245,9 @@ def parse_args(argv=None, coordination=False):
     a.add_argument("--ppp", action="store_true")
     a.add_argument("--no-forecast-credit", action="store_true")
     args = a.parse_args(argv)
+    from .fast_country import load_reference
+    if args.environment not in load_reference("v7").ENV:
+        a.error("unknown environment: " + args.environment)
     if min(getattr(args, x) for x in ("paths", "heldout_paths", "years", "workers", "rounds", "chunk", "forecast_horizon")) < 1:
         a.error("numeric run sizes and horizons must be positive")
     for values in (args.classes, args.valuations, args.costs):

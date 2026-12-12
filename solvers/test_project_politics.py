@@ -21,6 +21,32 @@ def configured(rules=None, settings=None, cost=.1):
 
 
 class ProjectRuleTests(unittest.TestCase):
+    def test_default_project_probabilities_are_bitwise_unchanged(self):
+        g, _, _, _ = configured(settings=dict(horizon=1))
+        original = np.empty((g.S, g.P))
+        for r, (donor, recipient) in enumerate(g.projects):
+            original[:, r] = g.weights[:, donor]*g.weights[:, recipient]**1.
+        original /= original.sum(axis=1, keepdims=True)
+        np.testing.assert_array_equal(g.project_probability, original)
+        old_cdf = np.cumsum(original, axis=1); old_cdf[:, -1] = 1.
+        np.testing.assert_array_equal(g.cdf, old_cdf)
+
+    def test_extreme_recipient_bias_has_finite_normalized_project_cdf(self):
+        for bias in (10000., np.finfo(float).max):
+            with self.subTest(bias=bias):
+                g, _, _, _ = configured(settings=dict(horizon=2, recipient_bias=bias))
+                self.assertTrue(np.isfinite(g.project_probability).all())
+                self.assertTrue(np.isfinite(g.cdf).all())
+                self.assertTrue(np.isfinite(g.power_values).all())
+                np.testing.assert_allclose(g.project_probability.sum(axis=1), 1., atol=2e-15)
+                np.testing.assert_array_equal(g.cdf[:, -1], 1.)
+                self.assertTrue((np.diff(g.cdf, axis=1) >= 0).all())
+                # Only the largest recipient(s) retain mass at these biases;
+                # when tied, donor weights still split their probabilities.
+                s = g.initial((5, 3, 2))
+                expected = np.array([0., 0., .6, 0., .4, 0.])
+                np.testing.assert_allclose(g.project_probability[s], expected, atol=2e-15)
+
     def test_exact_catalog_and_full_table_deduplication(self):
         g, _, _, _ = configured(settings=dict(horizon=1))
         self.assertEqual(len(rule_catalog('constant')), 9)

@@ -1,0 +1,1134 @@
+{
+  "scope": "Exact local affine voting analysis; macro project values remain conditional numerical forecasts",
+  "scenario": "initial",
+  "country": "USA",
+  "synthetic_state": false,
+  "observed_macro_state": [
+    [
+      153848.5,
+      9.7,
+      10.67,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      97490.19695000001,
+      1.39,
+      1.529,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      12806.550850000001,
+      0.01,
+      0.011000000000000001,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "macro_stock_columns": [
+    "K",
+    "H",
+    "E",
+    "D",
+    "F",
+    "domestic_debt",
+    "external_debt"
+  ],
+  "control": [
+    5,
+    3,
+    2
+  ],
+  "project": [
+    0,
+    1
+  ],
+  "control_interpretation": "Abstract 5/3/2 allocation, not an empirical estimate of US, Chinese or Russian political groups",
+  "rotation": 0,
+  "speaking_order": [
+    0,
+    1,
+    2
+  ],
+  "climate": 0,
+  "previous_modes": [
+    0,
+    0,
+    0
+  ],
+  "constitution": {
+    "id": 0,
+    "quorum": 0.51,
+    "authority": 0.0
+  },
+  "finance_policy": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "forecast": {
+    "horizon": 12,
+    "includes_current_period": true,
+    "future_mode": "compensated",
+    "future_execution": "deterministic_success",
+    "future_finance": "current_policy",
+    "current_rivals": "compensated_deterministic_success",
+    "future_rule_changes": false,
+    "current_events": "exact_reject_accept_fail_execute",
+    "future_random_tape_access": false,
+    "terminal_salvage": 0.0,
+    "scope": "Conditional technical scenario, not an expectation over future political equilibria"
+  },
+  "political_horizon": 6,
+  "influence_reference": 1.0,
+  "current_budget_billion_usd": 615.394,
+  "cash_per_fund": [
+    0.45100540845827436,
+    0.6758386800306158,
+    0.39953878094594286,
+    0.0
+  ],
+  "expected_transfer_per_fund": [
+    0.0,
+    0.2258182932890543,
+    0.0,
+    0.0
+  ],
+  "current_productive_probability": [
+    0.6660727200000001,
+    0.9118092598441198,
+    0.8648
+  ],
+  "public_best_mode": 1,
+  "public_best_mode_name": "compensated",
+  "public_net_gain_per_fund": 0.6758386800306158,
+  "public_net_gain_billion_usd": 415.90706865876075,
+  "reference_vote": {
+    "outcome": 3,
+    "outcome_name": "pause",
+    "votes": [
+      3,
+      0,
+      0
+    ]
+  },
+  "floating_reference_outcome": 3,
+  "vote_at_zero": {
+    "outcome": 1,
+    "outcome_name": "compensated",
+    "votes": [
+      1,
+      0,
+      1
+    ]
+  },
+  "veto_groups": [
+    {
+      "player": 0,
+      "control_units": 5,
+      "required_units": 6,
+      "other_groups_units": 5,
+      "unilateral_veto": true,
+      "influence": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal": 1.0
+      },
+      "project_minus_pause_utility": [
+        {
+          "numerator": "-5541937217533685",
+          "denominator": "36028797018963968",
+          "decimal": -0.1538196574983243
+        },
+        {
+          "numerator": "-1232880242798265",
+          "denominator": "18014398509481984",
+          "decimal": -0.06843860160800436
+        },
+        {
+          "numerator": "-5273289149540611",
+          "denominator": "18014398509481984",
+          "decimal": -0.29272635146629983
+        }
+      ],
+      "strictly_prefers_pause": true,
+      "weakly_prefers_pause_region": {
+        "lower": {
+          "numerator": "8121404018116951",
+          "denominator": "9354284260915216",
+          "decimal": 0.8682015418379384
+        },
+        "upper": null
+      },
+      "binding_modes_at_lower_bound": [
+        1
+      ],
+      "binding_mode_names_at_lower_bound": [
+        "compensated"
+      ],
+      "public_best_mode": 1,
+      "additional_net_cash_per_fund": {
+        "numerator": "1232880242798265",
+        "denominator": "18014398509481984",
+        "decimal": 0.06843860160800436
+      },
+      "additional_net_cash_billion_usd": 42.11670479795623,
+      "compensation_scope": "Utility-equivalent extra net cash at fixed project NPV; actual additional compensation changes financing and productive investment and must be recomputed"
+    }
+  ],
+  "partition": {
+    "nonnegative_roots": 11,
+    "maximum_pair_roots": 18,
+    "ballot_trees_solved": 24,
+    "maximum_ballot_trees": 38,
+    "roots": [
+      {
+        "influence": {
+          "numerator": "665421515451",
+          "denominator": "343439986589215",
+          "decimal": 0.0019375190468048317
+        },
+        "pairs": [
+          {
+            "player": 1,
+            "outcomes": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "556284202767725",
+          "denominator": "4443841810186176",
+          "decimal": 0.12518091924258198
+        },
+        "pairs": [
+          {
+            "player": 1,
+            "outcomes": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "3598725409976421",
+          "denominator": "8872014559517032",
+          "decimal": 0.40562663483414363
+        },
+        "pairs": [
+          {
+            "player": 0,
+            "outcomes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "8124591157899051",
+          "denominator": "13666528375432736",
+          "decimal": 0.5944882953965106
+        },
+        "pairs": [
+          {
+            "player": 0,
+            "outcomes": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "8121404018116951",
+          "denominator": "9354284260915216",
+          "decimal": 0.8682015418379384
+        },
+        "pairs": [
+          {
+            "player": 0,
+            "outcomes": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "8118216878334851",
+          "denominator": "5042040146397696",
+          "decimal": 1.610105560967209
+        },
+        "pairs": [
+          {
+            "player": 0,
+            "outcomes": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "2878980327981137",
+          "denominator": "1594203646235928",
+          "decimal": 1.805904995123235
+        },
+        "pairs": [
+          {
+            "player": 2,
+            "outcomes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "1080912877887159",
+          "denominator": "560287406226944",
+          "decimal": 1.9292114473287592
+        },
+        "pairs": [
+          {
+            "player": 2,
+            "outcomes": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "6499672926319241",
+          "denominator": "2455725159302240",
+          "decimal": 2.6467428171668983
+        },
+        "pairs": [
+          {
+            "player": 2,
+            "outcomes": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "90939576420085",
+          "denominator": "21664643111226",
+          "decimal": 4.197603253984032
+        },
+        "pairs": [
+          {
+            "player": 2,
+            "outcomes": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "2261339304070265",
+          "denominator": "241134850699092",
+          "decimal": 9.377903266633785
+        },
+        "pairs": [
+          {
+            "player": 0,
+            "outcomes": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "permanent_ties": [],
+    "points": [
+      {
+        "influence": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal": 0.0
+        },
+        "ties": [],
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "665421515451",
+          "denominator": "343439986589215",
+          "decimal": 0.0019375190468048317
+        },
+        "ties": [
+          {
+            "player": 1,
+            "outcomes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "556284202767725",
+          "denominator": "4443841810186176",
+          "decimal": 0.12518091924258198
+        },
+        "ties": [
+          {
+            "player": 1,
+            "outcomes": [
+              0,
+              2
+            ]
+          }
+        ],
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "3598725409976421",
+          "denominator": "8872014559517032",
+          "decimal": 0.40562663483414363
+        },
+        "ties": [
+          {
+            "player": 0,
+            "outcomes": [
+              2,
+              3
+            ]
+          }
+        ],
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "8124591157899051",
+          "denominator": "13666528375432736",
+          "decimal": 0.5944882953965106
+        },
+        "ties": [
+          {
+            "player": 0,
+            "outcomes": [
+              0,
+              3
+            ]
+          }
+        ],
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "8121404018116951",
+          "denominator": "9354284260915216",
+          "decimal": 0.8682015418379384
+        },
+        "ties": [
+          {
+            "player": 0,
+            "outcomes": [
+              1,
+              3
+            ]
+          }
+        ],
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "8118216878334851",
+          "denominator": "5042040146397696",
+          "decimal": 1.610105560967209
+        },
+        "ties": [
+          {
+            "player": 0,
+            "outcomes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "2878980327981137",
+          "denominator": "1594203646235928",
+          "decimal": 1.805904995123235
+        },
+        "ties": [
+          {
+            "player": 2,
+            "outcomes": [
+              2,
+              3
+            ]
+          }
+        ],
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "1080912877887159",
+          "denominator": "560287406226944",
+          "decimal": 1.9292114473287592
+        },
+        "ties": [
+          {
+            "player": 2,
+            "outcomes": [
+              1,
+              3
+            ]
+          }
+        ],
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "6499672926319241",
+          "denominator": "2455725159302240",
+          "decimal": 2.6467428171668983
+        },
+        "ties": [
+          {
+            "player": 2,
+            "outcomes": [
+              0,
+              3
+            ]
+          }
+        ],
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "90939576420085",
+          "denominator": "21664643111226",
+          "decimal": 4.197603253984032
+        },
+        "ties": [
+          {
+            "player": 2,
+            "outcomes": [
+              1,
+              2
+            ]
+          }
+        ],
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "influence": {
+          "numerator": "2261339304070265",
+          "denominator": "241134850699092",
+          "decimal": 9.377903266633785
+        },
+        "ties": [
+          {
+            "player": 0,
+            "outcomes": [
+              1,
+              2
+            ]
+          }
+        ],
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      }
+    ],
+    "intervals": [
+      {
+        "left": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal": 0.0
+        },
+        "right": {
+          "numerator": "665421515451",
+          "denominator": "343439986589215",
+          "decimal": 0.0019375190468048317
+        },
+        "sample": {
+          "numerator": "665421515451",
+          "denominator": "686879973178430",
+          "decimal": 0.0009687595234024158
+        },
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "left": {
+          "numerator": "665421515451",
+          "denominator": "343439986589215",
+          "decimal": 0.0019375190468048317
+        },
+        "right": {
+          "numerator": "556284202767725",
+          "denominator": "4443841810186176",
+          "decimal": 0.12518091924258198
+        },
+        "sample": {
+          "numerator": "194007267090098232108005691251",
+          "denominator": "3052385943389866390044767383680",
+          "decimal": 0.06355921914469341
+        },
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "left": {
+          "numerator": "556284202767725",
+          "denominator": "4443841810186176",
+          "decimal": 0.12518091924258198
+        },
+        "right": {
+          "numerator": "3598725409976421",
+          "denominator": "8872014559517032",
+          "decimal": 0.40562663483414363
+        },
+        "sample": {
+          "numerator": "2615940998302148510640432193537",
+          "denominator": "9856457310040569097835140737408",
+          "decimal": 0.2654037770383628
+        },
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "left": {
+          "numerator": "3598725409976421",
+          "denominator": "8872014559517032",
+          "decimal": 0.40562663483414363
+        },
+        "right": {
+          "numerator": "8124591157899051",
+          "denominator": "13666528375432736",
+          "decimal": 0.5944882953965106
+        },
+        "sample": {
+          "numerator": "15157946746729660707036475331811",
+          "denominator": "30312409681222971054052540589888",
+          "decimal": 0.5000574651153271
+        },
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "left": {
+          "numerator": "8124591157899051",
+          "denominator": "13666528375432736",
+          "decimal": 0.5944882953965106
+        },
+        "right": {
+          "numerator": "8121404018116951",
+          "denominator": "9354284260915216",
+          "decimal": 0.8682015418379384
+        },
+        "sample": {
+          "numerator": "11686945853540923253660842485497",
+          "denominator": "15980073910457704810898175863872",
+          "decimal": 0.7313449186172245
+        },
+        "outcome": 1,
+        "outcome_name": "compensated",
+        "votes": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "left": {
+          "numerator": "8121404018116951",
+          "denominator": "9354284260915216",
+          "decimal": 0.8682015418379384
+        },
+        "right": {
+          "numerator": "8118216878334851",
+          "denominator": "5042040146397696",
+          "decimal": 1.610105560967209
+        },
+        "sample": {
+          "numerator": "7305534592260323865923203371107",
+          "denominator": "5895584598043827400961309217792",
+          "decimal": 1.2391535514025738
+        },
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "left": {
+          "numerator": "8118216878334851",
+          "denominator": "5042040146397696",
+          "decimal": 1.610105560967209
+        },
+        "right": {
+          "numerator": "2878980327981137",
+          "denominator": "1594203646235928",
+          "decimal": 1.805904995123235
+        },
+        "sample": {
+          "numerator": "29335497161052960886732178405",
+          "denominator": "17175296550972519608672930816",
+          "decimal": 1.708005278045222
+        },
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "left": {
+          "numerator": "2878980327981137",
+          "denominator": "1594203646235928",
+          "decimal": 1.805904995123235
+        },
+        "right": {
+          "numerator": "1080912877887159",
+          "denominator": "560287406226944",
+          "decimal": 1.9292114473287592
+        },
+        "sample": {
+          "numerator": "417031458966753380756231100485",
+          "denominator": "223303056486766178853533611008",
+          "decimal": 1.8675582212259971
+        },
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "left": {
+          "numerator": "1080912877887159",
+          "denominator": "560287406226944",
+          "decimal": 1.9292114473287592
+        },
+        "right": {
+          "numerator": "6499672926319241",
+          "denominator": "2455725159302240",
+          "decimal": 2.6467428171668983
+        },
+        "sample": {
+          "numerator": "196753432326630770872354242677",
+          "denominator": "85994492494481306883882972160",
+          "decimal": 2.287977132247829
+        },
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "left": {
+          "numerator": "6499672926319241",
+          "denominator": "2455725159302240",
+          "decimal": 2.6467428171668983
+        },
+        "right": {
+          "numerator": "90939576420085",
+          "denominator": "21664643111226",
+          "decimal": 4.197603253984032
+        },
+        "sample": {
+          "numerator": "182067850039747873097234194933",
+          "denominator": "53202409155541645268870946240",
+          "decimal": 3.422173035575465
+        },
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "left": {
+          "numerator": "90939576420085",
+          "denominator": "21664643111226",
+          "decimal": 4.197603253984032
+        },
+        "right": {
+          "numerator": "2261339304070265",
+          "denominator": "241134850699092",
+          "decimal": 9.377903266633785
+        },
+        "sample": {
+          "numerator": "1313329817754931988811747365",
+          "denominator": "193485203039799759556044696",
+          "decimal": 6.787753260308909
+        },
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "left": {
+          "numerator": "2261339304070265",
+          "denominator": "241134850699092",
+          "decimal": 9.377903266633785
+        },
+        "right": null,
+        "sample": {
+          "numerator": "2502474154769357",
+          "denominator": "241134850699092",
+          "decimal": 10.377903266633785
+        },
+        "outcome": 3,
+        "outcome_name": "pause",
+        "votes": [
+          3,
+          0,
+          0
+        ]
+      }
+    ],
+    "money": [
+      [
+        {
+          "numerator": "8124591157899051",
+          "denominator": "36028797018963968",
+          "decimal": 0.22550270422913718
+        },
+        {
+          "numerator": "2437377347369715",
+          "denominator": "18014398509481984",
+          "decimal": 0.1353016225374823
+        },
+        {
+          "numerator": "6499672926319241",
+          "denominator": "72057594037927936",
+          "decimal": 0.09020108169165487
+        }
+      ],
+      [
+        {
+          "numerator": "8121404018116951",
+          "denominator": "18014398509481984",
+          "decimal": 0.45082848665983505
+        },
+        {
+          "numerator": "2432053975246107",
+          "denominator": "18014398509481984",
+          "decimal": 0.13500611602246843
+        },
+        {
+          "numerator": "3242738633661477",
+          "denominator": "36028797018963968",
+          "decimal": 0.09000407734831231
+        }
+      ],
+      [
+        {
+          "numerator": "3598725409976421",
+          "denominator": "18014398509481984",
+          "decimal": 0.19976939047297143
+        },
+        {
+          "numerator": "4318470491971705",
+          "denominator": "36028797018963968",
+          "decimal": 0.11986163428378285
+        },
+        {
+          "numerator": "2878980327981137",
+          "denominator": "36028797018963968",
+          "decimal": 0.07990775618918858
+        }
+      ],
+      [
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal": 0.0
+        },
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal": 0.0
+        },
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal": 0.0
+        }
+      ]
+    ],
+    "power": [
+      [
+        {
+          "numerator": "5447649185466949",
+          "denominator": "2251799813685248",
+          "decimal": 2.4192422223143546
+        },
+        {
+          "numerator": "4469909830429187",
+          "denominator": "2251799813685248",
+          "decimal": 1.985038724696325
+        },
+        {
+          "numerator": "5239122513614277",
+          "denominator": "4503599627370496",
+          "decimal": 1.163318888689319
+        }
+      ],
+      [
+        {
+          "numerator": "5132521676317093",
+          "denominator": "2251799813685248",
+          "decimal": 2.2792974957739767
+        },
+        {
+          "numerator": "2406674908509201",
+          "denominator": "1125899906842624",
+          "decimal": 2.1375567169716456
+        },
+        {
+          "numerator": "5182497558735563",
+          "denominator": "4503599627370496",
+          "decimal": 1.1507456229543773
+        }
+      ],
+      [
+        {
+          "numerator": "2596402694495933",
+          "denominator": "1125899906842624",
+          "decimal": 2.306068842102545
+        },
+        {
+          "numerator": "4747649943565823",
+          "denominator": "2251799813685248",
+          "decimal": 2.1083801120828407
+        },
+        {
+          "numerator": "649166235036397",
+          "denominator": "562949953421312",
+          "decimal": 1.1531508815146143
+        }
+      ],
+      [
+        {
+          "numerator": "6301807208931495",
+          "denominator": "2251799813685248",
+          "decimal": 2.798564584041816
+        },
+        {
+          "numerator": "7078020791472885",
+          "denominator": "4503599627370496",
+          "decimal": 1.5716363302937542
+        },
+        {
+          "numerator": "5392605336070667",
+          "denominator": "4503599627370496",
+          "decimal": 1.197398921364427
+        }
+      ]
+    ],
+    "proof": [
+      "For a fixed observed state, rule and project: U_i(m,lambda)=money_i(m)+lambda*power_i(m).",
+      "Each player's ordering can change only when two of its four affine utilities are equal. There are at most 3*C(4,2)=18 non-identical pairs with a nonnegative indifference root.",
+      "Between consecutive distinct roots every player's strict ordering and permanent ties are unchanged. Backward induction with the fixed first-action tie convention therefore selects the same outcome throughout that interval.",
+      "Solve the full 64-leaf ballot tree once inside every open interval and separately at every root, including zero. The last unbounded interval is covered too; monotonicity of the selected outcome is not assumed.",
+      "Arithmetic is exact for the stored binary-float coefficient table, not a proof of exact physical forecasts. An implementation rounding utilities in floating point can differ infinitesimally close to indifference boundaries.",
+      "This is a local fixed-state game. It proves neither a global equilibrium over time nor an optimal constitution."
+    ]
+  },
+  "private_utility_vs_pause_at_reference": [
+    [
+      -0.1538196574983243,
+      0.5487040169400532,
+      0.056121049016547034
+    ],
+    [
+      -0.06843860160800436,
+      0.7009265027003599,
+      0.043350778938262696
+    ],
+    [
+      -0.29272635146629983,
+      0.6566054160728694,
+      0.03565971633937595
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "note": "Control groups are abstract, not identified real individuals. Currency values are model units in billion constant 2025 US dollars. Lambda measures the specified value of influence, not an observed political statistic.",
+  "source_sha256": {
+    "scripts/project_veto_regimes.py": "65a7c6df2532c97e71747066c2eed181cca8af6838e842dd64745a0cf197e62b",
+    "versions/v9/politics.py": "6afc63a040518799c38b46d2ef2db0c01be009b2a4fca927e50d33e677c7c33b",
+    "solvers/project_country.py": "b69b274999d07c903a443ae68b219c1927c49aa55b8cbbec3e5dd77f0eb5f1a9",
+    "solvers/project_economy.py": "8c980dee1e19d2ecf31ab623762f72d54b71e2333a5d9dd11e3b69f5c5972ffe",
+    "solvers/project_kernel.cpp": "165c51fcdb35db78fa159b79f46d041e7caa834a649e406eed57871a5a2102d7",
+    "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+  },
+  "commit": "9eded757eb9cac619eedad71f05ca494b5c02b54"
+}

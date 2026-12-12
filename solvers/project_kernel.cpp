@@ -93,7 +93,7 @@ struct Step {
     bool productive[NMAX],near[NMAX];
 };
 struct Valuation {
-    double cash[3],transfer[3],success[3],branch_pv[3][3],branch_t[3][3],baseline,pause_cash;
+    double cash[3],transfer[3],success[3],branch_pv[3][3],branch_t[3][3],branch_productive[3][3],baseline,pause_cash;
 };
 inline double output(const World &w,int j,int t,const Model &m) {
     const double *v=m.country+j*FIELDS;
@@ -132,7 +132,9 @@ inline int advance(const World &w,int t,const int *modes,const bool *accepted_in
     for(int j=0;j<n;++j) {
         const double *v=m.country+j*FIELDS;ne[j]*=ratio;
         r.B[j]=r.B0[j]+nd[j]+ne[j]-sd[j]-se[j];
-        r.fee[j]=std::min(r.B[j],fees[j]*r.B0[j]);
+        // The installed rule is funded before the vote and new credit.
+        const double unborrowed=std::max(r.B0[j]-sd[j]-se[j],0.);
+        r.fee[j]=std::min(unborrowed,fees[j]*r.B0[j]);
         double execution=pause[j]?0.:(c[OVER0+mode[j]]+c[SWITCH]*(mode[j]!=w.previous[j]))*r.B0[j];
         r.O[j]=std::min(r.B[j],r.fee[j]+execution);
         r.T[j]=accepted[j]*(mode[j]==1)*std::min(c[COMP]*r.B[j],std::max(r.B[j]-r.O[j],0.));
@@ -200,17 +202,20 @@ inline int project_values(const World &w,int year,int country,double fee,const d
         const double failure_continuation=m.discount*pv[country];
         v.branch_pv[mode][0]=rejected.C[country]+failure_continuation-v.baseline;
         v.branch_t[mode][0]=rejected.T[country];
+        v.branch_productive[mode][0]=rejected.productive[country];
         a[country]=true;ex[country]=false;
         Step failed;if(advance(w,year,modes,a,ex,fees,pol,m,failed))return 1;
         for(int j=0;j<m.n;++j)for(int k=0;k<7;++k)
             if(rejected.next.x[j][k]!=failed.next.x[j][k])return 2;
         v.branch_pv[mode][1]=failed.C[country]+failure_continuation-v.baseline;
         v.branch_t[mode][1]=failed.T[country];
+        v.branch_productive[mode][1]=failed.productive[country];
         ex[country]=true;
         Step success;if(advance(w,year,modes,a,ex,fees,pol,m,success))return 1;
         if(continuation(success.next,year+1,m.horizon-1,pol,m,pv))return 1;
         v.branch_pv[mode][2]=success.C[country]+m.discount*pv[country]-v.baseline;
         v.branch_t[mode][2]=success.T[country];
+        v.branch_productive[mode][2]=success.productive[country];
         double probabilities[3]={1-alpha[mode],alpha[mode]*(1-execute[mode]),alpha[mode]*execute[mode]};
         v.cash[mode]=v.transfer[mode]=0.;
         for(int b=0;b<3;++b) {v.cash[mode]+=probabilities[b]*v.branch_pv[mode][b]/B0;v.transfer[mode]+=probabilities[b]*v.branch_t[mode][b]/B0;}
@@ -231,6 +236,7 @@ inline int constant_values(const World &w,int year,int country,double fee,const 
             accepted[country]=b>0;executed[country]=b==2;
             Step r;if(advance(w,year,modes,accepted,executed,fees,pol,m,r))return 1;
             v.branch_pv[mode][b]=(m.roi-1)*r.J[country]-r.O[country];v.branch_t[mode][b]=r.T[country];
+            v.branch_productive[mode][b]=r.productive[country];
             v.cash[mode]+=probability[b]*v.branch_pv[mode][b]/B0;
             v.transfer[mode]+=probability[b]*v.branch_t[mode][b]/B0;
             v.success[mode]+=probability[b]*r.productive[country];
@@ -386,8 +392,8 @@ extern "C" int project_valuation(const double *state,const int32_t *previous,int
     Model m{n,horizon,forecast_credit,analytic,1,c,country,supply,growth,gridcap,targets,discount,1.,1.6,fee};
     Valuation v;int status=project_values(w,year,target,fee,policies,alpha,execution,m,v);if(status)return status;
     for(int mode=0;mode<3;++mode) {
-        double *r=result+mode*10;r[0]=v.cash[mode];r[1]=v.transfer[mode];r[2]=v.success[mode];
-        for(int b=0;b<3;++b){r[3+b]=v.branch_pv[mode][b];r[6+b]=v.branch_t[mode][b];}
+        double *r=result+mode*13;r[0]=v.cash[mode];r[1]=v.transfer[mode];r[2]=v.success[mode];
+        for(int b=0;b<3;++b){r[3+b]=v.branch_pv[mode][b];r[6+b]=v.branch_t[mode][b];r[10+b]=v.branch_productive[mode][b];}
         r[9]=v.baseline;
     }
     return 0;

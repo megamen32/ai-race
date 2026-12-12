@@ -21,7 +21,7 @@ PROJECT_METRICS = DYNAMIC_METRICS + (
     'largest_donor_executed_fraction','near_threshold_fraction','mean_best_project_npv',
     'mean_chosen_project_npv','mean_expected_transfer_per_fund',
     'milestone1_reached_probability','milestone2_reached_probability','milestone3_reached_probability',
-    'mean_control_transition_probability')
+    'mean_productive_execution_probability')
 
 
 def project_library():
@@ -125,6 +125,12 @@ class ProjectCountryEvaluator(CountryEvaluator):
         branch_pv and branch_transfer retain actual currency units. Macro cash
         is a difference against pause under the same already-installed rule.
         """
+        if (isinstance(year,(bool,np.bool_))
+                or not isinstance(year,(int,float,np.integer,np.floating))
+                or (isinstance(year,(float,np.floating))
+                    and (not np.isfinite(year) or year!=np.floor(year)))):
+            raise ValueError('observation year must be a finite integer')
+        year=int(year)
         state=np.ascontiguousarray(state,dtype=np.float64)
         previous=np.ascontiguousarray(previous,dtype=np.int32)
         pol=self._profiles(policies)
@@ -136,13 +142,14 @@ class ProjectCountryEvaluator(CountryEvaluator):
         a=np.ascontiguousarray(alpha[climate].copy());ex=np.ascontiguousarray(execute[climate])
         a[2]*=1-self.config['inertia']*(-np.expm1(-float(streak)/8))
         if compiled and self.valuation=='macro':
-            out=np.zeros((3,10))
+            out=np.zeros((3,13))
             status=self.lib.project_valuation(state,previous,self.n,int(year),int(country),pol[0],a,ex,float(fee),
                 self.constants,self.country,self.supply,self.growth,self.gridcap,self.targets,
                 self.config['discount'],self.forecast_horizon,int(self.forecast_credit),int(self.analytic),out)
             if status or not np.isfinite(out).all():raise ArithmeticError('project valuation invariant failed')
             return dict(cash=out[:,0],transfer=out[:,1],success=out[:,2],branch_pv=out[:,3:6],
-                        branch_transfer=out[:,6:9],baseline_pv=float(out[0,9]),pause_cash=0.)
+                        branch_transfer=out[:,6:9],baseline_pv=float(out[0,9]),pause_cash=0.,
+                        branch_productive=out[:,10:13])
         if self.valuation=='constant':
             return self.economy.constant_values(state,year,previous,pol[0],country,fee,a,ex,self.model_settings[2])
         result=self.economy.project_values(state,year,previous,pol[0],country,fee,a,ex)

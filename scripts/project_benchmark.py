@@ -82,12 +82,16 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if min(args.paths, args.years, args.forecast_horizon, args.workers) < 1:
         parser.error("paths, years, forecast horizon and workers must be positive")
-    if args.out.exists():
-        parser.error("output file already exists")
+    if args.out.suffix.lower() != ".json":
+        parser.error("output must have a .json suffix; the paired table uses .csv")
+    outputs = (args.out, args.out.with_suffix(".csv"))
+    if any(path.exists() or path.is_symlink() for path in outputs):
+        parser.error("output JSON or paired CSV already exists")
     data = calculate(args.paths, args.years, args.forecast_horizon, args.workers, args.seed)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+"\n")
-    with args.out.with_suffix(".csv").open("w", newline="") as handle:
+    with args.out.open("x") as handle:
+        handle.write(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+"\n")
+    with args.out.with_suffix(".csv").open("x", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(data["rows"][0]))
         writer.writeheader()
         writer.writerows(data["rows"])

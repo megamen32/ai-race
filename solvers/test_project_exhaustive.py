@@ -82,8 +82,9 @@ class ProjectSearchTests(unittest.TestCase):
 
     def test_end_to_end_complete_scans_and_independent_audit(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
-            base = Path(tmp); source = base/"source.txt"; source.write_text("frozen fake test game")
-            hashes = {"source.txt": hashlib.sha256(source.read_bytes()).hexdigest()}
+            base = Path(tmp); source = base/"solvers/project_kernel.cpp"
+            source.parent.mkdir(); source.write_text("frozen fake test game")
+            hashes = {"solvers/project_kernel.cpp": hashlib.sha256(source.read_bytes()).hexdigest()}
             out = base/"run"
             args = ["--out", str(out), "--classes", "constant", "climate", "project", "--valuations", "constant", "macro",
                     "--countries", "2", "--objective", "growth", "--paths", "2", "--heldout-paths", "3",
@@ -100,8 +101,9 @@ class ProjectSearchTests(unittest.TestCase):
 
     def test_shared_policy_sweep_and_audit(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
-            base = Path(tmp); source = base/"source.txt"; source.write_text("frozen fake test game")
-            hashes = {"source.txt": hashlib.sha256(source.read_bytes()).hexdigest()}
+            base = Path(tmp); source = base/"solvers/project_kernel.cpp"
+            source.parent.mkdir(); source.write_text("frozen fake test game")
+            hashes = {"solvers/project_kernel.cpp": hashlib.sha256(source.read_bytes()).hexdigest()}
             out = base/"run"
             args = ["--out", str(out), "--classes", "climate", "--valuations", "macro", "--countries", "3",
                     "--paths", "2", "--heldout-paths", "3", "--years", "2", "--workers", "1", "--forecast-horizon", "2"]
