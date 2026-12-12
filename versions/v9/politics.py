@@ -165,10 +165,12 @@ class ProjectPoliticalTables:
         for r, (donor, recipient) in enumerate(self.projects):
             probability[:, r] = self.weights[:, donor]*self.weights[:, recipient]**bias
         totals = probability.sum(axis=1, keepdims=True)
-        unstable = (~np.isfinite(totals[:, 0])) | (totals[:, 0] <= 0.)
+        unstable = ((~np.isfinite(totals[:, 0]))
+                    | np.any(probability < np.finfo(float).tiny, axis=1))
         if unstable.any():
-            # Keep the ordinary path bitwise unchanged. With extreme bias all
-            # direct weights can underflow, so normalize those rows in logs.
+            # Every mathematical weight is positive. Subnormal/zero weights
+            # lose relative precision even when their sum remains positive.
+            # Normalize these rows in logs; keep the ordinary path bitwise unchanged.
             # Center recipient logs before multiplying even for huge finite bias.
             log_weights = np.log(self.weights[unstable])
             donors, recipients = np.asarray(self.projects).T

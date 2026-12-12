@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-12",
+  "scope": "Numerical figures on the public article, preserved lab and linked v9 study figures. No author prose changes.",
+  "path_convention": "Repository-relative published paths; # suffixes identify JSON fields or browser element IDs. All evidence links resolve to committed compact audit records.",
+  "evidence_levels": {
+    "transfer_checks": "Validate source-to-display consistency, arithmetic, hashes and frozen fixtures. Do not execute economic trajectories or search for strategies.",
+    "selected_profile_replay": "Execute the numerical model on fixed recorded inputs and compare with saved outputs. Does not repeat training selection, prove optimality or establish empirical validity.",
+    "teaching_formula": "Direct arithmetic or a prescribed model assumption, independent of stochastic trajectory optimisation.",
+    "conceptual": "No quantitative calculation claimed."
+  },
+  "display_integrity": {
+    "exporter_check": "python scripts/build_site_data.py --check",
+    "article_data_test": "node --test tests/article-chart-data.test.mjs",
+    "lab_fixture_test": "node --test tests/site-math.test.mjs",
+    "tests_do_not_rerun_simulations": true,
+    "article_data_boundary": "scripts/article_chart_data.mjs reads research.json and the saved v7 result; build embeds one JSON payload consumed by article-site/site.js.",
+    "static_figure_manifest": "docs/figures/article-v9/manifest.json",
+    "static_figure_manifest_does_not_run_model": true
+  },
+  "global_limitations": [
+    "All ten frozen shared-rule comparisons and the separate risk/metric experiment were rerun under both local NumPy environments. This does not repeat training selection or certify the same optimal rule after migration.",
+    "No blanket bitwise-reproducibility or fixed-display-precision claim. Pinned dependencies still produce changed trajectories, some changed displayed percentages, a shifted veto cutoff and changed outcome counts.",
+    "NumPy2.3.5 stress tests do not follow the repository NumPy1.26.4 requirement. Both local comparisons use Python3.12.16 and GCC14.2; pinned libraries alone do not reproduce the original host.",
+    "Historical review-fix-invariance covers only six scenarios, sixteen paths and eighteen years. The newer audit reports the larger fixed-profile replay separately.",
+    "Model results remain conditional simulations, not measured national outcomes."
+  ],
+  "figures": [
+    {
+      "id": "resource-bottleneck",
+      "locations": [
+        "article:#bottleneck-figure",
+        "lab:#resource-chart"
+      ],
+      "model": "Teaching identity: capacity = min(money, chips, power), in complete installation kits.",
+      "sources": [
+        "site/math.mjs",
+        "scripts/build_article_site.mjs",
+        "article-site/site.js"
+      ],
+      "validation": "Direct formula tests in tests/site-math.test.mjs; not a macroeconomic simulation or empirical capacity estimate.",
+      "simulation_replay_required": false
+    },
+    {
+      "id": "resource-control-and-coalitions",
+      "locations": [
+        "article:#control-figure",
+        "lab:#coalition-meter"
+      ],
+      "model": "Illustrative control shares, weighted quorum, transfer conservation and sum-of-squared-share concentration.",
+      "sources": [
+        "site/math.mjs",
+        "scripts/build_article_site.mjs",
+        "article-site/site.js"
+      ],
+      "validation": "Arithmetic and ballot checks, including frozen Python fixtures, in tests/site-math.test.mjs. Fixtures do not independently validate the v9 forecasting engine.",
+      "simulation_replay_required": false
+    },
+    {
+      "id": "local-veto",
+      "locations": [
+        "article:#veto-figure",
+        "lab:#veto-chart",
+        "docs/figures/article-v9/local-veto.png",
+        "docs/figures/article-v9/local-veto.svg"
+      ],
+      "model": "v9: native macro forecast plus Python political continuation values; exact rational voting on saved binary-float coefficients.",
+      "sources": [
+        "benchmarks/solver/project-valued-20261212/local-veto.json",
+        "site/data/research.json#veto",
+        "scripts/project_veto_regimes.py"
+      ],
+      "display_pipeline": [
+        "scripts/article_chart_data.mjs",
+        "scripts/build_article_site.mjs",
+        "article-site/site.js",
+        "scripts/plot_article.py"
+      ],
+      "simulation_replay": {
+        "status": "replayed_in_both_runtimes; qualitative_outcome_preserved_but_cutoff_is_runtime_sensitive",
+        "evidence": "benchmarks/audits/pr5-numerical-20261212/local-figures.json",
+        "saved_cutoff": 0.8682015418379384,
+        "numpy_1_26_4_cutoff": 0.8685678595469198,
+        "numpy_2_3_5_cutoff": 0.8682015418379384,
+        "cutoff_matches_when_rounded_to_three_decimals": false,
+        "public_gain_positive_and_pause_at_lambda1_preserved": true,
+        "scope": "One saved local example; no full trajectory or strategy search."
+      },
+      "limitation": "Exact rational roots establish the frozen voting game, not exactness of the original floating-point forecast or an empirical political claim."
+    },
+    {
+      "id": "budget-ledger",
+      "locations": [
+        "lab:#finance-chart"
+      ],
+      "model": "One-period teaching ledger: fund plus credit less debt service, overhead, transfers and productive investment.",
+      "sources": [
+        "site/math.mjs",
+        "site/app.mjs"
+      ],
+      "validation": "Conservation, pause/no-credit and cap checks in tests/site-math.test.mjs.",
+      "simulation_replay_required": false
+    },
+    {
+      "id": "logarithmic-frontier",
+      "locations": [
+        "lab:#frontier-chart"
+      ],
+      "model": "Prescribed log1p research capability with model-defined discrete jumps; not observed GDP growth.",
+      "sources": [
+        "versions/v7/economy.py",
+        "site/data/research.json#technology",
+        "site/math.mjs"
+      ],
+      "validation": "Formula and threshold checks in exporter and tests/site-math.test.mjs; evaluates an assumption, not a trajectory.",
+      "simulation_replay_required": false
+    },
+    {
+      "id": "technology-threshold-project-values",
+      "locations": [
+        "lab:#threshold-chart",
+        "docs/figures/article-v9/technology-threshold.png",
+        "docs/figures/article-v9/technology-threshold.svg",
+        "benchmarks/solver/project-valued-20261212/threshold-values.png"
+      ],
+      "model": "v9 economic project-value diagnostic using Python EconomicModel.project_values; does not use native project_kernel valuations.",
+      "sources": [
+        "benchmarks/solver/project-valued-20261212/mechanism.json",
+        "benchmarks/solver/project-valued-20261212/threshold-values.csv",
+        "scripts/project_mechanism.py",
+        "solvers/project_economy.py",
+        "site/data/research.json#threshold"
+      ],
+      "simulation_replay": {
+        "status": "replayed_in_both_runtimes; plotted_values_stable_to_display_precision",
+        "evidence": "benchmarks/audits/pr5-numerical-20261212/local-figures.json",
+        "rows_checked": 126,
+        "numpy_2_3_5_max_absolute_difference": 0.0,
+        "numpy_1_26_4_max_absolute_difference": 3.481659405224491e-13,
+        "scope": "Synthetic state/forecast sweep; not an equilibrium search."
+      },
+      "transfer_checks": "CSV rows equal saved mechanism rows; this equality alone is not a replay."
+    },
+    {
+      "id": "shared-rule-gains-and-intervals",
+      "locations": [
+        "article:#rules-figure",
+        "lab:#rule-heatmap",
+        "lab:#interval-chart",
+        "docs/figures/article-v9/rule-gains.png",
+        "docs/figures/article-v9/rule-gains.svg",
+        "benchmarks/solver/project-valued-20261212/regimes.png"
+      ],
+      "model": "v9 native 60-year trajectories, selected conditional rule versus selected constant rule; held-out paired estimates.",
+      "sources": [
+        "benchmarks/solver/project-valued-20261212/summary.json",
+        "site/data/research.json#sharedRules",
+        "solvers/project_country.py",
+        "solvers/project_kernel.cpp"
+      ],
+      "simulation_replay": {
+        "status": "all_ten_frozen_comparisons_replayed; numerical_values_and_some_displayed_percentages_are_runtime_sensitive",
+        "pinned_evidence": "benchmarks/audits/pr5-numerical-20261212/pinned-runtime.json",
+        "portability_stress_evidence": "benchmarks/audits/pr5-numerical-20261212/stress-numpy2.json",
+        "comparison_table": "benchmarks/audits/pr5-numerical-20261212/comparison.csv",
+        "cause_localization": "benchmarks/audits/pr5-numerical-20261212/runtime-sensitivity.json",
+        "pinned_scope": "All 10 published shared-rule comparisons, 225-rule catalogs, 4096 paths, 60 years, seed 21252448; selected profiles fixed and training selection not rerun.",
+        "cases_replayed": 10,
+        "bitwise_reproducible": false,
+        "same_mean_difference_sign_in_all_compared_runtimes": true,
+        "changed_gain_labels_at_three_decimals": [
+          "n3-h6-cost0.02",
+          "n3-h12-cost0",
+          "n3-h12-cost0.02",
+          "n2-h12-cost0"
+        ],
+        "h24_fee0_interval_includes_zero_in_all_runtimes": true,
+        "portability_stress_numpy": "2.3.5, outside the pinned repository requirements"
+      },
+      "limitation": "Full displayed comparisons were replayed, but the selected winners were not reselected. A search certificate on a saved sample does not prove runtime invariance, the same optimum after migration, or population optimality.",
+      "original_environment_replay": {
+        "status": "all_compared_outcomes_bitwise_equal_to_archive",
+        "evidence": "benchmarks/audits/pr5-numerical-20261212/original-runtime.json"
+      }
+    },
+    {
+      "id": "paired-risk-outcomes",
+      "locations": [
+        "lab:#risk-waffle",
+        "lab:#risk-mean"
+      ],
+      "model": "v9 H6 fixed hhi_reduces 0→3 rule, fee0 versus fee0.1, 4096 paired 60-year trajectories.",
+      "sources": [
+        "benchmarks/solver/project-valued-20261212/cost-mechanism.json#paired-summary.json",
+        "scripts/project_cost_mechanism.py",
+        "site/data/research.json#risk"
+      ],
+      "definition": "Sum final GDP over the three countries; positive difference >1e-8, negative difference <-1e-8, otherwise unchanged.",
+      "simulation_replay": {
+        "status": "replayed_in_both_runtimes; exact_counts_and_metric_values_are_runtime_sensitive",
+        "pinned_evidence": "benchmarks/audits/pr5-numerical-20261212/pinned-runtime.json#cases[risk]",
+        "portability_stress_evidence": "benchmarks/audits/pr5-numerical-20261212/stress-numpy2.json#cases[risk]",
+        "scope": "Original one-rule catalog, 4096 paired 60-year trajectories, seed 21252448; no strategy search.",
+        "saved_counts": {
+          "positive": 975,
+          "negative": 2886,
+          "unchanged": 235
+        },
+        "pinned_counts": {
+          "positive": 976,
+          "negative": 2885,
+          "unchanged": 235
+        },
+        "saved_mean_gain_percent": 1.7791723341936365,
+        "pinned_mean_gain_percent": 1.7792798715184288,
+        "positive_mean_and_majority_negative_preserved": true,
+        "pinned_runtime_numpy": "1.26.4",
+        "portability_stress_numpy": "2.3.5, outside pinned requirements"
+      },
+      "transfer_checks": "Counts sum to 4096; mean difference and intervals reconstructed from saved values. These checks do not regenerate outcomes.",
+      "original_environment_replay": {
+        "status": "all_compared_outcomes_bitwise_equal_to_archive",
+        "evidence": "benchmarks/audits/pr5-numerical-20261212/original-runtime.json"
+      }
+    },
+    {
+      "id": "political-economic-execution-metrics",
+      "locations": [
+        "lab:#metric-value",
+        "lab:#metric-meter"
+      ],
+      "model": "v9 USA-labelled first country, fixed hhi_reduces 0→3, H6, fee0, 4096×60 observations.",
+      "sources": [
+        "benchmarks/solver/project-valued-20261212/cost-mechanism.json#paired-summary.json",
+        "site/data/research.json#execution",
+        "scripts/build_site_data.py#execution_metrics"
+      ],
+      "definitions": [
+        "positive_value_blocked_fraction / positive_value_fraction",
+        "largest_donor_executed_fraction / largest_donor_fraction",
+        "sum J / sum B"
+      ],
+      "simulation_replay": {
+        "status": "replayed_in_both_runtimes; exact_counts_and_metric_values_are_runtime_sensitive",
+        "pinned_evidence": "benchmarks/audits/pr5-numerical-20261212/pinned-runtime.json#cases[risk]",
+        "portability_stress_evidence": "benchmarks/audits/pr5-numerical-20261212/stress-numpy2.json#cases[risk]",
+        "scope": "Original one-rule catalog, 4096 paired 60-year trajectories, seed 21252448; no strategy search.",
+        "saved_percentages": {
+          "blocked_positive": 18.335115571275807,
+          "largest_donor_executed": 19.80878657462234,
+          "fund_invested": 39.83787540058159
+        },
+        "pinned_percentages": {
+          "blocked_positive": 18.326889857695154,
+          "largest_donor_executed": 19.807805263208575,
+          "fund_invested": 39.838835480829324
+        },
+        "pinned_runtime_numpy": "1.26.4",
+        "portability_stress_numpy": "2.3.5, outside pinned requirements"
+      },
+      "transfer_checks": "Integer event counts reconstructed from saved means times245760; finance metric uses ratio of sums. Correct reconstruction does not validate engine event classifications.",
+      "original_environment_replay": {
+        "status": "all_compared_outcomes_bitwise_equal_to_archive",
+        "evidence": "benchmarks/audits/pr5-numerical-20261212/original-runtime.json"
+      }
+    },
+    {
+      "id": "country-growth-multipliers",
+      "locations": [
+        "article:#countries-figure"
+      ],
+      "model": "v7, selected three-country profile, nominal/base, 60 years; independent of the PR5 v9 project-valuation extension.",
+      "sources": [
+        "benchmarks/solver/country-baseline-1024/v7-3-growth/result.json#independent_validation.report.growth",
+        "benchmarks/solver/country-baseline-1024/v7-3-growth/manifest.json"
+      ],
+      "simulation_replay": {
+        "status": "selected_profile_reproduced_within_double_roundoff",
+        "evidence": "benchmarks/audits/pr5-numerical-20261212/country-replay.json",
+        "numpy": "1.26.4",
+        "paths": 4096,
+        "seed": 21252448,
+        "max_growth_absolute_error": 8.881784197001252e-16,
+        "all_three_display_labels_match": true,
+        "optimality_search_repeated": false
+      }
+    },
+    {
+      "id": "institutional-cycle",
+      "locations": [
+        "article:widget labelled Перестройка создаёт новых держателей власти"
+      ],
+      "model": "Conceptual research hypothesis: reform, new control shares, defence of the new order, another reform.",
+      "sources": [
+        "scripts/build_article_site.mjs"
+      ],
+      "quantitative": false,
+      "validation": "Explicitly labelled as a hypothesis; institutional hardening is not a computed result."
+    }
+  ],
+  "report": "docs/numerical-audit-pr5.md",
+  "original_environment_replay": {
+    "evidence": "benchmarks/audits/pr5-numerical-20261212/original-runtime.json",
+    "source_commit": "9eded757eb9cac619eedad71f05ca494b5c02b54",
+    "cases": 11,
+    "compared_values": 7077888,
+    "all_full_outcome_arrays_bitwise_equal": true,
+    "maximum_absolute_difference": 0.0,
+    "scope": "Frozen selected comparisons on original numerical platform; no new search and no cross-platform invariance claim."
+  }
+}

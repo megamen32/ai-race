@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  const chartData = JSON.parse(document.getElementById('article-chart-data').textContent);
   const ru = (n, digits=2) => n.toLocaleString('ru-RU', {minimumFractionDigits:digits, maximumFractionDigits:digits});
   const signed = (n, digits=2) => `${n >= 0 ? '+' : '−'}${ru(Math.abs(n), digits)}`;
   const tocDetails=document.getElementById('toc-details');
@@ -27,7 +28,7 @@
   if(veto){
     const slider=veto.querySelector('input');
     const update=()=>{
-      const lambda=Number(slider.value), gain=.45083-.51927*lambda;
+      const lambda=Number(slider.value), gain=chartData.veto.intercept+chartData.veto.slope*lambda;
       veto.querySelector('[data-lambda]').textContent=ru(lambda);
       const out=veto.querySelector('[data-gain]'); out.textContent=signed(gain,3);out.classList.toggle('negative',gain<0);out.classList.toggle('positive',gain>=0);
       const circle=veto.querySelector('[data-veto-point]'); circle.setAttribute('cx',String(55+lambda/2*530));circle.setAttribute('cy',String(24+(.5-gain)/1.2*200));circle.style.fill=gain<0?'var(--red)':'var(--green)';
@@ -40,18 +41,12 @@
     const buttons=[...rules.querySelectorAll('[data-rule-gain]')];
     const update=(b)=>{
       buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-      const gain=Number(b.dataset.ruleGain),h=Number(b.dataset.horizon),c=Number(b.dataset.cost);
-      rules.querySelector('[data-rule-output]').textContent=gain===0?'0%':`${signed(gain,(gain===2.065||gain===.015)?3:2)}%`;
-      let note=`Оценка проекта: ${h} лет. Цена изменения: ${c}% бюджета. `;
-      if(h===12&&c===0)note+='На 4096 новых траекториях: интервал 1,93–2,20%.';
-      else if(h===24&&c===0)note+='Разница неотличима от шума расчёта.';
-      else if(gain===0)note+='Лучшим выбрано постоянное правило.';
-      else if(h===6&&c>0)note+='Расход меняет поведение участников. Это не доказательство пользы лишних затрат.';
-      else note+='Условное общее правило сравнивается с лучшим постоянным.';
-      rules.querySelector('[data-rule-note]').textContent=note;
+      const cell=chartData.cells.find(cell=>cell.horizon===Number(b.dataset.horizon)&&cell.fee*100===Number(b.dataset.cost));
+      rules.querySelector('[data-rule-output]').textContent=cell.label;
+      rules.querySelector('[data-rule-note]').textContent=cell.note;
     };
     buttons.forEach(b=>b.addEventListener('click',()=>update(b)));
-    update(buttons.find(b=>b.dataset.horizon==='12'&&b.dataset.cost==='0'));
+    update(buttons.find(b=>Number(b.dataset.horizon)===chartData.defaultHorizon&&Number(b.dataset.cost)===chartData.defaultFee*100));
   }
   const countries=document.getElementById('countries-figure');
   if(countries){

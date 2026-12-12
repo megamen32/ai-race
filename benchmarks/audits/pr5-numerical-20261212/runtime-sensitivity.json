@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "scope": "Numerical stability audit of frozen selected policies; no new policy search and no tie-rule changes.",
+  "source_commit": "9eded757eb9cac619eedad71f05ca494b5c02b54",
+  "requirements": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.1"
+  },
+  "controlled_runtime": {
+    "python": "3.12.16",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "numpy_compared": [
+      "1.26.4",
+      "2.3.5"
+    ],
+    "same_source_same_random_inputs_same_cpp_binary": true
+  },
+  "h6_case": {
+    "raw_directory": "out/audit-pr5/raw/extracted/ai-race-project-v9/robustness-h6-20261212/macro-project-cost-0p0-3",
+    "input_manifest_sha256": "f57f4a890c7f9372223c927968b6fa7563bd4b1420af4900528165c5a4aa9d26",
+    "selected_indices": [
+      155,
+      5
+    ],
+    "selected_rules": [
+      {
+        "feature": "hhi_reduces",
+        "off": 0,
+        "on": 3
+      },
+      {
+        "feature": "constant",
+        "off": 5,
+        "on": 5
+      }
+    ],
+    "countries": 3,
+    "paths_per_profile": 4096,
+    "years": 60,
+    "forecast_horizon": 6,
+    "political_horizon": 6,
+    "heldout_seed": 21252448,
+    "recipient_bias": 1.0,
+    "rule_cost": 0.0,
+    "archived_gain_percent": 7.151783042496119,
+    "numpy_2_3_5_gain_percent": 7.5864985875737885,
+    "numpy_1_26_4_gain_percent": 7.151700566339062,
+    "changed_gdp_paths_numpy_2_3_5_vs_archive": [
+      420,
+      22
+    ],
+    "changed_gdp_paths_numpy_1_26_4_vs_archive": [
+      15,
+      0
+    ],
+    "changed_path_definition": "Any country final GDP absolute difference > 1e-6; counts are [candidate, baseline].",
+    "numpy_1_26_4_max_gdp_difference_vs_archive": 12039.93105921513,
+    "pinned_outcome_npy_file_sha256": "bce8ae46925542d014e8ff97fcd417f1b0c27ac0a704bd3d19f58126773e1849"
+  },
+  "alpha_rounding": [
+    {
+      "index": [
+        0,
+        1
+      ],
+      "numpy_1_26_4": 0.9700098508980001,
+      "numpy_2_3_5": 0.9700098508979998,
+      "hex_1_26_4": "0x1.f0a52194cf3afp-1",
+      "hex_2_3_5": "0x1.f0a52194cf3adp-1",
+      "ulp_distance": 2
+    },
+    {
+      "index": [
+        1,
+        0
+      ],
+      "numpy_1_26_4": 0.09562403125000003,
+      "numpy_2_3_5": 0.09562403125000005,
+      "hex_1_26_4": "0x1.87ad106ee30cdp-4",
+      "hex_2_3_5": "0x1.87ad106ee30cep-4",
+      "ulp_distance": 1
+    }
+  ],
+  "table_comparison": {
+    "power_values": {
+      "values": 437400,
+      "changed": 24501,
+      "shape": [
+        225,
+        3,
+        2,
+        36,
+        3,
+        3
+      ],
+      "dtype": "float64",
+      "bit_identical": false,
+      "max_abs_difference": 0.17691041223766035,
+      "sha256_numpy_1_26_4": "ae23206bac18e5fb25b945188ec74c285f2e24e714f6e9b1208760d7e6d8103a",
+      "sha256_numpy_2_3_5": "e34ddcba25b03a56fdfa87be94879c2c2fbbb2ec57e12a365911c5f097e0fc67"
+    },
+    "power_policy": {
+      "values": 874800,
+      "changed": 5514,
+      "shape": [
+        225,
+        3,
+        2,
+        36,
+        3,
+        6
+      ],
+      "dtype": "int8",
+      "bit_identical": false,
+      "max_abs_difference": 3.0,
+      "sha256_numpy_1_26_4": "082ee092e64b22bb1b586d2cd59ee789701e48e8e6b0e23dac6e087758635e1b",
+      "sha256_numpy_2_3_5": "a539adff21ebe0f3c37847cb8108f87a1e12a3305be31810055c30ae56ae0a4f"
+    },
+    "cdf": {
+      "values": 216,
+      "changed": 0,
+      "shape": [
+        36,
+        6
+      ],
+      "dtype": "float64",
+      "bit_identical": true,
+      "max_abs_difference": 0.0,
+      "sha256_numpy_1_26_4": "14c30be1a2fd7b9bc6407a9fd48e40cf6e9d657478033e0dc58394e3eef291c3",
+      "sha256_numpy_2_3_5": "14c30be1a2fd7b9bc6407a9fd48e40cf6e9d657478033e0dc58394e3eef291c3"
+    },
+    "project_probability": {
+      "values": 216,
+      "changed": 0,
+      "shape": [
+        36,
+        6
+      ],
+      "dtype": "float64",
+      "bit_identical": true,
+      "max_abs_difference": 0.0,
+      "sha256_numpy_1_26_4": "18024e932658437078d6056f43bdff8c973f07bc4285258485ce5f3e3448ef36",
+      "sha256_numpy_2_3_5": "18024e932658437078d6056f43bdff8c973f07bc4285258485ce5f3e3448ef36"
+    }
+  },
+  "causal_power_test": {
+    "intervention": "Under NumPy2.3.5, replace only alpha/execution inputs with values computed under NumPy1.26.4.",
+    "power_values_bit_identical_to_pinned": true,
+    "power_policy_bit_identical_to_pinned": true,
+    "max_power_abs_difference": 0.0
+  },
+  "first_near_tie": {
+    "depth": 1,
+    "rotation": 0,
+    "climate": 0,
+    "project": [
+      0,
+      1
+    ],
+    "rule_index": 33,
+    "rule": {
+      "feature": "climate",
+      "off": 3,
+      "on": 0
+    },
+    "state": [
+      1,
+      3,
+      6
+    ],
+    "old_outcome": 1,
+    "new_outcome": 0,
+    "first_changed_backward_step": {
+      "player": 2,
+      "node": [
+        0,
+        0,
+        1
+      ],
+      "old_choices": [
+        1.204190748588,
+        1.2041907485880001,
+        1.204190748588,
+        1.204190748588
+      ],
+      "new_choices": [
+        1.204190748588,
+        1.204190748588,
+        1.204190748588,
+        1.204190748588
+      ],
+      "old_argmax": 1,
+      "new_argmax": 0
+    }
+  },
+  "full_trajectory_ablation": [
+    {
+      "name": "power_only",
+      "seconds": 13.025786199999857,
+      "gain_percent": 7.151700566339065,
+      "bit_identical_to_pinned": false,
+      "gdp_paths_changed_vs_pinned": [
+        0,
+        0
+      ],
+      "maximum_gdp_difference_vs_pinned": 1.4551915228366852e-10
+    },
+    {
+      "name": "power_and_rates",
+      "seconds": 8.231281480002508,
+      "gain_percent": 7.151700566339065,
+      "bit_identical_to_pinned": false,
+      "gdp_paths_changed_vs_pinned": [
+        0,
+        0
+      ],
+      "maximum_gdp_difference_vs_pinned": 1.4551915228366852e-10
+    },
+    {
+      "name": "all_inputs",
+      "seconds": 11.009791953001695,
+      "gain_percent": 7.151700566339062,
+      "bit_identical_to_pinned": true,
+      "gdp_paths_changed_vs_pinned": [
+        0,
+        0
+      ],
+      "maximum_gdp_difference_vs_pinned": 0.0
+    }
+  ],
+  "remaining_pinned_sensitivity": {
+    "h12_input_manifest_sha256": "3f2fac4f614cf384470e26173c472d335aa381614b6a6aba55a33572e67c3b6c",
+    "h12_archived_gain_percent": 2.0650394404283943,
+    "h12_pinned_gain_percent": 2.0375799051466172,
+    "h12_changed_gdp_paths": [
+      417,
+      3
+    ],
+    "h12_pinned_outcome_raw_array_sha256": "9027d498002a65e83271b0128652625176df9336f314186e75c4eb422ec7abab",
+    "risk_power_sha256_current_pinned": "3e865c37a195a5c8fe295e25ceb4ab900ef5d7964f5466ff51b137f7e8407058",
+    "risk_power_sha256_archived": "3eac9e8eae6d4035732d3be1911ac1e8b989dfb82bbead961a9969d40e341429",
+    "risk_power_matches_archived": false
+  },
+  "sha256_convention": "Table digests are C-contiguous ndarray bytes with dtype/shape stated. The pinned H6 outcome digest is the complete .npy file; H12 outcome digest is raw array bytes.",
+  "notes": [
+    "This is a numerical-stability problem: machine-rounding changes can alter discrete optimal voting choices and propagate through continuation values.",
+    "NumPy2.3.5 is outside repository pins, but pins alone do not eliminate the issue: NumPy1.26.4 on the current runtime still differs from historical H6 and H12 results.",
+    "The first detected difference is a self-loop: donor control is already at its minimum, so successful execution leaves the control state unchanged. In exact arithmetic (1-p)*EV+p*EV equals EV; floating-point evaluation can create a spurious preference.",
+    "The first-tie old/new labels mean rates from NumPy1.26.4/2.3.5 evaluated in one unchanged runtime. Depth is zero-based in the future-proxy recursion.",
+    "The full-trajectory ablation compares each intervention with the current-machine pinned NumPy1.26.4 output, not with the historical archive.",
+    "Small Monte Carlo confidence intervals do not bound this implementation sensitivity. Replaying only two selected policies does not revalidate the optimum over the full catalog.",
+    "No tie-breaking convention, model assumption or policy-selection rule was changed in this audit."
+  ],
+  "next_step_proposal": [
+    "Preserve the algebraic self-loop identity explicitly: use continuation=EV when next_state=current_state. A difference-form implementation EV+p*(EV_next-EV) also yields exactly EV for identical finite states.",
+    "Audit other algebraically equal branches with exact/high-precision reference cases before choosing any broader rewrite. Keep the documented deterministic tie convention; an arbitrary epsilon is not an optimality or stability proof.",
+    "Treat the numerical stabilization as a new calculation version. Rerun the complete policy search, then independent heldout evaluation and chart comparisons, because previously selected policies may change."
+  ],
+  "diagnostic_receipts_sha256": {
+    "out/audit-pr5/runtime/inputs_comparison.json": "dc027f23912f52b040ef8b7b26994b941008049da1f6a91e31b65954d318431c",
+    "out/audit-pr5/runtime/power_isolation.json": "7fc136ff251dd751a62899ace83d1962ff8f1791d3b14f1f73a2eae912f1aa55",
+    "out/audit-pr5/runtime/first_tie.json": "8df7bbfd09a15766e79c37391db2b0b47bd046adac016567528e00db9ab875ff",
+    "out/audit-pr5/runtime/ablation.json": "e8ab74b511f6bf94413792e38b2845a1d71baafe46f385b444ad28827fef49e6",
+    "out/audit-pr5/runtime/numpy-1.26.4/reproduction.json": "5ee41f5738c8657d57432b0dcc237f24d32b3b7cee55912f7839b926af464acf",
+    "out/audit-pr5/pinned/n3-h12-cost0.json": "f80929f9ad8be62366810f57afcb44dacc0eac66948eb8e08485c211fdb211b4"
+  }
+}

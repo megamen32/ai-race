@@ -1,0 +1,1458 @@
+{
+  "metadata": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.14.1"
+    },
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "source_sha256": {
+      "scripts/replay_project_graphs.py": "1d62dff5f906f80be64c779d8e5f7c73bcbccbb2974e6b31be11db0d96976b15",
+      "solvers/project_country.py": "de3d1bbd13a6742e3744f09dd6d4f2e43caf2f01f0aca33099c8cccb825fc03b",
+      "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+      "solvers/project_economy.py": "3d06bf37dd4671305b35dda098b27ea32500d077b745af3c2a4e8b2bcaee5404",
+      "solvers/project_coordination.py": "8dcecf861d0a9c15bf1b10c80926e0387ba0d9988ec54eb831416a426e4b6f4b",
+      "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+      "versions/v9/politics.py": "6d49408d4160c0bba016b5091f00b4b787c00c6c7e4a9026fa93072af5caba97",
+      "versions/v8/politics.py": "8c228693437e0aab5ed2560ba9691c3c84bfc13297187bb46f9903f10d5142ff",
+      "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+      "versions/v7/politics.py": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c"
+    },
+    "git_commit": "4701173457e9176babfb70276d4debce90f0c078",
+    "recorded_environment_source": "cost-mechanism-h6-20261212/provenance.json",
+    "recorded_environment": {
+      "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "numpy_version": "1.26.4",
+      "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"
+    },
+    "environment_mismatches": {
+      "python": true,
+      "numpy": false,
+      "compiler": true
+    },
+    "scope": "Frozen selected comparisons only; no training search or renewed optimality certification.",
+    "confidence_interval": "Paired normal approximation, 1.96 SE, each comparison's baseline mean as denominator; not model or runtime uncertainty.",
+    "workers": 2
+  },
+  "cases": [
+    {
+      "case": "n3-h6-cost0.02",
+      "source_directory": "robustness-h6-20261212/macro-project-cost-0p02-3",
+      "catalog_size": 225,
+      "selected_indices": [
+        156,
+        5
+      ],
+      "selected_rules": [
+        {
+          "feature": "hhi_reduces",
+          "off": 0,
+          "on": 4
+        },
+        {
+          "feature": "constant",
+          "off": 5,
+          "on": 5
+        }
+      ],
+      "settings": {
+        "n": 3,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.02,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 6,
+        "forecast_credit": true
+      },
+      "input_files_sha256": {
+        "manifest.json": "e4a91edda7060833275c7f53240f1c176c8b543cc22622356741e20609378892",
+        "result.json": "e7cc9f9669f707c8ec05f4a904fca07fb447a8c3216cb05b8faf434889e651cd",
+        "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+        "heldout-indices.json": "5710e9028eb7e30ec4ca2cf4b0c93a4128834b0d25efeab8e00e1b9b471d4c6b",
+        "heldout-selected.npy": "d62d95eb2a3a171ec30cfb8a1aa0b09c34e34b5b6b7044f9824b7d9ab8ea3b0d"
+      },
+      "checks": {
+        "config": true,
+        "catalog": true,
+        "selectors": true,
+        "forecast": true,
+        "metrics": true,
+        "heldout_metadata": true
+      },
+      "original": {
+        "candidate_mean": 169147.66431289248,
+        "baseline_mean": 155964.9636334043,
+        "mean_difference": 13182.700679488182,
+        "paired_standard_error": 369.0550789707272,
+        "gain_percent": 8.452347483934998,
+        "ci_percent": [
+          7.988558734249617,
+          8.91613623362038
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 169249.74514383552,
+        "baseline_mean": 155964.9636334043,
+        "mean_difference": 13284.781510431232,
+        "paired_standard_error": 369.89572528696823,
+        "gain_percent": 8.517798613832985,
+        "ci_percent": [
+          8.052953430227161,
+          8.982643797438811
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          3,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 879815.4112232169,
+        "gdp_maximum_absolute_difference": 71082.83344784395,
+        "gdp_paths_changed": [
+          34,
+          0
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 0.11955717015850897,
+          "consumption": 0.1804573100952227,
+          "gdp": 71082.83344784395,
+          "J": 53531.57724374143,
+          "B": 18333.744277254787,
+          "Y": 879815.4112232169,
+          "acceptance": 0.7,
+          "execution_probability": 0.6333333333333333,
+          "pause_fraction": 0.75,
+          "intelligence": 2.1460073527753027,
+          "active_compute": 86.6652256122494,
+          "control_changes_per_path": 25.0,
+          "rule_changes_per_path": 16.0,
+          "rule_cost": 460.0506344119285,
+          "central_fraction": 0.6333333333333333,
+          "positive_value_fraction": 0.9166666666666666,
+          "positive_value_blocked_fraction": 0.2833333333333333,
+          "largest_donor_fraction": 0.1166666666666667,
+          "largest_donor_executed_fraction": 0.21666666666666667,
+          "near_threshold_fraction": 0.15,
+          "mean_best_project_npv": 1.0702592419733297,
+          "mean_chosen_project_npv": 0.8142579854130084,
+          "mean_expected_transfer_per_fund": 0.07230744665304249,
+          "milestone1_reached_probability": 1.0,
+          "milestone2_reached_probability": 1.0,
+          "milestone3_reached_probability": 0.0,
+          "mean_productive_execution_probability": 0.608136136473995
+        },
+        "current_outcome_sha256": "f5cfbf23d1822df5015a09d6adffe2ff4114f74b1cd09a4f84bf4c4909529d2f",
+        "original_outcome_sha256": "984593b940b3b9c44e524e7fbd49b6e722fdba146f09068e7e8f07551cbdc2b7"
+      }
+    },
+    {
+      "case": "n3-h6-cost0.1",
+      "source_directory": "robustness-h6-20261212/macro-project-cost-0p1-3",
+      "catalog_size": 225,
+      "selected_indices": [
+        155,
+        5
+      ],
+      "selected_rules": [
+        {
+          "feature": "hhi_reduces",
+          "off": 0,
+          "on": 3
+        },
+        {
+          "feature": "constant",
+          "off": 5,
+          "on": 5
+        }
+      ],
+      "settings": {
+        "n": 3,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.1,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 6,
+        "forecast_credit": true
+      },
+      "input_files_sha256": {
+        "manifest.json": "4eea1270496de43d477e08feee81f324bfcab3e4addba664e5d0ed4806ab9aef",
+        "result.json": "35b5f8e8d162536a389162a94f36e382454065161a3a93930cafced953c2f6cb",
+        "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+        "heldout-indices.json": "62b92860f039bb9f161cb6d4cc56027a2cf03b128494586cc39a5c3d59dd7294",
+        "heldout-selected.npy": "02e3fddccb64f3c7f02c1f3af63598f324b8599f6905d223ba27b57ed89eb766"
+      },
+      "checks": {
+        "config": true,
+        "catalog": true,
+        "selectors": true,
+        "forecast": true,
+        "metrics": true,
+        "heldout_metadata": true
+      },
+      "original": {
+        "candidate_mean": 170092.57872826746,
+        "baseline_mean": 155964.9636334043,
+        "mean_difference": 14127.615094863188,
+        "paired_standard_error": 360.06205058702824,
+        "gain_percent": 9.058197921983396,
+        "ci_percent": [
+          8.605710643616588,
+          9.510685200350206
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 170092.62752116116,
+        "baseline_mean": 155964.9636334043,
+        "mean_difference": 14127.663887756915,
+        "paired_standard_error": 360.04515681448777,
+        "gain_percent": 9.058229206505631,
+        "ci_percent": [
+          8.605763158416064,
+          9.5106952545952
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          3,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 20937.94429100817,
+        "gdp_maximum_absolute_difference": 7506.469069391111,
+        "gdp_paths_changed": [
+          27,
+          0
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 0.001575216196319229,
+          "consumption": 0.002947451282561353,
+          "gdp": 7506.469069391111,
+          "J": 3585.954874789426,
+          "B": 2998.739808829974,
+          "Y": 20937.94429100817,
+          "acceptance": 0.033333333333333326,
+          "execution_probability": 0.033333333333333326,
+          "pause_fraction": 0.033333333333333326,
+          "intelligence": 0.15195467961568276,
+          "active_compute": 15.091027067174064,
+          "control_changes_per_path": 3.0,
+          "rule_changes_per_path": 6.0,
+          "rule_cost": 1272.0714485184926,
+          "central_fraction": 0.06666666666666665,
+          "positive_value_fraction": 0.0,
+          "positive_value_blocked_fraction": 0.03333333333333334,
+          "largest_donor_fraction": 0.06666666666666665,
+          "largest_donor_executed_fraction": 0.06666666666666668,
+          "near_threshold_fraction": 0.016666666666666663,
+          "mean_best_project_npv": 0.042943407200315864,
+          "mean_chosen_project_npv": 0.06566050742113938,
+          "mean_expected_transfer_per_fund": 0.007981376615076467,
+          "milestone1_reached_probability": 0.0,
+          "milestone2_reached_probability": 0.0,
+          "milestone3_reached_probability": 0.0,
+          "mean_productive_execution_probability": 0.042246679687500066
+        },
+        "current_outcome_sha256": "6daebe902ccc12b94414d7e9c7f7b7bf23f53f4fafb87c5a8919d9b3e09c0061",
+        "original_outcome_sha256": "eae7cf6162cdf00b85d6e4b8741bae74a8b737368da36f95c7cc9a0251ede631"
+      }
+    },
+    {
+      "case": "n3-h12-cost0",
+      "source_directory": "coordination-256-20261212/macro-project-cost-0p0-3",
+      "catalog_size": 225,
+      "selected_indices": [
+        109,
+        3
+      ],
+      "selected_rules": [
+        {
+          "feature": "donor_largest",
+          "off": 3,
+          "on": 5
+        },
+        {
+          "feature": "constant",
+          "off": 3,
+          "on": 3
+        }
+      ],
+      "settings": {
+        "n": 3,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.0,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 12,
+        "forecast_credit": true
+      },
+      "input_files_sha256": {
+        "manifest.json": "3f2fac4f614cf384470e26173c472d335aa381614b6a6aba55a33572e67c3b6c",
+        "result.json": "8acc0ac6f7b36ceeb7de6bca69d85a91239ecb04612e8e1abf88be061d6805f4",
+        "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+        "heldout-indices.json": "b0b15f1aa11555652286cf331b4eedd551ed80650685ef7b0ae9e4d49fcf914b",
+        "heldout-selected.npy": "7afc3657f1990a2c064021500b91a3f6c3e6ea159b9e26149b26b853c1ef74b8"
+      },
+      "checks": {
+        "config": true,
+        "catalog": true,
+        "selectors": true,
+        "forecast": true,
+        "metrics": true,
+        "heldout_metadata": true
+      },
+      "original": {
+        "candidate_mean": 325144.6876754922,
+        "baseline_mean": 318566.170608563,
+        "mean_difference": 6578.517066929233,
+        "paired_standard_error": 223.50648541779077,
+        "gain_percent": 2.0650394404283943,
+        "ci_percent": [
+          1.9275255573371635,
+          2.202553323519625
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 325058.4838792846,
+        "baseline_mean": 318567.41818206257,
+        "mean_difference": 6491.065697222099,
+        "paired_standard_error": 222.8364878513044,
+        "gain_percent": 2.0375799051466172,
+        "ci_percent": [
+          1.9004787795258717,
+          2.1746810307673634
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          3,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 312837.10744433757,
+        "gdp_maximum_absolute_difference": 21059.552498822944,
+        "gdp_paths_changed": [
+          417,
+          3
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 0.05978956060882118,
+          "consumption": 0.11063718319767557,
+          "gdp": 21059.552498822944,
+          "J": 7569.8793416232875,
+          "B": 6318.945831085177,
+          "Y": 312837.10744433757,
+          "acceptance": 0.16666666666666674,
+          "execution_probability": 0.1166666666666667,
+          "pause_fraction": 0.16666666666666674,
+          "intelligence": 0.13979282318698516,
+          "active_compute": 5.789522045376984,
+          "control_changes_per_path": 10.0,
+          "rule_changes_per_path": 13.0,
+          "rule_cost": 0.0,
+          "central_fraction": 0.16666666666666669,
+          "positive_value_fraction": 0.43333333333333335,
+          "positive_value_blocked_fraction": 0.2833333333333333,
+          "largest_donor_fraction": 0.16666666666666674,
+          "largest_donor_executed_fraction": 0.13333333333333336,
+          "near_threshold_fraction": 0.11666666666666667,
+          "mean_best_project_npv": 1.1636530393323183,
+          "mean_chosen_project_npv": 1.168579646284054,
+          "mean_expected_transfer_per_fund": 0.015620251947391632,
+          "milestone1_reached_probability": 0.0,
+          "milestone2_reached_probability": 0.0,
+          "milestone3_reached_probability": 1.0,
+          "mean_productive_execution_probability": 0.13060236914066203
+        },
+        "current_outcome_sha256": "9027d498002a65e83271b0128652625176df9336f314186e75c4eb422ec7abab",
+        "original_outcome_sha256": "3694075803c4a80802b968307bba13c5c2eb3e7a8d826bf6e2c661a69abeeffe"
+      }
+    },
+    {
+      "case": "n3-h12-cost0.02",
+      "source_directory": "robustness-h12-20261212/macro-project-cost-0p02-3",
+      "catalog_size": 225,
+      "selected_indices": [
+        109,
+        3
+      ],
+      "selected_rules": [
+        {
+          "feature": "donor_largest",
+          "off": 3,
+          "on": 5
+        },
+        {
+          "feature": "constant",
+          "off": 3,
+          "on": 3
+        }
+      ],
+      "settings": {
+        "n": 3,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.02,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 12,
+        "forecast_credit": true
+      },
+      "input_files_sha256": {
+        "manifest.json": "67235f50e10b802ab6cd462b4610dee966dfb5db47aa9d49d6ec1721730b72ef",
+        "result.json": "31e080d69e011a8ce6d3f97d575fce926a52d64b517d22e4d3c2e96182aa8175",
+        "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+        "heldout-indices.json": "b0b15f1aa11555652286cf331b4eedd551ed80650685ef7b0ae9e4d49fcf914b",
+        "heldout-selected.npy": "09583ec20d4a01ebc2039acd361291fe1003429a6504a3e6b0bf1914972fc631"
+      },
+      "checks": {
+        "config": true,
+        "catalog": true,
+        "selectors": true,
+        "forecast": true,
+        "metrics": true,
+        "heldout_metadata": true
+      },
+      "original": {
+        "candidate_mean": 322786.84848338075,
+        "baseline_mean": 318566.170608563,
+        "mean_difference": 4220.677874817753,
+        "paired_standard_error": 223.48505129128114,
+        "gain_percent": 1.3248983301506596,
+        "ci_percent": [
+          1.1873976345513335,
+          1.4623990257499861
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 322688.14509300294,
+        "baseline_mean": 318567.41818206257,
+        "mean_difference": 4120.726910940415,
+        "paired_standard_error": 223.27887724167977,
+        "gain_percent": 1.2935180045893466,
+        "ci_percent": [
+          1.1561446969576203,
+          1.430891312221073
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          3,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 373487.9599805614,
+        "gdp_maximum_absolute_difference": 22617.634152550105,
+        "gdp_paths_changed": [
+          449,
+          3
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 0.05492687117165668,
+          "consumption": 0.10107430827120423,
+          "gdp": 22617.634152550105,
+          "J": 8722.046524943631,
+          "B": 7593.730254152659,
+          "Y": 373487.9599805614,
+          "acceptance": 0.16666666666666674,
+          "execution_probability": 0.1166666666666667,
+          "pause_fraction": 0.16666666666666669,
+          "intelligence": 0.14156214679012225,
+          "active_compute": 5.037495755535089,
+          "control_changes_per_path": 11.0,
+          "rule_changes_per_path": 13.0,
+          "rule_cost": 406.06870644665787,
+          "central_fraction": 0.15000000000000002,
+          "positive_value_fraction": 0.45,
+          "positive_value_blocked_fraction": 0.3,
+          "largest_donor_fraction": 0.2,
+          "largest_donor_executed_fraction": 0.18333333333333335,
+          "near_threshold_fraction": 0.11666666666666667,
+          "mean_best_project_npv": 1.291239900691,
+          "mean_chosen_project_npv": 1.285280576106624,
+          "mean_expected_transfer_per_fund": 0.016564888149428726,
+          "milestone1_reached_probability": 0.0,
+          "milestone2_reached_probability": 0.0,
+          "milestone3_reached_probability": 1.0,
+          "mean_productive_execution_probability": 0.13469797813806406
+        },
+        "current_outcome_sha256": "8d4e9d9c925807c3ac028808030abf717b2cc1ad71dae5b4b961de133e69f8ff",
+        "original_outcome_sha256": "fb725c56c66face72ca9703bc191bf792f683153886d8b383e2dd805eafb46ba"
+      }
+    },
+    {
+      "case": "n3-h12-cost0.1",
+      "source_directory": "robustness-h12-20261212/macro-project-cost-0p1-3",
+      "catalog_size": 225,
+      "selected_indices": [
+        3,
+        3
+      ],
+      "selected_rules": [
+        {
+          "feature": "constant",
+          "off": 3,
+          "on": 3
+        },
+        {
+          "feature": "constant",
+          "off": 3,
+          "on": 3
+        }
+      ],
+      "settings": {
+        "n": 3,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.1,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 12,
+        "forecast_credit": true
+      },
+      "input_files_sha256": {
+        "manifest.json": "0c9fbb96d944fea15ab4f88a2d8c0ba8d1bfc51538beffac605c9c227c2c05dd",
+        "result.json": "d65344acb137b6828fa38b7e060a0d074f5d4940cc2ca4a5ba3aa260efcfdab6",
+        "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+        "heldout-indices.json": "516e2089974ec1befef758579db7e058647dd6391e46c1b293ca2b0dd415ee37",
+        "heldout-selected.npy": "a224f6ac23fc6757086ac19d50546ba17f9827040aad5a3198fd05570f454c09"
+      },
+      "checks": {
+        "config": true,
+        "catalog": true,
+        "selectors": true,
+        "forecast": true,
+        "metrics": true,
+        "heldout_metadata": true
+      },
+      "original": {
+        "candidate_mean": 318566.170608563,
+        "baseline_mean": 318566.170608563,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 318567.41818206257,
+        "baseline_mean": 318567.41818206257,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          3,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 50945.714804790914,
+        "gdp_maximum_absolute_difference": 5071.439062627294,
+        "gdp_paths_changed": [
+          3,
+          3
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 0.0024741529783919858,
+          "consumption": 0.008688602238337007,
+          "gdp": 5071.439062627294,
+          "J": 1280.4331557197584,
+          "B": 1219.4420244777575,
+          "Y": 50945.714804790914,
+          "acceptance": 0.016666666666666607,
+          "execution_probability": 0.016666666666666607,
+          "pause_fraction": 0.0,
+          "intelligence": 0.026714282888729457,
+          "active_compute": 1.4210854715202004e-14,
+          "control_changes_per_path": 2.0,
+          "rule_changes_per_path": 0.0,
+          "rule_cost": 0.0,
+          "central_fraction": 0.016666666666666663,
+          "positive_value_fraction": 0.0,
+          "positive_value_blocked_fraction": 0.0,
+          "largest_donor_fraction": 0.050000000000000044,
+          "largest_donor_executed_fraction": 0.06666666666666671,
+          "near_threshold_fraction": 0.016666666666666663,
+          "mean_best_project_npv": 0.005817746812241342,
+          "mean_chosen_project_npv": 0.02418752545828573,
+          "mean_expected_transfer_per_fund": 0.001808081761121974,
+          "milestone1_reached_probability": 0.0,
+          "milestone2_reached_probability": 0.0,
+          "milestone3_reached_probability": 0.0,
+          "mean_productive_execution_probability": 0.00777333984375006
+        },
+        "current_outcome_sha256": "0c1f5279bb11558f19c677ac772d76f510157534a96ef9b41a7637986429f86f",
+        "original_outcome_sha256": "21a0ccddacb56038ae61a220e345c92c0d9644f291f47bc9f5c2c8db6d573dac"
+      }
+    },
+    {
+      "case": "n3-h24-cost0",
+      "source_directory": "robustness-h24-20261212/macro-project-cost-0p0-3",
+      "catalog_size": 225,
+      "selected_indices": [
+        191,
+        3
+      ],
+      "selected_rules": [
+        {
+          "feature": "hhi_reduces",
+          "off": 4,
+          "on": 7
+        },
+        {
+          "feature": "constant",
+          "off": 3,
+          "on": 3
+        }
+      ],
+      "settings": {
+        "n": 3,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.0,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 24,
+        "forecast_credit": true
+      },
+      "input_files_sha256": {
+        "manifest.json": "15c445842ea004c167fc260a53e18fc544f661e095de88cbabd9b9e74e088893",
+        "result.json": "886a4110029a1bc711e2b79a29e7fa69cbd1896c7cee78e6e348dc5767c7b04f",
+        "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+        "heldout-indices.json": "ace09239447d8513ae611f63a4e9b907c302268bc71249632bcd5fbb04f423c3",
+        "heldout-selected.npy": "1be14eb777ee9854be536a3feb202525f52fc1c32ae91ec3f26d3b83f460efa5"
+      },
+      "checks": {
+        "config": true,
+        "catalog": true,
+        "selectors": true,
+        "forecast": true,
+        "metrics": true,
+        "heldout_metadata": true
+      },
+      "original": {
+        "candidate_mean": 354726.699897299,
+        "baseline_mean": 354672.06550386304,
+        "mean_difference": 54.63439343593225,
+        "paired_standard_error": 37.233364143336985,
+        "gain_percent": 0.015404199752330702,
+        "ci_percent": [
+          -0.005171819849682647,
+          0.035980219354344055
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 354726.69989729894,
+        "baseline_mean": 354672.06216976885,
+        "mean_difference": 54.63772753009489,
+        "paired_standard_error": 37.23333289693354,
+        "gain_percent": 0.01540513994698059,
+        "ci_percent": [
+          -0.005170862580971017,
+          0.03598114247493219
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          3,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 134.23736682513572,
+        "gdp_maximum_absolute_difference": 17.966147185367845,
+        "gdp_paths_changed": [
+          0,
+          2
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 4.955088189029233e-05,
+          "consumption": 0.00022428957559750273,
+          "gdp": 17.966147185367845,
+          "J": 134.23736682513572,
+          "B": 94.2638527748204,
+          "Y": 38.444360945606604,
+          "acceptance": 0.016666666666666663,
+          "execution_probability": 0.01666666666666669,
+          "pause_fraction": 0.0,
+          "intelligence": 0.06825639308491854,
+          "active_compute": 1.328450182435839,
+          "control_changes_per_path": 1.0,
+          "rule_changes_per_path": 0.0,
+          "rule_cost": 0.0,
+          "central_fraction": 0.01666666666666669,
+          "positive_value_fraction": 0.0,
+          "positive_value_blocked_fraction": 0.0,
+          "largest_donor_fraction": 0.016666666666666663,
+          "largest_donor_executed_fraction": 0.016666666666666677,
+          "near_threshold_fraction": 0.0,
+          "mean_best_project_npv": 0.03199314472798642,
+          "mean_chosen_project_npv": 0.029725127516958855,
+          "mean_expected_transfer_per_fund": 0.000968979319060953,
+          "milestone1_reached_probability": 0.0,
+          "milestone2_reached_probability": 0.0,
+          "milestone3_reached_probability": 0.0,
+          "mean_productive_execution_probability": 0.007773339843750032
+        },
+        "current_outcome_sha256": "6512395b978bc27058f70ffcfc9b03bb89c1fa508a83c7dbcab60335d0e9ff10",
+        "original_outcome_sha256": "3569300408966406ad7c1e45d52469f51dc780a4444393f5f927eda540ec4b75"
+      }
+    },
+    {
+      "case": "n3-h24-cost0.02",
+      "source_directory": "robustness-h24-20261212/macro-project-cost-0p02-3",
+      "catalog_size": 225,
+      "selected_indices": [
+        3,
+        3
+      ],
+      "selected_rules": [
+        {
+          "feature": "constant",
+          "off": 3,
+          "on": 3
+        },
+        {
+          "feature": "constant",
+          "off": 3,
+          "on": 3
+        }
+      ],
+      "settings": {
+        "n": 3,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.02,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 24,
+        "forecast_credit": true
+      },
+      "input_files_sha256": {
+        "manifest.json": "4e25dee0ebb324830b874f30068df67d62af96bbcb3adc6ad6ecfb3a5362f947",
+        "result.json": "bee164248554c31ddd94c619de00dfa13e179a8f69092e1ff2c001c2845738fb",
+        "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+        "heldout-indices.json": "f12b0da51ede7b424c6ea9d720890b9b60ccf8c900570242258a2a73fe0a97da",
+        "heldout-selected.npy": "e2e9f9671fe0a377e37ee1f1d3424de8c472b7133ba2c1af6277f9fbd326e2e5"
+      },
+      "checks": {
+        "config": true,
+        "catalog": true,
+        "selectors": true,
+        "forecast": true,
+        "metrics": true,
+        "heldout_metadata": true
+      },
+      "original": {
+        "candidate_mean": 354672.06550386304,
+        "baseline_mean": 354672.06550386304,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 354672.06216976885,
+        "baseline_mean": 354672.06216976885,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          3,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 134.23736682513572,
+        "gdp_maximum_absolute_difference": 17.966147185367845,
+        "gdp_paths_changed": [
+          2,
+          2
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 4.955088189029233e-05,
+          "consumption": 0.00022428957559750273,
+          "gdp": 17.966147185367845,
+          "J": 134.23736682513572,
+          "B": 94.2638527748204,
+          "Y": 38.444360945606604,
+          "acceptance": 0.016666666666666663,
+          "execution_probability": 0.01666666666666669,
+          "pause_fraction": 0.0,
+          "intelligence": 0.06825639308491854,
+          "active_compute": 1.328450182435839,
+          "control_changes_per_path": 1.0,
+          "rule_changes_per_path": 0.0,
+          "rule_cost": 0.0,
+          "central_fraction": 0.01666666666666669,
+          "positive_value_fraction": 0.0,
+          "positive_value_blocked_fraction": 0.0,
+          "largest_donor_fraction": 0.016666666666666663,
+          "largest_donor_executed_fraction": 0.016666666666666677,
+          "near_threshold_fraction": 0.0,
+          "mean_best_project_npv": 0.03199314472798642,
+          "mean_chosen_project_npv": 0.029725127516958855,
+          "mean_expected_transfer_per_fund": 0.000968979319060953,
+          "milestone1_reached_probability": 0.0,
+          "milestone2_reached_probability": 0.0,
+          "milestone3_reached_probability": 0.0,
+          "mean_productive_execution_probability": 0.007773339843750032
+        },
+        "current_outcome_sha256": "bd0020f4b88d0ee265f5d27295a9af11c011370cb9bdd07e6fd5e95634297612",
+        "original_outcome_sha256": "81a734e7d0c6b6c247bc55db9c27a6d336e6dc34375fe2396e47102269376e3b"
+      }
+    },
+    {
+      "case": "n3-h24-cost0.1",
+      "source_directory": "robustness-h24-20261212/macro-project-cost-0p1-3",
+      "catalog_size": 225,
+      "selected_indices": [
+        3,
+        3
+      ],
+      "selected_rules": [
+        {
+          "feature": "constant",
+          "off": 3,
+          "on": 3
+        },
+        {
+          "feature": "constant",
+          "off": 3,
+          "on": 3
+        }
+      ],
+      "settings": {
+        "n": 3,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.1,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 24,
+        "forecast_credit": true
+      },
+      "input_files_sha256": {
+        "manifest.json": "b8d3a67db76d365f9ac8b37537b7d1995506f9d0513c341411669c76b6064fd0",
+        "result.json": "1d48bd05d1912e7a9fe9a9973a2e42af1d3384d3d7ed60ca6042742d199c993a",
+        "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+        "heldout-indices.json": "d4287fb313673489bb19e6a684905bb83c3b6084176d0b3bec57c94c607b9189",
+        "heldout-selected.npy": "c20c3252c3beaff46d6db2958419bfd1aa9c77ba04a16370f50d91d31234fe63"
+      },
+      "checks": {
+        "config": true,
+        "catalog": true,
+        "selectors": true,
+        "forecast": true,
+        "metrics": true,
+        "heldout_metadata": true
+      },
+      "original": {
+        "candidate_mean": 354672.06550386304,
+        "baseline_mean": 354672.06550386304,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 354672.06216976885,
+        "baseline_mean": 354672.06216976885,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          3,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 134.23736682513572,
+        "gdp_maximum_absolute_difference": 17.966147185367845,
+        "gdp_paths_changed": [
+          2,
+          2
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 4.955088189029233e-05,
+          "consumption": 0.00022428957559750273,
+          "gdp": 17.966147185367845,
+          "J": 134.23736682513572,
+          "B": 94.2638527748204,
+          "Y": 38.444360945606604,
+          "acceptance": 0.016666666666666663,
+          "execution_probability": 0.01666666666666669,
+          "pause_fraction": 0.0,
+          "intelligence": 0.06825639308491854,
+          "active_compute": 1.328450182435839,
+          "control_changes_per_path": 1.0,
+          "rule_changes_per_path": 0.0,
+          "rule_cost": 0.0,
+          "central_fraction": 0.01666666666666669,
+          "positive_value_fraction": 0.0,
+          "positive_value_blocked_fraction": 0.0,
+          "largest_donor_fraction": 0.016666666666666663,
+          "largest_donor_executed_fraction": 0.016666666666666677,
+          "near_threshold_fraction": 0.0,
+          "mean_best_project_npv": 0.03199314472798642,
+          "mean_chosen_project_npv": 0.029725127516958855,
+          "mean_expected_transfer_per_fund": 0.000968979319060953,
+          "milestone1_reached_probability": 0.0,
+          "milestone2_reached_probability": 0.0,
+          "milestone3_reached_probability": 0.0,
+          "mean_productive_execution_probability": 0.007773339843750032
+        },
+        "current_outcome_sha256": "bd0020f4b88d0ee265f5d27295a9af11c011370cb9bdd07e6fd5e95634297612",
+        "original_outcome_sha256": "81a734e7d0c6b6c247bc55db9c27a6d336e6dc34375fe2396e47102269376e3b"
+      }
+    },
+    {
+      "case": "n2-h12-cost0",
+      "source_directory": "coordination-256-20261212/macro-project-cost-0p0-2",
+      "catalog_size": 225,
+      "selected_indices": [
+        107,
+        4
+      ],
+      "selected_rules": [
+        {
+          "feature": "donor_largest",
+          "off": 3,
+          "on": 2
+        },
+        {
+          "feature": "constant",
+          "off": 4,
+          "on": 4
+        }
+      ],
+      "settings": {
+        "n": 2,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.0,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 12,
+        "forecast_credit": true
+      },
+      "input_files_sha256": {
+        "manifest.json": "267bfe0991e3995497794815ffcafe07bf16225b1fff7b80bc5a46e9284323a6",
+        "result.json": "0aef1023fde2275b8e4b0117dcdcedc83b812329a621935b92af5b84dfd3fe45",
+        "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+        "heldout-indices.json": "a5d2de435f9962b505a5eadc8c975d22e22af97bd651b9187347b63b31ff5679",
+        "heldout-selected.npy": "06b225a5074e88a0ff5935dc268ed4ea62fdf799111aea73fdd4f3eaa1646e9c"
+      },
+      "checks": {
+        "config": true,
+        "catalog": true,
+        "selectors": true,
+        "forecast": true,
+        "metrics": true,
+        "heldout_metadata": true
+      },
+      "original": {
+        "candidate_mean": 320799.4694333728,
+        "baseline_mean": 310632.21552502585,
+        "mean_difference": 10167.253908346938,
+        "paired_standard_error": 263.2018983569308,
+        "gain_percent": 3.273084181292143,
+        "ci_percent": [
+          3.1070113482127866,
+          3.4391570143715
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 320803.24260212464,
+        "baseline_mean": 310632.21552502585,
+        "mean_difference": 10171.027077098752,
+        "paired_standard_error": 263.15891078551454,
+        "gain_percent": 3.2742988552902785,
+        "ci_percent": [
+          3.1082531461329634,
+          3.440344564447593
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          2,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 277670.62746462086,
+        "gdp_maximum_absolute_difference": 17683.53162417817,
+        "gdp_paths_changed": [
+          14,
+          0
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 0.04991229334538366,
+          "consumption": 0.0948080877096118,
+          "gdp": 17683.53162417817,
+          "J": 6536.226457871562,
+          "B": 5700.684001721485,
+          "Y": 277670.62746462086,
+          "acceptance": 0.10000000000000009,
+          "execution_probability": 0.09999999999999998,
+          "pause_fraction": 0.08333333333333334,
+          "intelligence": 0.1252463121295464,
+          "active_compute": 4.263256414560601e-14,
+          "control_changes_per_path": 6.0,
+          "rule_changes_per_path": 8.0,
+          "rule_cost": 0.0,
+          "central_fraction": 0.06666666666666668,
+          "positive_value_fraction": 0.01666666666666672,
+          "positive_value_blocked_fraction": 0.08333333333333334,
+          "largest_donor_fraction": 0.06666666666666665,
+          "largest_donor_executed_fraction": 0.050000000000000044,
+          "near_threshold_fraction": 0.06666666666666668,
+          "mean_best_project_npv": 0.9705042124163312,
+          "mean_chosen_project_npv": 0.9775163075814897,
+          "mean_expected_transfer_per_fund": 0.010310923615803599,
+          "milestone1_reached_probability": 0.0,
+          "milestone2_reached_probability": 0.0,
+          "milestone3_reached_probability": 1.0,
+          "mean_productive_execution_probability": 0.07821583432294144
+        },
+        "current_outcome_sha256": "2007a9b58ea04fd1957b4d045a612891bfad88fe9b5e600fb59ba52ed2449be6",
+        "original_outcome_sha256": "9ffb5295a761f34c289ece5d01d03c67aed4118204a243309c715e60637a7e33"
+      }
+    },
+    {
+      "case": "risk",
+      "source_directory": "cost-mechanism-h6-20261212",
+      "catalog_size": 1,
+      "settings": {
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "forecast_horizon": 6,
+        "costs": [
+          0.0,
+          0.1
+        ],
+        "rule": {
+          "feature": "hhi_reduces",
+          "off": 0,
+          "on": 3
+        },
+        "finance_policy": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "input_files_sha256": {
+        "paired-summary.json": "cb8a427e2521f1e3fbbaf4a0d108ed64661d21c0b58a3cf79b12f9d6dabf516a",
+        "provenance.json": "c5ffdf34489eca0f245063877729a20844559ea685adf4b4679d37b036bd5145",
+        "paths-cost0.npy": "2f42100e94626535cb581b2e3dbd3a9715c45c7e192769e3ddf6886939baa18d",
+        "paths-cost_high.npy": "923d7cbdde5c104e113bc071ae1b6438d6e69dd4f2a9ec00c6ccc306c0a1faa9"
+      },
+      "original": {
+        "candidate_mean": 170092.57872826746,
+        "baseline_mean": 167119.2394547733,
+        "mean_difference": 2973.3392734941435,
+        "paired_standard_error": 233.22694636563742,
+        "gain_percent": 1.7791723341936365,
+        "ci_percent": [
+          1.5056402044591912,
+          2.0527044639280825
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 170092.62752116116,
+        "baseline_mean": 167119.11082086497,
+        "mean_difference": 2973.5167002962266,
+        "paired_standard_error": 233.3058726529655,
+        "gain_percent": 1.7792798715184288,
+        "ci_percent": [
+          1.5056549652143434,
+          2.052904777822514
+        ]
+      },
+      "comparison": {
+        "shape": [
+          2,
+          4096,
+          3,
+          27
+        ],
+        "exact": false,
+        "allclose_rtol_1e_10_atol_1e_10": false,
+        "maximum_absolute_difference": 62084.87623037165,
+        "gdp_maximum_absolute_difference": 12039.93105921513,
+        "gdp_paths_changed": [
+          15,
+          27
+        ],
+        "metric_maximum_absolute_difference": {
+          "own": 0.004591023149341622,
+          "consumption": 0.010074310346540383,
+          "gdp": 12039.93105921513,
+          "J": 3585.954874789426,
+          "B": 2998.739808829974,
+          "Y": 62084.87623037165,
+          "acceptance": 0.06666666666666665,
+          "execution_probability": 0.050000000000000044,
+          "pause_fraction": 0.04999999999999999,
+          "intelligence": 0.15195467961568276,
+          "active_compute": 15.091027067174064,
+          "control_changes_per_path": 7.0,
+          "rule_changes_per_path": 6.0,
+          "rule_cost": 1272.0714485184926,
+          "central_fraction": 0.08333333333333331,
+          "positive_value_fraction": 0.0,
+          "positive_value_blocked_fraction": 0.05000000000000002,
+          "largest_donor_fraction": 0.14999999999999997,
+          "largest_donor_executed_fraction": 0.13333333333333333,
+          "near_threshold_fraction": 0.016666666666666663,
+          "mean_best_project_npv": 0.09580712123935176,
+          "mean_chosen_project_npv": 0.10932767533578513,
+          "mean_expected_transfer_per_fund": 0.010897390132944995,
+          "milestone1_reached_probability": 0.0,
+          "milestone2_reached_probability": 0.0,
+          "milestone3_reached_probability": 0.0,
+          "mean_productive_execution_probability": 0.046410308145858115
+        },
+        "current_outcome_sha256": "0bd8404458c0575c80b12784c8bad4daeadaedc40ca6823a09fa1652062e66fc",
+        "original_outcome_sha256": "53aa04404ebefd5157d6f4925d53506d0bc7b31177a8378ea85866e51a78771d"
+      },
+      "original_counts": {
+        "positive": 975,
+        "negative": 2886,
+        "unchanged": 235
+      },
+      "reproduced_counts": {
+        "positive": 976,
+        "negative": 2885,
+        "unchanged": 235
+      },
+      "original_execution_metrics": {
+        "blocked_positive": {
+          "numerator": 17832,
+          "denominator": 97256,
+          "percent": 18.335115571275807
+        },
+        "largest_donor_executed": {
+          "numerator": 20574,
+          "denominator": 103863,
+          "percent": 19.80878657462234
+        },
+        "fund_invested": {
+          "numerator": 26276.362522236646,
+          "denominator": 65958.24264727993,
+          "percent": 39.83787540058159
+        }
+      },
+      "reproduced_execution_metrics": {
+        "blocked_positive": {
+          "numerator": 17824,
+          "denominator": 97256,
+          "percent": 18.326889857695154
+        },
+        "largest_donor_executed": {
+          "numerator": 20571,
+          "denominator": 103853,
+          "percent": 19.807805263208575
+        },
+        "fund_invested": {
+          "numerator": 26276.983188946506,
+          "denominator": 65958.21105662374,
+          "percent": 39.838835480829324
+        }
+      },
+      "input_hashes": [
+        {
+          "initial": "3e52d32163a4a395ad05c934bd87b79fb6e7f601f8eaa5788669460c27463a4d",
+          "tape": "71a01546a9d1b609b4591d2c0b6d26c863ea6b7f25f0bc39b4ab4e2d1c470bd1",
+          "projects": "09970c28f57693c08df86e733b7c607c9b59d53b1cbe1715044c95ebb912a768",
+          "country": "f9fc7a11efb1fedf0cf4d6aa42e166900bf257b547db2257ad9378459c3ae43a",
+          "power_values": "3e865c37a195a5c8fe295e25ceb4ab900ef5d7964f5466ff51b137f7e8407058",
+          "power_values_matches_recorded": false
+        },
+        {
+          "initial": "3e52d32163a4a395ad05c934bd87b79fb6e7f601f8eaa5788669460c27463a4d",
+          "tape": "71a01546a9d1b609b4591d2c0b6d26c863ea6b7f25f0bc39b4ab4e2d1c470bd1",
+          "projects": "09970c28f57693c08df86e733b7c607c9b59d53b1cbe1715044c95ebb912a768",
+          "country": "f9fc7a11efb1fedf0cf4d6aa42e166900bf257b547db2257ad9378459c3ae43a",
+          "power_values": "3e865c37a195a5c8fe295e25ceb4ab900ef5d7964f5466ff51b137f7e8407058",
+          "power_values_matches_recorded": false
+        }
+      ]
+    },
+    {
+      "case": "n3-h6-cost0",
+      "original": {
+        "candidate_mean": 167119.2394547733,
+        "baseline_mean": 155964.9636334043,
+        "mean_difference": 11154.275821369045,
+        "paired_standard_error": 330.59132830561333,
+        "gain_percent": 7.151783042496119,
+        "ci_percent": [
+          6.736331399778443,
+          7.567234685213792
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 167119.11082086497,
+        "baseline_mean": 155964.9636334043,
+        "mean_difference": 11154.147187460687,
+        "paired_standard_error": 330.5504766104619,
+        "gain_percent": 7.151700566339062,
+        "ci_percent": [
+          6.73630026164028,
+          7.567100871037844
+        ]
+      },
+      "settings": {
+        "n": 3,
+        "env": "base",
+        "paths": 4096,
+        "seed": 21252448,
+        "years": 60,
+        "workers": 2,
+        "rule_cost": 0.0,
+        "political_base": {
+          "initial": [
+            5,
+            3,
+            2
+          ],
+          "grid": 10,
+          "horizon": 6,
+          "influence": 1.0,
+          "roi": 1.6,
+          "recipient_bias": 1.0
+        },
+        "nominal": true,
+        "valuation": "macro",
+        "forecast_horizon": 6,
+        "forecast_credit": true
+      },
+      "scope": "Frozen source9eded757, same venv as remaining comparisons; no training repeated.",
+      "comparison": {
+        "gdp_paths_changed": [
+          15,
+          0
+        ],
+        "gdp_maximum_absolute_difference": 12039.93105921513,
+        "bitwise_equal": false
+      }
+    }
+  ]
+}
