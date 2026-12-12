@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "article-site/**"
+      - "article.md"
+      - "scripts/build_article_site.mjs"
+      - "scripts/check_article_site.mjs"
       - "scripts/build_site_data.py"
       - "scripts/project*.py"
       - "tests/site*"
@@ -18,6 +22,10 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "article-site/**"
+      - "article.md"
+      - "scripts/build_article_site.mjs"
+      - "scripts/check_article_site.mjs"
       - "scripts/build_site_data.py"
       - "scripts/project*.py"
       - "tests/site*"
@@ -68,11 +76,22 @@ jobs:
           node --check site/charts.mjs
           test -s site/index.html
           test -s site/style.css
+      - name: Install pinned article renderer
+        run: npm ci --prefix article-site --ignore-scripts
+      - name: Build article and preserve research laboratory
+        run: npm run --prefix article-site build
+      - name: Check combined public artifact
+        run: |
+          node --check article-site/site.js
+          test -s _site/index.html
+          test -s _site/lab/index.html
+          cmp site/data/research.json _site/lab/data/research.json
+          cmp site/math.mjs _site/lab/math.mjs
       - name: Upload checked site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
-          path: ./site
+          path: ./_site
           retention-days: 1
 
   deploy:
