@@ -249,6 +249,76 @@ def load_assumption_stress(folder, baseline):
             "complete": not missing and all(row["provenance_verified"] for row in rows), "sources": sources}
 
 
+def crossing_evidence(raw, expected_model, expected_selection_sha256=None):
+    """Derive first losses from simultaneous intervals, not a visual crossing.
+
+    A negative first observation is not evidence that an earlier advantage
+    was reversed.  Both reports use this same conservative reading.
+    """
+    if raw.get("schema") != "v10-course-crossings-v1" or raw.get("model") != expected_model:
+        raise ValueError("Неверная спецификация проверки поворотов")
+    if expected_selection_sha256 and raw.get("frozen_selection_sha256") != expected_selection_sha256:
+        raise ValueError("Проверка поворотов относится к другим замороженным правилам")
+    rows = []
+    for schedule in raw.get("rows", []):
+        boundaries = sorted(schedule.get("boundaries", []), key=lambda r: r["turn"])
+        if not boundaries:
+            raise ValueError("Отсутствуют интервалы на границах курсов")
+        if [b["turn"] for b in boundaries] != list(range(schedule["turns"]+1)):
+            raise ValueError("Отсутствует часть запланированных границ курсов")
+        family_size = schedule.get("simultaneous_family_size")
+        if not isinstance(family_size, int) or family_size < 34:
+            raise ValueError("Не подтверждена поправка на все 34 сравнения поворотов")
+        for label in ("T-D", "T-H"):
+            values = []
+            for boundary in boundaries:
+                interval = boundary.get("comparisons", {}).get(label, {}).get("simultaneous", {})
+                if not all(finite(interval.get(k)) for k in ("estimate", "lower", "upper")) or interval["lower"] > interval["upper"]:
+                    raise ValueError("Неполный одновременный интервал поворота")
+                if interval.get("family_size") != family_size:
+                    raise ValueError("Размер семейства интервальной оценки не совпадает")
+                values.append((boundary, interval))
+            first = next(((b, ci) for b, ci in values if ci["upper"] < 0), None)
+            earlier = next(((b, ci) for b, ci in values if first and b["turn"] < first[0]["turn"] and ci["lower"] > 0), None)
+            conclusion = ("Подтверждена смена преимущества в этом расписании" if earlier else
+                          "Проигрыш без подтверждённого прежнего преимущества" if first else
+                          "Подтверждённого проигрыша в этом расписании нет")
+            rows.append(dict(turns=schedule["turns"], comparison=label,
+                first_loss_turn=first[0]["turn"] if first else None,
+                first_loss_year=first[0]["year"] if first else None,
+                first_loss_interval=first[1] if first else None,
+                confirmed_earlier_advantage=bool(earlier),
+                earlier_advantage_turn=earlier[0]["turn"] if earlier else None,
+                conclusion=conclusion, family_size=family_size,
+                final_interval=values[-1][1]))
+    if sorted(r["turns"] for r in rows) != [5, 5, 10, 10]:
+        raise ValueError("Ожидались полные расписания с пятью и десятью поворотами")
+    reversals = sum(r["confirmed_earlier_advantage"] for r in rows)
+    return dict(model=expected_model, paths=raw.get("paths"), rows=rows,
+                frozen_selection_sha256=raw.get("frozen_selection_sha256"),
+                summary=f"Парная проверка первого поворота завершена: {raw.get('paths', '—')} траекторий, "
+                f"34 одновременных сравнения. Подтверждённых смен прежнего преимущества: {reversals} из 4 парных расписаний. "
+                "Первый проигрыш и потеря ранее доказанного преимущества различаются; универсальный критический номер поворота не установлен.")
+
+
+def crossing_markdown(evidence):
+    if not evidence or not evidence.get("rows"):
+        return []
+    lines = ["", "| Смен курса | Сравнение | Первый подтверждённый проигрыш T | Преимущество перед первым проигрышем | Одновременный интервал в момент проигрыша | Вывод |",
+             "|---|---|---|---|---|---|"]
+    for row in evidence["rows"]:
+        turn = row["first_loss_turn"]
+        moment = ("не наблюдался" if turn is None else
+                  f"до первого поворота, год {row['first_loss_year']}" if turn == 0 else
+                  f"после поворота {turn}, год {row['first_loss_year']}")
+        earlier = "не применимо" if turn is None else "да" if row['confirmed_earlier_advantage'] else "нет"
+        lines.append(f"| {row['turns']} | {row['comparison']} | {moment} | {earlier} | "
+                     f"{interval_text(row['first_loss_interval']) if row['first_loss_interval'] else 'не применимо'} | {row['conclusion']} |")
+    lines += ["", "Наблюдения сделаны в последний год каждого курса. Нулевой номер означает исходный курс до первой смены. "
+              "Интервалы относятся к двум заданным расписаниям и заранее замороженным правилам.", ""]
+    return lines
+
+
 def load_supporting_checks(v10_root, repo_url, overrides=None):
     """Keep independent validation artifacts outside the main result grid."""
     overrides = overrides or {}
@@ -258,6 +328,7 @@ def load_supporting_checks(v10_root, repo_url, overrides=None):
         "regime_bridge": ("Перенос исполнения в сценарий догоняющего", ("russia/regime-bridge.json",)),
         "legacy": ("Исторический контроль v9", ("legacy-control/summary.json", "legacy/summary.json")),
         "numerics": ("Численная проверка двух NumPy", ("numerics/report.json",)),
+        "turn_crossings": ("Парная проверка первого проигрыша после смен курса", ("turn-crossings/summary.json",)),
     }
     checks = {}
     for key, (label, candidates) in definitions.items():
@@ -293,6 +364,14 @@ def load_supporting_checks(v10_root, repo_url, overrides=None):
                         denominator_warning=raw.get("denominator_warning"),
                         regime_comparisons=raw.get("regime_comparisons", []),
                         summary=f"{len(raw.get('rows', []))} сценариев переноса. Это отдельная модель с другим знаменателем W, без калибровки реальных стран.")
+        elif key == "turn_crossings":
+            selection = v10_root / "study/cases/l0.25-b1-s0.15-h12/selection.json"
+            selected_hash = hashlib.sha256(selection.read_bytes()).hexdigest() if selection.exists() else None
+            try:
+                evidence = crossing_evidence(raw, "initial", selected_hash)
+                item.update(status="reported", **evidence)
+            except (ValueError, KeyError, TypeError) as error:
+                item.update(status="failed_or_incomplete", summary=str(error), rows=[])
         elif key == "legacy":
             rows = raw.get("results", [])
             matches = sum(row.get("verdict") == "bitwise_match" for row in rows)
@@ -357,7 +436,8 @@ def load_dataset(study, repo_url, math_doc, stress_root=None, supporting_paths=N
         "cases": cases, "ablations": ablations,
         "assumption_stress": {key: value for key, value in stresses.items() if key not in ("sources", "warnings")},
         "supporting_checks": supporting,
-        "fixed_turn_crossing_status": "Парное установление первого поворота, после которого T проигрывает D, ещё не представлено. Визуальное пересечение средних не заменяет такой проверки.",
+        "fixed_turn_crossing_status": supporting["turn_crossings"]["summary"] if supporting["turn_crossings"]["available"] else "Парное установление первого поворота, после которого T проигрывает D, ещё не представлено. Визуальное пересечение средних не заменяет такой проверки.",
+        "turn_crossings": supporting["turn_crossings"],
         "turns": read_json(study / "fixed-turns.json"),
         "purges": read_json(study / "purge-costs.json"),
         "sources": sources,
@@ -460,6 +540,7 @@ def render_markdown(data):
                   "Цвет карты показывает наибольшую финальную оценку среди заранее выбранных финалистов; «*» обозначает поточечное подтверждение H, «**» — подтверждение с поправкой на карту.", ""]
     lines += ["## Серия из пяти и десяти перестроек", ""]
     lines += ["> " + data.get("fixed_turn_crossing_status", "Парная оценка первого пересечения T/D ещё не представлена."), ""]
+    lines += crossing_markdown(data.get("turn_crossings"))
     turns = data.get("turns")
     if turns:
         lines += ["В этих опытах правила зафиксированы по базовому поиску и повторно не подбираются.", "",

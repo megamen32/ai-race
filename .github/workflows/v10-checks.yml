@@ -11,7 +11,7 @@ on:
       - "solvers/project_kernel.cpp"
       - "scripts/*v10*.py"
       - "tests/test_v10*"
-      - "tests/test_render_v10_results.py"
+      - "tests/test_render_v10*.py"
       - "v10-site/**"
       - "requirements-v10.txt"
       - ".github/workflows/v10-checks.yml"
@@ -25,7 +25,7 @@ on:
       - "solvers/project_kernel.cpp"
       - "scripts/*v10*.py"
       - "tests/test_v10*"
-      - "tests/test_render_v10_results.py"
+      - "tests/test_render_v10*.py"
       - "v10-site/**"
       - "requirements-v10.txt"
       - ".github/workflows/v10-checks.yml"
@@ -68,11 +68,13 @@ jobs:
       - name: Install pinned v10 dependencies
         run: python -m pip install -r requirements-v10.txt
       - name: Test rules, paired inference and compiled engine
-        run: python -m unittest discover -s versions/v10 -p 'test_*.py' -v
+        run: |
+          python -m unittest discover -s versions/v10 -p 'test_*.py' -v
+          python -m unittest discover -s versions/v10_coalition -t . -p 'test_*.py' -v
       - name: Test duels, Russia conditions and result interpretation
         run: |
           python -m unittest discover -s tests -p 'test_v10*.py' -v
-          python -m unittest discover -s tests -p 'test_render_v10_results.py' -v
+          python -m unittest discover -s tests -p 'test_render_v10*.py' -v
           node --check v10-site/app.js
           node --check v10-site/coalition/coalition.js
           node tests/test_v10_ui.cjs

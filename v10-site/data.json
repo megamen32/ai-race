@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T18:33:38.119041+00:00",
+  "generated_at": "2026-12-12T19:46:40.845185+00:00",
   "specification_scope": "initial-v10-specification",
   "scope": "Расчёты исходной спецификации v10. Одна страна выбирает режим против двух фиксированных соперников; начальные экономики одинаковы.",
   "caveat": "D, T и H — операциональные классы правил. Они не измеряют гражданские права и не прогнозируют реальные страны.",
@@ -243440,11 +243440,792 @@
     },
     "regime_bridge": {
       "label": "Перенос исполнения в сценарий догоняющего",
-      "available": false,
-      "status": "pending",
-      "summary": "Результат ещё не загружен.",
+      "available": true,
       "source": "benchmarks/v10/russia/regime-bridge.json",
-      "url": "https://github.com/megamen32/ai-race/blob/main/benchmarks/v10/russia/regime-bridge.json"
+      "url": "https://github.com/megamen32/ai-race/blob/main/benchmarks/v10/russia/regime-bridge.json",
+      "sha256": "f4977546f3952ccb7a20a7276a2f9ffbef328854e587f05e63ff78dff46b4f24",
+      "status": "reported",
+      "rows": [
+        {
+          "horizon": 6,
+          "regime": "D",
+          "focus": false,
+          "selection_objective": "gdp",
+          "wins": 6,
+          "ties": 0,
+          "n": 256,
+          "probability": 0.0234375,
+          "ci95": [
+            0.010784867555857603,
+            0.0501809956000511
+          ],
+          "unattained": 240,
+          "original_macro_W_mean": [
+            0.010146587827098194,
+            0.008227570536863144,
+            0.009834188671627572
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.013111053334722598,
+            0.010640797848215682,
+            0.015993237230958135
+          ],
+          "annual_W_arithmetic_mean": [
+            0.009975031920056776,
+            0.007936051004771034,
+            0.010423425987157257
+          ]
+        },
+        {
+          "horizon": 6,
+          "regime": "D",
+          "focus": true,
+          "selection_objective": "gdp",
+          "wins": 17,
+          "ties": 0,
+          "n": 256,
+          "probability": 0.06640625,
+          "ci95": [
+            0.04187072285916844,
+            0.10376215263514196
+          ],
+          "unattained": 229,
+          "original_macro_W_mean": [
+            0.010146587827098194,
+            0.008227570536863144,
+            0.009834188671627572
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.013111053334722598,
+            0.010640797848215682,
+            0.015993237230958135
+          ],
+          "annual_W_arithmetic_mean": [
+            0.009975031920056776,
+            0.007936051004771034,
+            0.010423425987157257
+          ]
+        },
+        {
+          "horizon": 6,
+          "regime": "H",
+          "focus": false,
+          "selection_objective": "gdp",
+          "wins": 7,
+          "ties": 0,
+          "n": 256,
+          "probability": 0.02734375,
+          "ci95": [
+            0.013307156355121155,
+            0.05535570792246043
+          ],
+          "unattained": 240,
+          "original_macro_W_mean": [
+            0.01014660703594423,
+            0.008227572275168791,
+            0.017522542699651426
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.013111053334722598,
+            0.010640797848215682,
+            0.02362247275634719
+          ],
+          "annual_W_arithmetic_mean": [
+            0.009975031920056776,
+            0.007936051004771034,
+            0.02170024154805185
+          ]
+        },
+        {
+          "horizon": 6,
+          "regime": "H",
+          "focus": true,
+          "selection_objective": "gdp",
+          "wins": 26,
+          "ties": 0,
+          "n": 256,
+          "probability": 0.1015625,
+          "ci95": [
+            0.07025498422463894,
+            0.14465090136472736
+          ],
+          "unattained": 221,
+          "original_macro_W_mean": [
+            0.01014660703594423,
+            0.008227572275168791,
+            0.017522542699651426
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.013111053334722598,
+            0.010640797848215682,
+            0.02362247275634719
+          ],
+          "annual_W_arithmetic_mean": [
+            0.009975031920056776,
+            0.007936051004771034,
+            0.02170024154805185
+          ]
+        },
+        {
+          "horizon": 6,
+          "regime": "T",
+          "focus": false,
+          "selection_objective": "gdp",
+          "wins": 9,
+          "ties": 0,
+          "n": 256,
+          "probability": 0.03515625,
+          "ci95": [
+            0.018604096092635542,
+            0.0654527704282918
+          ],
+          "unattained": 238,
+          "original_macro_W_mean": [
+            0.010146870022016113,
+            0.008227570536863144,
+            0.015363612960011156
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.013111053334722598,
+            0.010640797848215682,
+            0.025514142359564715
+          ],
+          "annual_W_arithmetic_mean": [
+            0.009975031920056776,
+            0.007936051004771034,
+            0.015196638967327366
+          ]
+        },
+        {
+          "horizon": 6,
+          "regime": "T",
+          "focus": true,
+          "selection_objective": "gdp",
+          "wins": 27,
+          "ties": 0,
+          "n": 256,
+          "probability": 0.10546875,
+          "ci95": [
+            0.07350191137657121,
+            0.14910097533446798
+          ],
+          "unattained": 220,
+          "original_macro_W_mean": [
+            0.010146870022016113,
+            0.008227570536863144,
+            0.015363612960011156
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.013111053334722598,
+            0.010640797848215682,
+            0.025514142359564715
+          ],
+          "annual_W_arithmetic_mean": [
+            0.009975031920056776,
+            0.007936051004771034,
+            0.015196638967327366
+          ]
+        },
+        {
+          "horizon": 12,
+          "regime": "D",
+          "focus": false,
+          "selection_objective": "gdp",
+          "wins": 10,
+          "ties": 6,
+          "n": 256,
+          "probability": 0.0390625,
+          "ci95": [
+            0.0213540358427329,
+            0.07039983179986732
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.47060468103084657,
+            0.47661567302438324,
+            0.48972640932834977
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.5953512705818647,
+            0.6317774430382157,
+            0.6965986986058431
+          ],
+          "annual_W_arithmetic_mean": [
+            0.464194108341074,
+            0.4690604488436081,
+            0.4816297894411919
+          ]
+        },
+        {
+          "horizon": 12,
+          "regime": "D",
+          "focus": true,
+          "selection_objective": "gdp",
+          "wins": 214,
+          "ties": 15,
+          "n": 256,
+          "probability": 0.8359375,
+          "ci95": [
+            0.7856696977134597,
+            0.8762723987504079
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.47060468103084657,
+            0.47661567302438324,
+            0.48972640932834977
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.5953512705818647,
+            0.6317774430382157,
+            0.6965986986058431
+          ],
+          "annual_W_arithmetic_mean": [
+            0.464194108341074,
+            0.4690604488436081,
+            0.4816297894411919
+          ]
+        },
+        {
+          "horizon": 12,
+          "regime": "H",
+          "focus": false,
+          "selection_objective": "gdp",
+          "wins": 12,
+          "ties": 13,
+          "n": 256,
+          "probability": 0.046875,
+          "ci95": [
+            0.027014851001628076,
+            0.0801330188843179
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.4928124792334353,
+            0.49593870833026776,
+            0.6849339577358253
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.610098091007855,
+            0.6430095750099015,
+            0.7618873042561556
+          ],
+          "annual_W_arithmetic_mean": [
+            0.48421854181476226,
+            0.48680240110023715,
+            0.6817408119393146
+          ]
+        },
+        {
+          "horizon": 12,
+          "regime": "H",
+          "focus": true,
+          "selection_objective": "gdp",
+          "wins": 253,
+          "ties": 2,
+          "n": 256,
+          "probability": 0.98828125,
+          "ci95": [
+            0.9661184273321177,
+            0.9960067128769923
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.4928124792334353,
+            0.49593870833026776,
+            0.6849339577358253
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.610098091007855,
+            0.6430095750099015,
+            0.7618873042561556
+          ],
+          "annual_W_arithmetic_mean": [
+            0.48421854181476226,
+            0.48680240110023715,
+            0.6817408119393146
+          ]
+        },
+        {
+          "horizon": 12,
+          "regime": "T",
+          "focus": false,
+          "selection_objective": "gdp",
+          "wins": 11,
+          "ties": 7,
+          "n": 256,
+          "probability": 0.04296875,
+          "ci95": [
+            0.024159813300607562,
+            0.07529105546366555
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.48669984691141216,
+            0.4889115291554188,
+            0.5879859408409678
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.6067581469693387,
+            0.6388669124511744,
+            0.6802003681371729
+          ],
+          "annual_W_arithmetic_mean": [
+            0.4791007198589019,
+            0.48017257272260494,
+            0.5888916885466913
+          ]
+        },
+        {
+          "horizon": 12,
+          "regime": "T",
+          "focus": true,
+          "selection_objective": "gdp",
+          "wins": 242,
+          "ties": 8,
+          "n": 256,
+          "probability": 0.9453125,
+          "ci95": [
+            0.9103104192747177,
+            0.9671477085959906
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.48669984691141216,
+            0.4889115291554188,
+            0.5879859408409678
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.6067581469693387,
+            0.6388669124511744,
+            0.6802003681371729
+          ],
+          "annual_W_arithmetic_mean": [
+            0.4791007198589019,
+            0.48017257272260494,
+            0.5888916885466913
+          ]
+        },
+        {
+          "horizon": 24,
+          "regime": "D",
+          "focus": false,
+          "selection_objective": "gdp",
+          "wins": 0,
+          "ties": 0,
+          "n": 256,
+          "probability": 0.0,
+          "ci95": [
+            0.0,
+            0.01478385642587143
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.7510768858665295,
+            0.7508376701178723,
+            0.7505387835837626
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.7591370531350309,
+            0.7604048818748033,
+            0.7579386363848091
+          ],
+          "annual_W_arithmetic_mean": [
+            0.758012669475408,
+            0.7604688252076008,
+            0.7616802764743101
+          ]
+        },
+        {
+          "horizon": 24,
+          "regime": "D",
+          "focus": true,
+          "selection_objective": "gdp",
+          "wins": 241,
+          "ties": 5,
+          "n": 256,
+          "probability": 0.94140625,
+          "ci95": [
+            0.9055877343822104,
+            0.9641733923668249
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.7510768858665295,
+            0.7508376701178723,
+            0.7505387835837626
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.7591370531350309,
+            0.7604048818748033,
+            0.7579386363848091
+          ],
+          "annual_W_arithmetic_mean": [
+            0.758012669475408,
+            0.7604688252076008,
+            0.7616802764743101
+          ]
+        },
+        {
+          "horizon": 24,
+          "regime": "H",
+          "focus": false,
+          "selection_objective": "gdp",
+          "wins": 0,
+          "ties": 0,
+          "n": 256,
+          "probability": 0.0,
+          "ci95": [
+            0.0,
+            0.01478385642587143
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.7510052846670678,
+            0.7508442802668676,
+            0.7709254523774625
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.7590429949083575,
+            0.7604257168145112,
+            0.7749158711215698
+          ],
+          "annual_W_arithmetic_mean": [
+            0.7579810466735466,
+            0.7605586051462081,
+            0.7823141442251164
+          ]
+        },
+        {
+          "horizon": 24,
+          "regime": "H",
+          "focus": true,
+          "selection_objective": "gdp",
+          "wins": 245,
+          "ties": 7,
+          "n": 256,
+          "probability": 0.95703125,
+          "ci95": [
+            0.9247089445363343,
+            0.9758401866993924
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.7510052846670678,
+            0.7508442802668676,
+            0.7709254523774625
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.7590429949083575,
+            0.7604257168145112,
+            0.7749158711215698
+          ],
+          "annual_W_arithmetic_mean": [
+            0.7579810466735466,
+            0.7605586051462081,
+            0.7823141442251164
+          ]
+        },
+        {
+          "horizon": 24,
+          "regime": "T",
+          "focus": false,
+          "selection_objective": "gdp",
+          "wins": 0,
+          "ties": 0,
+          "n": 256,
+          "probability": 0.0,
+          "ci95": [
+            0.0,
+            0.01478385642587143
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.7511992335700665,
+            0.7507520506992742,
+            0.7051773015564038
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.7592167488487312,
+            0.7604078711338882,
+            0.7059970049160208
+          ],
+          "annual_W_arithmetic_mean": [
+            0.7581244685508332,
+            0.7605183958191896,
+            0.7195064407761343
+          ]
+        },
+        {
+          "horizon": 24,
+          "regime": "T",
+          "focus": true,
+          "selection_objective": "gdp",
+          "wins": 223,
+          "ties": 13,
+          "n": 256,
+          "probability": 0.87109375,
+          "ci95": [
+            0.8244958864844745,
+            0.9067192200744492
+          ],
+          "unattained": 0,
+          "original_macro_W_mean": [
+            0.7511992335700665,
+            0.7507520506992742,
+            0.7051773015564038
+          ],
+          "satellite_capacity_weighted_W_mean": [
+            0.7592167488487312,
+            0.7604078711338882,
+            0.7059970049160208
+          ],
+          "annual_W_arithmetic_mean": [
+            0.7581244685508332,
+            0.7605183958191896,
+            0.7195064407761343
+          ]
+        }
+      ],
+      "scope": "External policy-execution transplant into a separate satellite stress scenario; not calibrated or the same macroeconomic denominator",
+      "denominator_warning": "Source W=min(current funded actual, ramped compensated current plan)/plan. It is not physical capacity normalized. Here it is deliberately reinterpreted as a new abstract execution multiplier, with fresh satellite min(budget,chips,power) constraints.",
+      "regime_comparisons": [
+        {
+          "horizon": 6,
+          "first": "D",
+          "second": "H",
+          "focus": false,
+          "delta_probability": -0.00390625,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.17366893946757744,
+            0.16585643946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 6,
+          "first": "D",
+          "second": "H",
+          "focus": true,
+          "delta_probability": -0.03515625,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.20491893946757744,
+            0.13460643946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 6,
+          "first": "D",
+          "second": "T",
+          "focus": false,
+          "delta_probability": -0.01171875,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.18148143946757744,
+            0.15804393946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 6,
+          "first": "D",
+          "second": "T",
+          "focus": true,
+          "delta_probability": -0.0390625,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.20882518946757744,
+            0.13070018946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 6,
+          "first": "H",
+          "second": "T",
+          "focus": false,
+          "delta_probability": -0.0078125,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.17757518946757744,
+            0.16195018946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 6,
+          "first": "H",
+          "second": "T",
+          "focus": true,
+          "delta_probability": -0.00390625,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.17366893946757744,
+            0.16585643946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 12,
+          "first": "D",
+          "second": "H",
+          "focus": false,
+          "delta_probability": -0.0078125,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.17757518946757744,
+            0.16195018946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 12,
+          "first": "D",
+          "second": "H",
+          "focus": true,
+          "delta_probability": -0.15234375,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.32210643946757744,
+            0.017418939467577443
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 12,
+          "first": "D",
+          "second": "T",
+          "focus": false,
+          "delta_probability": -0.00390625,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.17366893946757744,
+            0.16585643946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 12,
+          "first": "D",
+          "second": "T",
+          "focus": true,
+          "delta_probability": -0.109375,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.27913768946757744,
+            0.06038768946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 12,
+          "first": "H",
+          "second": "T",
+          "focus": false,
+          "delta_probability": 0.00390625,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.16585643946757744,
+            0.17366893946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 12,
+          "first": "H",
+          "second": "T",
+          "focus": true,
+          "delta_probability": 0.04296875,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.12679393946757744,
+            0.21273143946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 24,
+          "first": "D",
+          "second": "H",
+          "focus": false,
+          "delta_probability": 0.0,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.16976268946757744,
+            0.16976268946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 24,
+          "first": "D",
+          "second": "H",
+          "focus": true,
+          "delta_probability": -0.015625,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.18538768946757744,
+            0.15413768946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 24,
+          "first": "D",
+          "second": "T",
+          "focus": false,
+          "delta_probability": 0.0,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.16976268946757744,
+            0.16976268946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 24,
+          "first": "D",
+          "second": "T",
+          "focus": true,
+          "delta_probability": 0.0703125,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.09945018946757744,
+            0.24007518946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 24,
+          "first": "H",
+          "second": "T",
+          "focus": false,
+          "delta_probability": 0.0,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.16976268946757744,
+            0.16976268946757744
+          ],
+          "n_paired": 256
+        },
+        {
+          "horizon": 24,
+          "first": "H",
+          "second": "T",
+          "focus": true,
+          "delta_probability": 0.0859375,
+          "paired": true,
+          "paired_ci95_hoeffding": [
+            -0.08382518946757744,
+            0.25570018946757744
+          ],
+          "n_paired": 256
+        }
+      ],
+      "summary": "18 сценариев переноса. Это отдельная модель с другим знаменателем W, без калибровки реальных стран."
     },
     "legacy": {
       "label": "Исторический контроль v9",
@@ -244646,9 +245427,289 @@
         }
       },
       "summary": "Проверка пройдена. Фактические NumPy: 1.26.4, 2.2.6."
+    },
+    "turn_crossings": {
+      "label": "Парная проверка первого проигрыша после смен курса",
+      "available": true,
+      "source": "benchmarks/v10/turn-crossings/summary.json",
+      "url": "https://github.com/megamen32/ai-race/blob/main/benchmarks/v10/turn-crossings/summary.json",
+      "sha256": "8eff67f354e8c090d6b65353087b91f96f2769d57ee3c05f208e02946fc11519",
+      "status": "reported",
+      "model": "initial",
+      "paths": 1024,
+      "rows": [
+        {
+          "turns": 5,
+          "comparison": "T-D",
+          "first_loss_turn": null,
+          "first_loss_year": null,
+          "first_loss_interval": null,
+          "confirmed_earlier_advantage": false,
+          "earlier_advantage_turn": null,
+          "conclusion": "Подтверждённого проигрыша в этом расписании нет",
+          "family_size": 34,
+          "final_interval": {
+            "estimate": 10929.399328136198,
+            "lower": 9383.16774379907,
+            "upper": 12475.630912473327,
+            "stderr": 484.85098576698397,
+            "n": 1024,
+            "mean_a": 128001.3158023845,
+            "mean_b": 117071.91647424831,
+            "confidence": 0.95,
+            "effective_alpha": 0.001470588235294119,
+            "family_size": 34,
+            "p_value_one_sided": 0.0,
+            "method": "paired_student_t_bonferroni"
+          }
+        },
+        {
+          "turns": 5,
+          "comparison": "T-H",
+          "first_loss_turn": 0,
+          "first_loss_year": 10,
+          "first_loss_interval": {
+            "estimate": -50.489410713971246,
+            "lower": -64.61383953946954,
+            "upper": -36.364981888472954,
+            "stderr": 4.428989362789598,
+            "n": 1024,
+            "mean_a": 34296.63160267823,
+            "mean_b": 34347.12101339221,
+            "confidence": 0.95,
+            "effective_alpha": 0.001470588235294119,
+            "family_size": 34,
+            "p_value_one_sided": 1.0,
+            "method": "paired_student_t_bonferroni"
+          },
+          "confirmed_earlier_advantage": false,
+          "earlier_advantage_turn": null,
+          "conclusion": "Проигрыш без подтверждённого прежнего преимущества",
+          "family_size": 34,
+          "final_interval": {
+            "estimate": -10876.639645729485,
+            "lower": -11764.33164686041,
+            "upper": -9988.94764459856,
+            "stderr": 278.35309158447154,
+            "n": 1024,
+            "mean_a": 128001.3158023845,
+            "mean_b": 138877.955448114,
+            "confidence": 0.95,
+            "effective_alpha": 0.001470588235294119,
+            "family_size": 34,
+            "p_value_one_sided": 1.0,
+            "method": "paired_student_t_bonferroni"
+          }
+        },
+        {
+          "turns": 10,
+          "comparison": "T-D",
+          "first_loss_turn": null,
+          "first_loss_year": null,
+          "first_loss_interval": null,
+          "confirmed_earlier_advantage": false,
+          "earlier_advantage_turn": null,
+          "conclusion": "Подтверждённого проигрыша в этом расписании нет",
+          "family_size": 34,
+          "final_interval": {
+            "estimate": 6805.556773883456,
+            "lower": 5989.190529503962,
+            "upper": 7621.92301826295,
+            "stderr": 255.98751334779823,
+            "n": 1024,
+            "mean_a": 108906.84035049535,
+            "mean_b": 102101.2835766119,
+            "confidence": 0.95,
+            "effective_alpha": 0.001470588235294119,
+            "family_size": 34,
+            "p_value_one_sided": 0.0,
+            "method": "paired_student_t_bonferroni"
+          }
+        },
+        {
+          "turns": 10,
+          "comparison": "T-H",
+          "first_loss_turn": 0,
+          "first_loss_year": 5,
+          "first_loss_interval": {
+            "estimate": -3.272996452994171,
+            "lower": -6.100014132430193,
+            "upper": -0.4459787735581493,
+            "stderr": 0.8864663757614677,
+            "n": 1024,
+            "mean_a": 32153.331524369198,
+            "mean_b": 32156.60452082219,
+            "confidence": 0.95,
+            "effective_alpha": 0.001470588235294119,
+            "family_size": 34,
+            "p_value_one_sided": 0.9998829583458559,
+            "method": "paired_student_t_bonferroni"
+          },
+          "confirmed_earlier_advantage": false,
+          "earlier_advantage_turn": null,
+          "conclusion": "Проигрыш без подтверждённого прежнего преимущества",
+          "family_size": 34,
+          "final_interval": {
+            "estimate": -7840.682508346134,
+            "lower": -8391.556418099899,
+            "upper": -7289.808598592368,
+            "stderr": 172.73722829295878,
+            "n": 1024,
+            "mean_a": 108906.84035049535,
+            "mean_b": 116747.52285884146,
+            "confidence": 0.95,
+            "effective_alpha": 0.001470588235294119,
+            "family_size": 34,
+            "p_value_one_sided": 1.0,
+            "method": "paired_student_t_bonferroni"
+          }
+        }
+      ],
+      "frozen_selection_sha256": "a5875863428d909c60e5ddf9a315287868f4d2e1c2342e15811e050482d1e58d",
+      "summary": "Парная проверка первого поворота завершена: 1024 траекторий, 34 одновременных сравнения. Подтверждённых смен прежнего преимущества: 0 из 4 парных расписаний. Первый проигрыш и потеря ранее доказанного преимущества различаются; универсальный критический номер поворота не установлен."
     }
   },
-  "fixed_turn_crossing_status": "Парное установление первого поворота, после которого T проигрывает D, ещё не представлено. Визуальное пересечение средних не заменяет такой проверки.",
+  "fixed_turn_crossing_status": "Парная проверка первого поворота завершена: 1024 траекторий, 34 одновременных сравнения. Подтверждённых смен прежнего преимущества: 0 из 4 парных расписаний. Первый проигрыш и потеря ранее доказанного преимущества различаются; универсальный критический номер поворота не установлен.",
+  "turn_crossings": {
+    "label": "Парная проверка первого проигрыша после смен курса",
+    "available": true,
+    "source": "benchmarks/v10/turn-crossings/summary.json",
+    "url": "https://github.com/megamen32/ai-race/blob/main/benchmarks/v10/turn-crossings/summary.json",
+    "sha256": "8eff67f354e8c090d6b65353087b91f96f2769d57ee3c05f208e02946fc11519",
+    "status": "reported",
+    "model": "initial",
+    "paths": 1024,
+    "rows": [
+      {
+        "turns": 5,
+        "comparison": "T-D",
+        "first_loss_turn": null,
+        "first_loss_year": null,
+        "first_loss_interval": null,
+        "confirmed_earlier_advantage": false,
+        "earlier_advantage_turn": null,
+        "conclusion": "Подтверждённого проигрыша в этом расписании нет",
+        "family_size": 34,
+        "final_interval": {
+          "estimate": 10929.399328136198,
+          "lower": 9383.16774379907,
+          "upper": 12475.630912473327,
+          "stderr": 484.85098576698397,
+          "n": 1024,
+          "mean_a": 128001.3158023845,
+          "mean_b": 117071.91647424831,
+          "confidence": 0.95,
+          "effective_alpha": 0.001470588235294119,
+          "family_size": 34,
+          "p_value_one_sided": 0.0,
+          "method": "paired_student_t_bonferroni"
+        }
+      },
+      {
+        "turns": 5,
+        "comparison": "T-H",
+        "first_loss_turn": 0,
+        "first_loss_year": 10,
+        "first_loss_interval": {
+          "estimate": -50.489410713971246,
+          "lower": -64.61383953946954,
+          "upper": -36.364981888472954,
+          "stderr": 4.428989362789598,
+          "n": 1024,
+          "mean_a": 34296.63160267823,
+          "mean_b": 34347.12101339221,
+          "confidence": 0.95,
+          "effective_alpha": 0.001470588235294119,
+          "family_size": 34,
+          "p_value_one_sided": 1.0,
+          "method": "paired_student_t_bonferroni"
+        },
+        "confirmed_earlier_advantage": false,
+        "earlier_advantage_turn": null,
+        "conclusion": "Проигрыш без подтверждённого прежнего преимущества",
+        "family_size": 34,
+        "final_interval": {
+          "estimate": -10876.639645729485,
+          "lower": -11764.33164686041,
+          "upper": -9988.94764459856,
+          "stderr": 278.35309158447154,
+          "n": 1024,
+          "mean_a": 128001.3158023845,
+          "mean_b": 138877.955448114,
+          "confidence": 0.95,
+          "effective_alpha": 0.001470588235294119,
+          "family_size": 34,
+          "p_value_one_sided": 1.0,
+          "method": "paired_student_t_bonferroni"
+        }
+      },
+      {
+        "turns": 10,
+        "comparison": "T-D",
+        "first_loss_turn": null,
+        "first_loss_year": null,
+        "first_loss_interval": null,
+        "confirmed_earlier_advantage": false,
+        "earlier_advantage_turn": null,
+        "conclusion": "Подтверждённого проигрыша в этом расписании нет",
+        "family_size": 34,
+        "final_interval": {
+          "estimate": 6805.556773883456,
+          "lower": 5989.190529503962,
+          "upper": 7621.92301826295,
+          "stderr": 255.98751334779823,
+          "n": 1024,
+          "mean_a": 108906.84035049535,
+          "mean_b": 102101.2835766119,
+          "confidence": 0.95,
+          "effective_alpha": 0.001470588235294119,
+          "family_size": 34,
+          "p_value_one_sided": 0.0,
+          "method": "paired_student_t_bonferroni"
+        }
+      },
+      {
+        "turns": 10,
+        "comparison": "T-H",
+        "first_loss_turn": 0,
+        "first_loss_year": 5,
+        "first_loss_interval": {
+          "estimate": -3.272996452994171,
+          "lower": -6.100014132430193,
+          "upper": -0.4459787735581493,
+          "stderr": 0.8864663757614677,
+          "n": 1024,
+          "mean_a": 32153.331524369198,
+          "mean_b": 32156.60452082219,
+          "confidence": 0.95,
+          "effective_alpha": 0.001470588235294119,
+          "family_size": 34,
+          "p_value_one_sided": 0.9998829583458559,
+          "method": "paired_student_t_bonferroni"
+        },
+        "confirmed_earlier_advantage": false,
+        "earlier_advantage_turn": null,
+        "conclusion": "Проигрыш без подтверждённого прежнего преимущества",
+        "family_size": 34,
+        "final_interval": {
+          "estimate": -7840.682508346134,
+          "lower": -8391.556418099899,
+          "upper": -7289.808598592368,
+          "stderr": 172.73722829295878,
+          "n": 1024,
+          "mean_a": 108906.84035049535,
+          "mean_b": 116747.52285884146,
+          "confidence": 0.95,
+          "effective_alpha": 0.001470588235294119,
+          "family_size": 34,
+          "p_value_one_sided": 1.0,
+          "method": "paired_student_t_bonferroni"
+        }
+      }
+    ],
+    "frozen_selection_sha256": "a5875863428d909c60e5ddf9a315287868f4d2e1c2342e15811e050482d1e58d",
+    "summary": "Парная проверка первого поворота завершена: 1024 траекторий, 34 одновременных сравнения. Подтверждённых смен прежнего преимущества: 0 из 4 парных расписаний. Первый проигрыш и потеря ранее доказанного преимущества различаются; универсальный критический номер поворота не установлен."
+  },
   "turns": {
     "scope": "Frozen GDP-selected rules; exactly five or ten exogenous turns; no reselection",
     "rows": [

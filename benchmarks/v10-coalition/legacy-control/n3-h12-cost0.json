@@ -1,0 +1,209 @@
+{
+  "case": {
+    "id": "n3-h12-cost0",
+    "directory": "/home/roomhacker/ai-race/runs/project-valued-institutions/coordination-256-20261212/macro-project-cost-0p0-3",
+    "countries": 3,
+    "horizon": 12,
+    "cost": 0.0,
+    "valuation": "macro",
+    "rules": 225,
+    "rule_class": "project",
+    "finance": "fixed",
+    "years": 60,
+    "paths": 4096,
+    "manifest_sha256": "3f2fac4f614cf384470e26173c472d335aa381614b6a6aba55a33572e67c3b6c"
+  },
+  "notice": "This replays archived selected v9 profiles through untouched legacy code; it is not a reduction proof for the new v10 game, a new policy search, or an equilibrium proof. Near-tied legacy decisions depend on floating-point rounding. The historical +2.0650394404% was measured in its original runtime. Do not force a match with an arbitrary tolerance or change old tie rules.",
+  "runtime": {
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "executable": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/out/venv-v10-np126/bin/python",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.35"
+    ],
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "git_head": "22eaa2d6cc624c8055ba42eb95508664f5816339",
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null
+  },
+  "source_root": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/out/legacy-v9-9eded757",
+  "source_sha256": {
+    "solvers/country_exhaustive.py": "1f91f41c3dd1646b972865f69127568f98157fe86ece19b9eb78e07ef86bbb3a",
+    "solvers/country_kernel.cpp": "ff077df0abde3a41d88ffdb5ed20fe7fcdf5eff8e3275292ccb133f9032024ae",
+    "solvers/dynamic_country.py": "0ec67d30a90f14dc6f91933ddb91850b59aff6783c76a1ed8c9bffb230b65a3e",
+    "solvers/dynamic_exhaustive.py": "5729121c0ce026b626a3db9babf33f16dde4645c0cb9ba20bea6a0e65e2f57ec",
+    "solvers/exhaustive.py": "8c9dcd3580f249453489ee3b09b768fe457f42d8b12d12579b5a3066dcf4b926",
+    "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+    "solvers/project_coordination.py": "8dcecf861d0a9c15bf1b10c80926e0387ba0d9988ec54eb831416a426e4b6f4b",
+    "solvers/project_country.py": "b69b274999d07c903a443ae68b219c1927c49aa55b8cbbec3e5dd77f0eb5f1a9",
+    "solvers/project_economy.py": "8c980dee1e19d2ecf31ab623762f72d54b71e2333a5d9dd11e3b69f5c5972ffe",
+    "solvers/project_exhaustive.py": "f5adee9d126182a038f0b09f080217fb0870367e2a021a3be624858b3ec3815e",
+    "solvers/project_kernel.cpp": "165c51fcdb35db78fa159b79f46d041e7caa834a649e406eed57871a5a2102d7",
+    "versions/v6/country_model.py": "92eb3bab63f1387317edd32b0e66577e4dbcc0b03cc19657e0cb3bf24e461deb",
+    "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+    "versions/v7/politics.py": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c",
+    "versions/v8/politics.py": "8c228693437e0aab5ed2560ba9691c3c84bfc13297187bb46f9903f10d5142ff",
+    "versions/v9/politics.py": "6afc63a040518799c38b46d2ef2db0c01be009b2a4fca927e50d33e677c7c33b"
+  },
+  "source_unchanged_during_replay": true,
+  "archive_source_mismatches": [],
+  "inputs_sha256": {
+    "manifest.json": "3f2fac4f614cf384470e26173c472d335aa381614b6a6aba55a33572e67c3b6c",
+    "policy_space.npz": "371842763d753da6abfc678105121cfb92b4d0b0dabee9b67edf507584b6a213",
+    "training-selections.json": "63e85385f45ac8da406c9ccfacc588642aeceab7413a3182e83f64f298cf7855",
+    "heldout-indices.json": "b0b15f1aa11555652286cf331b4eedd551ed80650685ef7b0ae9e4d49fcf914b",
+    "heldout-selected.npy": "7afc3657f1990a2c064021500b91a3f6c3e6ea159b9e26149b26b853c1ef74b8"
+  },
+  "criterion": "sum_final_gdp",
+  "candidate": {
+    "index": 109,
+    "policy": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      109.0
+    ],
+    "rule_id": 109,
+    "rule": {
+      "feature": "donor_largest",
+      "off": 3,
+      "on": 5
+    },
+    "off_quorum_authority": [
+      0.67,
+      0.0
+    ],
+    "on_quorum_authority": [
+      0.67,
+      0.5
+    ]
+  },
+  "baseline": {
+    "index": 3,
+    "policy": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      3.0
+    ],
+    "rule_id": 3,
+    "rule": {
+      "feature": "constant",
+      "off": 3,
+      "on": 3
+    },
+    "off_quorum_authority": [
+      0.67,
+      0.0
+    ],
+    "on_quorum_authority": [
+      0.67,
+      0.0
+    ]
+  },
+  "original_paths": 4096,
+  "replayed_paths": 4096,
+  "full_replay": true,
+  "seed": 21252448,
+  "random_tape_policy": "Original full layout generated before prefix slicing",
+  "original_random_tape_shapes": {
+    "initial": [
+      4096,
+      3
+    ],
+    "tape": [
+      60,
+      3,
+      4096,
+      3
+    ],
+    "projects": [
+      60,
+      4096,
+      3
+    ]
+  },
+  "random_tape_sha256": {
+    "initial": "3e52d32163a4a395ad05c934bd87b79fb6e7f601f8eaa5788669460c27463a4d",
+    "tape": "71a01546a9d1b609b4591d2c0b6d26c863ea6b7f25f0bc39b4ab4e2d1c470bd1",
+    "projects": "09970c28f57693c08df86e733b7c607c9b59d53b1cbe1715044c95ebb912a768"
+  },
+  "all_27_metrics": {
+    "shape": [
+      2,
+      4096,
+      3,
+      27
+    ],
+    "values": 663552,
+    "bitwise_equal": true,
+    "numeric_equal": true,
+    "max_absolute_difference": 0.0,
+    "different_values": 0
+  },
+  "archive_full_comparison": {
+    "paths": 4096,
+    "candidate_mean": 325144.6876754922,
+    "baseline_mean": 318566.170608563,
+    "mean_difference": 6578.517066929233,
+    "gain_percent": 2.0650394404283734,
+    "paired_se": 223.50648541779077,
+    "paired_difference_ci95": [
+      6140.322888204818,
+      7016.711245653648
+    ],
+    "gain_percent_delta_ci95": [
+      1.9250657705170846,
+      2.205013110339662
+    ]
+  },
+  "archive_prefix_comparison": {
+    "paths": 4096,
+    "candidate_mean": 325144.6876754922,
+    "baseline_mean": 318566.170608563,
+    "mean_difference": 6578.517066929233,
+    "gain_percent": 2.0650394404283734,
+    "paired_se": 223.50648541779077,
+    "paired_difference_ci95": [
+      6140.322888204818,
+      7016.711245653648
+    ],
+    "gain_percent_delta_ci95": [
+      1.9250657705170846,
+      2.205013110339662
+    ]
+  },
+  "replayed_comparison": {
+    "paths": 4096,
+    "candidate_mean": 325144.6876754922,
+    "baseline_mean": 318566.170608563,
+    "mean_difference": 6578.517066929233,
+    "gain_percent": 2.0650394404283734,
+    "paired_se": 223.50648541779077,
+    "paired_difference_ci95": [
+      6140.322888204818,
+      7016.711245653648
+    ],
+    "gain_percent_delta_ci95": [
+      1.9250657705170846,
+      2.205013110339662
+    ]
+  },
+  "verdict": "bitwise_match",
+  "optimality_rechecked": false,
+  "v10_reduction_proven": false,
+  "scope": "Same selected profiles, full archived catalogue, fixed historical random paths",
+  "elapsed_seconds": 32.01572483917698
+}

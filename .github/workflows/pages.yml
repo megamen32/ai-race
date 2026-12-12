@@ -14,10 +14,11 @@ on:
       - "data/empirical/**"
       - "docs/v10*.md"
       - "tests/test_v10*"
-      - "tests/test_render_v10_results.py"
+      - "tests/test_render_v10*.py"
       - "requirements-v10.txt"
       - "article.md"
       - "scripts/build_article_site.mjs"
+      - "scripts/build_coalition_article.mjs"
       - "scripts/article_chart_data.mjs"
       - "scripts/article_figures.mjs"
       - "scripts/article_experiments.mjs"
@@ -28,6 +29,7 @@ on:
       - "solvers/project_kernel.cpp"
       - "tests/site*"
       - "tests/article-chart-data.test.mjs"
+      - "tests/test_coalition_article.mjs"
       - "tests/coalition-state.test.mjs"
       - "tests/local-veto-choice.test.mjs"
       - "tests/fixtures/**"
@@ -50,10 +52,11 @@ on:
       - "data/empirical/**"
       - "docs/v10*.md"
       - "tests/test_v10*"
-      - "tests/test_render_v10_results.py"
+      - "tests/test_render_v10*.py"
       - "requirements-v10.txt"
       - "article.md"
       - "scripts/build_article_site.mjs"
+      - "scripts/build_coalition_article.mjs"
       - "scripts/article_chart_data.mjs"
       - "scripts/article_figures.mjs"
       - "scripts/article_experiments.mjs"
@@ -64,6 +67,7 @@ on:
       - "solvers/project_kernel.cpp"
       - "tests/site*"
       - "tests/article-chart-data.test.mjs"
+      - "tests/test_coalition_article.mjs"
       - "tests/coalition-state.test.mjs"
       - "tests/local-veto-choice.test.mjs"
       - "tests/fixtures/**"
@@ -113,6 +117,7 @@ jobs:
           node --check site/app.mjs
           node --check site/charts.mjs
           node --check scripts/check_article_site.mjs
+          node --check scripts/build_coalition_article.mjs
           test -s site/index.html
           test -s site/style.css
           node --check v10-site/app.js
@@ -120,8 +125,8 @@ jobs:
           node tests/test_v10_ui.cjs
       - name: Install pinned article renderer
         run: npm ci --prefix article-site --ignore-scripts
-      - name: Test article figures against research sources
-        run: node --test tests/article-chart-data.test.mjs
+      - name: Test article figures and coalition data contracts
+        run: node --test tests/article-chart-data.test.mjs tests/test_coalition_article.mjs
       - name: Build article, laboratory and v10 page
         run: npm run --prefix article-site build
       - name: Check combined public artifact
@@ -131,7 +136,12 @@ jobs:
           node --check article-site/experiments.js
           node --check article-site/research.js
           node --check article-site/research-view.mjs
+          node --check article-site/coalition-article.js
+          node --check article-site/coalition-article-view.mjs
           test -s _site/index.html
+          test -s _site/coalition-article.js
+          test -s _site/coalition-article-view.mjs
+          test -s _site/coalition-article.css
           test -s _site/lab/index.html
           test -s _site/v10/index.html
           test -s _site/v10/data.json

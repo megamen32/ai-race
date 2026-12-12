@@ -7,6 +7,10 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_v10_results import crossing_evidence, crossing_markdown
 
 FAMILIES = ('D', 'T', 'H')
 OBJECTIVES = ('gdp', 'race', 'p5', 'catastrophe')
@@ -14,6 +18,8 @@ METRICS = ('mean_gdp', 'growth', 'p5_gdp', 'W', 'win_probability',
            'reach_probability', 'catastrophe', 'capture', 'purges',
            'delegations', 'turnover', 'max_fiscal_error')
 CONFIG_KEYS = ('course_rate', 'beta', 'sigma', 'horizon')
+OBJECTIVE_LABELS = dict(gdp='Средний конечный ВВП', race='Первое место в гонке',
+                        p5='5-й перцентиль ВВП', catastrophe='Снижение риска катастрофы')
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
@@ -21,14 +27,46 @@ def read(path):
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def format_interval(interval, objective=None):
+    if objective == 'catastrophe' and all(interval[key] == 0 for key in ('estimate', 'lower', 'upper')):
+        return '0 (наблюдаемая разность; t-интервал вырожден, равенство вероятностей не установлено)'
+    def fmt(value): return f'{value:,.3f}'.replace(',', ' ')
+    return f"{fmt(interval['estimate'])} [{fmt(interval['lower'])}; {fmt(interval['upper'])}]"
+
+def selected_families(regimes, objective):
+    metric = dict(gdp='mean_gdp', race='win_probability', p5='p5_gdp', catastrophe='catastrophe')[objective]
+    value = lambda family: -regimes[family][metric]['estimate'] if objective == 'catastrophe' else regimes[family][metric]
+    best = max(value(family) for family in FAMILIES)
+    return '='.join(family for family in FAMILIES if abs(value(family)-best) <= 1e-10*max(1, abs(best)))
+
+def influence_notice(base, ablations):
+    changes = []
+    for cell in ablations:
+        if cell['id'] not in ('control-only', 'decision-only'):
+            continue
+        affected = []
+        for objective in OBJECTIVES:
+            a, b = base['objectives'][objective], cell['objectives'][objective]
+            if (selected_families(a['regimes'], objective) != selected_families(b['regimes'], objective)
+                    or a['hybrid_wins_pointwise'] != b['hybrid_wins_pointwise']):
+                affected.append(OBJECTIVE_LABELS[objective])
+        if affected:
+            changes.append(cell['id']+': '+', '.join(affected))
+    return ('Вывод зависит от определения влияния: изменение веса контроля ресурсов меняет численного лидера '
+            'или подтверждение преимущества H. '+'; '.join(changes)+'.') if changes else None
+
 def compact_cell(folder):
     marker = read(folder / 'completed.json')
     if marker.get('status') != 'completed':
         raise ValueError(f'Unfinished cell: {folder}')
     row = read(folder / 'result.json')
     protocol = read(folder / 'protocol.json')
+    if row.get('manifest', {}).get('version') != 'v10-coalition':
+        raise ValueError(f'Wrong model specification: {folder}')
     if marker['source_sha256'] != protocol['source_sha256']:
         raise ValueError(f'Inconsistent source receipt: {folder}')
+    if row['manifest']['source_sha256'] != protocol['source_sha256']:
+        raise ValueError(f'Result uses different model sources: {folder}')
     raw = folder / row['final_file']
     if raw.exists() and sha(raw) != row['final_sha256']:
         raise ValueError(f'Corrupt final paths: {folder}')
@@ -50,10 +88,14 @@ def country_cases(root):
     if not (root / 'protocol.json').exists():
         return dict(expected=0, completed=0, cases=[])
     protocol = read(root / 'protocol.json')
+    if protocol.get('diagnostic_only'):
+        raise ValueError('Diagnostic country runs cannot become research results')
     cases = []
     for marker in sorted((root / 'cases').glob('*/completed.json')):
         folder = marker.parent
         receipt = read(marker)
+        if receipt['protocol_sha256'] != sha(root / 'protocol.json'):
+            raise ValueError(f'Country protocol changed: {folder}')
         if receipt['result_sha256'] != sha(folder / 'result.json'):
             raise ValueError(f'Corrupt country result: {folder}')
         row = read(folder / 'result.json')
@@ -65,7 +107,77 @@ def country_cases(root):
                           result_sha256=receipt['result_sha256']))
     manifest = read(root / 'manifest.json') if (root / 'manifest.json').exists() else {}
     expected = manifest.get('cases_expected', len(protocol.get('cases', [])))
-    return dict(expected=expected, completed=len(cases), cases=cases)
+    summary = read(root / 'summary.json') if (root / 'summary.json').exists() else {}
+    return dict(expected=expected, completed=len(cases), cases=cases,
+                paths=protocol.get('paths'), family_size=protocol.get('simultaneous_family_size'),
+                capture_scope=protocol.get('capture_scope'), compensation_scope=protocol.get('compensation'),
+                robustness=summary.get('robustness', []), templates=protocol.get('templates', []),
+                protocol_sha256=sha(root / 'protocol.json'))
+
+def duel_map_data(root):
+    folder = root / 'duels-map'
+    path = folder / 'summary.json'
+    if not path.exists():
+        return None
+    raw = read(path)
+    cases = raw.get('cases', [])
+    if raw.get('completed_cases') != len(cases) or len({c['case'] for c in cases}) != len(cases):
+        raise ValueError('Duel-map summary has incomplete or duplicate case receipts')
+    if len(cases) > raw.get('planned_cases', 0):
+        raise ValueError('Duel map exceeds its declared comparison family')
+    from collections import Counter
+    counts = {}
+    for objective in OBJECTIVES:
+        counter = Counter()
+        for case in cases:
+            equilibria = case['matrices'][objective]['empirical_pure_nash']
+            label = ', '.join('/'.join(n['families']) for n in equilibria) or 'нет чистых'
+            counter[label] += 1
+        counts[objective] = dict(sorted(counter.items()))
+    return dict(completed=len(cases), expected=raw['planned_cases'], family_size=raw['family_size'],
+                pointwise_profitable=sum(c['pointwise_profitable_deviations'] for c in cases),
+                familywise_profitable=sum(c['familywise_profitable_deviations'] for c in cases),
+                equilibrium_counts=counts,
+                p5_exploratory_cases=sum(c.get('p5_reporting', {}).get('exploratory_by_path_count') is True for c in cases),
+                source='benchmarks/v10-coalition/duels-map/summary.json', sha256=sha(path),
+                scope='Reduced three-finalist game; no wider-theta or population equilibrium certificate')
+
+def numerical_data(root, groups):
+    folder = root / ('numerics' if groups == 3 else 'numerics-g5')
+    path = folder / 'report.json'
+    if not path.exists():
+        return dict(available=False, passed=None, groups=groups, actual_numpy=[])
+    raw = read(path)
+    return dict(available=True, passed=raw.get('passed') is True, groups=groups,
+                actual_numpy=raw.get('actual_numpy', []), failed_gates=raw.get('failed_gates', []),
+                sha256=sha(path))
+
+def bridge_data(root):
+    path = root / 'russia/regime-bridge.json'
+    if not path.exists():
+        return None
+    raw = read(path)
+    traces = raw.get('source_traces', [])
+    expected = {(h,f) for h in (6,12,24) for f in FAMILIES}
+    if {(t['horizon'],t['regime']) for t in traces} != expected or len(traces) != len(expected):
+        raise ValueError('Coalition execution bridge requires all nine source traces')
+    checked = 0
+    for trace in traces:
+        if not {'support_threshold','coalition_mask'} <= set(trace.get('fields', [])):
+            raise ValueError('Execution bridge is not from the coalition specification')
+        source = root / f"study/cases/l0.25-b1-s0.15-h{trace['horizon']}/trace-{trace['regime']}.npz"
+        if source.exists():
+            if sha(source) != trace['sha256']:
+                raise ValueError('Execution bridge source trace has changed')
+            checked += 1
+    if raw.get('satellite_country_source_indices') != [1,2,0]:
+        raise ValueError('The selected coalition rule was not mapped to the follower')
+    return dict(rows=raw.get('rows', []), comparisons=raw.get('regime_comparisons', []),
+                resource_assumptions=raw.get('resource_assumptions', {}),
+                verified_denominators=all(t.get('verified_denominator') is True for t in traces),
+                source_traces=len(traces), source_hashes_verified=checked,
+                denominator_warning=raw.get('denominator_warning'), scope=raw.get('scope'),
+                confidence_scope=raw.get('confidence_scope'), sha256=sha(path))
 
 def duel_data(root):
     folder=root/'duels-baseline'
@@ -113,7 +225,14 @@ def supporting_data(root):
     ablations=[compact_cell(p.parent) for p in sorted((study/'ablations').glob('*/completed.json'))]
     fixed=read(study/'fixed-turns.json') if (study/'fixed-turns.json').exists() else None
     purge=read(study/'purge-costs.json') if (study/'purge-costs.json').exists() else None
-    return dict(ablations=ablations, ablations_expected=13, fixed_turns=fixed, purge_costs=purge)
+    path = root / 'turn-crossings/summary.json'
+    crossings = None
+    if path.exists():
+        selection = study / 'cases/l0.25-b1-s0.15-h12/selection.json'
+        crossings = crossing_evidence(read(path), 'coalition', sha(selection) if selection.exists() else None)
+        crossings['sha256'] = sha(path)
+    return dict(ablations=ablations, ablations_expected=13, fixed_turns=fixed, purge_costs=purge,
+                turn_crossings=crossings)
 
 def dataset(root):
     study = root / 'study'
@@ -128,11 +247,16 @@ def dataset(root):
     baseline = next((c['id'] for c in cells if keys(c) == keys(manifest['config'])), None)
     if baseline is None:
         raise ValueError('Exhaustive baseline not present')
-    audit = read(root / 'numerics' / 'report.json')
+    numerics = {str(n): numerical_data(root, n) for n in (3, 5)}
+    support = supporting_data(root)
+    base = next(c for c in cells if c['id'] == baseline)
     return dict(schema='ai-race.coalition-web.v1', catalog=manifest['catalog'],
                 classes=manifest['classes'], grid=grid, completed=len(cells), expected=len(grid),
                 baseline=baseline, cells=cells, countries=country_cases(root / 'countries'),
-                numerics_passed=bool(audit['passed']), duels=duel_data(root), group_robustness=group_data(root), supporting=supporting_data(root), source='v10_coalition',
+                numerics_passed=numerics['3']['passed'] is True, numerics=numerics,
+                duels=duel_data(root), duel_map=duel_map_data(root), group_robustness=group_data(root),
+                supporting=support, execution_bridge=bridge_data(root), source='v10_coalition',
+                sensitivity_notice=influence_notice(base, support['ablations']),
                 warning='Synthetic rules, not calibrated political regimes. Search is exhaustive only on the finite baseline search sample; grid search is heuristic.')
 
 def render_report(data):
@@ -140,7 +264,9 @@ def render_report(data):
     result = base['objectives']['gdp']
     r = result['regimes']
     def fmt(x): return f'{x:,.3f}'.replace(',', ' ')
-    def ci(x): return f"{fmt(x['estimate'])} [{fmt(x['lower'])}; {fmt(x['upper'])}]"
+    def ci(x, objective=None): return format_interval(x, objective)
+    def rule_text(q):
+        return f"s={q['s']}; purge={int(q['purge'])}; r={q['r']}; Te={q['te']}; se={q['se']}; tau={q['tau']}; {q['trigger']}"
     lines = [
         '# AI Race v10: лидер и коалиция — результаты',
         '',
@@ -159,7 +285,7 @@ def render_report(data):
     ]
     for f in FAMILIES:
         v=r[f]; q=v['rule']
-        rule=f"s={q['s']}; purge={int(q['purge'])}; r={q['r']}; Te={q['te']}; se={q['se']}; tau={q['tau']}; {q['trigger']}"
+        rule=rule_text(q)
         lines.append(f"| {f} | {fmt(v['growth'])}× | {fmt(v['W'])} | {fmt(v['p5_gdp'])} | {rule} |")
     lines += [
         '',
@@ -167,10 +293,35 @@ def render_report(data):
         '',
         f"Относительное преимущество H над D: {(r['H']['mean_gdp']/r['D']['mean_gdp']-1)*100:.2f}%; над T: {(r['H']['mean_gdp']/r['T']['mean_gdp']-1)*100:.2f}%.",
         'Чрезвычайный срок tau=0 означает бессрочные полномочия, если se>0. Нулевой захват конечного делегирования не доказывает отсутствие концентрации власти.',
-        '',
-        '## B–C. Карта параметров',
-        '',
     ]
+    lines += ['', '### Отдельный отбор по каждой цели', '',
+              'Правила выбирались отдельно по среднему ВВП, первому месту, P5 и риску. Финальная выборка не переизбирает победителей. '
+              'Первое место учитывает дробное разделение ничьей; это не вероятность единоличной победы. '
+              'Конечный ВВП означает чистый выпуск последнего моделируемого года после борьбы за власть.', '',
+              '| Цель | Численный лидер финальной оценки | H−D, интервал или описание | H−T, интервал или описание | H−D с поправкой | H−T с поправкой |',
+              '|---|---|---|---|---|---|']
+    for objective in OBJECTIVES:
+        row = base['objectives'][objective]
+        differences = row['H_minus']
+        simultaneous = [ci(differences[f]['simultaneous'], objective) if objective != 'p5' else 'не рассчитывалась' for f in ('D','T')]
+        lines.append('| '+' | '.join([OBJECTIVE_LABELS[objective], selected_families(row['regimes'], objective),
+            ci(differences['D'], objective), ci(differences['T'], objective), *simultaneous])+' |')
+    lines += ['', 'Для первого места и риска разности указаны в долях, не в процентах. Для риска положительная разность означает '
+              'риск другого класса минус риск H. Наибольшая финальная оценка сама по себе не подтверждает преимущество. '
+              'Поточечные интервалы имеют номинальный уровень 95%; поправка для средних относится ко всей заранее заданной карте; '
+              'P5 использует только поточечный парный bootstrap. Если парная разность риска равна нулю во всех наблюдениях, '
+              'выборочный t-интервал [0; 0] вырождается и не устанавливает равенство вероятностей. '
+              'В этом случае показана описательная нулевая разность; ненулевые верхние границы Уилсона для риска каждого класса сохранены ниже.', '']
+    for objective in ('race', 'p5', 'catastrophe'):
+        lines += ['### '+OBJECTIVE_LABELS[objective], '',
+                  '| Класс | Рост ВВП | Первое место | P5 ВВП | Катастрофа: оценка [95% ДИ] | W | Правило |',
+                  '|---|---:|---:|---:|---|---:|---|']
+        for family in FAMILIES:
+            row = base['objectives'][objective]['regimes'][family]
+            lines.append(f"| {family} | {fmt(row['growth'])}× | {100*row['win_probability']:.3f}% | {fmt(row['p5_gdp'])} | "
+                         f"{ci(row['catastrophe'])} | {fmt(row['W'])} | {rule_text(row['rule'])} |")
+        lines += ['']
+    lines += ['## B–C. Карта параметров', '']
     for objective in OBJECTIVES:
         rows=[c['objectives'][objective] for c in data['cells']]
         point=sum(x['hybrid_wins_pointwise'] is True for x in rows)
@@ -197,6 +348,13 @@ def render_report(data):
         for k in (5,10):
             rr={x['family']:x for x in support['fixed_turns']['rows'] if 'family' in x and x['turns']==k}
             lines.append('| '+' | '.join([str(k),*[fmt(rr[f]['growth'])+'×' for f in FAMILIES]])+' |')
+    crossings = support.get('turn_crossings')
+    if crossings:
+        lines += ['', '**Первый проигрыш и смена преимущества.** '+crossings['summary']]
+        lines += crossing_markdown(crossings)
+    else:
+        lines += ['', 'Парная проверка первого проигрыша после поворотов новой спецификации пока не загружена; '
+                  'визуальное пересечение средних не заменяет её.']
     if support['purge_costs']:
         pp=support['purge_costs']['rows']
         lines+=['',f"Чистки: {len(pp)} ячеек сетки цены и силового конкурса. Положительные точечные 95% интервалы эффекта ВВП: {sum(x['paired_gdp']['lower']>0 for x in pp)}; отрицательные: {sum(x['paired_gdp']['upper']<0 for x in pp)}. "
@@ -222,6 +380,21 @@ def render_report(data):
                   'Это локальный поиск отклонений и конечная матрица, а не сертификат глобального равновесия.', '']
     else:
         lines += ['Дуэль новой спецификации не завершена.', '']
+    duel_map = data.get('duel_map')
+    if duel_map:
+        lines += ['**Дуэли по всей карте.** '
+                  f"Завершено {duel_map['completed']}/{duel_map['expected']} сценариев. "
+                  f"Выгодных отклонений: {duel_map['pointwise_profitable']} по поточечным интервалам, "
+                  f"{duel_map['familywise_profitable']} после поправки на семейство {duel_map['family_size']} сравнений.", '',
+                  'На каждой точке проверяются три заранее выбранных финалиста; широкий каталог правил здесь повторно не обыскивается. '
+                  'Отсутствие найденного выгодного отклонения не доказывает равновесия генерального распределения.', '',
+                  '| Цель | Эмпирические равновесия 3×3: число сценариев |', '|---|---|']
+        for objective, counts in duel_map['equilibrium_counts'].items():
+            lines.append('| '+OBJECTIVE_LABELS[objective]+' | '+'; '.join(f'{key}: {value}' for key,value in counts.items())+' |')
+        lines += ['', f"P5 имеет только разведочную точность по числу хвостовых наблюдений в {duel_map['p5_exploratory_cases']} "
+                  f"из {duel_map['completed']} дуэлей. Эти результаты не служат решающим подтверждением хвостового преимущества.", '']
+    else:
+        lines += ['Дуэли по всей карте новой спецификации пока не загружены.', '']
     groups=data['group_robustness']
     if groups:
         lines += ['**Тест пяти групп:** фиксированные победители базового поиска, без повторного отбора правил.', '',
@@ -256,15 +429,59 @@ def render_report(data):
             xs=[x['on_minus_off']['gdp'] for x in primary['compensation_effects'] if x['suite']=='main' and x['affected_country']==country]
             if xs:
                 lines.append(f"| {country} | {fmt(min(x['estimate'] for x in xs))} … {fmt(max(x['estimate'] for x in xs))} | {sum(x['simultaneous']['lower']>0 for x in xs)} | {sum(x['simultaneous']['upper']<0 for x in xs)} |")
+        lines += ['', 'Компенсация одновременно разрешается обеим сторонам пары. Поэтому эффект включает собственную реакцию и реакцию соперника. '
+                  'Диапазон абсолютных эффектов ВВП не является изолированной оценкой собственного механизма компенсации.', '']
+    robustness = data['countries'].get('robustness', [])
+    if robustness:
+        statuses = {
+            'same_direction_confirmed_over_prespecified_equal_resource_checks': 'одно направление подтверждено во всех проведённых проверках',
+            'sign_changes_with_prespecified_assumptions': 'знак меняется при изменении допущений',
+            'one_direction_without_uniform_confirmation': 'знак один, общего подтверждения нет',
+            'all_point_estimates_tied': 'все точечные оценки совпали',
+        }
+        lines += ['**Чувствительность страновых пар по ВВП.** Все проверенные горизонты, частоты смены курса, '
+                  'оба состояния компенсации и перечисленные замены одного шаблона. Это проверенный конечный набор, не все политические системы.', '',
+                  '| Пара A−B | Проверок равных ресурсов | Результат | Диапазон оценок при отдельных ресурсных множителях |',
+                  '|---|---:|---|---|']
+        for row in robustness:
+            if row['metric'] != 'gdp': continue
+            span = row.get('resource_estimate_range')
+            lines.append(f"| {row['a']} / {row['b']} | {row['checks']} | {statuses.get(row['status'], row['status'])} | "
+                         +(f"{fmt(span[0])} … {fmt(span[1])}" if span else 'не рассчитано')+' |')
+    lines += ['', 'У всех страновых шаблонов чрезвычайное снижение порога выключено. Поэтому нулевой показатель захвата временных '
+              'полномочий нельзя читать как отсутствие постоянной концентрации власти. Страновые P5 и медиана описательные; '
+              'их доверительные интервалы не рассчитывались.', '']
 
     lines += [
         '',
         '## E. Узкая ставка России',
         '',
         'Отдельный синтетический эксперимент с исходным разрывом и узкой целью приведён в [v10-russia.md](v10-russia.md). Его W — входной параметр сценария, не измеренная воля реальной страны; не переносим значение W из другой политической модели без проверки совместимости.',
-        '',
-        '## Проверки и воспроизведение',
-        '',
+    ]
+    bridge = data.get('execution_bridge')
+    if bridge:
+        lines += ['', '**Перенос исполнения именно из пересмотренной коалиционной модели.** '
+                  f"Использованы {bridge['source_traces']} сохранённых траекторных наборов: D/T/H при горизонтах 6/12/24 года. "
+                  f"Проверено хешей доступных исходных файлов: {bridge['source_hashes_verified']}/{bridge['source_traces']}; "
+                  f"проверка исходного знаменателя W: {'пройдена' if bridge['verified_denominators'] else 'не подтверждена для всех источников'}.", '',
+                  'Выбранное правило исходной страны становится правилом догоняющего. Два фиксированных соперника переносятся '
+                  'в роли лидеров гонки. Годовые значения исполнения сохраняют порядок, но становятся условным множителем '
+                  'в другой модели с минимумом бюджета, чипов и электричества. Знаменатели W различаются; '
+                  'это проверка переноса механизма, не единая калибровка России, США и Китая.', '',
+                  '| Горизонт оценки элит | Правило | Распределение усилий | Условная победа [95% ДИ] | Траекторий |',
+                  '|---:|---|---|---|---:|']
+        for row in bridge['rows']:
+            bounds = row.get('ci95', [])
+            interval = (f"[{100*bounds[0]:.2f}%; {100*bounds[1]:.2f}%]" if len(bounds)==2 else '[нет интервала]')
+            lines.append(f"| {row['horizon']} | {row['regime']} | {'узкая цель' if row['focus'] else 'по всем направлениям'} | "
+                         f"{100*row['probability']:.2f}% {interval} | {row['n']} |")
+        lines += ['', 'Победа здесь означает строго более раннее пересечение одного и того же порога; ничьи учитываются отдельно. '
+                  'Интервалы вероятности Уилсона поточечные. Парные разности используют границы Хёффдинга только при проверенном '
+                  'совпадении политических seeds и размеров массивов; поправка на множество сценариев здесь не применялась.', '']
+    else:
+        lines += ['', 'Перенос годовых траекторий коалиционной версии в сценарий догоняющего пока не загружен.', '']
+    lines += [
+        '## Проверки и воспроизведение', '',
         f"Две версии NumPy: {'проверка пройдена' if data['numerics_passed'] else 'проверка не пройдена'}. "
         'Финальные показатели проверяются независимым скриптом на сохранённых массивах, включая парные интервалы, баланс и SHA-256.',
         '',
@@ -277,7 +494,16 @@ def render_report(data):
         '',
         'Ни полный перебор конечной поисковой выборки, ни парные интервалы не доказывают глобальную оптимальность или эмпирическое преимущество политического строя.',
     ]
-    return '\n'.join(lines)+'\n'
+    numerics = data.get('numerics', {})
+    checks = []
+    for groups, check in numerics.items():
+        verdict = 'пройдена' if check.get('passed') is True else 'не пройдена' if check.get('available') else 'ещё не загружена'
+        checks.append(f"{groups} групп: {verdict}; NumPy "+(', '.join(check.get('actual_numpy', [])) or 'не указаны'))
+    if checks:
+        lines += ['', '**Численная воспроизводимость по составу игроков:** '+'; '.join(checks)+'.', '']
+    if data.get('sensitivity_notice'):
+        lines = ['**'+data['sensitivity_notice']+'**', ''] + lines
+    return '\n'.join(lines).rstrip()+'\n'
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

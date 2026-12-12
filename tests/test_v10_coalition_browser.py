@@ -23,6 +23,12 @@ HARNESS=r"""
       check(document.querySelectorAll('#rule-cards .coal-rule').length===3,'three rules');
       change('objective','catastrophe');change('metric','catastrophe');
       check(document.querySelector('#risk-note').textContent.includes('Уилсона'),'risk interval');
+      const riskDifferences=Object.values(active.objectives.catastrophe.H_minus);
+      if(riskDifferences.some(ci=>ci.estimate===0&&ci.lower===0&&ci.upper===0)){
+        check(document.querySelector('#intervals').textContent.includes('наблюдаемая разность'),'zero risk difference is descriptive');
+        check(document.querySelector('#intervals').textContent.includes('равенство вероятностей не установлено'),'degenerate risk interval is not equality proof');
+        check(!document.querySelector('#intervals').textContent.includes('0 [0; 0] п. п.'),'no unqualified zero-width probability interval');
+      }
       check(document.querySelectorAll('#regime-chart .coal-bar').length===3,'three risk bars');
       check(![...document.querySelectorAll('#map button:not(:disabled)')].some(b=>!b.textContent.trim()),'risk map values');
       check(!document.querySelector('#regime-chart').textContent.includes('NaN'),'finite values');
@@ -32,6 +38,10 @@ HARNESS=r"""
       if(document.querySelector('#turn-chart svg')){
         change('turn-count','10');
         check(document.querySelectorAll('#turn-chart polyline').length===3,'turn curves');
+      }
+      if(document.querySelector('#turn-crossings table')){
+        check(document.querySelectorAll('#turn-crossings table tr').length===5,'four paired turn schedules');
+        check(document.querySelector('#turn-crossings').textContent.includes('34'),'simultaneous course family');
       }
       if(document.querySelector('#purge-map button')){
         change('purge-m','4');
@@ -53,6 +63,14 @@ HARNESS=r"""
         check(document.querySelector('#country-compensation').textContent.includes('включено'),'explicit compensation effect');
         change('country-metric','mean_W');
         check(document.querySelector('#country-interval').textContent.includes('с поправкой'),'country interval');
+        check(document.querySelector('#country-interval').textContent.includes('п. п.'),'probability differences in percentage points');
+        change('country-metric','mean_capture');
+        check(document.querySelector('#country-interval').textContent.includes('se=0'),'country capture scope');
+      }
+      if(!document.getElementById('bridge-window').disabled){
+        change('bridge-window','6');change('bridge-focus','false');
+        check(document.querySelectorAll('#bridge-chart .coal-bar').length===3,'three transferred execution rules');
+        check(document.querySelector('#bridge-intervals').textContent.includes('Уилсона'),'bridge uncertainty');
       }
       check(document.documentElement.scrollWidth<=document.documentElement.clientWidth+2,'horizontal overflow');
       document.body.setAttribute('data-coalition-test','PASS');

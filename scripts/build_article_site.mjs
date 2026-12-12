@@ -9,6 +9,7 @@ import {figures,renderDelegationFigure} from './article_figures.mjs';
 import {renderResourceExperiment,renderControlExperiment,renderReformExperiment} from './article_experiments.mjs';
 import {localVeto} from '../site/math.mjs';
 import {vetoResultMarkup,ruleComparisonMarkup} from '../article-site/research-view.mjs';
+import {buildCoalitionArticle,COALITION_MARKER} from './build_coalition_article.mjs';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const arg=(name,fallback)=>{const i=process.argv.indexOf(name);return i>=0?process.argv[i+1]:fallback;};
 const articlePath=arg('--article',path.join(root,'article.md'));
@@ -27,6 +28,13 @@ const revision=/^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA??'')?process.env.GIT
 const base=`https://github.com/megamen32/ai-race/blob/${revision}/`;
 const source=(p,label='Исходные данные')=>`<p class="source-note"><a href="${base+p}">${label}</a></p>`;
 const numericalAudit='<p class="caption">Это числа сохранённого эксперимента. Перенос расчёта в другое окружение меняет часть значений. <a href="https://github.com/megamen32/ai-race/blob/main/docs/numerical-audit-pr5.md">Проверка точности и воспроизводимости</a>.</p>';
+const sourceText=await fs.readFile(articlePath,'utf8');
+let html,nav,articleSummary;
+if(sourceText.includes(COALITION_MARKER)){
+  const data=JSON.parse(await fs.readFile(path.join(root,'v10-site','coalition','data.json'),'utf8'));
+  const rendered=buildCoalitionArticle({sourceText,marked,data,base,revision,renderResourceExperiment});
+  ({html,nav}=rendered);articleSummary={widgets:rendered.widgets,scenes:rendered.scenes,model:rendered.model};
+}else{
 const charts=await readArticleChartData(root);
 const {veto: vetoData, countries: countryData}=charts;
 const winningRule=charts.winningRule;
@@ -56,7 +64,6 @@ const rules=`<section class="widget" id="rules-figure" aria-labelledby="rules-ti
 <div class="rule-compare-header"><h4>Условия, правило и его эталон</h4><span role="status" data-comparison-count>1 из 2 режимов закреплено</span></div><div class="rule-comparison" data-rule-comparison>${ruleComparisonMarkup([defaultCell])}</div>
 <p class="caption">Экономический прогон всегда длится ${charts.simulationYears} лет. В каждой ячейке заново выбраны лучшие общее условное и постоянное правила. Поэтому разница ячеек не равна эффекту одной цены при неизменном правиле. Временное влияние не меняет веса голосов и возвращается автоматически.</p><details><summary>Числа и границы сравнения</summary><table><thead><tr><th>Окно оценки</th>${charts.fees.map(fee=>`<th>${fee*100}%</th>`).join('')}</tr></thead><tbody>${ruleData.map(r=>`<tr><td>${r.h} лет</td>${r.cells.map(cell=>`<td>${cell.gainPercent>0?'+':''}${fmt(cell.gainPercent,3)}%</td>`).join('')}</tr>`).join('')}</tbody></table><p>Окно оценки отсекает дальние поступления и платежи. Нулевой результат означает, что выбрано постоянное правило. ${charts.cells.filter(cell=>cell.noise&&!cell.selectedConstant).map(cell=>`Отличие ${fmt(cell.gainPercent,cell.digits)}% неотличимо от шума расчёта.`).join('')} Сравнивается общий конечный ВВП, а не устойчивое равновесие самостоятельных стран.</p></details>${numericalAudit}${source('benchmarks/solver/project-valued-20261212/README.md','Результаты v9 и анализ чувствительности')}</section>`;
 const countries=`<section class="widget" id="countries-figure" aria-labelledby="countries-title"><p class="fig-kicker">05 / Разные стартовые масштабы</p><h3 id="countries-title">Выпуск через 60 лет относительно старта</h3><div class="country-label-key"><span>Старт каждой страны = 1</span><span>Множитель · прирост</span></div><div class="country-axis" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="country-bars" role="img" aria-label="Условный профиль v7: ${countryData.map(country=>`${country.label} ${fmt(country.multiple,3)}`).join(', ')} начального ВВП">${countryData.map(({label:n,multiple:v})=>`<div class="country-row"><span class="country-name">${n}</span><div class="country-track"><div class="country-bar" style="--width:${v/5*100}%"></div><span class="country-baseline"></span></div><span class="country-number"><span data-country-value="${v}">×${fmt(v,3)}</span><small>${signed((v-1)*100,1)}%</small></span></div>`).join('')}</div><p class="caption">Полосы измеряют выпуск в долях начального ВВП. Пунктир отмечает старт. Множитель и процент рядом описывают один результат.</p><p class="caption">Условный профиль v7. Экономические масштабы различаются, политические группы абстрактны и имеют одинаковые предпочтения. Это не прогноз стран и не рейтинг политических режимов.</p>${source(charts.sources.countries,'Условия странового расчёта')}</section>`;
-const sourceText=await fs.readFile(articlePath,'utf8');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const title=sourceText.match(/^#\s+(.+)$/m)?.[1]??'Демократия против тирании: гонка ИИ';
 const tokens=marked.lexer(sourceText,{gfm:true});
@@ -132,20 +139,22 @@ sceneLists[6]=[
 sections.forEach((s,i)=>{if(s.used.size!==s.tokens.length)throw new Error(`Unplaced article blocks in section ${i+1}: ${s.tokens.map((_,n)=>n).filter(n=>!s.used.has(n))}`);});
 const chapterLabels=['Гонка','Модель','Вето','Соперники','Страны','Лидер','Следующий поворот'];
 const chapterTags=['Вычисления ещё не результат','Физика встречается с политикой','Общая выгода и личный интерес','Внутреннее решение имеет внешнюю цену','Разные старты, одинаковые предпочтения','Чью власть усиливает этот ИИ','Успех меняет следующий конфликт'];
-const nav=sections.map((s,i)=>({id:`section-${i+1}`,text:s.title.replace(/^\d+\.\s*/,''),short:chapterLabels[i]}));
+nav=sections.map((s,i)=>({id:`section-${i+1}`,text:s.title.replace(/^\d+\.\s*/,''),short:chapterLabels[i]}));
 let appendixHTML=appendix.map(render).join('');
 appendixHTML=appendixHTML.replace(/<h3>Что именно посчитано<\/h3>([\s\S]*?)(?=<h3>Источники)/,'<details class="method-details" id="computed"><summary>Что именно посчитано</summary>$1</details>');
 appendixHTML=appendixHTML.replace(/<h3>Источники и воспроизводимость<\/h3>([\s\S]*)$/,(_,rest)=>{let n=0;return `<section class="source-section" id="sources"><h3>Источники и воспроизводимость</h3>${rest.replace(/<li>/g,()=>`<li id="source-${++n}">`)}</section>`;});
 const body=sections.map((s,i)=>`<section class="chapter" data-chapter="${i+1}"><header class="chapter-head"><span class="chapter-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><p class="chapter-tag">${chapterTags[i]}</p><h2 id="section-${i+1}">${s.title.replace(/^\d+\.\s*/,'')}</h2></div></header>${sceneLists[i].join('')}</section>`).join('');
-const html=`<!doctype html>
+html=`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Как устройство власти, интересы групп и повторные перестройки меняют результат гонки ИИ. Интерактивная статья с проверяемыми расчётами."><title>${escape(title)}</title><link rel="stylesheet" href="site.css?v=${revision}"><link rel="stylesheet" href="figures.css?v=${revision}"><link rel="stylesheet" href="experiments.css?v=${revision}"><link rel="stylesheet" href="research.css?v=${revision}"><script type="application/json" id="article-chart-data">${JSON.stringify(charts).replaceAll('<','\\u003c')}</script><script src="site.js?v=${revision}" defer></script><script src="figures.js?v=${revision}" defer></script><script type="module" src="experiments.js?v=${revision}"></script><script type="module" src="research.js?v=${revision}"></script></head><body>
 <a href="#article" class="skip">К статье</a><header class="topbar"><div class="topbar-inner"><a class="brand" href="#"><span class="dot"></span>AI RACE<span class="brand-caption"> / ИССЛЕДОВАНИЕ</span></a><nav class="toplinks" aria-label="Ресурсы"><a href="lab/">Лаборатория</a><a href="v10/">Расчёты v10</a><a href="v10/coalition/" aria-label="Лидер и коалиция">Коалиция</a><a class="desktop" href="#computed">Границы модели</a><a href="#sources">Источники</a><a href="https://github.com/megamen32/ai-race">Код ↗</a></nav></div><div class="read-progress" aria-hidden="true"></div></header>
 <header class="hero"><div class="hero-copy"><p class="eyebrow">Интеллект · ресурсы · власть</p><h1>${escape(title).replace('кто выиграет','<span>кто выиграет')}</span></h1><div class="hero-meta"><span>Условные модели v7–v9</span><span>60 лет в эксперименте</span></div><a class="hero-start" href="#section-1">Пройти путь от ИИ до власти <span aria-hidden="true">↓</span></a></div>${heroArt}</header>
 <nav class="toc chapter-nav" aria-label="Оглавление"><details class="toc-details" id="toc-details" open><summary class="toc-mobile-summary">Оглавление · ${nav.length} разделов</summary><ol>${nav.map((x,i)=>`<li><a href="#${x.id}" title="${escape(x.text)}"><span class="nav-number">${String(i+1).padStart(2,'0')}</span><span>${x.short}</span></a></li>`).join('')}</ol></details></nav>
 <main class="article" id="article">${body}<div class="article-appendix">${appendixHTML}</div></main>
 <footer class="endnote"><p>AI Race. Открытое исследование политических и экономических механизмов.</p><p><a href="https://github.com/megamen32/ai-race/blob/main/article.md">Текст статьи</a> · <a href="lab/">Лаборатория</a> · <a href="https://github.com/megamen32/ai-race/releases">Расчёты и архивы</a></p></footer></body></html>`;
+articleSummary={widgets:5,scenes:sceneLists.flat().length,model:'v7-v9'};
+}
 await fs.mkdir(path.dirname(output),{recursive:true});await fs.writeFile(output,html);
-for(const name of ['site.css','site.js','figures.css','figures.js','experiments.css','experiments.js','research.css','research.js','research-view.mjs'])await fs.copyFile(path.join(root,'article-site',name),path.join(path.dirname(output),name));
+for(const name of ['site.css','site.js','figures.css','figures.js','experiments.css','experiments.js','research.css','research.js','research-view.mjs','coalition-article.css','coalition-article.js','coalition-article-view.mjs'])await fs.copyFile(path.join(root,'article-site',name),path.join(path.dirname(output),name));
 // Build the research laboratory alongside the article, preserving its source data.
 const labSource=path.join(root,'site'),labOutput=path.join(outputDir,'lab');
 await fs.cp(labSource,labOutput,{recursive:true});
@@ -197,4 +206,4 @@ await versionBrowserOutput(outputDir);
 for(const [target,reference] of versionedDependencies){
   if(!(await fs.stat(target).catch(()=>null))?.isFile())throw new Error(`Missing browser dependency in build output: ${reference}`);
 }
-console.log(JSON.stringify({output,lab:labOutput,bytes:Buffer.byteLength(html),sections:nav.length,widgets:5,scenes:sceneLists.flat().length,versionedDependencies:versionedDependencies.size,article:articlePath}));
+console.log(JSON.stringify({output,lab:labOutput,bytes:Buffer.byteLength(html),sections:nav.length,...articleSummary,versionedDependencies:versionedDependencies.size,article:articlePath}));
