@@ -223,7 +223,7 @@ export function frontierChart(el, { researchScaled, jumps }) {
   line(svg, x(researchScaled), box.top, x(researchScaled), box.bottom, c.muted, 1, '3 4');
   circle(svg, x(researchScaled), y(productivity), 4.5, c.lime);
   const rightSide = x(researchScaled) < box.right - 52;
-  label(svg, x(researchScaled) + (rightSide ? 8 : -8), y(productivity) - 10,
+  label(svg, x(researchScaled) + (rightSide ? 8 : -8), y(productivity) + 18,
     fmt(productivity, 2), c.lime, 12, rightSide ? 'start' : 'end', 600);
   label(svg, (box.left + box.right) / 2, height - 5, 'Исследования / масштаб', c.muted, 11, 'middle');
   return { ...result, plot: box, selectedI, productivity };
