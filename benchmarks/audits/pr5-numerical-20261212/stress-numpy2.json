@@ -1,0 +1,373 @@
+{
+  "metadata": {
+    "commit": "4701173457e9176babfb70276d4debce90f0c078",
+    "source_sha256": {
+      "versions/v9/politics.py": "6d49408d4160c0bba016b5091f00b4b787c00c6c7e4a9026fa93072af5caba97",
+      "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+      "solvers/project_country.py": "de3d1bbd13a6742e3744f09dd6d4f2e43caf2f01f0aca33099c8cccb825fc03b",
+      "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+      "solvers/project_economy.py": "3d06bf37dd4671305b35dda098b27ea32500d077b745af3c2a4e8b2bcaee5404",
+      "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+    },
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "outside_pinned_numpy_requirement": true,
+  "cases": [
+    {
+      "case": "n3-h12-cost0",
+      "original": {
+        "candidate_mean": 325144.6876754922,
+        "baseline_mean": 318566.170608563,
+        "mean_difference": 6578.517066929233,
+        "paired_standard_error": 223.50648541779077,
+        "gain_percent": 2.0650394404283943,
+        "ci_percent": [
+          1.9275255573371635,
+          2.202553323519625
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 325144.6876754922,
+        "baseline_mean": 318564.8227218223,
+        "mean_difference": 6579.86495366993,
+        "paired_standard_error": 223.52864645837695,
+        "gain_percent": 2.0654712900977175,
+        "ci_percent": [
+          1.9279431903800062,
+          2.2029993898154294
+        ]
+      },
+      "gdp_paths_changed": [
+        0,
+        4
+      ]
+    },
+    {
+      "case": "n3-h6-cost0",
+      "original": {
+        "candidate_mean": 167119.2394547733,
+        "baseline_mean": 155964.9636334043,
+        "mean_difference": 11154.275821369045,
+        "paired_standard_error": 330.59132830561333,
+        "gain_percent": 7.151783042496119,
+        "ci_percent": [
+          6.736331399778443,
+          7.567234685213792
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 167793.93765175476,
+        "baseline_mean": 155961.8909943175,
+        "mean_difference": 11832.04665743727,
+        "paired_standard_error": 335.18514141743157,
+        "gain_percent": 7.5864985875737885,
+        "ci_percent": [
+          7.165265635735508,
+          8.00773153941207
+        ]
+      },
+      "gdp_paths_changed": [
+        420,
+        22
+      ]
+    },
+    {
+      "case": "n3-h6-cost0.02",
+      "original": {
+        "candidate_mean": 169147.66431289248,
+        "baseline_mean": 155964.9636334043,
+        "mean_difference": 13182.700679488182,
+        "paired_standard_error": 369.0550789707272,
+        "gain_percent": 8.452347483934998,
+        "ci_percent": [
+          7.988558734249617,
+          8.91613623362038
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 169528.7248888262,
+        "baseline_mean": 155961.8909943175,
+        "mean_difference": 13566.833894508705,
+        "paired_standard_error": 368.7296402095936,
+        "gain_percent": 8.698813413978812,
+        "ci_percent": [
+          8.23542451159808,
+          9.162202316359545
+        ]
+      },
+      "gdp_paths_changed": [
+        129,
+        22
+      ]
+    },
+    {
+      "case": "n3-h6-cost0.1",
+      "original": {
+        "candidate_mean": 170092.57872826746,
+        "baseline_mean": 155964.9636334043,
+        "mean_difference": 14127.615094863188,
+        "paired_standard_error": 360.06205058702824,
+        "gain_percent": 9.058197921983396,
+        "ci_percent": [
+          8.605710643616588,
+          9.510685200350206
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 170617.23003023205,
+        "baseline_mean": 155961.8909943175,
+        "mean_difference": 14655.339035914543,
+        "paired_standard_error": 363.6645887479409,
+        "gain_percent": 9.396743616329012,
+        "ci_percent": [
+          8.939720051532703,
+          9.85376718112532
+        ]
+      },
+      "gdp_paths_changed": [
+        550,
+        22
+      ]
+    },
+    {
+      "case": "n3-h12-cost0.02",
+      "original": {
+        "candidate_mean": 322786.84848338075,
+        "baseline_mean": 318566.170608563,
+        "mean_difference": 4220.677874817753,
+        "paired_standard_error": 223.48505129128114,
+        "gain_percent": 1.3248983301506596,
+        "ci_percent": [
+          1.1873976345513335,
+          1.4623990257499861
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 322786.84848338075,
+        "baseline_mean": 318564.8227218223,
+        "mean_difference": 4222.025761558452,
+        "paired_standard_error": 223.50794722979327,
+        "gain_percent": 1.3253270481923916,
+        "ci_percent": [
+          1.187811683869529,
+          1.4628424125152537
+        ]
+      },
+      "gdp_paths_changed": [
+        0,
+        4
+      ]
+    },
+    {
+      "case": "n3-h12-cost0.1",
+      "original": {
+        "candidate_mean": 318566.170608563,
+        "baseline_mean": 318566.170608563,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 318564.8227218223,
+        "baseline_mean": 318564.8227218223,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "gdp_paths_changed": [
+        4,
+        4
+      ]
+    },
+    {
+      "case": "n3-h24-cost0",
+      "original": {
+        "candidate_mean": 354726.699897299,
+        "baseline_mean": 354672.06550386304,
+        "mean_difference": 54.63439343593225,
+        "paired_standard_error": 37.233364143336985,
+        "gain_percent": 0.015404199752330702,
+        "ci_percent": [
+          -0.005171819849682647,
+          0.035980219354344055
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 354726.699897299,
+        "baseline_mean": 354673.23937261465,
+        "mean_difference": 53.460524684306904,
+        "paired_standard_error": 37.25168180906533,
+        "gain_percent": 0.015073176870878053,
+        "ci_percent": [
+          -0.00551289736323165,
+          0.03565925110498776
+        ]
+      },
+      "gdp_paths_changed": [
+        0,
+        7
+      ]
+    },
+    {
+      "case": "n3-h24-cost0.02",
+      "original": {
+        "candidate_mean": 354672.06550386304,
+        "baseline_mean": 354672.06550386304,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 354673.23937261465,
+        "baseline_mean": 354673.23937261465,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "gdp_paths_changed": [
+        7,
+        7
+      ]
+    },
+    {
+      "case": "n3-h24-cost0.1",
+      "original": {
+        "candidate_mean": 354672.06550386304,
+        "baseline_mean": 354672.06550386304,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 354673.23937261465,
+        "baseline_mean": 354673.23937261465,
+        "mean_difference": 0.0,
+        "paired_standard_error": 0.0,
+        "gain_percent": 0.0,
+        "ci_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "gdp_paths_changed": [
+        7,
+        7
+      ]
+    },
+    {
+      "case": "n2-h12-cost0",
+      "original": {
+        "candidate_mean": 320799.4694333728,
+        "baseline_mean": 310632.21552502585,
+        "mean_difference": 10167.253908346938,
+        "paired_standard_error": 263.2018983569308,
+        "gain_percent": 3.273084181292143,
+        "ci_percent": [
+          3.1070113482127866,
+          3.4391570143715
+        ]
+      },
+      "reproduced": {
+        "candidate_mean": 320799.4694333728,
+        "baseline_mean": 310632.21552502585,
+        "mean_difference": 10167.253908346938,
+        "paired_standard_error": 263.2018983569308,
+        "gain_percent": 3.273084181292143,
+        "ci_percent": [
+          3.1070113482127866,
+          3.4391570143715
+        ]
+      },
+      "gdp_paths_changed": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "risk",
+      "original": {
+        "aggregate_mean_final_gdp": [
+          167119.2394547733,
+          170092.57872826746
+        ],
+        "paired_mean_final_gdp_difference": 2973.3392734941435,
+        "paired_standard_error": 233.22694636563742,
+        "positive_paths": 975,
+        "negative_paths": 2886,
+        "unchanged_paths": 235
+      },
+      "reproduced": {
+        "candidate_mean": 170617.23003023205,
+        "baseline_mean": 167793.93765175476,
+        "mean_difference": 2823.2923784772743,
+        "paired_standard_error": 233.0478968419589,
+        "gain_percent": 1.682594984055283,
+        "ci_percent": [
+          1.410371872658825,
+          1.9548180954517407
+        ]
+      },
+      "counts": {
+        "positive_paths": 952,
+        "negative_paths": 2919,
+        "unchanged_paths": 225
+      },
+      "original_execution_metrics": {
+        "blocked_positive": {
+          "numerator": 17832,
+          "denominator": 97256,
+          "percent": 18.335115571275807
+        },
+        "largest_donor_executed": {
+          "numerator": 20574,
+          "denominator": 103863,
+          "percent": 19.80878657462234
+        },
+        "fund_invested": {
+          "numerator": 26276.362522236646,
+          "denominator": 65958.24264727993,
+          "percent": 39.83787540058159
+        }
+      },
+      "reproduced_execution_metrics": {
+        "blocked_positive": {
+          "numerator": 18094,
+          "denominator": 98462,
+          "percent": 18.376632609534642
+        },
+        "largest_donor_executed": {
+          "numerator": 20818,
+          "denominator": 103949,
+          "percent": 20.027128688106668
+        },
+        "fund_invested": {
+          "numerator": 26521.89667228372,
+          "denominator": 66032.72757441438,
+          "percent": 40.164775326591425
+        }
+      }
+    }
+  ]
+}

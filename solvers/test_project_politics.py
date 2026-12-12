@@ -47,6 +47,39 @@ class ProjectRuleTests(unittest.TestCase):
                 expected = np.array([0., 0., .6, 0., .4, 0.])
                 np.testing.assert_allclose(g.project_probability[s], expected, atol=2e-15)
 
+    def test_partial_underflow_preserves_donor_split_and_project_draw(self):
+        g, _, _, _ = configured(settings=dict(horizon=2, recipient_bias=1073.))
+        s = g.initial((5, 3, 2))
+        # Both surviving projects have recipient 0, so its common power
+        # cancels. Donor controls 3 and 2 must divide the mass as 3:2.
+        expected = np.array([0., 0., 3/5, 0., 2/5, 0.])
+        np.testing.assert_allclose(g.project_probability[s], expected, atol=2e-15)
+        chosen = int(np.searchsorted(g.cdf[s], .7, side="right"))
+        self.assertEqual(g.projects[chosen], (2, 0))
+        self.assertTrue(np.isfinite(g.power_values).all())
+
+    def test_underflow_boundaries_match_exact_integer_reference(self):
+        for bias in (0, 1, 322, 323, 324, 810, 811, 812, 1070, 1071, 1072,
+                     1073, 1074, 1075, 2085, 2090, 3320, 3340, 10000):
+            with self.subTest(bias=bias):
+                g, _, _, _ = configured(settings=dict(horizon=1, recipient_bias=bias))
+                expected = []
+                for controls in g.states:
+                    # Exact integer arithmetic cancels the shared grid divisor
+                    # before rounding. This reference uses no float powers/logs.
+                    weights = [int(controls[d])*int(controls[r])**bias
+                               for d, r in g.projects]
+                    total = sum(weights)
+                    expected.append([weight/total for weight in weights])
+                expected = np.array(expected)
+                np.testing.assert_allclose(g.project_probability, expected,
+                                           rtol=2e-13, atol=2e-15)
+                expected_cdf = np.cumsum(expected, axis=1)
+                expected_cdf[:, -1] = 1.
+                np.testing.assert_allclose(g.cdf, expected_cdf, rtol=2e-13, atol=2e-15)
+                self.assertTrue(np.isfinite(g.project_probability).all())
+                np.testing.assert_allclose(g.project_probability.sum(axis=1), 1., atol=2e-15)
+
     def test_exact_catalog_and_full_table_deduplication(self):
         g, _, _, _ = configured(settings=dict(horizon=1))
         self.assertEqual(len(rule_catalog('constant')), 9)

@@ -1,0 +1,388 @@
+{
+  "scope": "Replay the saved selected profile only. No search or equilibrium certification.",
+  "source": "benchmarks/solver/country-baseline-1024/v7-3-growth",
+  "input_hashes": {
+    "manifest.json": "9918ca13a3f7cc9f064d2be5501a799ff0de88322e8101cabee0c45fdc723231",
+    "result.json": "90aa8ebe9fe25738d44b4b86cabc79a20aa9b29fb34ef9f47b80539f8a9e80ab"
+  },
+  "version": "v7",
+  "countries": [
+    "USA",
+    "CHN",
+    "RUS"
+  ],
+  "paths": 4096,
+  "seed": 21252448,
+  "years": 60,
+  "workers": 16,
+  "nominal": true,
+  "environment": "base",
+  "profile": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "settings": [
+    {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "horizon": 6,
+      "influence": 1.0,
+      "recipient_bias": 1.0,
+      "quorum": 0.51,
+      "authority": 0.0
+    },
+    {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "horizon": 6,
+      "influence": 1.0,
+      "recipient_bias": 1.0,
+      "quorum": 0.51,
+      "authority": 0.25
+    },
+    {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "horizon": 6,
+      "influence": 1.0,
+      "recipient_bias": 1.0,
+      "quorum": 0.51,
+      "authority": 0.5
+    },
+    {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "horizon": 6,
+      "influence": 1.0,
+      "recipient_bias": 1.0,
+      "quorum": 0.67,
+      "authority": 0.0
+    },
+    {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "horizon": 6,
+      "influence": 1.0,
+      "recipient_bias": 1.0,
+      "quorum": 0.67,
+      "authority": 0.25
+    },
+    {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "horizon": 6,
+      "influence": 1.0,
+      "recipient_bias": 1.0,
+      "quorum": 0.67,
+      "authority": 0.5
+    },
+    {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "horizon": 6,
+      "influence": 1.0,
+      "recipient_bias": 1.0,
+      "quorum": 1.0,
+      "authority": 0.0
+    },
+    {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "horizon": 6,
+      "influence": 1.0,
+      "recipient_bias": 1.0,
+      "quorum": 1.0,
+      "authority": 0.25
+    },
+    {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "horizon": 6,
+      "influence": 1.0,
+      "recipient_bias": 1.0,
+      "quorum": 1.0,
+      "authority": 0.5
+    }
+  ],
+  "config_matches_manifest": true,
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "executable": "/workspace/scratch/2110d06bce1a/ai-race/out/audit-pr5/runtime/np126/bin/python",
+    "numpy": "1.26.4",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "kernel": "/workspace/scratch/2110d06bce1a/ai-race/out/compiled/country-fcdd7997231b015f2bac.so",
+    "git_commit": "4701173457e9176babfb70276d4debce90f0c078"
+  },
+  "source_hashes": {
+    "versions/v6/country_model.py": {
+      "saved": "92eb3bab63f1387317edd32b0e66577e4dbcc0b03cc19657e0cb3bf24e461deb",
+      "current": "92eb3bab63f1387317edd32b0e66577e4dbcc0b03cc19657e0cb3bf24e461deb"
+    },
+    "versions/v7/economy.py": {
+      "saved": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+      "current": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+    },
+    "versions/v7/politics.py": {
+      "saved": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c",
+      "current": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c"
+    },
+    "solvers/country_exhaustive.py": {
+      "saved": "1f91f41c3dd1646b972865f69127568f98157fe86ece19b9eb78e07ef86bbb3a",
+      "current": "1f91f41c3dd1646b972865f69127568f98157fe86ece19b9eb78e07ef86bbb3a"
+    },
+    "solvers/fast_country.py": {
+      "saved": "00488633fdfbb4c8bd94640e4547bf4c09bdf98ce862759979a9f30034bf6926",
+      "current": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26"
+    },
+    "solvers/country_kernel.cpp": {
+      "saved": "36599effc75d61aeae01042f15a623169999115af9666903b41f2688d0f65e6f",
+      "current": "ff077df0abde3a41d88ffdb5ed20fe7fcdf5eff8e3275292ccb133f9032024ae"
+    }
+  },
+  "expected": {
+    "own": [
+      0.38608558696129563,
+      0.39987618877265835,
+      0.32658307816392573
+    ],
+    "relative": [
+      0.022855953493003567,
+      0.043541856210047636,
+      -0.06639780970305126
+    ],
+    "gdp": [
+      128436.45096062671,
+      96912.14963707935,
+      7408.473574797284
+    ],
+    "growth": [
+      4.174121000875105,
+      4.970353567281379,
+      2.8924546747875066
+    ],
+    "consumption": [
+      1.2196609047506402,
+      1.2541130547449149,
+      1.1166141357285715
+    ],
+    "budget_execution": [
+      0.6397853215562523,
+      0.6404401347937393,
+      0.6332315214446588
+    ],
+    "strategic_spending": [
+      0.012722727114797506,
+      0.012867402854428896,
+      0.012352728366794592
+    ],
+    "acceptance": [
+      0.49694010416666573,
+      0.495235188802084,
+      0.4953206380208329
+    ],
+    "execution_probability": [
+      0.4562744140625054,
+      0.45500081380208873,
+      0.4546101888020893
+    ],
+    "pause_fraction": [
+      0.3500366210937489,
+      0.35207112630208165,
+      0.3533732096354152
+    ],
+    "intelligence": [
+      1.7534977460875123,
+      2.281221712359569,
+      0.476613924710762
+    ],
+    "active_compute": [
+      36.42046496285856,
+      82.21762416519341,
+      8.556948565146875
+    ],
+    "control_changes_per_path": [
+      12.169677734375,
+      12.1455078125,
+      12.10791015625
+    ]
+  },
+  "actual": {
+    "own": [
+      0.3860855869612955,
+      0.39987618877265824,
+      0.3265830781639257
+    ],
+    "relative": [
+      0.022855953493003567,
+      0.043541856210047636,
+      -0.06639780970305126
+    ],
+    "gdp": [
+      128436.45096062671,
+      96912.14963707932,
+      7408.473574797284
+    ],
+    "growth": [
+      4.174121000875105,
+      4.970353567281378,
+      2.8924546747875066
+    ],
+    "consumption": [
+      1.2196609047506402,
+      1.2541130547449146,
+      1.1166141357285715
+    ],
+    "budget_execution": [
+      0.6397853215562523,
+      0.6404401347937395,
+      0.6332315214446588
+    ],
+    "strategic_spending": [
+      0.012722727114797508,
+      0.012867402854428896,
+      0.012352728366794592
+    ],
+    "acceptance": [
+      0.49694010416666573,
+      0.495235188802084,
+      0.4953206380208329
+    ],
+    "execution_probability": [
+      0.4562744140625054,
+      0.45500081380208873,
+      0.4546101888020893
+    ],
+    "pause_fraction": [
+      0.3500366210937489,
+      0.35207112630208165,
+      0.3533732096354152
+    ],
+    "intelligence": [
+      1.7534977460875123,
+      2.281221712359569,
+      0.47661392471076197
+    ],
+    "active_compute": [
+      36.42046496285856,
+      82.21762416519343,
+      8.556948565146875
+    ],
+    "control_changes_per_path": [
+      12.169677734375,
+      12.1455078125,
+      12.10791015625
+    ]
+  },
+  "absolute_errors": {
+    "own": 1.1102230246251565e-16,
+    "relative": 0.0,
+    "gdp": 2.9103830456733704e-11,
+    "growth": 8.881784197001252e-16,
+    "consumption": 2.220446049250313e-16,
+    "budget_execution": 2.220446049250313e-16,
+    "strategic_spending": 1.734723475976807e-18,
+    "acceptance": 0.0,
+    "execution_probability": 0.0,
+    "pause_fraction": 0.0,
+    "intelligence": 5.551115123125783e-17,
+    "active_compute": 1.4210854715202004e-14,
+    "control_changes_per_path": 0.0
+  },
+  "relative_errors": {
+    "own": 2.875587854400932e-16,
+    "relative": 0.0,
+    "gdp": 3.0031147349143464e-16,
+    "growth": 1.7869521909805098e-16,
+    "consumption": 1.7705310066339667e-16,
+    "budget_execution": 3.467062616188837e-16,
+    "strategic_spending": 1.3634839923267636e-16,
+    "acceptance": 0.0,
+    "execution_probability": 0.0,
+    "pause_fraction": 0.0,
+    "intelligence": 1.1646984771782597e-16,
+    "active_compute": 1.7284438536741526e-16,
+    "control_changes_per_path": 0.0
+  },
+  "max_absolute_error": 2.9103830456733704e-11,
+  "bitwise_equal_report": false,
+  "chart_rounding_equal": [
+    true,
+    true,
+    true
+  ],
+  "table_hashes": {
+    "choices": "f8883575eb29595744ce574fb87a1755e740726438f391c097db1f0edfc07579",
+    "cdf": "724333d7818ddc9a0490738ab78d56c45dddeeb6d97019699d435571ac89e5e0"
+  },
+  "random_hashes": {
+    "initial": "3e52d32163a4a395ad05c934bd87b79fb6e7f601f8eaa5788669460c27463a4d",
+    "tape": "71a01546a9d1b609b4591d2c0b6d26c863ea6b7f25f0bc39b4ab4e2d1c470bd1",
+    "projects": "09970c28f57693c08df86e733b7c607c9b59d53b1cbe1715044c95ebb912a768"
+  },
+  "elapsed_seconds": 1.5932240659967647,
+  "assessment": {
+    "level": "selected_profile_replay",
+    "conclusion": "All three country-chart labels reproduce; maximum multiplier difference is 8.881784197001252e-16.",
+    "bitwise_equality_claimed": false,
+    "optimality_search_repeated": false,
+    "dependency_versions": "NumPy 1.26.4 / SciPy 1.14.1 from requirements-solver.txt; Python 3.12.16 and GCC 14.2 differ from the original host.",
+    "evidence_origin": "out/audit-pr5/countries/np126.json",
+    "source_hashes_note": "Model v7 economy/politics match the saved manifest. fast_country/country_kernel were extended since the original run; the selected-profile report still reproduces within floating-point roundoff."
+  }
+}

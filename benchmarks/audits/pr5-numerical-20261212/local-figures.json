@@ -1,0 +1,68 @@
+{
+  "numpy_2_3_5": {
+    "runtime": {
+      "python": "3.12.16",
+      "numpy": "2.3.5"
+    },
+    "veto": {
+      "saved_cutoff": 0.8682015418379384,
+      "current_cutoff": 0.8682015418379384,
+      "cutoff_change": 0.0,
+      "saved_public_gain": 0.6758386800306158,
+      "current_public_gain": 0.6758386800306158,
+      "saved_private_gain": -0.06843860160800436,
+      "current_private_gain": -0.06843860160800436,
+      "saved_outcome": 3,
+      "current_outcome": 3,
+      "elapsed_seconds": 0.09246506399358623,
+      "money_max_abs_change": 0.0,
+      "power_max_abs_change": 0.0
+    },
+    "threshold": {
+      "rows": 126,
+      "max_abs_change": {
+        "expected_net_pv_per_fund": 0.0,
+        "successful_net_pv_per_fund": 0.0,
+        "expected_transfer_per_fund": 0.0,
+        "productive_probability": 0.0,
+        "accumulated_research": 0.0
+      },
+      "elapsed_seconds": 4.659821062996343
+    }
+  },
+  "numpy_1_26_4": {
+    "runtime": {
+      "python": "3.12.16",
+      "numpy": "1.26.4"
+    },
+    "veto": {
+      "saved_cutoff": 0.8682015418379384,
+      "current_cutoff": 0.8685678595469198,
+      "cutoff_change": 0.000366317708981434,
+      "saved_public_gain": 0.6758386800306158,
+      "current_public_gain": 0.6758386800306159,
+      "saved_outcome": 3,
+      "current_outcome": 3,
+      "money_max_abs_change": 5.551115123125783e-17,
+      "power_max_abs_change": 0.0002190004247024646
+    },
+    "threshold": {
+      "rows": 126,
+      "max_abs_change": {
+        "expected_net_pv_per_fund": 3.481659405224491e-13,
+        "successful_net_pv_per_fund": 3.481659405224491e-13,
+        "expected_transfer_per_fund": 8.326672684688674e-17,
+        "productive_probability": 2.220446049250313e-16,
+        "accumulated_research": 0.0
+      },
+      "elapsed_seconds": 9.870310648999293
+    },
+    "sources": {
+      "benchmarks/solver/project-valued-20261212/local-veto.json": "d75ae406e3ca5d0479c1a0a174c8bb494abbe6100b2d335ca72d7a5ccdc64dfe",
+      "benchmarks/solver/project-valued-20261212/threshold-values.csv": "94e0f7a511910393a9fea2d7e234e14e31ef95ab94bb6de58b596b91d36c2dc8",
+      "scripts/project_mechanism.py": "bab6b395cdcbcd90f577593e36407695e046ddd0e51d35ff56104560a37e0412",
+      "scripts/project_veto_regimes.py": "65a7c6df2532c97e71747066c2eed181cca8af6838e842dd64745a0cf197e62b"
+    }
+  },
+  "scope": "Fixed local veto and controlled 126-row technology diagnostic; no strategy search."
+}

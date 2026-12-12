@@ -81,6 +81,7 @@ try{
   for(const [width,height] of [[1440,1000],[390,844],[360,844]]){
     const checks=[];await navigate(width,height);
     check(await evaluate("document.querySelectorAll('.article h2').length===7"),'seven sections',checks);
+    check(await evaluate("(()=>{const a=document.querySelector('[data-rule-output]').getBoundingClientRect(),b=document.querySelector('[data-rule-note]').getBoundingClientRect();return a.right<=b.left || a.bottom<=b.top;})()"),'matrix value and explanation do not overlap',checks);
     check(await evaluate("document.querySelectorAll('.toc a').length===7 && !!document.querySelector('#source-8')"),'navigation and citation anchors',checks);
     check(await evaluate(`document.getElementById('toc-details').open===${width>760}`),'correct table-of-contents default',checks);
     if(width<=760){await click('.toc-mobile-summary');check(await evaluate("document.getElementById('toc-details').open"),'mobile contents opens',checks);await click('.toc-mobile-summary');}

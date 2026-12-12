@@ -1,0 +1,193 @@
+{
+  "audit_date": "2026-12-12",
+  "base_commit": "4701173457e9176babfb70276d4debce90f0c078",
+  "original_model_commit": "9eded757eb9cac619eedad71f05ca494b5c02b54",
+  "review": "https://github.com/megamen32/ai-race/pull/5#discussion_r4896920577",
+  "published_manifests": {
+    "explicit_bias_1": 30,
+    "wrapper_manifests": [
+      "mixtures-heldout-20261212/macro-climate-cost-0p0-2/relative/manifest.json",
+      "mixtures-heldout-20261212/manifest.json"
+    ],
+    "default_probabilities": {
+      "bias": 1,
+      "states": 36,
+      "projects": 6,
+      "probability_values": 216,
+      "cdf_values": 216,
+      "probabilities_bit_identical": true,
+      "cdf_bit_identical": true,
+      "raw_weight_min": 0.010000000000000002,
+      "raw_weight_max": 0.2,
+      "probability_sha256": "18024e932658437078d6056f43bdff8c973f07bc4285258485ce5f3e3448ef36",
+      "cdf_sha256": "14c30be1a2fd7b9bc6407a9fd48e40cf6e9d657478033e0dc58394e3eef291c3",
+      "proposed_guard_rows": 0
+    }
+  },
+  "partial_underflow_reproduction": {
+    "bias": 1073,
+    "before_max_abs_error": 0.4,
+    "after_max_abs_error": 1.1102230246251565e-16,
+    "cdf_max_abs_error": 1.1102230246251565e-16,
+    "before_probability_532": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "after_probability_532": [
+      9.042565466352194e-239,
+      0.0,
+      0.5999999999999999,
+      0.0,
+      0.4,
+      3.617026186540515e-239
+    ],
+    "exact_probability_532": [
+      9.042565466352731e-239,
+      0.0,
+      0.6,
+      0.0,
+      0.4,
+      3.6170261865410925e-239
+    ],
+    "draw_0p7_project_before": 2,
+    "draw_0p7_project_after": 4
+  },
+  "post_fix_independent_reference": {
+    "source_sha256": "6d49408d4160c0bba016b5091f00b4b787c00c6c7e4a9026fa93072af5caba97",
+    "integer_biases": 31,
+    "states": 36,
+    "projects": 6,
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_cdf_error": 2.220446049250313e-16
+  },
+  "ordinary_path_invariance": {
+    "source_sha256": "6d49408d4160c0bba016b5091f00b4b787c00c6c7e4a9026fa93072af5caba97",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "horizons": [
+      6,
+      12,
+      24
+    ],
+    "rules": 225,
+    "states": 36,
+    "projects": 6,
+    "arrays": {
+      "h6_project_probability": {
+        "shape": [
+          36,
+          6
+        ],
+        "sha256": "18024e932658437078d6056f43bdff8c973f07bc4285258485ce5f3e3448ef36"
+      },
+      "h6_cdf": {
+        "shape": [
+          36,
+          6
+        ],
+        "sha256": "14c30be1a2fd7b9bc6407a9fd48e40cf6e9d657478033e0dc58394e3eef291c3"
+      },
+      "h6_power_values": {
+        "shape": [
+          225,
+          3,
+          2,
+          36,
+          3,
+          3
+        ],
+        "sha256": "e34ddcba25b03a56fdfa87be94879c2c2fbbb2ec57e12a365911c5f097e0fc67"
+      },
+      "h6_power_policy": {
+        "shape": [
+          225,
+          3,
+          2,
+          36,
+          3,
+          6
+        ],
+        "sha256": "a539adff21ebe0f3c37847cb8108f87a1e12a3305be31810055c30ae56ae0a4f"
+      },
+      "h12_project_probability": {
+        "shape": [
+          36,
+          6
+        ],
+        "sha256": "18024e932658437078d6056f43bdff8c973f07bc4285258485ce5f3e3448ef36"
+      },
+      "h12_cdf": {
+        "shape": [
+          36,
+          6
+        ],
+        "sha256": "14c30be1a2fd7b9bc6407a9fd48e40cf6e9d657478033e0dc58394e3eef291c3"
+      },
+      "h12_power_values": {
+        "shape": [
+          225,
+          3,
+          2,
+          36,
+          3,
+          3
+        ],
+        "sha256": "54c7244ff81ecd6feb779562594f18acdb47f2c90b42ad240e0c02707c560b5b"
+      },
+      "h12_power_policy": {
+        "shape": [
+          225,
+          3,
+          2,
+          36,
+          3,
+          6
+        ],
+        "sha256": "fe8dd19961bc42123d995f17cc7253ad3ee243d17542a941f7bda20368730440"
+      },
+      "h24_project_probability": {
+        "shape": [
+          36,
+          6
+        ],
+        "sha256": "18024e932658437078d6056f43bdff8c973f07bc4285258485ce5f3e3448ef36"
+      },
+      "h24_cdf": {
+        "shape": [
+          36,
+          6
+        ],
+        "sha256": "14c30be1a2fd7b9bc6407a9fd48e40cf6e9d657478033e0dc58394e3eef291c3"
+      },
+      "h24_power_values": {
+        "shape": [
+          225,
+          3,
+          2,
+          36,
+          3,
+          3
+        ],
+        "sha256": "698f918b072649419c0f3ffe87dc894496e95dcb1ae7d12fe752e65eefbd847c"
+      },
+      "h24_power_policy": {
+        "shape": [
+          225,
+          3,
+          2,
+          36,
+          3,
+          6
+        ],
+        "sha256": "e7709342e1affd5bed019e5da8db826c54550e8564a3723ccc9cce8f293f22ed"
+      }
+    },
+    "all_tables_bit_identical": true,
+    "compared_values": 3937896
+  },
+  "scope": "Underflow fix only. Bitwise preservation is within one runtime before/after this patch, not between different numerical environments."
+}
