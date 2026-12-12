@@ -24,8 +24,8 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_INPUT = ROOT / "benchmarks/solver/project-valued-20261212"
-DEFAULT_OUTPUT = ROOT / "docs/figures/article-v9"
+DEFAULT_INPUT = ROOT / "benchmarks/solver/project-valued-stable-20261212"
+DEFAULT_OUTPUT = ROOT / "docs/figures/article-v9-stable"
 PURPLE = "#6841C5"
 GREEN = "#148465"
 INK = "#242332"

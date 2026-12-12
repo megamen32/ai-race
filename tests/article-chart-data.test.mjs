@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {articleChartData, chartSources} from '../scripts/article_chart_data.mjs';
+import {articleChartData, chartSources, ru} from '../scripts/article_chart_data.mjs';
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read=async file=>JSON.parse(await fs.readFile(path.join(root,file),'utf8'));
@@ -35,9 +35,11 @@ test('built article figures and embedded data use the saved results', async () =
       assert.ok(Math.abs(plottedGain-(data.veto.intercept+lambda*data.veto.slope))<1e-14);
     }
     const current=data.cells.find(cell=>cell.horizon===12&&cell.fee===0);
-    assert.equal(current.label,'+2,065%');
-    assert.ok(html.includes('интервал 1,93–2,20%'));
-    assert.ok(html.includes('<td>+7,152%</td>'), 'three-digit table rounds the full source value once');
+    const defaultSource=sourceCells.find(cell=>cell.horizon===12&&cell.fee===0);
+    assert.equal(current.label,'+'+ru(defaultSource.gainPercent,3)+'%');
+    assert.ok(html.includes('интервал '+ru(defaultSource.ciPercent[0])+'–'+ru(defaultSource.ciPercent[1])+'%'));
+    const shortSource=sourceCells.find(cell=>cell.horizon===6&&cell.fee===0);
+    assert.ok(html.includes('<td>+'+ru(shortSource.gainPercent,3)+'%</td>'), 'three-digit table rounds the full source value once');
     assert.ok(html.includes('>×4,174</span>'));
     const revision=/^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA??'')?process.env.GITHUB_SHA:'main';
     assert.ok(html.includes(`https://github.com/megamen32/ai-race/blob/${revision}/${chartSources.countries}`));

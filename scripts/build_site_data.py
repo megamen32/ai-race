@@ -20,7 +20,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path("benchmarks/solver/project-valued-20261212")
+SOURCE = Path("benchmarks/solver/project-valued-stable-20261212")
 OUTPUT = Path("site/data/research.json")
 HORIZONS = (6, 12, 24)
 FEES = (0.0, 0.02, 0.1)
