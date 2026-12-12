@@ -2,9 +2,11 @@
 
 `article.md` is the authoritative prose. `scripts/build_article_site.mjs` composes it into 21 editorial scenes, alternating text, diagrams, and interactive figures. Every body block is tracked; missing or duplicate prose stops the build. The ossification sequence remains explicitly marked as a hypothesis that has not been fully computed.
 
-`scripts/article_figures.mjs` supplies explanatory diagrams with their own `article-site/figures.css` and `article-site/figures.js` assets. The saved veto, rule-comparison, and country figures continue to read published JSON through `scripts/article_chart_data.mjs`; illustrative resource limits and conceptual controls are labelled separately. The selected common rule is read from the saved default cell, with no fallback quorum or invented delegation value. No additional dependencies are required.
+`scripts/article_figures.mjs` supplies explanatory diagrams with `article-site/figures.css`; `figures.js` remains an empty compatibility asset. `scripts/article_experiments.mjs`, `article-site/experiments.js` and `site/coalition-state.mjs` implement finite resources, applied control transfers and two sequential reforms with saved attempts. Their manual votes and assumed reliable execution are labelled explicitly.
 
-The existing laboratory in `site/` keeps its own tested mathematics and data export. The build copies it to `_site/lab/` without changing the research modules or data. It adds only a return link to the built laboratory page.
+The exact veto game, saved rule comparisons and country figures read published JSON through `scripts/article_chart_data.mjs`. `article-site/research.js` and `research-view.mjs` share browser and initial-render markup. A reader ballot constrains only the first speaker; the remaining speakers use the existing exact backward induction. Saved comparisons preserve their own rule, baseline and uncertainty. No additional dependencies are required.
+
+The existing laboratory in `site/` keeps its tested mathematics and data export. The build copies it to `_site/lab/`, adds a return link, and versions all local module, stylesheet and JSON URLs with the publication SHA, including nested imports. Source modules remain Node-importable and the research JSON is preserved byte for byte.
 
 ## Build
 
@@ -20,7 +22,7 @@ Open `http://127.0.0.1:8000/` for the article and `http://127.0.0.1:8000/lab/` f
 
 ## Browser verification
 
-Pass an existing Chromium executable. The check creates a new temporary profile, exercises native clicks and range keyboard controls, checks narrow layouts, and saves a JSON receipt and screenshots. It does not use a personal browser profile or download a browser.
+Pass an existing Chromium executable. The check creates a new temporary profile, exercises native clicks and Enter activation, verifies consequences and saved comparisons on both pages at 1440, 390 and 360 px, and saves a JSON receipt and screenshots. On failure it also saves the current DOM and input properties. It does not use a personal browser profile or download a browser.
 
 ```bash
 npm run --prefix article-site check:browser -- --browser /path/to/chromium
