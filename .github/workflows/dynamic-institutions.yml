@@ -42,9 +42,13 @@ jobs:
       - run: python -m unittest solvers.test_dynamic_country solvers.test_dynamic_exhaustive -v -b
       - name: Exhaust declared conditional rules and held-out deviations
         run: python -m solvers.dynamic_exhaustive --out out/dynamic --countries "$COUNTRIES" --paths "$PATHS" --heldout-paths "$HELDOUT_PATHS" --objective "$OBJECTIVE" --workers 2
+      - name: Independently audit all stored deviation arrays
+        run: python scripts/audit_dynamic.py --run out/dynamic --out out/dynamic-audit.json
+      - name: Compare all shared-rule agreements
+        run: python -m solvers.dynamic_coordination --out out/dynamic-coordination --equilibria out/dynamic --countries "$COUNTRIES" --paths "$PATHS" --heldout-paths "$HELDOUT_PATHS" --workers 2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dynamic-institutions-${{ github.sha }}-${{ github.run_id }}
-          path: out/dynamic/
+          path: out/
           retention-days: 90
