@@ -97,12 +97,13 @@ function validateGame(units, requiredVotes, utilities, order, validateUtility) {
   }
 }
 
-function backwardInduction(units, requiredVotes, utilities, order, greater) {
+function backwardInduction(units, requiredVotes, utilities, order, greater, firstAction = null) {
   function choose(level, votes) {
     if (level === 3) return { outcome: decisionUnchecked(units, votes, requiredVotes).outcome, votes };
     const player = order[level];
     let best = null;
-    for (let action = 0; action < 4; action += 1) {
+    const actions = level === 0 && firstAction !== null ? [firstAction] : [0, 1, 2, 3];
+    for (const action of actions) {
       const next = votes.slice(); next[player] = action;
       const candidate = choose(level + 1, next);
       if (best === null || greater(utilities[candidate.outcome][player], utilities[best.outcome][player])) {
@@ -191,8 +192,11 @@ function encodedFraction(value) {
  * Accepts research.json or research.veto, retaining exact fraction coefficients.
  * A fraction lambda can represent an indifference boundary exactly; a Number
  * near that boundary is evaluated at its own exact binary value, without epsilon.
+ * firstAction, when supplied, fixes only the first speaker's ballot. The two
+ * remaining players still optimize by exact backward induction. This explores
+ * a subgame of the same frozen case, not a new macroeconomic forecast.
  */
-export function localVeto(data, lambda) {
+export function localVeto(data, lambda, { firstAction = null } = {}) {
   const item = data?.veto || data;
   const rawMoney = item?.partition?.money || item?.money;
   const rawPower = item?.partition?.power || item?.power;
@@ -206,12 +210,17 @@ export function localVeto(data, lambda) {
     Math.ceil((item.constitution?.quorum ?? item.quorum) * units.reduce((a, b) => a + b, 0) - 1e-10);
   const rotation = item.rotation || 0;
   const order = item.speaking_order || item.speakingOrder || [0, 1, 2].map(player => (rotation + player) % 3);
+  if (firstAction !== null && (!Number.isInteger(firstAction) || firstAction < 0 || firstAction > 3)) {
+    throw new RangeError('First action must be null or an integer from zero through three');
+  }
   validateGame(units, requiredVotes, money, order, value => value && typeof value.n === 'bigint');
   validateGame(units, requiredVotes, power, order, value => value && typeof value.n === 'bigint');
   const utilities = money.map((row, outcome) => row.map((cash, player) => add(cash, multiply(lam, power[outcome][player]))));
-  const result = backwardInduction(units, requiredVotes, utilities, order, greaterFraction);
+  const result = backwardInduction(units, requiredVotes, utilities, order, greaterFraction, firstAction);
   const gains = utilities.map(row => row.map((value, player) => subtract(value, utilities[3][player])));
   const privateGains = gains.map(row => row.map(fractionNumber));
+  const moneyGains = money.map(row => row.map((value, player) => fractionNumber(subtract(value, money[3][player]))));
+  const powerGains = power.map(row => row.map((value, player) => fractionNumber(subtract(value, power[3][player]))));
   const rawPublic = item.cash_per_fund || item.publicValues;
   // National gains exclude influence utility; compensation is zero-sum cash.
   const publicValues = rawPublic ? rawPublic.map(asFraction) : money.map(row => row.reduce(add, fraction(0n)));
@@ -220,6 +229,7 @@ export function localVeto(data, lambda) {
   const threshold = rawThreshold ? encodedFraction(asFraction(rawThreshold)) : null;
   return {
     lambda: fractionNumber(lam), exactLambda: encodedFraction(lam), privateGains, nationalGains,
+    moneyGains, powerGains, firstPlayer: order[0], speakingOrder: order.slice(), forcedFirstAction: firstAction,
     nationalGain: nationalGains[result.outcome], outcome: result.outcome, outcomeName: OUTCOME_NAMES[result.outcome],
     votes: result.votes, threshold, exactPrivateGains: gains.map(row => row.map(encodedFraction)),
   };

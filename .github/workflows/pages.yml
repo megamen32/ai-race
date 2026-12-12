@@ -19,6 +19,8 @@ on:
       - "article.md"
       - "scripts/build_article_site.mjs"
       - "scripts/article_chart_data.mjs"
+      - "scripts/article_figures.mjs"
+      - "scripts/article_experiments.mjs"
       - "scripts/check_article_site.mjs"
       - "scripts/build_site_data.py"
       - "scripts/project*.py"
@@ -26,6 +28,8 @@ on:
       - "solvers/project_kernel.cpp"
       - "tests/site*"
       - "tests/article-chart-data.test.mjs"
+      - "tests/coalition-state.test.mjs"
+      - "tests/local-veto-choice.test.mjs"
       - "tests/fixtures/**"
       - "benchmarks/solver/project-valued-20261212/**"
       - "benchmarks/solver/country-baseline-1024/v7-3-growth/result.json"
@@ -51,6 +55,8 @@ on:
       - "article.md"
       - "scripts/build_article_site.mjs"
       - "scripts/article_chart_data.mjs"
+      - "scripts/article_figures.mjs"
+      - "scripts/article_experiments.mjs"
       - "scripts/check_article_site.mjs"
       - "scripts/build_site_data.py"
       - "scripts/project*.py"
@@ -58,6 +64,8 @@ on:
       - "solvers/project_kernel.cpp"
       - "tests/site*"
       - "tests/article-chart-data.test.mjs"
+      - "tests/coalition-state.test.mjs"
+      - "tests/local-veto-choice.test.mjs"
       - "tests/fixtures/**"
       - "benchmarks/solver/project-valued-20261212/**"
       - "benchmarks/solver/country-baseline-1024/v7-3-growth/result.json"
@@ -99,11 +107,12 @@ jobs:
       - name: Check committed research data
         run: python scripts/build_site_data.py --check
       - name: Test browser mathematics against frozen fixtures
-        run: node --test tests/site-math.test.mjs
+        run: node --test tests/site-math.test.mjs tests/local-veto-choice.test.mjs tests/coalition-state.test.mjs
       - name: Check browser modules and static files
         run: |
           node --check site/app.mjs
           node --check site/charts.mjs
+          node --check scripts/check_article_site.mjs
           test -s site/index.html
           test -s site/style.css
           node --check v10-site/app.js
@@ -118,19 +127,38 @@ jobs:
       - name: Check combined public artifact
         run: |
           node --check article-site/site.js
+          node --check article-site/figures.js
+          node --check article-site/experiments.js
+          node --check article-site/research.js
+          node --check article-site/research-view.mjs
           test -s _site/index.html
           test -s _site/lab/index.html
           test -s _site/v10/index.html
           test -s _site/v10/data.json
           test -s _site/v10/coalition/data.json
           cmp v10-site/coalition/data.json _site/v10/coalition/data.json
-          cmp v10-site/coalition/coalition.js _site/v10/coalition/coalition.js
-          cmp v10-site/index.html _site/v10/index.html
-          cmp v10-site/app.js _site/v10/app.js
+          grep -F "data.json?v=" _site/v10/app.js >/dev/null
+          grep -F "data.json?v=" _site/v10/coalition/coalition.js >/dev/null
+          grep -F "coalition.js?v=" _site/v10/coalition/index.html >/dev/null
           cmp v10-site/style.css _site/v10/style.css
           cmp v10-site/data.json _site/v10/data.json
           cmp site/data/research.json _site/lab/data/research.json
           cmp site/math.mjs _site/lab/math.mjs
+      - name: Test article and laboratory interactions
+        run: |
+          if ! CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"; then
+            echo "::error::The GitHub runner has no installed Google Chrome or Chromium. Browser acceptance checks require a runner-provided browser; no browser will be downloaded."
+            exit 1
+          fi
+          export CHROME_BIN
+          node scripts/check_article_site.mjs --site _site --out _site-qa
+      - name: Upload browser acceptance report and screenshots
+        if: always() && hashFiles('_site-qa/**') != ''
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          name: article-site-qa
+          path: ./_site-qa
+          retention-days: 7
       - name: Upload checked site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5.0.0

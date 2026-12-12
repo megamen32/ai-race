@@ -30,6 +30,25 @@ export function articleChartData(research, countryResult) {
     throw new Error('The saved veto no longer fits the article figure; review its interpretation.');
   }
   const rules = research.sharedRules;
+  const defaultCells = rules.cells.filter(cell => cell.n === 3 &&
+    cell.horizon === rules.defaultHorizon && cell.fee === rules.defaultFee);
+  if (defaultCells.length !== 1 || !defaultCells[0].bestRule) {
+    throw new Error('Article delegation figure requires exactly one saved default rule.');
+  }
+  const winningRule = defaultCells[0].bestRule;
+  if (typeof winningRule.feature !== 'string' || typeof winningRule.label !== 'string') {
+    throw new Error('Article delegation figure is missing its saved rule trigger.');
+  }
+  for (const branch of ['off', 'on']) {
+    const state = winningRule[branch];
+    if (!state || !Number.isInteger(state.requiredVotes) || !Number.isInteger(state.totalVotes) ||
+        state.requiredVotes < 1 || state.requiredVotes > state.totalVotes ||
+        !Number.isFinite(state.quorum) || state.quorum <= 0 || state.quorum > 1 ||
+        !Number.isFinite(state.authority) || state.authority < 0 || state.authority > 1) {
+      throw new Error(`Article delegation figure is missing valid saved ${branch} rule fields.`);
+    }
+  }
+
   const cells = rules.horizons.flatMap(horizon => rules.fees.map(fee => {
     const matches = rules.cells.filter(cell => cell.n === 3 && cell.horizon === horizon && cell.fee === fee);
     if (matches.length !== 1) throw new Error(`Missing or duplicate article cell: ${horizon}/${fee}.`);
@@ -51,7 +70,8 @@ export function articleChartData(research, countryResult) {
       displayGain: Number(gainPercent.toFixed(digits)),
       label: gainPercent === 0 ? '0%' : `${signed(gainPercent, digits)}%`,
       noise: cell.noise, selectedConstant: cell.selectedConstant,
-      heldoutPaths: cell.heldoutPaths};
+      heldoutPaths: cell.heldoutPaths, bestRule: cell.bestRule, constantRule: cell.constantRule,
+      selectionPaths: cell.selectionPaths};
   }));
   if (cells.length !== 9) throw new Error('Review the article layout for the changed rule grid.');
   if (countryResult.version !== 'v7' || countryResult.countries.join(',') !== 'USA,CHN,RUS' || countryResult.years !== 60) {
@@ -62,7 +82,7 @@ export function articleChartData(research, countryResult) {
   const countries = countryResult.countries.map((code, i) => ({
     code, label: research.metadata.countryLabels[code], multiple: finite(growth[i]),
   }));
-  return {sources: chartSources, veto, cells, countries,
+  return {sources: chartSources, winningRule, veto, vetoGame: v, cells, countries,
     horizons: rules.horizons, fees: rules.fees,
     defaultHorizon: rules.defaultHorizon, defaultFee: rules.defaultFee,
     simulationYears: rules.simulationYears};

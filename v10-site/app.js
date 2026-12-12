@@ -177,7 +177,7 @@
     target.replaceChildren(table(['Проверка','Статус','Область результата'],rows));
     if(data.fixed_turn_crossing_status&&$('turn-crossing-status'))$('turn-crossing-status').textContent=data.fixed_turn_crossing_status;
   }
-  fetch('data.json').then(response => {if (!response.ok) throw new Error(`HTTP ${response.status}`);return response.json();}).then(value => {data=value;initialise();}).catch(error => {
+  fetch('./data.json').then(response => {if (!response.ok) throw new Error(`HTTP ${response.status}`);return response.json();}).then(value => {data=value;initialise();}).catch(error => {
     $('status').textContent='Не удалось загрузить данные: '+error.message+'.';
     empty($('matrix'),'Числа не подставлены. Исходные расчёты доступны по ссылкам выше.');
   });
