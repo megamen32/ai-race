@@ -1,6 +1,8 @@
 # Article and research laboratory
 
-`article.md` is the authoritative prose. `scripts/build_article_site.mjs` renders it with the five interactive figures, and marks the ossification sequence as a hypothesis that has not been fully computed.
+`article.md` is the authoritative prose. `scripts/build_article_site.mjs` composes it into 21 editorial scenes, alternating text, diagrams, and interactive figures. Every body block is tracked; missing or duplicate prose stops the build. The ossification sequence remains explicitly marked as a hypothesis that has not been fully computed.
+
+`scripts/article_figures.mjs` supplies explanatory diagrams with their own `article-site/figures.css` and `article-site/figures.js` assets. The saved veto, rule-comparison, and country figures continue to read published JSON through `scripts/article_chart_data.mjs`; illustrative resource limits and conceptual controls are labelled separately. The selected common rule is read from the saved default cell, with no fallback quorum or invented delegation value. No additional dependencies are required.
 
 The existing laboratory in `site/` keeps its own tested mathematics and data export. The build copies it to `_site/lab/` without changing the research modules or data. It adds only a return link to the built laboratory page.
 
@@ -30,3 +32,10 @@ Laboratory checks and the data-export contract remain documented in [docs/site.m
 ## Scope of the results
 
 Chart sources are linked next to each figure and pinned to the study commit. The v9 rule comparison optimizes a common rule; it does not establish an equilibrium among independent countries. Country multipliers are conditional economic scenarios, not forecasts or political-system rankings. Persistent control changes are represented; resistance to returning temporary authority and the rate of institutional ossification are not yet computed.
+
+
+## Maintaining scientific updates
+
+Keep `article_chart_data.mjs` as the boundary for published numerical values and the selected `winningRule`. The rule comes directly from the saved default cell, including its trigger, vote thresholds, and temporary authority; new research should update the canonical data and provenance rather than hardcode presentation values.
+
+When `article.md` changes, reconcile the explicit scene map in `build_article_site.mjs` with every revised paragraph and table. Preserve its unplaced/duplicate block checks and verify the resulting text/figure layout at normal browser zoom. The independent laboratory remains in `site/` and is copied into the published `/lab/` path.

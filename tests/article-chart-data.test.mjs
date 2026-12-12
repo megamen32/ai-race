@@ -48,12 +48,22 @@ test('updated gains, confidence intervals and country results reach article labe
   const changed=structuredClone(research), updatedCountries=structuredClone(countries);
   const cell=changed.sharedRules.cells.find(cell=>cell.n===3&&cell.horizon===12&&cell.fee===0);
   cell.gainPercent=3.1234; cell.ciPercent=[2.5,3.8];
+  cell.bestRule.on={id:1,quorum:0.51,authority:0.25,requiredVotes:6,totalVotes:10};
   updatedCountries.independent_validation.report.growth[0]=4.2;
   const data=articleChartData(changed,updatedCountries);
   const rendered=data.cells.find(cell=>cell.horizon===12&&cell.fee===0);
   assert.equal(rendered.label,'+3,123%');
+  assert.deepEqual(data.winningRule,cell.bestRule);
   assert.ok(rendered.note.includes('интервал 2,50–3,80%'));
   assert.equal(data.countries[0].multiple,4.2);
   cell.gainPercent=NaN;
   assert.throws(()=>articleChartData(changed,updatedCountries),/finite/);
+});
+
+
+test('delegation figure refuses missing saved rule data', () => {
+  const changed=structuredClone(research);
+  const cell=changed.sharedRules.cells.find(cell=>cell.n===3&&cell.horizon===12&&cell.fee===0);
+  delete cell.bestRule;
+  assert.throws(()=>articleChartData(changed,countries),/saved default rule/);
 });
