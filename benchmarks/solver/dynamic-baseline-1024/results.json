@@ -1,0 +1,1557 @@
+{
+  "equilibria_manifest": {
+    "version": "v8",
+    "cases": 16,
+    "country_counts": [
+      2,
+      3
+    ],
+    "objectives": [
+      "relative",
+      "growth"
+    ],
+    "costs": [
+      0,
+      0.02,
+      0.1
+    ],
+    "paths": 1024,
+    "heldout_paths": 4096,
+    "years": 60,
+    "seed": 20261211,
+    "workers": 16,
+    "nominal": true,
+    "environment": "base",
+    "political_base": {
+      "initial": [
+        5,
+        3,
+        2
+      ],
+      "grid": 10,
+      "horizon": 6,
+      "influence": 1,
+      "roi": 1.6,
+      "recipient_bias": 1
+    },
+    "commit": "c2bf2f18318b1cf42c62cb9a216ef796f8e92c95",
+    "source_sha256": {
+      "versions/v6/country_model.py": "92eb3bab63f1387317edd32b0e66577e4dbcc0b03cc19657e0cb3bf24e461deb",
+      "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+      "versions/v7/politics.py": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c",
+      "versions/v8/politics.py": "8c228693437e0aab5ed2560ba9691c3c84bfc13297187bb46f9903f10d5142ff",
+      "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+      "solvers/country_kernel.cpp": "ff077df0abde3a41d88ffdb5ed20fe7fcdf5eff8e3275292ccb133f9032024ae",
+      "solvers/dynamic_country.py": "0ec67d30a90f14dc6f91933ddb91850b59aff6783c76a1ed8c9bffb230b65a3e",
+      "solvers/country_exhaustive.py": "1f91f41c3dd1646b972865f69127568f98157fe86ece19b9eb78e07ef86bbb3a",
+      "solvers/exhaustive.py": "8c9dcd3580f249453489ee3b09b768fe457f42d8b12d12579b5a3066dcf4b926",
+      "solvers/dynamic_exhaustive.py": "5729121c0ce026b626a3db9babf33f16dde4645c0cb9ba20bea6a0e65e2f57ec"
+    },
+    "complexity": [
+      "distinct_constitutions",
+      "credit_near_dependency",
+      "credit_request_levels",
+      "funding_channels"
+    ],
+    "scope": "Static baseline versus all 81 precommitted climate-contingent rules"
+  },
+  "coordination_manifest": {
+    "cases": 6,
+    "country_counts": [
+      2,
+      3
+    ],
+    "costs": [
+      0,
+      0.02,
+      0.1
+    ],
+    "paths": 1024,
+    "heldout_paths": 4096,
+    "seed": 20261211,
+    "years": 60,
+    "workers": 8,
+    "criteria": {
+      "sum_log_growth": {
+        "field": 0,
+        "units": "sum of discounted log GDP ratios",
+        "weighting": "equal country weights"
+      },
+      "sum_final_gdp": {
+        "field": 2,
+        "units": "billion constant 2025 US dollars",
+        "weighting": "sum of economic output; larger economies have larger weight"
+      }
+    },
+    "commit": "da8141a7d99c4f950be8eea726b3830236b50f18",
+    "source_sha256": {
+      "versions/v6/country_model.py": "92eb3bab63f1387317edd32b0e66577e4dbcc0b03cc19657e0cb3bf24e461deb",
+      "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+      "versions/v7/politics.py": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c",
+      "versions/v8/politics.py": "8c228693437e0aab5ed2560ba9691c3c84bfc13297187bb46f9903f10d5142ff",
+      "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+      "solvers/country_kernel.cpp": "ff077df0abde3a41d88ffdb5ed20fe7fcdf5eff8e3275292ccb133f9032024ae",
+      "solvers/dynamic_country.py": "0ec67d30a90f14dc6f91933ddb91850b59aff6783c76a1ed8c9bffb230b65a3e",
+      "solvers/country_exhaustive.py": "1f91f41c3dd1646b972865f69127568f98157fe86ece19b9eb78e07ef86bbb3a",
+      "solvers/exhaustive.py": "8c9dcd3580f249453489ee3b09b768fe457f42d8b12d12579b5a3066dcf4b926",
+      "solvers/dynamic_exhaustive.py": "5729121c0ce026b626a3db9babf33f16dde4645c0cb9ba20bea6a0e65e2f57ec",
+      "solvers/dynamic_coordination.py": "11c98f7548261ba7795b605b7fd002198d169e6f52f459b3afaf058d267448a2"
+    },
+    "scope": "All identical rule-and-finance agreements (s,s[,s]) in the declared finite class; not a global optimum over independent country policies or a Nash certificate"
+  },
+  "equilibria": [
+    {
+      "case": "static-2/relative",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "objective": "relative",
+      "rule_cost": 0,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 414,
+      "training_kernel_profiles": 891,
+      "heldout_kernel_profiles": 827,
+      "elapsed_seconds": 8.403332791291177,
+      "status": "certified_finite_sample",
+      "global_gap": 0,
+      "selected_indices": [
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": null
+    },
+    {
+      "case": "static-2/growth",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "objective": "growth",
+      "rule_cost": 0,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 414,
+      "training_kernel_profiles": 0,
+      "heldout_kernel_profiles": 0,
+      "elapsed_seconds": 0.20842730021104217,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": null
+    },
+    {
+      "case": "dynamic-cost-0p0-2/relative",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "objective": "relative",
+      "rule_cost": 0,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 7551,
+      "heldout_kernel_profiles": 7451,
+      "elapsed_seconds": 69.37998492177576,
+      "status": "certified_finite_sample",
+      "global_gap": 0,
+      "selected_indices": [
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p0-2/growth",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "objective": "growth",
+      "rule_cost": 0,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 0,
+      "heldout_kernel_profiles": 0,
+      "elapsed_seconds": 0.6082804221659899,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p02-2/relative",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "objective": "relative",
+      "rule_cost": 0.02,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 7551,
+      "heldout_kernel_profiles": 7451,
+      "elapsed_seconds": 70.8605419723317,
+      "status": "certified_finite_sample",
+      "global_gap": 0,
+      "selected_indices": [
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p02-2/growth",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "objective": "growth",
+      "rule_cost": 0.02,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 0,
+      "heldout_kernel_profiles": 0,
+      "elapsed_seconds": 0.6516091981902719,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p1-2/relative",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "objective": "relative",
+      "rule_cost": 0.1,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 7551,
+      "heldout_kernel_profiles": 7451,
+      "elapsed_seconds": 69.77744191605598,
+      "status": "certified_finite_sample",
+      "global_gap": 0,
+      "selected_indices": [
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p1-2/growth",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "objective": "growth",
+      "rule_cost": 0.1,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 0,
+      "heldout_kernel_profiles": 0,
+      "elapsed_seconds": 0.6631650449708104,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "static-3/relative",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "objective": "relative",
+      "rule_cost": 0,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 414,
+      "training_kernel_profiles": 1240,
+      "heldout_kernel_profiles": 1240,
+      "elapsed_seconds": 17.596188430208713,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": null
+    },
+    {
+      "case": "static-3/growth",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "objective": "growth",
+      "rule_cost": 0,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 414,
+      "training_kernel_profiles": 0,
+      "heldout_kernel_profiles": 0,
+      "elapsed_seconds": 0.3168813679367304,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": null
+    },
+    {
+      "case": "dynamic-cost-0p0-3/relative",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "objective": "relative",
+      "rule_cost": 0,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 11176,
+      "heldout_kernel_profiles": 11176,
+      "elapsed_seconds": 149.1331619443372,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p0-3/growth",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "objective": "growth",
+      "rule_cost": 0,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 0,
+      "heldout_kernel_profiles": 0,
+      "elapsed_seconds": 0.9925224408507347,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p02-3/relative",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "objective": "relative",
+      "rule_cost": 0.02,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 11176,
+      "heldout_kernel_profiles": 11176,
+      "elapsed_seconds": 150.79675579164177,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p02-3/growth",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "objective": "growth",
+      "rule_cost": 0.02,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 0,
+      "heldout_kernel_profiles": 0,
+      "elapsed_seconds": 1.0248002740554512,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p1-3/relative",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "objective": "relative",
+      "rule_cost": 0.1,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 11176,
+      "heldout_kernel_profiles": 11176,
+      "elapsed_seconds": 153.78059527697042,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dynamic-cost-0p1-3/growth",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "objective": "growth",
+      "rule_cost": 0.1,
+      "paths": 1024,
+      "heldout_paths": 4096,
+      "canonical_policies_per_player": 3726,
+      "training_kernel_profiles": 0,
+      "heldout_kernel_profiles": 0,
+      "elapsed_seconds": 0.9250629306770861,
+      "status": "pure_nash_certified_finite_sample",
+      "global_gap": null,
+      "selected_indices": [
+        34,
+        34,
+        34
+      ],
+      "heldout_regrets": [
+        0,
+        0,
+        0
+      ],
+      "heldout_pass": true,
+      "gdp_relative_difference": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "coordination": [
+    {
+      "case": "coordination-cost-0p0-2",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "rule_cost": 0,
+      "strategies": 3726,
+      "static_strategies": 414,
+      "criteria": {
+        "sum_log_growth": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 0.7874071906362532,
+            "baseline_mean": 0.7874071906362532,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        },
+        "sum_final_gdp": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 225797.97274999548,
+            "baseline_mean": 225797.97274999548,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        }
+      },
+      "same_policy_as_equilibrium": {
+        "relative": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        },
+        "growth": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        }
+      },
+      "elapsed_seconds": 46.40090958401561
+    },
+    {
+      "case": "coordination-cost-0p02-2",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "rule_cost": 0.02,
+      "strategies": 3726,
+      "static_strategies": 414,
+      "criteria": {
+        "sum_log_growth": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 0.7874071906362532,
+            "baseline_mean": 0.7874071906362532,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        },
+        "sum_final_gdp": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 225797.97274999548,
+            "baseline_mean": 225797.97274999548,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        }
+      },
+      "same_policy_as_equilibrium": {
+        "relative": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        },
+        "growth": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        }
+      },
+      "elapsed_seconds": 48.48177517997101
+    },
+    {
+      "case": "coordination-cost-0p1-2",
+      "countries": [
+        "USA",
+        "CHN"
+      ],
+      "rule_cost": 0.1,
+      "strategies": 3726,
+      "static_strategies": 414,
+      "criteria": {
+        "sum_log_growth": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 0.7874071906362532,
+            "baseline_mean": 0.7874071906362532,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        },
+        "sum_final_gdp": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 225797.97274999548,
+            "baseline_mean": 225797.97274999548,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        }
+      },
+      "same_policy_as_equilibrium": {
+        "relative": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        },
+        "growth": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        }
+      },
+      "elapsed_seconds": 47.16549330204725
+    },
+    {
+      "case": "coordination-cost-0p0-3",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "rule_cost": 0,
+      "strategies": 3726,
+      "static_strategies": 414,
+      "criteria": {
+        "sum_log_growth": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 1.1125448538978786,
+            "baseline_mean": 1.1125448538978786,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        },
+        "sum_final_gdp": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 232757.07417250372,
+            "baseline_mean": 232757.07417250372,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        }
+      },
+      "same_policy_as_equilibrium": {
+        "relative": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        },
+        "growth": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        }
+      },
+      "elapsed_seconds": 19.829426440875977
+    },
+    {
+      "case": "coordination-cost-0p02-3",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "rule_cost": 0.02,
+      "strategies": 3726,
+      "static_strategies": 414,
+      "criteria": {
+        "sum_log_growth": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 1.1125448538978786,
+            "baseline_mean": 1.1125448538978786,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        },
+        "sum_final_gdp": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 232757.07417250372,
+            "baseline_mean": 232757.07417250372,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        }
+      },
+      "same_policy_as_equilibrium": {
+        "relative": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        },
+        "growth": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        }
+      },
+      "elapsed_seconds": 19.29387926310301
+    },
+    {
+      "case": "coordination-cost-0p1-3",
+      "countries": [
+        "USA",
+        "CHN",
+        "RUS"
+      ],
+      "rule_cost": 0.1,
+      "strategies": 3726,
+      "static_strategies": 414,
+      "criteria": {
+        "sum_log_growth": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 1.1125448538978786,
+            "baseline_mean": 1.1125448538978786,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        },
+        "sum_final_gdp": {
+          "best_index": 34,
+          "static_index": 34,
+          "constant_rule": true,
+          "training_gain": 0,
+          "heldout": {
+            "candidate_mean": 232757.07417250372,
+            "baseline_mean": 232757.07417250372,
+            "mean_difference": 0,
+            "paired_standard_error": 0
+          }
+        }
+      },
+      "same_policy_as_equilibrium": {
+        "relative": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        },
+        "growth": {
+          "sum_log_growth": true,
+          "sum_final_gdp": true
+        }
+      },
+      "elapsed_seconds": 19.537655198015273
+    }
+  ],
+  "winner_policies": [
+    {
+      "policy": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rule": {
+        "calm": {
+          "quorum": 0.51,
+          "authority": 0
+        },
+        "resistance": {
+          "quorum": 0.51,
+          "authority": 0
+        }
+      },
+      "constant_rule": true,
+      "request_per_fund": [
+        1,
+        1
+      ],
+      "foreign_share": 0
+    }
+  ],
+  "reports_by_country_count": {
+    "2": {
+      "own": [
+        0.3862444364564106,
+        0.40116275417984437
+      ],
+      "relative": [
+        -0.014918317723433772,
+        0.014918317723433772
+      ],
+      "gdp": [
+        128391.35057406295,
+        97406.62217593283
+      ],
+      "growth": [
+        4.172655260664321,
+        4.995713683186524
+      ],
+      "consumption": [
+        1.2198648478761898,
+        1.2564833967742908
+      ],
+      "budget_execution": [
+        0.6389091761184701,
+        0.6418196489459884
+      ],
+      "strategic_spending": [
+        0.012700503321983102,
+        0.012889699954330348
+      ],
+      "acceptance": [
+        0.49650472005208335,
+        0.497172037760417
+      ],
+      "execution_probability": [
+        0.4555786132812554,
+        0.456380208333339
+      ],
+      "pause_fraction": [
+        0.35309651692708205,
+        0.351460774739582
+      ],
+      "intelligence": [
+        1.7502566852431898,
+        2.2888086560235243
+      ],
+      "active_compute": [
+        36.32231293671072,
+        82.23897814648628
+      ],
+      "control_changes_per_path": [
+        12.141845703125,
+        12.232177734375
+      ],
+      "rule_changes_per_path": [
+        0,
+        0
+      ],
+      "rule_cost_share_gdp": [
+        0,
+        0
+      ],
+      "central_fraction": [
+        0.24618733723958366,
+        0.24488932291666665
+      ]
+    },
+    "3": {
+      "own": [
+        0.38608558696129563,
+        0.39987618877265835,
+        0.32658307816392573
+      ],
+      "relative": [
+        0.022855953493003567,
+        0.043541856210047636,
+        -0.06639780970305126
+      ],
+      "gdp": [
+        128436.45096062671,
+        96912.14963707935,
+        7408.473574797284
+      ],
+      "growth": [
+        4.174121000875105,
+        4.970353567281379,
+        2.8924546747875066
+      ],
+      "consumption": [
+        1.2196609047506402,
+        1.2541130547449149,
+        1.1166141357285715
+      ],
+      "budget_execution": [
+        0.6397853215562523,
+        0.6404401347937393,
+        0.6332315214446588
+      ],
+      "strategic_spending": [
+        0.012722727114797506,
+        0.012867402854428896,
+        0.012352728366794592
+      ],
+      "acceptance": [
+        0.49694010416666573,
+        0.495235188802084,
+        0.4953206380208329
+      ],
+      "execution_probability": [
+        0.4562744140625054,
+        0.45500081380208873,
+        0.4546101888020893
+      ],
+      "pause_fraction": [
+        0.3500366210937489,
+        0.35207112630208165,
+        0.3533732096354152
+      ],
+      "intelligence": [
+        1.7534977460875123,
+        2.281221712359569,
+        0.476613924710762
+      ],
+      "active_compute": [
+        36.42046496285856,
+        82.21762416519341,
+        8.556948565146875
+      ],
+      "control_changes_per_path": [
+        12.169677734375,
+        12.1455078125,
+        12.10791015625
+      ],
+      "rule_changes_per_path": [
+        0,
+        0,
+        0
+      ],
+      "rule_cost_share_gdp": [
+        0,
+        0,
+        0
+      ],
+      "central_fraction": [
+        0.24750569661458335,
+        0.24628906250000066,
+        0.24626057942708282
+      ]
+    }
+  },
+  "audit": {
+    "integrity_passed": true,
+    "all_cases_certified": true,
+    "cases": 16,
+    "expected_cases": 16,
+    "full_scan_arrays_checked": 120,
+    "families_checked": 8,
+    "source_files_checked": 10,
+    "skipped_cases": [],
+    "epsilon": 0.0001,
+    "results": [
+      {
+        "case": "static-2/relative",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0
+        ],
+        "bound_kind": "sum_regret",
+        "heldout_pass": true,
+        "training_scans": 4,
+        "heldout_scans": 2
+      },
+      {
+        "case": "static-2/growth",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 4,
+        "heldout_scans": 2
+      },
+      {
+        "case": "dynamic-cost-0p0-2/relative",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0
+        ],
+        "bound_kind": "sum_regret",
+        "heldout_pass": true,
+        "training_scans": 4,
+        "heldout_scans": 2
+      },
+      {
+        "case": "dynamic-cost-0p0-2/growth",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 4,
+        "heldout_scans": 2
+      },
+      {
+        "case": "dynamic-cost-0p02-2/relative",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0
+        ],
+        "bound_kind": "sum_regret",
+        "heldout_pass": true,
+        "training_scans": 4,
+        "heldout_scans": 2
+      },
+      {
+        "case": "dynamic-cost-0p02-2/growth",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 4,
+        "heldout_scans": 2
+      },
+      {
+        "case": "dynamic-cost-0p1-2/relative",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0
+        ],
+        "bound_kind": "sum_regret",
+        "heldout_pass": true,
+        "training_scans": 4,
+        "heldout_scans": 2
+      },
+      {
+        "case": "dynamic-cost-0p1-2/growth",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 4,
+        "heldout_scans": 2
+      },
+      {
+        "case": "static-3/relative",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 6,
+        "heldout_scans": 3
+      },
+      {
+        "case": "static-3/growth",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 6,
+        "heldout_scans": 3
+      },
+      {
+        "case": "dynamic-cost-0p0-3/relative",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 6,
+        "heldout_scans": 3
+      },
+      {
+        "case": "dynamic-cost-0p0-3/growth",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 6,
+        "heldout_scans": 3
+      },
+      {
+        "case": "dynamic-cost-0p02-3/relative",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 6,
+        "heldout_scans": 3
+      },
+      {
+        "case": "dynamic-cost-0p02-3/growth",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 6,
+        "heldout_scans": 3
+      },
+      {
+        "case": "dynamic-cost-0p1-3/relative",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 6,
+        "heldout_scans": 3
+      },
+      {
+        "case": "dynamic-cost-0p1-3/growth",
+        "selected_profile_certified": true,
+        "selected_indices": [
+          34,
+          34,
+          34
+        ],
+        "training_regrets": [
+          0,
+          0,
+          0
+        ],
+        "heldout_regrets": [
+          0,
+          0,
+          0
+        ],
+        "bound_kind": "max_regret",
+        "heldout_pass": true,
+        "training_scans": 6,
+        "heldout_scans": 3
+      }
+    ],
+    "scope": "Integrity and selected-profile regret audit of stored finite-sample arrays. No model resimulation, population-wide guarantee, global welfare proof, or independent certification of LP bounds/minimum complexity."
+  },
+  "coordination_audit": {
+    "passed": true,
+    "cases": 6,
+    "full_training_profiles": 22356,
+    "rows": [
+      {
+        "case": "coordination-cost-0p0-2",
+        "arrays_finite": true,
+        "source_hashes_passed": true,
+        "array_hashes_passed": true,
+        "complete_space": true,
+        "training_argmax_verified": true,
+        "heldout_paired_stats_verified": true,
+        "same_policy_as_equilibrium": {
+          "relative": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          },
+          "growth": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          }
+        }
+      },
+      {
+        "case": "coordination-cost-0p02-2",
+        "arrays_finite": true,
+        "source_hashes_passed": true,
+        "array_hashes_passed": true,
+        "complete_space": true,
+        "training_argmax_verified": true,
+        "heldout_paired_stats_verified": true,
+        "same_policy_as_equilibrium": {
+          "relative": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          },
+          "growth": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          }
+        }
+      },
+      {
+        "case": "coordination-cost-0p1-2",
+        "arrays_finite": true,
+        "source_hashes_passed": true,
+        "array_hashes_passed": true,
+        "complete_space": true,
+        "training_argmax_verified": true,
+        "heldout_paired_stats_verified": true,
+        "same_policy_as_equilibrium": {
+          "relative": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          },
+          "growth": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          }
+        }
+      },
+      {
+        "case": "coordination-cost-0p0-3",
+        "arrays_finite": true,
+        "source_hashes_passed": true,
+        "array_hashes_passed": true,
+        "complete_space": true,
+        "training_argmax_verified": true,
+        "heldout_paired_stats_verified": true,
+        "same_policy_as_equilibrium": {
+          "relative": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          },
+          "growth": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          }
+        }
+      },
+      {
+        "case": "coordination-cost-0p02-3",
+        "arrays_finite": true,
+        "source_hashes_passed": true,
+        "array_hashes_passed": true,
+        "complete_space": true,
+        "training_argmax_verified": true,
+        "heldout_paired_stats_verified": true,
+        "same_policy_as_equilibrium": {
+          "relative": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          },
+          "growth": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          }
+        }
+      },
+      {
+        "case": "coordination-cost-0p1-3",
+        "arrays_finite": true,
+        "source_hashes_passed": true,
+        "array_hashes_passed": true,
+        "complete_space": true,
+        "training_argmax_verified": true,
+        "heldout_paired_stats_verified": true,
+        "same_policy_as_equilibrium": {
+          "relative": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          },
+          "growth": {
+            "sum_log_growth": true,
+            "sum_final_gdp": true
+          }
+        }
+      }
+    ],
+    "scope": "Shared-policy finite training grid and frozen fresh comparisons only; no arbitrary joint global optimum"
+  },
+  "runtime": {
+    "equilibria_seconds": 780.7263765335083,
+    "coordination_seconds": 200.80773997306824
+  },
+  "raw_summary_sha256": {
+    "equilibria": "7a4be96e6104ebb0a0222e01cfee7a4ec8541742088ce360f1e8e51d559dfccd",
+    "coordination": "fbcb0a139985df2b7c1b7b807091e4caac63aefa1813d1eea80a9c9c94f74ac1"
+  }
+}

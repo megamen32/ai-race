@@ -1,0 +1,43 @@
+{
+  "control": [
+    4,
+    4,
+    2
+  ],
+  "climate": "calm",
+  "previous_mode": "compensated",
+  "speaking_order": [
+    2,
+    0,
+    1
+  ],
+  "project": {
+    "donor": 2,
+    "recipient": 0
+  },
+  "authority": 0.0,
+  "horizon": 6,
+  "results": [
+    {
+      "quorum": 0.51,
+      "required_control_units": 6,
+      "chosen_mode": 3,
+      "chosen_name": "pause",
+      "expected_productive_budget": 0.0,
+      "aggregate_immediate_net_money": 0.0
+    },
+    {
+      "quorum": 0.67,
+      "required_control_units": 7,
+      "chosen_mode": 1,
+      "chosen_name": "compensated",
+      "expected_productive_budget": 0.7795969171667224,
+      "aggregate_immediate_net_money": 0.4427581503000335
+    }
+  ],
+  "source_sha256": {
+    "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+    "versions/v7/politics.py": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c"
+  },
+  "scope": "Local policies under two fixed constitutions with different continuation games; not a one-period switch holding continuation fixed, or a global macro optimum"
+}

@@ -81,7 +81,7 @@ jobs:
       - name: Exhaustive solver and unchanged-kernel tests
         run: |
           python -m unittest discover -s solvers -v -b
-          python -m unittest discover -s scripts -p test_certify_simplicity.py -v -b
+          python -m unittest discover -s scripts -p 'test_*.py' -v -b
       - name: Exhaust all 729 institutional rules
         run: |
           mkdir -p out
