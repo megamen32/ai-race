@@ -9,6 +9,7 @@ on:
       - "article.md"
       - "scripts/build_article_site.mjs"
       - "scripts/article_chart_data.mjs"
+      - "scripts/article_figures.mjs"
       - "scripts/check_article_site.mjs"
       - "scripts/build_site_data.py"
       - "scripts/project*.py"
@@ -31,6 +32,7 @@ on:
       - "article.md"
       - "scripts/build_article_site.mjs"
       - "scripts/article_chart_data.mjs"
+      - "scripts/article_figures.mjs"
       - "scripts/check_article_site.mjs"
       - "scripts/build_site_data.py"
       - "scripts/project*.py"
@@ -95,6 +97,7 @@ jobs:
       - name: Check combined public artifact
         run: |
           node --check article-site/site.js
+          node --check article-site/figures.js
           test -s _site/index.html
           test -s _site/lab/index.html
           cmp site/data/research.json _site/lab/data/research.json
