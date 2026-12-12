@@ -108,7 +108,10 @@ async function click(selector) {
 }
 async function key(selector, key, code, number) {
   await evaluate(`document.querySelector(${JSON.stringify(selector)}).focus()`);
-  await call('Input.dispatchKeyEvent', {type: 'keyDown', key, code, windowsVirtualKeyCode: number, nativeVirtualKeyCode: number});
+  // Chromium needs Enter's text payload for its normal button activation path.
+  // Keep the native key sequence; a DOM click would bypass the keyboard check.
+  const textPayload = key === 'Enter' ? {text: '\r', unmodifiedText: '\r'} : {};
+  await call('Input.dispatchKeyEvent', {type: 'keyDown', key, code, windowsVirtualKeyCode: number, nativeVirtualKeyCode: number, ...textPayload});
   await call('Input.dispatchKeyEvent', {type: 'keyUp', key, code, windowsVirtualKeyCode: number, nativeVirtualKeyCode: number});
   await settled();
 }
@@ -149,6 +152,34 @@ async function layout(checks) {
   check(await evaluate(`Array.from(document.querySelectorAll('.interactive-experiment, .widget, .visual-panel, .comparison-grid, .table-scroll')).every(element => {
     const rect = element.getBoundingClientRect(); return rect.width === 0 || (rect.left >= -1 && rect.right <= innerWidth + 1);
   })`), 'experiment panels stay inside viewport; wide tables scroll internally', checks);
+}
+
+async function failureSnapshot() {
+  return evaluate(`(() => {
+    const active = document.activeElement;
+    const panelIds = ['resource-experiment', 'control-experiment', 'reform-experiment',
+      'veto-experiment', 'rules-figure', 'resources', 'control', 'veto', 'finance',
+      'technology', 'results', 'risk', 'metrics'];
+    return {
+      url: location.href,
+      title: document.title,
+      readyState: document.readyState,
+      viewport: {width: innerWidth, height: innerHeight, scrollX, scrollY},
+      activeElement: active ? {tag: active.tagName, id: active.id, html: active.outerHTML} : null,
+      statuses: Array.from(document.querySelectorAll('[role="status"], [data-experiment-status], [data-game-status]'),
+        element => ({id: element.id, text: element.textContent})),
+      controls: Array.from(document.querySelectorAll('button, input, select'), element => ({
+        tag: element.tagName, id: element.id, type: element.type,
+        text: element.textContent, value: element.value, checked: element.checked,
+        disabled: element.disabled, pressed: element.getAttribute('aria-pressed'),
+        dataset: {...element.dataset}
+      })),
+      panels: panelIds.flatMap(id => {
+        const element = document.getElementById(id);
+        return element ? [{id, html: element.outerHTML}] : [];
+      })
+    };
+  })()`);
 }
 
 async function articleScenarios(width, height) {
@@ -335,6 +366,16 @@ try {
   receipt.status = 'passed';
 } catch (error) {
   receipt.status = 'failed'; receipt.error = String(error); process.exitCode = 1;
+  // Preserve the original failing assertion and capture the live DOM before cleanup.
+  // Input properties are included because outerHTML alone omits current field values.
+  if (socket && session) {
+    try {
+      await fs.writeFile(path.join(output, 'failure-dom.json'), JSON.stringify(await failureSnapshot(), null, 2));
+      receipt.failure_snapshot = 'failure-dom.json';
+    } catch (snapshotError) {
+      receipt.failure_snapshot_error = String(snapshotError);
+    }
+  }
 } finally {
   if (socket) { try { await call('Browser.close', {}, null); } catch { /* Process cleanup below is authoritative. */ } socket.close(); }
   if (browser && browser.exitCode === null) {
