@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -81,4 +82,49 @@ const linksCheck=new Function('document','return ('+evaluatedExpression+');');
 const mockDocument=href=>({querySelectorAll:()=>[{getAttribute:()=>href}],querySelector:()=>({})});
 assert.equal(linksCheck(mockDocument('https://github.com/megamen32/ai-race/blob/main/docs/v10-coalition-model.md')),true);
 assert.equal(linksCheck(mockDocument('docs/v10-coalition-model.md')),false,'broken Pages source link still fails the check');
-console.log('Coalition article contracts passed: source isolation, objective data, uncertainty, markers, nine chapters and links.');
+
+// Exercise the real copied-output postprocessor without loading unrelated
+// legacy experiment archives required by the complete site build.
+const builder=await fs.readFile(path.join(root,'scripts/build_article_site.mjs'),'utf8');
+const postprocessStart=builder.indexOf('const versionedDependencies=new Map();');
+const postprocessEnd=builder.indexOf('\nawait versionBrowserOutput(outputDir);',postprocessStart);
+assert.ok(postprocessStart>=0&&postprocessEnd>postprocessStart,'shared browser postprocessor is present');
+const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+const postprocess=new AsyncFunction('fs','path','outputDir','v10Output','revision',
+  builder.slice(postprocessStart,postprocessEnd)+'\nawait versionBrowserOutput(outputDir);');
+const temporaryOutput=await fs.mkdtemp(path.join(os.tmpdir(),'ai-race-evidence-'));
+try{
+  const copiedV10=path.join(temporaryOutput,'v10');
+  const project='https://github.com/megamen32/ai-race';
+  const buildRevision='1'.repeat(40),existingRevision='b'.repeat(40);
+  const retainedLinks=[`${project}/blob/${existingRevision}/docs/frozen.md`,
+    'https://github.com/another/project/blob/main/docs/model.md','../','data.json?lang=ru#series'];
+  const extraHTML=retainedLinks.map(href=>`<a href="${href}">Link</a>`).join('')+
+    `<a href="${project}/blob/main/docs/model.md?plain=1#details">Anchored evidence</a>`;
+  const legacyHTML=`<a href="${project}/blob/main/article.md">Legacy source</a>`;
+  await fs.mkdir(path.join(copiedV10,'coalition'),{recursive:true});
+  await fs.mkdir(path.join(temporaryOutput,'lab'));
+  await fs.writeFile(path.join(temporaryOutput,'index.html'),legacyHTML);
+  await fs.writeFile(path.join(temporaryOutput,'lab','index.html'),legacyHTML);
+  for(const page of ['index.html','coalition/index.html']){
+    const source=await fs.readFile(path.join(root,'v10-site',page),'utf8');
+    await fs.writeFile(path.join(copiedV10,page),source+extraHTML);
+  }
+  await postprocess(fs,path,temporaryOutput,copiedV10,buildRevision);
+  for(const page of ['index.html','coalition/index.html']){
+    const output=await fs.readFile(path.join(copiedV10,page),'utf8');
+    assert.doesNotMatch(output,/https:\/\/github\.com\/megamen32\/ai-race\/(?:blob|tree)\/main\//,'copied v10 evidence cannot point at unmerged main');
+    const source=await fs.readFile(path.join(root,'v10-site',page),'utf8');
+    const evidence=[...source.matchAll(/https:\/\/github\.com\/megamen32\/ai-race\/(blob|tree)\/main\/[^"']+/g)];
+    assert.ok(evidence.length>=3,'real v10 pages exercise file and directory evidence');
+    for(const [url] of evidence)assert.ok(output.includes(url.replace('/main/','/'+buildRevision+'/')),'each actual v10 evidence link uses the build revision');
+    assert.ok(output.includes(`${project}/blob/${buildRevision}/docs/model.md?plain=1#details`),'pinning preserves query and fragment');
+    for(const href of retainedLinks.slice(0,3))assert.ok(output.includes(`href="${href}"`),'unrelated, explicit-revision, and navigation links stay unchanged');
+    assert.ok(output.includes(`href="data.json?lang=ru&v=${buildRevision}#series"`),'existing local-asset versioning remains active');
+  }
+  assert.equal(await fs.readFile(path.join(temporaryOutput,'index.html'),'utf8'),legacyHTML,'legacy article evidence behavior stays unchanged');
+  assert.equal(await fs.readFile(path.join(temporaryOutput,'lab','index.html'),'utf8'),legacyHTML,'legacy lab evidence behavior stays unchanged');
+}finally{
+  await fs.rm(temporaryOutput,{recursive:true,force:true});
+}
+console.log('Coalition article contracts passed: source isolation, objective data, uncertainty, markers, nine chapters and revision-pinned evidence.');

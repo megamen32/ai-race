@@ -182,6 +182,10 @@ function versionLocalAsset(reference,fromFile){
   query.set('v',revision);
   return `${pathname}?${query}${hash}`;
 }
+function pinV10EvidenceLink(reference,fromFile){
+  if(!fromFile.startsWith(v10Output+path.sep))return reference;
+  return reference.replace(/^(https:\/\/github\.com\/megamen32\/ai-race\/(?:blob|tree)\/)main(?=\/|[?#]|$)/,(_,prefix)=>prefix+revision);
+}
 async function versionBrowserOutput(directory){
   const entries=await fs.readdir(directory,{withFileTypes:true});
   for(const entry of entries){
@@ -191,7 +195,8 @@ async function versionBrowserOutput(directory){
     const original=await fs.readFile(file,'utf8');
     let built=original;
     if(entry.name.endsWith('.html')){
-      built=built.replace(/(\b(?:src|href)\s*=\s*)(['"])([^'"\s]+)\2/g,(_,prefix,quote,reference)=>`${prefix}${quote}${versionLocalAsset(reference,file)}${quote}`);
+      // Copied v10 evidence may exist only on the preview revision before merge.
+      built=built.replace(/(\b(?:src|href)\s*=\s*)(['"])([^'"\s]+)\2/g,(_,prefix,quote,reference)=>`${prefix}${quote}${versionLocalAsset(pinV10EvidenceLink(reference,file),file)}${quote}`);
     }else{
       // Static import/re-export (including multiline named imports), literal
       // dynamic import, and the actual fetch/new URL forms used by the lab.

@@ -12,14 +12,14 @@ const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read=async file=>JSON.parse(await fs.readFile(path.join(root,file),'utf8'));
 const research=await read(chartSources.research), countries=await read(chartSources.countries);
 
-test('built article figures and embedded data use the saved results', async () => {
+test('archived v9 article figures and embedded data use the saved legacy results', async () => {
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'ai-race-article-data-'));
   try {
     const output=path.join(dir,'index.html');
     const revision='b'.repeat(40);
     const browserSources=['article-site/experiments.js','article-site/research.js','article-site/research-view.mjs','site/app.mjs','site/math.mjs','site/charts.mjs','site/coalition-state.mjs'];
     const originals=await Promise.all(browserSources.map(name=>fs.readFile(path.join(root,name),'utf8')));
-    execFileSync(process.execPath,['scripts/build_article_site.mjs','--output',output],{cwd:root,env:{...process.env,GITHUB_SHA:revision}});
+    execFileSync(process.execPath,['scripts/build_article_site.mjs','--article',path.join(root,'docs/archive/article-v9-447d102.md'),'--output',output],{cwd:root,env:{...process.env,GITHUB_SHA:revision}});
     const html=await fs.readFile(output,'utf8');
     const data=JSON.parse(html.match(/<script type="application\/json" id="article-chart-data">(.*?)<\/script>/s)[1]);
     assert.deepEqual(data,articleChartData(research,countries));
