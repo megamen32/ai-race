@@ -1,0 +1,419 @@
+{
+  "schema": "ai-race.article-v9.figures.v1",
+  "reproduce": "python scripts/plot_article.py",
+  "script": {
+    "path": "scripts/plot_article.py",
+    "sha256": "2be9464128ea5eed018dd7fe1529dc12babfc0899aef1c0435e37f8c4af05170"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "font": "DejaVu Sans"
+  },
+  "method": "Replot saved data only. No model evaluation or simulation.",
+  "model_source_commit": "9eded757eb9cac619eedad71f05ca494b5c02b54",
+  "sources": [
+    {
+      "path": "benchmarks/solver/project-valued-20261212/local-veto.json",
+      "sha256": "d75ae406e3ca5d0479c1a0a174c8bb494abbe6100b2d335ca72d7a5ccdc64dfe"
+    },
+    {
+      "path": "benchmarks/solver/project-valued-20261212/summary.json",
+      "sha256": "3052be59eb979261b00a141eb52dcf7961eaaf1d07f22bf892447764c5e4f628"
+    },
+    {
+      "path": "benchmarks/solver/project-valued-20261212/mechanism.json",
+      "sha256": "beeb01379ee374492366c162fb0f5a9b5617f8f9c7065fa1aa634755721fd80d"
+    },
+    {
+      "path": "benchmarks/solver/project-valued-20261212/threshold-values.csv",
+      "sha256": "94e0f7a511910393a9fea2d7e234e14e31ef95ab94bb6de58b596b91d36c2dc8"
+    },
+    {
+      "path": "benchmarks/solver/project-valued-20261212/README.md",
+      "sha256": "e2f459cef5e8afce3039b24e288676c586af14de65329d9348757b05656a54cf"
+    }
+  ],
+  "figures": {
+    "local_veto": {
+      "country": "USA",
+      "scenario": "initial",
+      "mode": 1,
+      "mode_name": "compensated",
+      "player": 0,
+      "control_units": 5,
+      "required_units": 6,
+      "public_value_per_fund": 0.6758386800306158,
+      "private_utility_vs_pause": "intercept + slope * lambda",
+      "intercept": {
+        "numerator": "8121404018116951",
+        "denominator": "18014398509481984",
+        "decimal": 0.45082848665983505
+      },
+      "slope": {
+        "numerator": "-584642766307201",
+        "denominator": "1125899906842624",
+        "decimal": -0.5192670882678394
+      },
+      "veto_boundary": {
+        "numerator": "8121404018116951",
+        "denominator": "9354284260915216",
+        "decimal": 0.8682015418379384
+      },
+      "lambda_at_boundary": "The fixed tie convention selects the compensated project at the boundary; pause above it.",
+      "reference_lambda": 1.0,
+      "private_value_at_reference": -0.06843860160800436,
+      "forecast": {
+        "horizon": 12,
+        "includes_current_period": true,
+        "future_mode": "compensated",
+        "future_execution": "deterministic_success",
+        "future_finance": "current_policy",
+        "current_rivals": "compensated_deterministic_success",
+        "future_rule_changes": false,
+        "current_events": "exact_reject_accept_fail_execute",
+        "future_random_tape_access": false,
+        "terminal_salvage": 0.0,
+        "scope": "Conditional technical scenario, not an expectation over future political equilibria"
+      },
+      "unit": "Monetary-equivalent utility divided by the current unborrowed annual strategic fund; all differences are versus pause.",
+      "precision": "Exact rational differences of stored binary-float coefficients; underlying macro forecast is numerical."
+    },
+    "rule_gains": {
+      "statistic": "100 * heldout paired mean difference / heldout constant-rule baseline mean",
+      "objective": "sum_final_gdp",
+      "valuation": "macro",
+      "simulation_years": 60,
+      "comparison": "Best common rule among 225 candidates versus best common constant rule among 9, selected on training paths then held fixed on heldout paths.",
+      "scope": "Same rule in all three countries; not all joint profiles and not a Nash certificate.",
+      "design_metadata_source": "README.md in the input directory",
+      "horizons": [
+        6,
+        12,
+        24
+      ],
+      "fee_fractions": [
+        0.0,
+        0.02,
+        0.1
+      ],
+      "noise_criterion": "Nonzero mean difference has abs(mean_difference) <= 1.96 * paired_standard_error.",
+      "cells": [
+        {
+          "horizon": 6,
+          "rule_change_fee_fraction_of_fund": 0.0,
+          "countries": [
+            "USA",
+            "CHN",
+            "RUS"
+          ],
+          "selection_paths": 256,
+          "heldout_paths": 4096,
+          "candidate_mean": 167119.2394547733,
+          "baseline_mean": 155964.9636334043,
+          "paired_mean_difference": 11154.275821369045,
+          "paired_standard_error": 330.59132830561333,
+          "gain_percent": 7.151783042496119,
+          "approximate_difference_interval_as_baseline_percent": [
+            6.736331399778443,
+            7.567234685213792
+          ],
+          "indistinguishable_from_zero_by_1_96_se": false
+        },
+        {
+          "horizon": 6,
+          "rule_change_fee_fraction_of_fund": 0.02,
+          "countries": [
+            "USA",
+            "CHN",
+            "RUS"
+          ],
+          "selection_paths": 256,
+          "heldout_paths": 4096,
+          "candidate_mean": 169147.66431289248,
+          "baseline_mean": 155964.9636334043,
+          "paired_mean_difference": 13182.700679488182,
+          "paired_standard_error": 369.0550789707272,
+          "gain_percent": 8.452347483934998,
+          "approximate_difference_interval_as_baseline_percent": [
+            7.988558734249617,
+            8.91613623362038
+          ],
+          "indistinguishable_from_zero_by_1_96_se": false
+        },
+        {
+          "horizon": 6,
+          "rule_change_fee_fraction_of_fund": 0.1,
+          "countries": [
+            "USA",
+            "CHN",
+            "RUS"
+          ],
+          "selection_paths": 256,
+          "heldout_paths": 4096,
+          "candidate_mean": 170092.57872826746,
+          "baseline_mean": 155964.9636334043,
+          "paired_mean_difference": 14127.615094863188,
+          "paired_standard_error": 360.06205058702824,
+          "gain_percent": 9.058197921983396,
+          "approximate_difference_interval_as_baseline_percent": [
+            8.605710643616588,
+            9.510685200350206
+          ],
+          "indistinguishable_from_zero_by_1_96_se": false
+        },
+        {
+          "horizon": 12,
+          "rule_change_fee_fraction_of_fund": 0.0,
+          "countries": [
+            "USA",
+            "CHN",
+            "RUS"
+          ],
+          "selection_paths": 256,
+          "heldout_paths": 4096,
+          "candidate_mean": 325144.6876754922,
+          "baseline_mean": 318566.170608563,
+          "paired_mean_difference": 6578.517066929233,
+          "paired_standard_error": 223.50648541779077,
+          "gain_percent": 2.0650394404283943,
+          "approximate_difference_interval_as_baseline_percent": [
+            1.9275255573371635,
+            2.202553323519625
+          ],
+          "indistinguishable_from_zero_by_1_96_se": false
+        },
+        {
+          "horizon": 12,
+          "rule_change_fee_fraction_of_fund": 0.02,
+          "countries": [
+            "USA",
+            "CHN",
+            "RUS"
+          ],
+          "selection_paths": 256,
+          "heldout_paths": 4096,
+          "candidate_mean": 322786.84848338075,
+          "baseline_mean": 318566.170608563,
+          "paired_mean_difference": 4220.677874817753,
+          "paired_standard_error": 223.48505129128114,
+          "gain_percent": 1.3248983301506596,
+          "approximate_difference_interval_as_baseline_percent": [
+            1.1873976345513335,
+            1.4623990257499861
+          ],
+          "indistinguishable_from_zero_by_1_96_se": false
+        },
+        {
+          "horizon": 12,
+          "rule_change_fee_fraction_of_fund": 0.1,
+          "countries": [
+            "USA",
+            "CHN",
+            "RUS"
+          ],
+          "selection_paths": 256,
+          "heldout_paths": 4096,
+          "candidate_mean": 318566.170608563,
+          "baseline_mean": 318566.170608563,
+          "paired_mean_difference": 0,
+          "paired_standard_error": 0,
+          "gain_percent": 0.0,
+          "approximate_difference_interval_as_baseline_percent": [
+            0.0,
+            0.0
+          ],
+          "indistinguishable_from_zero_by_1_96_se": false
+        },
+        {
+          "horizon": 24,
+          "rule_change_fee_fraction_of_fund": 0.0,
+          "countries": [
+            "USA",
+            "CHN",
+            "RUS"
+          ],
+          "selection_paths": 256,
+          "heldout_paths": 4096,
+          "candidate_mean": 354726.699897299,
+          "baseline_mean": 354672.06550386304,
+          "paired_mean_difference": 54.63439343593225,
+          "paired_standard_error": 37.233364143336985,
+          "gain_percent": 0.015404199752330702,
+          "approximate_difference_interval_as_baseline_percent": [
+            -0.005171819849682647,
+            0.035980219354344055
+          ],
+          "indistinguishable_from_zero_by_1_96_se": true
+        },
+        {
+          "horizon": 24,
+          "rule_change_fee_fraction_of_fund": 0.02,
+          "countries": [
+            "USA",
+            "CHN",
+            "RUS"
+          ],
+          "selection_paths": 256,
+          "heldout_paths": 4096,
+          "candidate_mean": 354672.06550386304,
+          "baseline_mean": 354672.06550386304,
+          "paired_mean_difference": 0,
+          "paired_standard_error": 0,
+          "gain_percent": 0.0,
+          "approximate_difference_interval_as_baseline_percent": [
+            0.0,
+            0.0
+          ],
+          "indistinguishable_from_zero_by_1_96_se": false
+        },
+        {
+          "horizon": 24,
+          "rule_change_fee_fraction_of_fund": 0.1,
+          "countries": [
+            "USA",
+            "CHN",
+            "RUS"
+          ],
+          "selection_paths": 256,
+          "heldout_paths": 4096,
+          "candidate_mean": 354672.06550386304,
+          "baseline_mean": 354672.06550386304,
+          "paired_mean_difference": 0,
+          "paired_standard_error": 0,
+          "gain_percent": 0.0,
+          "approximate_difference_interval_as_baseline_percent": [
+            0.0,
+            0.0
+          ],
+          "indistinguishable_from_zero_by_1_96_se": false
+        }
+      ]
+    },
+    "technology_threshold": {
+      "selection": {
+        "country": "USA",
+        "mode": "compensated",
+        "research_offset": -1.0
+      },
+      "unit": "Net discounted consumption change divided by the current unborrowed strategic fund.",
+      "statistic": "expected_net_pv_per_fund",
+      "forecast": "Current events integrated exactly; future compensated plans succeed, with current finance policy.",
+      "scope": "Economic mechanism diagnostic, not a political equilibrium or a national prediction.",
+      "threshold_sweep": "Synthetic USA states just below the first research threshold. Current smooth frontier is fully adopted; both jump settings use identical stocks at each point. Other stocks are initial values.",
+      "all_selected_csv_rows_exactly_match_mechanism_json": true,
+      "rows": [
+        {
+          "environment": "base",
+          "horizon": 6,
+          "country": "USA",
+          "climate": "calm",
+          "research_offset": -1.0,
+          "accumulated_research": 50.54845485377136,
+          "mode": "compensated",
+          "expected_net_pv_per_fund": 1.7940935620799676,
+          "successful_net_pv_per_fund": 1.9727532741741087,
+          "expected_transfer_per_fund": 0.22581829328905434,
+          "productive_probability": 0.9118092598441198
+        },
+        {
+          "environment": "base",
+          "horizon": 12,
+          "country": "USA",
+          "climate": "calm",
+          "research_offset": -1.0,
+          "accumulated_research": 50.54845485377136,
+          "mode": "compensated",
+          "expected_net_pv_per_fund": 4.677856709616678,
+          "successful_net_pv_per_fund": 5.133690381157714,
+          "expected_transfer_per_fund": 0.22581829328905434,
+          "productive_probability": 0.9118092598441198
+        },
+        {
+          "environment": "base",
+          "horizon": 24,
+          "country": "USA",
+          "climate": "calm",
+          "research_offset": -1.0,
+          "accumulated_research": 50.54845485377136,
+          "mode": "compensated",
+          "expected_net_pv_per_fund": 8.841588537605313,
+          "successful_net_pv_per_fund": 9.697201166967156,
+          "expected_transfer_per_fund": 0.22581829328905434,
+          "productive_probability": 0.9118092598441198
+        },
+        {
+          "environment": "no_jumps",
+          "horizon": 6,
+          "country": "USA",
+          "climate": "calm",
+          "research_offset": -1.0,
+          "accumulated_research": 50.54845485377136,
+          "mode": "compensated",
+          "expected_net_pv_per_fund": -0.4929583197397408,
+          "successful_net_pv_per_fund": -0.5354687183053648,
+          "expected_transfer_per_fund": 0.22581829328905434,
+          "productive_probability": 0.9118092598441198
+        },
+        {
+          "environment": "no_jumps",
+          "horizon": 12,
+          "country": "USA",
+          "climate": "calm",
+          "research_offset": -1.0,
+          "accumulated_research": 50.54845485377136,
+          "mode": "compensated",
+          "expected_net_pv_per_fund": 0.3012038003862823,
+          "successful_net_pv_per_fund": 0.33391291753339236,
+          "expected_transfer_per_fund": 0.22581829328905434,
+          "productive_probability": 0.9118092598441198
+        },
+        {
+          "environment": "no_jumps",
+          "horizon": 24,
+          "country": "USA",
+          "climate": "calm",
+          "research_offset": -1.0,
+          "accumulated_research": 50.54845485377136,
+          "mode": "compensated",
+          "expected_net_pv_per_fund": 1.3797707870812563,
+          "successful_net_pv_per_fund": 1.5142559394432753,
+          "expected_transfer_per_fund": 0.22581829328905434,
+          "productive_probability": 0.9118092598441198
+        }
+      ],
+      "jump_contribution_per_fund": [
+        2.2870518818197083,
+        4.376652909230395,
+        7.461817750524057
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/figures/article-v9/local-veto.png",
+      "sha256": "a4826a71e66c4308889d24f58928bf26b2eb5cf14a2646908352937b367010a7"
+    },
+    {
+      "path": "docs/figures/article-v9/local-veto.svg",
+      "sha256": "1e8d246c39e75ebdcda9c652f8bd340342aa66818792b3d70ab5330f8ac391b7"
+    },
+    {
+      "path": "docs/figures/article-v9/rule-gains.png",
+      "sha256": "74f13fe9146a7b967d120b953eb94328c3bc796e39c66e18213181b5723751fd"
+    },
+    {
+      "path": "docs/figures/article-v9/rule-gains.svg",
+      "sha256": "ec3fcf224b5901fa0f6f6a5013361cb8fa812ea248ac1300bc9909bfb813b767"
+    },
+    {
+      "path": "docs/figures/article-v9/technology-threshold.png",
+      "sha256": "0295d9e8f4aa5a268de4505eb7bb3a8a352138c4ccaff5d519d7b6228357d5d4"
+    },
+    {
+      "path": "docs/figures/article-v9/technology-threshold.svg",
+      "sha256": "72f637f0de1b23133a0077cb4ba742fd0a9e80456c26cdbea888986cf94239e8"
+    }
+  ]
+}
