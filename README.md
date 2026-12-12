@@ -137,7 +137,7 @@ npm run --prefix article-site build
 
 ## Пересмотренная спецификация v10: лидер и коалиция
 
-[Интерактивная страница](https://megamen32.github.io/ai-race/v10/coalition/) · [Математика](docs/v10-coalition-model.md) · [Протокол страновых сравнений](docs/v10-country-protocol.md) · [Источники для институциональных шаблонов](docs/v10-country-evidence.md).
+[Интерактивная страница](https://megamen32.github.io/ai-race/v10/coalition/) · [Результаты](docs/v10-coalition-results.md) · [Математика](docs/v10-coalition-model.md) · [Протокол страновых сравнений](docs/v10-country-protocol.md) · [Источники для институциональных шаблонов](docs/v10-country-evidence.md).
 
 Лидер — отдельный игрок. Он выбирает проект, союзников, получателя компенсации и чрезвычайный порог; группы могут не только отказать в поддержке, но и сопротивляться исполнению. Старый v10 остаётся отдельной постановкой, его выводы не переносятся автоматически. Страновые шаблоны проверяются с одинаковыми ресурсами и отдельно с ресурсными множителями; названия стран не входят в расчёт.
 
@@ -147,6 +147,8 @@ npm run --prefix article-site build
 python scripts/run_v10_coalition_study.py --mode baseline --workers 30
 python scripts/run_v10_coalition_map_parallel.py --jobs 3 --workers 8
 python scripts/run_v10_coalition_study.py --mode ablations --workers 24
+python scripts/check_v10_coalition_groups.py --paths 1024 --workers 24
+python scripts/run_v10_coalition_study.py --mode baseline --groups 5 --workers 24 --out benchmarks/v10-coalition/study-g5
 python scripts/run_v10_countries.py --out benchmarks/v10-coalition/countries --paths 1024 --workers 6
 python scripts/audit_v10_coalition_results.py
 python scripts/render_v10_coalition.py

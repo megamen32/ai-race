@@ -67,6 +67,54 @@ def country_cases(root):
     expected = manifest.get('cases_expected', len(protocol.get('cases', [])))
     return dict(expected=expected, completed=len(cases), cases=cases)
 
+def duel_data(root):
+    folder=root/'duels-baseline'
+    if not (folder/'summary.json').exists():
+        return None
+    summary=read(folder/'summary.json')
+    if summary['completed_cases']!=1 or summary['planned_cases']!=1:
+        raise ValueError('Expected one completed baseline duel')
+    case=summary['cases'][0]['case']
+    result_path=folder/case/'result.json'
+    result=read(result_path)
+    if result['status']!='finished':
+        raise ValueError('Unfinished baseline duel')
+    for name,digest in result['artifact_sha256'].items():
+        if sha(result_path.parent/name)!=digest:
+            raise ValueError(f'Corrupt duel artifact: {name}')
+    return dict(case=case, matrices=result['matrices'], parameters=result['parameters'],
+                candidate_counts_by_objective=result['candidate_counts_by_objective'],
+                familywise_profitable=result['familywise_profitable_deviations'],
+                pointwise_profitable=result['pointwise_profitable_deviations'],
+                deviations=len(result['deviations']),
+                hh_gdp_familywise_profitable=sum(x['objective']=='gdp' and x['current_families']==['H','H'] and x['familywise_profitable'] for x in result['deviations']),
+                global_nash_proven=result['global_nash_proven'], result_sha256=sha(result_path))
+
+def group_data(root):
+    folder=root/'group-robustness'
+    if not (folder/'completed.json').exists():
+        return None
+    marker=read(folder/'completed.json')
+    if marker['result_sha256']!=sha(folder/'result.json'):
+        raise ValueError('Corrupt group robustness result')
+    result=read(folder/'result.json')
+    for count,row in result['groups'].items():
+        if sha(folder/f'paths-g{count}.npz')!=row['raw_sha256']:
+            raise ValueError('Corrupt group robustness paths')
+    reoptimized = [compact_cell(p.parent) for p in sorted((root/'study-g5'/'cases').glob('*/completed.json'))]
+    if len(reoptimized)>1:
+        raise ValueError('Expected only one five-group baseline')
+    return dict(paths=result['paths'],scope=result['scope'],groups=result['groups'],
+                result_sha256=marker['result_sha256'],
+                reoptimized=reoptimized[0] if reoptimized else None)
+
+def supporting_data(root):
+    study=root/'study'
+    ablations=[compact_cell(p.parent) for p in sorted((study/'ablations').glob('*/completed.json'))]
+    fixed=read(study/'fixed-turns.json') if (study/'fixed-turns.json').exists() else None
+    purge=read(study/'purge-costs.json') if (study/'purge-costs.json').exists() else None
+    return dict(ablations=ablations, ablations_expected=13, fixed_turns=fixed, purge_costs=purge)
+
 def dataset(root):
     study = root / 'study'
     manifest = read(study / 'manifest.json')
@@ -84,7 +132,7 @@ def dataset(root):
     return dict(schema='ai-race.coalition-web.v1', catalog=manifest['catalog'],
                 classes=manifest['classes'], grid=grid, completed=len(cells), expected=len(grid),
                 baseline=baseline, cells=cells, countries=country_cases(root / 'countries'),
-                numerics_passed=bool(audit['passed']), source='v10_coalition',
+                numerics_passed=bool(audit['passed']), duels=duel_data(root), group_robustness=group_data(root), supporting=supporting_data(root), source='v10_coalition',
                 warning='Synthetic rules, not calibrated political regimes. Search is exhaustive only on the finite baseline search sample; grid search is heuristic.')
 
 def render_report(data):
@@ -129,16 +177,67 @@ def render_report(data):
         family=sum(x['hybrid_wins_familywise'] is True for x in rows)
         suffix='; одновременная поправка не вычислялась для P5' if objective=='p5' else f'; с поправкой {family}/{len(rows)}'
         lines.append(f'- {objective}: H превосходит D и T по точечным интервалам в {point}/{len(rows)} завершённых ячеек{suffix}.')
+    from collections import Counter
+    lines += ['', '| Цель | Численные лидеры завершённых ячеек (включая ничьи) |', '| --- | --- |']
+    for objective in OBJECTIVES:
+        counts=Counter()
+        for cell in data['cells']:
+            rr=cell['objectives'][objective]['regimes']
+            key={'gdp':'mean_gdp','race':'win_probability','p5':'p5_gdp','catastrophe':'catastrophe'}[objective]
+            val=lambda f: -rr[f][key]['estimate'] if objective=='catastrophe' else rr[f][key]
+            best=max(val(f) for f in FAMILIES)
+            label='='.join(f for f in FAMILIES if abs(val(f)-best)<=1e-10*max(1,abs(best)))
+            counts[label]+=1
+        lines.append(f"| {objective} | "+', '.join(f'{k}: {v}' for k,v in sorted(counts.items()))+' |')
+    support=data['supporting']
+    lines+=['',f"Анализ чувствительности: {len(support['ablations'])}/{support['ablations_expected']} повторных отборов при изменённых допущениях."]
+    if support['fixed_turns']:
+        lines+=['','Фиксированные правила при пяти и десяти экзогенных сменах курса:', '',
+                '| Смен | D: рост | T: рост | H: рост |','| --- | ---: | ---: | ---: |']
+        for k in (5,10):
+            rr={x['family']:x for x in support['fixed_turns']['rows'] if 'family' in x and x['turns']==k}
+            lines.append('| '+' | '.join([str(k),*[fmt(rr[f]['growth'])+'×' for f in FAMILIES]])+' |')
+    if support['purge_costs']:
+        pp=support['purge_costs']['rows']
+        lines+=['',f"Чистки: {len(pp)} ячеек сетки цены и силового конкурса. Положительные точечные 95% интервалы эффекта ВВП: {sum(x['paired_gdp']['lower']>0 for x in pp)}; отрицательные: {sum(x['paired_gdp']['upper']<0 for x in pp)}. "
+                 'Сравнивается один и тот же лидер с включённым и выключенным правом чистки. Интервалы в этой сетке не скорректированы на множественные сравнения.']
     lines += [
         '',
         'Доли относятся к завершённому набору, не экстраполируются на незавершённые ячейки. Карта использует эвристический поиск, а не исчерпывающий перебор каждого сценария.',
         'При отсутствии наблюдавшихся катастроф показываются ненулевые верхние границы Уилсона. Вырожденный парный t-интервал при отсутствии вариации не является строгим сертификатом отсутствия редкого риска.',
         '',
-        '## D. Межстрановые шаблоны',
+        '## D. Дуэль режимов и страновые шаблоны',
         '',
         'Шаблоны США, ЕС, России и Китая заданы до просмотра результатов. Экономики сравниваются при равных условиях и отдельно с ресурсными множителями. Компенсация разрешается и запрещается симметрично. Названия стран не влияют на ядро.',
         '',
     ]
+    duel=data['duels']
+    if duel:
+        lines += ['**Дуэль фиксированных D/T/H.** Итоговая независимая выборка: '+str(duel['parameters']['final_paths'])+' траекторий.',
+                  '', '| Цель | Эмпирические равновесия 3×3 |', '| --- | --- |']
+        for o,m in duel['matrices'].items():
+            names=', '.join('/'.join(x['families']) for x in m['empirical_pure_nash']) or 'нет чистых'
+            lines.append(f'| {o} | {names} |')
+        lines += ['', f"Проверено {duel['deviations']} отклонений; {duel['familywise_profitable']} выгодны с поправкой на множественные сравнения. "
+                  'Это локальный поиск отклонений и конечная матрица, а не сертификат глобального равновесия.', '']
+    else:
+        lines += ['Дуэль новой спецификации не завершена.', '']
+    groups=data['group_robustness']
+    if groups:
+        lines += ['**Тест пяти групп:** фиксированные победители базового поиска, без повторного отбора правил.', '',
+                  '| Групп | D: рост | T: рост | H: рост |', '| --- | ---: | ---: | ---: |']
+        for count,row in groups['groups'].items():
+            values=[fmt(row['regimes'][f]['growth'])+'×' for f in FAMILIES]
+            lines.append('| '+' | '.join([count,*values])+' |')
+        for count,row in groups['groups'].items():
+            lines.append(f"{count} групп: H−T = {ci(row['H_minus']['T'])} (одновременный интервал).")
+        lines+=['','Изменение числа групп способно изменить порядок фиксированных правил. Это не сравнение оптимумов классов при пяти группах.','']
+    if groups and groups.get('reoptimized'):
+        row=groups['reoptimized']['objectives']['gdp']
+        lines+=['**Повторная оптимизация при пяти группах:** отдельный перебор каталога и независимая финальная выборка.', '',
+                'Рост: '+', '.join(f"{f} {fmt(row['regimes'][f]['growth'])}×" for f in FAMILIES)+'.',
+                f"H−T = {ci(row['H_minus']['T'])}; H−D = {ci(row['H_minus']['D'])}.",
+                'Это сравнение повторно выбранных правил на базовой точке, а не пятигрупповая карта всех сценариев.', '']
     primary=next((x for x in data['countries']['cases'] if x['case'].get('primary')),None)
     if primary is None:
         lines.append('Основной страновой сценарий пока отсутствует в снимке; не ранжируем страны по промежуточным ячейкам.')
@@ -151,6 +250,13 @@ def render_report(data):
             a,b=c['a_summary'],c['b_summary']
             lines.append(f"| {c['a']} / {c['b']} | {fmt(a['mean_growth_multiple'])}× | {fmt(b['mean_growth_multiple'])}× | {fmt(a['mean_W'])} | {fmt(b['mean_W'])} | {ci(c['a_minus_b']['gdp']['simultaneous'])} |")
         lines+=['','Это результаты условных пар шаблонов; не единый рейтинг стран. Смена конкретных правил и ресурсных множителей исследуется отдельно.']
+        lines+=['','**Компенсация:** отдельно для каждого шаблона, по трём основным соперникам. Диапазон точечных эффектов на конечный ВВП, число положительных и отрицательных одновременных интервалов (из трёх; не объединённая статистическая оценка).','',
+                '| Шаблон | Диапазон эффекта GDP (вкл. − выкл.) | Положительных | Отрицательных |','| --- | --- | ---: | ---: |']
+        for country in ('USA','EU','RUS','CHN'):
+            xs=[x['on_minus_off']['gdp'] for x in primary['compensation_effects'] if x['suite']=='main' and x['affected_country']==country]
+            if xs:
+                lines.append(f"| {country} | {fmt(min(x['estimate'] for x in xs))} … {fmt(max(x['estimate'] for x in xs))} | {sum(x['simultaneous']['lower']>0 for x in xs)} | {sum(x['simultaneous']['upper']<0 for x in xs)} |")
+
     lines += [
         '',
         '## E. Узкая ставка России',

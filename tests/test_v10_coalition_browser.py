@@ -29,6 +29,24 @@ HARNESS=r"""
       change('objective','p5');change('metric','p5_gdp');
       const map=document.querySelector('#map button:not(:disabled)');check(map,'clickable map');map.click();
       check(document.querySelector('#selection').textContent.includes('траекторий'),'case selected');
+      if(document.querySelector('#turn-chart svg')){
+        change('turn-count','10');
+        check(document.querySelectorAll('#turn-chart polyline').length===3,'turn curves');
+      }
+      if(document.querySelector('#purge-map button')){
+        change('purge-m','4');
+        check(document.querySelectorAll('#purge-map button').length===9,'purge cost grid');
+        document.querySelector('#purge-map button').click();
+        check(document.querySelector('#purge-detail').textContent.includes('без поправки'),'purge inference scope');
+      }
+      if(!document.getElementById('ablation').disabled){
+        check(document.querySelectorAll('#ablation-chart .coal-bar').length===6,'ablation comparison');
+      }
+      if(!document.getElementById('duel-objective').disabled){
+        check(document.querySelectorAll('#duel-matrix td').length===9,'duel 3×3 matrix');
+        change('duel-objective','race');
+        check(document.querySelector('#duel-notes').textContent.includes('отклонений'),'duel deviations');
+      }
       if(!document.getElementById('country-case').disabled){
         change('compensation','false');
         check(document.querySelectorAll('#country-chart .coal-bar').length===2,'country comparison');
