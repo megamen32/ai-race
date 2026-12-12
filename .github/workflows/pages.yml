@@ -1,0 +1,98 @@
+name: Research site
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/build_site_data.py"
+      - "scripts/project*.py"
+      - "tests/site*"
+      - "tests/fixtures/**"
+      - "benchmarks/solver/project-valued-20261212/**"
+      - "versions/v7/economy.py"
+      - "versions/v9/politics.py"
+      - "docs/site.md"
+      - ".github/workflows/pages.yml"
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/build_site_data.py"
+      - "scripts/project*.py"
+      - "tests/site*"
+      - "tests/fixtures/**"
+      - "benchmarks/solver/project-valued-20261212/**"
+      - "versions/v7/economy.py"
+      - "versions/v9/politics.py"
+      - "docs/site.md"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Replace obsolete PR checks; let an active main deployment finish.
+concurrency:
+  group: research-site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Site checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Check committed research data
+        run: python scripts/build_site_data.py --check
+      - name: Test browser mathematics against frozen fixtures
+        run: node --test tests/site-math.test.mjs
+      - name: Check browser modules and static files
+        run: |
+          node --check site/app.mjs
+          node --check site/charts.mjs
+          test -s site/index.html
+          test -s site/style.css
+      - name: Upload checked site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: ./site
+          retention-days: 1
+
+  deploy:
+    name: Publish GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Read existing Pages configuration
+        uses: actions/configure-pages@v6.0.0
+        with:
+          enablement: false
+      - name: Deploy checked artifact
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
