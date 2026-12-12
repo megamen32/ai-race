@@ -74,9 +74,13 @@ jobs:
           python -m unittest discover -s tests -p 'test_v10*.py' -v
           python -m unittest discover -s tests -p 'test_render_v10_results.py' -v
           node --check v10-site/app.js
+          node --check v10-site/coalition/coalition.js
           node tests/test_v10_ui.cjs
       - name: Probe numerical invariants independently
         run: python scripts/audit_v10_kernel.py
       - name: Smoke-test search, selection and final evaluation
         # A tiny integration run only; never used as a research result or site data.
         run: python scripts/run_v10_study.py --mode baseline --workers 2 --quick --out "${{ runner.temp }}/v10-smoke"
+
+      - name: Smoke-test revised leader-coalition search
+        run: python scripts/run_v10_coalition_study.py --mode baseline --workers 2 --quick --out "${{ runner.temp }}/v10-coalition-smoke"

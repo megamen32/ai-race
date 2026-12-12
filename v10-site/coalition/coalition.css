@@ -1,0 +1,19 @@
+/* Independent responsive layout for the revised-model snapshot. */
+.coal-panel{margin:28px 0;padding:clamp(16px,3vw,32px);border:1px solid #8794a544;border-radius:16px;background:#8794a508}
+.coal-panel h2{margin:0 0 16px;font-size:clamp(22px,3vw,32px);line-height:1.15}
+.coal-muted{opacity:.79;font-size:.94rem;line-height:1.65}
+.coal-flow{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+.coal-flow>div{flex:1;min-width:125px;border:1px solid #8794a544;border-radius:10px;padding:12px}
+.coal-flow b,.coal-flow span{display:block}.coal-flow span{font-size:.82rem;opacity:.75;margin-top:8px}.coal-flow i{align-self:center;font-style:normal;opacity:.6}
+.coal-controls{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.coal-controls label{min-width:140px;flex:1;font-size:.82rem;font-weight:600;display:flex;flex-direction:column;gap:6px}
+.coal-controls select{max-width:100%;min-height:44px;background:var(--white,#fff);color:var(--ink,#172a38);border:1px solid #8794a577;border-radius:7px;padding:6px 9px;font:inherit}
+.coal-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0;align-items:stretch}
+.coal-map>span{display:grid;place-items:center;min-height:34px;font-size:.8rem;text-align:center;opacity:.82}
+.coal-map button{min-height:54px;border:1px solid #8794a577;border-radius:7px;color:inherit;background:#64748b16;font:inherit;font-weight:700;cursor:pointer}
+.coal-map button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}
+.coal-map button[data-family=D]{background:#4285c438}.coal-map button[data-family=T]{background:#d6a64b35}.coal-map button[data-family=H]{background:#23ab8355}.coal-map button:disabled{opacity:.4;cursor:default}
+.coal-bars{display:grid;gap:12px;margin:20px 0}.coal-bar{display:grid;gap:5px}.coal-bar-label{display:flex;justify-content:space-between;gap:8px;font-size:.91rem}
+.coal-bar-track{height:13px;border-radius:3px;overflow:hidden;background:#8794a52c}.coal-bar-track span{height:100%;display:block;background:var(--bar,#6c9aba);min-width:0}
+.coal-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.coal-rule{padding:14px;border:1px solid #8794a544;border-radius:9px}.coal-rule b{display:block;margin-bottom:8px}.coal-rule dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:0;font-size:.83rem}.coal-rule dt{opacity:.77}.coal-rule dd{margin:0;text-align:right;font-weight:600}
+@media(max-width:550px){.coal-flow i{display:none}.coal-flow>div{min-width:42%}.coal-map button{min-height:45px;font-size:.8rem}.coal-panel{padding:14px}.coal-controls label{min-width:120px}}
