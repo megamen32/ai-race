@@ -12,6 +12,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -21,8 +22,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from solvers.fast_country import CountryEvaluator
+from solvers.project_country import ProjectCountryEvaluator
 from solvers.project_economy import EconomicModel, D, F
+from solvers.project_exhaustive import source_hashes
+from versions.v9.exact import rates
+from versions.v9.politics import rule_catalog
 
 
 def build(horizons=(6, 12, 24), offsets=None):
@@ -34,10 +38,16 @@ def build(horizons=(6, 12, 24), offsets=None):
     policies = np.tile([0., 0., 0., 0., 1., 0., 0., 0.], (3, 1))
     previous = np.zeros(3, dtype=int)
     names = ("distributed", "compensated", "central")
-    initial, rows, hashes = [], [], {}
+    initial, rows = [], []
     for environment in ("base", "no_jumps"):
-        e = CountryEvaluator("v7", n=3, env=environment, paths=1, years=1, workers=1)
-        alpha, execution = e.ref.rates(e.config)
+        # A current observation still needs a complete future forecast buffer.
+        # Use the same canonical rates/time inputs as the v9 race, while retaining
+        # the historical nominal-price convention. Political decisions do not
+        # select the plotted counterfactuals; all three actions are compared.
+        e = ProjectCountryEvaluator(n=3, env=environment, paths=1, years=1, workers=1,
+                                    nominal=True, rules=rule_catalog('constant')[:1],
+                                    forecast_horizon=max(horizons))
+        alpha, execution = rates(e.config)
         for horizon in horizons:
             model = EconomicModel(e, forecast_horizon=horizon, forecast_credit=True)
             state = model.initial_state()
@@ -58,7 +68,7 @@ def build(horizons=(6, 12, 24), offsets=None):
                 # All currently available technology is already adopted. Both
                 # jump settings start from the SAME physical state at each
                 # point, so no existing adoption backlog drives this contrast.
-                observed[0, F] = 1.+.1*np.log1p(observed[0, D]/e.config["research_scale"])
+                observed[0, F] = 1.+.1*math.log1p(observed[0, D]/e.config["research_scale"])
                 value = model.project_values(observed, 0, previous, policies, 0,
                                              0., alpha[0], execution[0])
                 fund = model.output(observed, 0)[0] * e.config["fund"]
@@ -70,12 +80,14 @@ def build(horizons=(6, 12, 24), offsets=None):
                                      successful_net_pv_per_fund=float(value["branch_pv"][mode, 2]/fund),
                                      expected_transfer_per_fund=float(value["transfer"][mode]),
                                      productive_probability=float(value["success"][mode])))
-    for name in ("scripts/project_mechanism.py", "solvers/project_economy.py",
-                 "solvers/fast_country.py", "versions/v7/economy.py"):
-        hashes[name] = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+    hashes = source_hashes()
+    hashes['scripts/project_mechanism.py'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     metadata = dict(
         version="v9", horizons=list(horizons), source_sha256=hashes,
         modes=list(names), finance_policy=policies[0].tolist(),
+        economic_scale="Nominal-price convention (nominal=True), unchanged from the original diagnostic.",
+        time_inputs="Canonical v9 declared-decimal arrays, with a buffer covering the largest forecast horizon.",
+        rates="Canonical v9 declared-decimal acceptance and execution rates.",
         forecast="Current events integrated exactly; future compensated plans succeed, with current finance policy.",
         unit="Net discounted consumption change divided by the current unborrowed strategic fund.",
         pause="Same already-installed constitution fee; no project in the current year.",

@@ -62,7 +62,10 @@ export function articleChartData(research, countryResult) {
   const countries = countryResult.countries.map((code, i) => ({
     code, label: research.metadata.countryLabels[code], multiple: finite(growth[i]),
   }));
-  return {sources: chartSources, veto, cells, countries,
+  return {sources: chartSources,
+    studySource: research.metadata.researchSource ?? 'benchmarks/solver/project-valued-20261212',
+    numericalVersion: research.metadata.numericalVersion ?? 'historical-binary64',
+    veto, cells, countries,
     horizons: rules.horizons, fees: rules.fees,
     defaultHorizon: rules.defaultHorizon, defaultFee: rules.defaultFee,
     simulationYears: rules.simulationYears};

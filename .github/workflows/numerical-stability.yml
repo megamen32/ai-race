@@ -1,0 +1,91 @@
+name: Numerical reproducibility
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'versions/v9/**'
+      - 'solvers/**'
+      - 'scripts/check_project_stability.py'
+      - 'requirements*.txt'
+      - '.github/workflows/numerical-stability.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'versions/v9/**'
+      - 'solvers/**'
+      - 'scripts/check_project_stability.py'
+      - 'requirements*.txt'
+      - '.github/workflows/numerical-stability.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: numerical-stability-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  probe:
+    name: Numerical probe (${{ matrix.label }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: numpy-1
+            numpy: '1.26.4'
+            scipy: '1.14.1'
+          - label: numpy-2
+            numpy: '2.3.5'
+            scipy: '1.17.0'
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the declared comparison runtime
+        run: python -m pip install numpy==${{ matrix.numpy }} scipy==${{ matrix.scipy }}
+      - name: Compare exact political recursion with an independent reference
+        run: python -m unittest solvers.test_project_politics -v -b
+      - name: Record all 225 rules and every decision on fixed tapes
+        run: python scripts/check_project_stability.py probe --out out/probe --paths 4 --workers 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stability-${{ github.sha }}-${{ matrix.label }}
+          path: out/probe/
+          retention-days: 7
+
+  compare:
+    name: Numerical agreement
+    needs: probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==1.26.4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stability-${{ github.sha }}-*
+          path: out
+      - name: Require identical inputs, political decisions and event counts
+        run: >-
+          python scripts/check_project_stability.py compare
+          out/stability-${{ github.sha }}-numpy-1
+          out/stability-${{ github.sha }}-numpy-2
+          --out out/numerical-agreement.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: numerical-agreement-${{ github.sha }}
+          path: out/numerical-agreement.json
+          retention-days: 30

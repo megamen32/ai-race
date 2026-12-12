@@ -8,7 +8,13 @@ import {
 
 const readJSON = relative => JSON.parse(readFileSync(new URL(relative, import.meta.url), 'utf8'));
 const fixture = readJSON('./fixtures/site-ballots.json');
-const published = readJSON('../benchmarks/solver/project-valued-20261212/local-veto.json');
+const research = readJSON('../site/data/research.json');
+const researchSource = research.metadata.researchSource || 'benchmarks/solver/project-valued-20261212';
+const published = readJSON('../' + researchSource.replace(/\/$/, '') + '/local-veto.json');
+const compareFractions = (a, b) => {
+  const difference = BigInt(a.numerator) * BigInt(b.denominator) - BigInt(b.numerator) * BigInt(a.denominator);
+  return difference < 0n ? -1 : difference > 0n ? 1 : 0;
+};
 const close = (actual, expected, tolerance = 1e-12) => {
   assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} != ${expected} within ${tolerance}`);
 };
@@ -91,21 +97,31 @@ test('frozen veto follows every published exact boundary and open interval', () 
 });
 
 test('exact veto threshold is retained, with no epsilon band around it', () => {
-  const threshold = published.veto_groups[0].weakly_prefers_pause_region.lower;
+  const holder = published.veto_groups.find(item => item.strictly_prefers_pause);
+  const threshold = holder.weakly_prefers_pause_region.lower;
   const n = BigInt(threshold.numerator); const d = BigInt(threshold.denominator); const scale = 10n ** 30n;
   const below = { numerator: String(n * scale - d), denominator: String(d * scale) };
   const above = { numerator: String(n * scale + d), denominator: String(d * scale) };
+  const point = published.partition.points.find(item => compareFractions(item.influence, threshold) === 0);
+  const intervalAt = value => published.partition.intervals.find(item =>
+    compareFractions(item.left, value) < 0 && (!item.right || compareFractions(value, item.right) < 0));
+  const bindingMode = holder.binding_modes_at_lower_bound[0];
   const at = localVeto({ veto: published }, threshold);
-  assert.equal(at.outcome, 1);
-  assert.equal(at.exactPrivateGains[1][0].numerator, '0');
-  assert.equal(localVeto(published, below).outcome, 1);
-  assert.equal(localVeto(published, above).outcome, 3);
-  assert.equal(localVeto(published, 0).outcome, 1);
+  assert.equal(at.outcome, point.outcome);
+  assert.equal(at.exactPrivateGains[bindingMode][holder.player].numerator, '0');
+  const before = localVeto(published, below); const after = localVeto(published, above);
+  assert.equal(before.outcome, intervalAt(below).outcome);
+  assert.equal(after.outcome, intervalAt(above).outcome);
+  assert.ok(BigInt(before.exactPrivateGains[bindingMode][holder.player].numerator) > 0n);
+  assert.ok(BigInt(after.exactPrivateGains[bindingMode][holder.player].numerator) < 0n);
+  assert.equal(localVeto(published, 0).outcome, published.vote_at_zero.outcome);
   const one = localVeto(published, 1);
-  assert.equal(one.outcome, 3);
-  close(one.privateGains[1][0], -.06843860160800436, 1e-15);
-  close(one.nationalGains[1], .6758386800306158, 1e-15);
-  assert.equal(one.nationalGain, 0);
+  const mode = published.public_best_mode;
+  assert.equal(published.influence_reference, 1);
+  assert.equal(one.outcome, published.reference_vote.outcome);
+  close(one.privateGains[mode][holder.player], published.private_utility_vs_pause_at_reference[mode][holder.player], 1e-14);
+  close(one.nationalGains[mode], published.cash_per_fund[mode] - published.cash_per_fund[3], 1e-14);
+  close(one.nationalGain, published.cash_per_fund[one.outcome] - published.cash_per_fund[3]);
   assert.deepEqual(localVeto(published, '1.0').nationalGains, one.nationalGains);
   assert.deepEqual(localVeto(published, 2).nationalGains, one.nationalGains);
   assert.throws(() => localVeto(published, -1), RangeError);
@@ -113,7 +129,6 @@ test('exact veto threshold is retained, with no epsilon band around it', () => {
 });
 
 test('public site data preserve the frozen coefficient tables', () => {
-  const research = readJSON('../site/data/research.json');
   const item = research.veto;
   assert.deepEqual(item.partition.money, published.partition.money);
   assert.deepEqual(item.partition.power, published.partition.power);

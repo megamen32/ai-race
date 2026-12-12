@@ -137,6 +137,8 @@ function veto() {
   const privateGain = game.privateGains[mode][0];
   const atZero = localVeto(data, 0).privateGains[mode][0];
   const atOne = localVeto(data, 1).privateGains[mode][0];
+  $('veto-formula').textContent = 'выигрыш ≈ ' + number(atZero, 3) +
+    (atOne >= atZero ? ' + ' : ' − ') + number(Math.abs(atOne - atZero), 3) + ' × цена влияния';
   $('influence-value').textContent = number(game.lambda, state.exactInfluence ? 6 : 3) +
     (state.exactInfluence ? '… · точная граница' : '');
   $('influence').setAttribute('aria-valuetext', number(game.lambda, 6) +
@@ -400,6 +402,30 @@ function render() {
   hero(); resources(); control(); veto(); finance(); technology(); threshold(); results(); risk(); metrics();
 }
 
+function researchContext() {
+  const study = data.metadata.researchSource;
+  if (study) {
+    all('a[href]').forEach(link => {
+      link.href = link.href.replace('benchmarks/solver/project-valued-20261212/', study + '/');
+    });
+  }
+  if (data.metadata.numericalVersion === 'stable-political-decisions') {
+    all('[data-research-note]').forEach(note => {
+      const link = element('a', '', 'Исправление и проверка воспроизводимости');
+      link.href = 'https://github.com/megamen32/ai-race/blob/main/docs/numerical-stability.md';
+      note.replaceChildren(document.createTextNode('Политическая игра пересчитана точной арифметикой. ' +
+        'Правила заново выбраны на обучающих историях и проверены на независимых. '), link);
+    });
+  }
+  const rows = data.equilibrium.classes;
+  const constant = rows.find(row => row.id === 'constant');
+  const flexible = rows.filter(row => row.id !== 'constant');
+  $('equilibrium-status').textContent = 'Для постоянных правил подтверждено ' +
+    constant.confirmed + ' из ' + constant.cases + ' случаев; для расширенных классов — ' +
+    flexible.reduce((sum, row) => sum + row.confirmed, 0) + ' из ' +
+    flexible.reduce((sum, row) => sum + row.cases, 0) + '.';
+}
+
 async function load() {
   if (loading) return;
   loading = true;
@@ -407,6 +433,7 @@ async function load() {
     const response = await fetch(new URL('./data/research.json', import.meta.url));
     if (!response.ok) throw new Error('Research data HTTP ' + response.status);
     data = await response.json();
+    researchContext();
     if (!initialized) { createControls(); connectControls(); initialized = true; }
     render();
     document.documentElement.dataset.ready = 'true';

@@ -3,12 +3,13 @@ from fractions import Fraction
 import itertools
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 
 import numpy as np
 
 from scripts.project_veto_regimes import (
-    exact_ballot, find_example, partition_regimes, veto_certificate,
+    exact_ballot, find_example, frozen_money_coefficients, partition_regimes, veto_certificate,
 )
 
 
@@ -28,6 +29,21 @@ def ballots(control=(4, 3, 3), required=6):
 
 
 class LocalAffineRegimeTests(unittest.TestCase):
+    def test_frozen_macro_atoms_use_exact_control_shares_and_preserve_cash(self):
+        game=SimpleNamespace(grid=10,states=np.array([[5,3,2]]),projects=[(0,1)])
+        cash=[.1,.2,Fraction(1,3),0.];transfer=[0.,.1,0.,0.]
+        money=frozen_money_coefficients(game,0,0,cash,transfer)
+        self.assertEqual(money[1,1],(Fraction.from_float(.2)-Fraction.from_float(.1))*Fraction(3,10))
+        self.assertEqual(money[2,1],Fraction(1,10))
+        for row,value in zip(money,cash):
+            expected=value if isinstance(value,Fraction) else Fraction.from_float(value)
+            self.assertEqual(sum(row),expected)
+
+    def test_decimal_quorum_does_not_round_an_exact_integer_up(self):
+        money=np.zeros((4,3));power=np.zeros((4,3))
+        result=veto_certificate(money,power,(51,30,19),.51)
+        self.assertEqual(result[0]['required_units'],51)
+
     def test_exact_boundary_and_permanent_tie(self):
         # A dictator has two active options: 1 and lambda. Their exact tie is 1.
         b = np.indices((4, 4, 4))[0]
