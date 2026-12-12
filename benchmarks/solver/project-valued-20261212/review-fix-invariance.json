@@ -1,0 +1,415 @@
+{
+  "generated_at_utc": "2026-12-12T05:04:27.285853+00:00",
+  "kind": "bounded_v9_engine_review_fix_invariance",
+  "passed": true,
+  "frozen_commit": "9eded757eb9cac619eedad71f05ca494b5c02b54",
+  "current_git_head": "9eded757eb9cac619eedad71f05ca494b5c02b54",
+  "current_source_state": "Working-tree file hashes below identify uncommitted review fixes independently of HEAD.",
+  "baseline_provenance": "Retained arrays were captured before the four engine fixes. The politics high-bias guard was already present; this receipt independently reconstructs frozen political tables and the frozen native kernel from Git and checks both against the retained arrays.",
+  "scenario_specs": {
+    "countries": [
+      "USA",
+      "CHN",
+      "RUS"
+    ],
+    "paths": 16,
+    "years": 18,
+    "workers": 2,
+    "seed": 20261211,
+    "environment": "base",
+    "nominal": true,
+    "forecast_horizon": 6,
+    "forecast_credit": true,
+    "valuations": [
+      "constant",
+      "macro"
+    ],
+    "rule_costs": [
+      0.0,
+      0.02,
+      0.1
+    ],
+    "rule_catalog_indices": [
+      0,
+      15,
+      85,
+      162
+    ],
+    "rules": [
+      {
+        "feature": "constant",
+        "off": 0,
+        "on": 0
+      },
+      {
+        "feature": "climate",
+        "off": 0,
+        "on": 7
+      },
+      {
+        "feature": "donor_largest",
+        "off": 0,
+        "on": 5
+      },
+      {
+        "feature": "hhi_reduces",
+        "off": 1,
+        "on": 2
+      }
+    ],
+    "profiles": [
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.5,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.5,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.5,
+          3.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          0.0,
+          3.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ]
+  },
+  "source_sha256": {
+    "frozen_git_blobs": {
+      "solvers/project_country.py": "b69b274999d07c903a443ae68b219c1927c49aa55b8cbbec3e5dd77f0eb5f1a9",
+      "solvers/project_economy.py": "8c980dee1e19d2ecf31ab623762f72d54b71e2333a5d9dd11e3b69f5c5972ffe",
+      "solvers/project_kernel.cpp": "165c51fcdb35db78fa159b79f46d041e7caa834a649e406eed57871a5a2102d7",
+      "versions/v9/politics.py": "6afc63a040518799c38b46d2ef2db0c01be009b2a4fca927e50d33e677c7c33b",
+      "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+      "versions/v7/politics.py": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c",
+      "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+      "solvers/country_kernel.cpp": "ff077df0abde3a41d88ffdb5ed20fe7fcdf5eff8e3275292ccb133f9032024ae",
+      "solvers/dynamic_country.py": "0ec67d30a90f14dc6f91933ddb91850b59aff6783c76a1ed8c9bffb230b65a3e"
+    },
+    "current_files": {
+      "solvers/project_country.py": "de3d1bbd13a6742e3744f09dd6d4f2e43caf2f01f0aca33099c8cccb825fc03b",
+      "solvers/project_economy.py": "3d06bf37dd4671305b35dda098b27ea32500d077b745af3c2a4e8b2bcaee5404",
+      "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+      "versions/v9/politics.py": "82f8036ea71bb18a9e99c159b6a5580a4a3218514ec2b2a40d5945932d27a23b",
+      "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+      "versions/v7/politics.py": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c",
+      "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+      "solvers/country_kernel.cpp": "ff077df0abde3a41d88ffdb5ed20fe7fcdf5eff8e3275292ccb133f9032024ae",
+      "solvers/dynamic_country.py": "0ec67d30a90f14dc6f91933ddb91850b59aff6783c76a1ed8c9bffb230b65a3e"
+    }
+  },
+  "numeric_digest_encoding": "SHA256 of C-order contiguous float64 bytes; shape is recorded per case.",
+  "cases": [
+    {
+      "case": "constant-0.0",
+      "shape": [
+        4,
+        16,
+        3,
+        27
+      ],
+      "numeric_values": 5184,
+      "current_vs_frozen_exact": true,
+      "current_vs_saved_exact": true,
+      "max_abs_current_vs_frozen": 0.0,
+      "max_abs_current_vs_saved": 0.0,
+      "frozen_numeric_sha256": "6feb6cceb546552daea09d43958cafe24dbef05026ea3b5e9a2a9415dbdad4c0",
+      "current_numeric_sha256": "6feb6cceb546552daea09d43958cafe24dbef05026ea3b5e9a2a9415dbdad4c0",
+      "retained_numeric_sha256": "6feb6cceb546552daea09d43958cafe24dbef05026ea3b5e9a2a9415dbdad4c0",
+      "political_table_checks": {
+        "selectors": true,
+        "ballots": true,
+        "weights": true,
+        "coordinator": true,
+        "authorities": true,
+        "transitions": true,
+        "project_probability": true,
+        "cdf": true,
+        "power_values": true
+      }
+    },
+    {
+      "case": "constant-0.02",
+      "shape": [
+        4,
+        16,
+        3,
+        27
+      ],
+      "numeric_values": 5184,
+      "current_vs_frozen_exact": true,
+      "current_vs_saved_exact": true,
+      "max_abs_current_vs_frozen": 0.0,
+      "max_abs_current_vs_saved": 0.0,
+      "frozen_numeric_sha256": "9a978bbcae72a7771e3d9a52e8acebd2f05b6726f4f9b5a6b61c518894b3ccb4",
+      "current_numeric_sha256": "9a978bbcae72a7771e3d9a52e8acebd2f05b6726f4f9b5a6b61c518894b3ccb4",
+      "retained_numeric_sha256": "9a978bbcae72a7771e3d9a52e8acebd2f05b6726f4f9b5a6b61c518894b3ccb4",
+      "political_table_checks": {
+        "selectors": true,
+        "ballots": true,
+        "weights": true,
+        "coordinator": true,
+        "authorities": true,
+        "transitions": true,
+        "project_probability": true,
+        "cdf": true,
+        "power_values": true
+      }
+    },
+    {
+      "case": "constant-0.1",
+      "shape": [
+        4,
+        16,
+        3,
+        27
+      ],
+      "numeric_values": 5184,
+      "current_vs_frozen_exact": true,
+      "current_vs_saved_exact": true,
+      "max_abs_current_vs_frozen": 0.0,
+      "max_abs_current_vs_saved": 0.0,
+      "frozen_numeric_sha256": "0e5380d7d117ac890902ebf5254bd47534ee1cd1cfe9f8fe70d918d7b395d6e0",
+      "current_numeric_sha256": "0e5380d7d117ac890902ebf5254bd47534ee1cd1cfe9f8fe70d918d7b395d6e0",
+      "retained_numeric_sha256": "0e5380d7d117ac890902ebf5254bd47534ee1cd1cfe9f8fe70d918d7b395d6e0",
+      "political_table_checks": {
+        "selectors": true,
+        "ballots": true,
+        "weights": true,
+        "coordinator": true,
+        "authorities": true,
+        "transitions": true,
+        "project_probability": true,
+        "cdf": true,
+        "power_values": true
+      }
+    },
+    {
+      "case": "macro-0.0",
+      "shape": [
+        4,
+        16,
+        3,
+        27
+      ],
+      "numeric_values": 5184,
+      "current_vs_frozen_exact": true,
+      "current_vs_saved_exact": true,
+      "max_abs_current_vs_frozen": 0.0,
+      "max_abs_current_vs_saved": 0.0,
+      "frozen_numeric_sha256": "8d3f3016a34e3b8dd839beb57ccee483ae119788386696c6ed463cedef42988f",
+      "current_numeric_sha256": "8d3f3016a34e3b8dd839beb57ccee483ae119788386696c6ed463cedef42988f",
+      "retained_numeric_sha256": "8d3f3016a34e3b8dd839beb57ccee483ae119788386696c6ed463cedef42988f",
+      "political_table_checks": {
+        "selectors": true,
+        "ballots": true,
+        "weights": true,
+        "coordinator": true,
+        "authorities": true,
+        "transitions": true,
+        "project_probability": true,
+        "cdf": true,
+        "power_values": true
+      }
+    },
+    {
+      "case": "macro-0.02",
+      "shape": [
+        4,
+        16,
+        3,
+        27
+      ],
+      "numeric_values": 5184,
+      "current_vs_frozen_exact": true,
+      "current_vs_saved_exact": true,
+      "max_abs_current_vs_frozen": 0.0,
+      "max_abs_current_vs_saved": 0.0,
+      "frozen_numeric_sha256": "e0ad01a107d6625ebfcd722c3b40aaa1320e35848ea448159d0e877f7608932f",
+      "current_numeric_sha256": "e0ad01a107d6625ebfcd722c3b40aaa1320e35848ea448159d0e877f7608932f",
+      "retained_numeric_sha256": "e0ad01a107d6625ebfcd722c3b40aaa1320e35848ea448159d0e877f7608932f",
+      "political_table_checks": {
+        "selectors": true,
+        "ballots": true,
+        "weights": true,
+        "coordinator": true,
+        "authorities": true,
+        "transitions": true,
+        "project_probability": true,
+        "cdf": true,
+        "power_values": true
+      }
+    },
+    {
+      "case": "macro-0.1",
+      "shape": [
+        4,
+        16,
+        3,
+        27
+      ],
+      "numeric_values": 5184,
+      "current_vs_frozen_exact": true,
+      "current_vs_saved_exact": true,
+      "max_abs_current_vs_frozen": 0.0,
+      "max_abs_current_vs_saved": 0.0,
+      "frozen_numeric_sha256": "fd5df76f4edb427e3f33615bf649a22cda04da1274abddcf493435bd65f4baa7",
+      "current_numeric_sha256": "fd5df76f4edb427e3f33615bf649a22cda04da1274abddcf493435bd65f4baa7",
+      "retained_numeric_sha256": "fd5df76f4edb427e3f33615bf649a22cda04da1274abddcf493435bd65f4baa7",
+      "political_table_checks": {
+        "selectors": true,
+        "ballots": true,
+        "weights": true,
+        "coordinator": true,
+        "authorities": true,
+        "transitions": true,
+        "project_probability": true,
+        "cdf": true,
+        "power_values": true
+      }
+    }
+  ],
+  "total_numeric_values": 31104,
+  "compiler": {
+    "command": "g++",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "-ffp-contract=off",
+      "-fopenmp"
+    ],
+    "version": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "artifacts": {
+    "retained_arrays": "out/review-engine-fixes/frozen-defaults.npz",
+    "retained_file_sha256": "3e0067e8f21e7a9880eedb67ca6995deacc07737b75293c8bb7c5a1e523d4b43",
+    "current_arrays": "out/review-engine-fixes/current-defaults.npz",
+    "current_file_sha256": "3e0067e8f21e7a9880eedb67ca6995deacc07737b75293c8bb7c5a1e523d4b43",
+    "frozen_kernel_source": "out/review-engine-fixes/frozen/project_kernel.cpp",
+    "frozen_politics_source": "out/review-engine-fixes/frozen/politics.py",
+    "frozen_library": "out/review-engine-fixes/frozen/kernel-a16083d75169398256ca.so",
+    "frozen_library_sha256": "495f17bcd35210c70a0b7bbd6038e759dea4ba03528d82140a83872978de511f",
+    "current_libraries": {
+      "/workspace/scratch/2110d06bce1a/ai-race/out/compiled/project-17be7f2a8a450ed1e341.so": "70fca05e3ce6a89f479ae28a2ab9ef7f66697857887ae835e3d110e6773c976a"
+    },
+    "recheck_script": "out/review-engine-fixes/recheck.py",
+    "recheck_script_sha256": "9f081454e8f4447af1f188427071ed4e6a85baafe1fe8c18195270939debd200"
+  },
+  "interpretation": "Numerical invariance is checked for these six scenarios, not for all possible parameters. Metric26 was renamed without changing numbers. High-fee/high-debt behavior and invalid debug-date inputs intentionally differ and are covered by engine regression tests. Frozen remote runs were not edited."
+}
