@@ -88,6 +88,8 @@ jobs:
           python -m solvers.institution_certificate > out/institution-729.json
       - name: Same-input timing sample
         run: python scripts/solver_benchmark.py --out out/solver-timing.json --pairs 8 --paths 64 --repeat 1 --workers 2
+      - name: Calculate matched project-valuation scenarios
+        run: python scripts/project_benchmark.py --out out/project-benchmark.json --paths 16 --years 24 --forecast-horizon 12 --workers 2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
