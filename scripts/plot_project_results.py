@@ -21,12 +21,16 @@ def main():
     results = json.loads(args.input.read_text())
     horizons, costs = [6, 12, 24], [0., .02, .10]
     values = np.full((3, 3), np.nan)
+    uncertain = np.zeros((3, 3), dtype=bool)
     for row in results["coordination"]:
         if row["valuation"] != "macro" or len(row["countries"]) != 3:
             continue
         aggregate = row["validation"]["sum_final_gdp"]["aggregate"]
-        values[horizons.index(row["horizon"]), costs.index(row["fee"])] = (
-            100*aggregate["mean_difference"]/aggregate["baseline_mean"])
+        cell = horizons.index(row["horizon"]), costs.index(row["fee"])
+        values[cell] = 100*aggregate["mean_difference"]/aggregate["baseline_mean"]
+        se = aggregate["paired_standard_error"]
+        uncertain[cell] = (values[cell] != 0 and se is not None
+                           and abs(aggregate["mean_difference"]) <= 1.96*se)
     if not np.isfinite(values).all():
         raise ValueError("All nine predeclared cells are required")
     fig, ax = plt.subplots(figsize=(10.8, 5.4), facecolor="white")
@@ -39,9 +43,10 @@ def main():
         spine.set_visible(False)
     for i, j in np.ndindex(values.shape):
         value = values[i, j]
-        label = "0%" if value == 0 else f"+{value:.2f}%"
-        if (i, j) == (2, 0):
-            label = "+0,015%*"
+        decimals = 3 if abs(value) < .1 else 2
+        label = "0%" if value == 0 else f"{value:+.{decimals}f}%"
+        if uncertain[i, j]:
+            label += "*"
         ax.text(j, i, label.replace(".", ","), ha="center", va="center",
                 fontsize=21, fontweight="bold", color="white" if value > 5 else "#32214b")
     ax.set_title("Когда условные правила дают больше выпуска", fontsize=18, loc="left", pad=48)
