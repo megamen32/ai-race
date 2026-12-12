@@ -1,0 +1,82 @@
+name: v10 checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "versions/v10*/**"
+      - "versions/v7/**"
+      - "solvers/fast_country.py"
+      - "solvers/country_kernel.cpp"
+      - "solvers/project_kernel.cpp"
+      - "scripts/*v10*.py"
+      - "tests/test_v10*"
+      - "tests/test_render_v10_results.py"
+      - "v10-site/**"
+      - "requirements-v10.txt"
+      - ".github/workflows/v10-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "versions/v10*/**"
+      - "versions/v7/**"
+      - "solvers/fast_country.py"
+      - "solvers/country_kernel.cpp"
+      - "solvers/project_kernel.cpp"
+      - "scripts/*v10*.py"
+      - "tests/test_v10*"
+      - "tests/test_render_v10_results.py"
+      - "v10-site/**"
+      - "requirements-v10.txt"
+      - ".github/workflows/v10-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v10-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Bounded numerical and reporting checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONHASHSEED: "0"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-v10.txt
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install pinned v10 dependencies
+        run: python -m pip install -r requirements-v10.txt
+      - name: Test rules, paired inference and compiled engine
+        run: python -m unittest discover -s versions/v10 -p 'test_*.py' -v
+      - name: Test duels, Russia conditions and result interpretation
+        run: |
+          python -m unittest discover -s tests -p 'test_v10*.py' -v
+          python -m unittest discover -s tests -p 'test_render_v10_results.py' -v
+          node --check v10-site/app.js
+          node tests/test_v10_ui.cjs
+      - name: Probe numerical invariants independently
+        run: python scripts/audit_v10_kernel.py
+      - name: Smoke-test search, selection and final evaluation
+        # A tiny integration run only; never used as a research result or site data.
+        run: python scripts/run_v10_study.py --mode baseline --workers 2 --quick --out "${{ runner.temp }}/v10-smoke"

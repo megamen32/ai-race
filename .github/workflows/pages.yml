@@ -6,6 +6,15 @@ on:
     paths:
       - "site/**"
       - "article-site/**"
+      - "v10-site/**"
+      - "versions/v10*/**"
+      - "scripts/*v10*.py"
+      - "benchmarks/v10/**"
+      - "data/empirical/**"
+      - "docs/v10*.md"
+      - "tests/test_v10*"
+      - "tests/test_render_v10_results.py"
+      - "requirements-v10.txt"
       - "article.md"
       - "scripts/build_article_site.mjs"
       - "scripts/article_chart_data.mjs"
@@ -28,6 +37,15 @@ on:
     paths:
       - "site/**"
       - "article-site/**"
+      - "v10-site/**"
+      - "versions/v10*/**"
+      - "scripts/*v10*.py"
+      - "benchmarks/v10/**"
+      - "data/empirical/**"
+      - "docs/v10*.md"
+      - "tests/test_v10*"
+      - "tests/test_render_v10_results.py"
+      - "requirements-v10.txt"
       - "article.md"
       - "scripts/build_article_site.mjs"
       - "scripts/article_chart_data.mjs"
@@ -86,17 +104,25 @@ jobs:
           node --check site/charts.mjs
           test -s site/index.html
           test -s site/style.css
+          node --check v10-site/app.js
+          node tests/test_v10_ui.cjs
       - name: Install pinned article renderer
         run: npm ci --prefix article-site --ignore-scripts
       - name: Test article figures against research sources
         run: node --test tests/article-chart-data.test.mjs
-      - name: Build article and preserve research laboratory
+      - name: Build article, laboratory and v10 page
         run: npm run --prefix article-site build
       - name: Check combined public artifact
         run: |
           node --check article-site/site.js
           test -s _site/index.html
           test -s _site/lab/index.html
+          test -s _site/v10/index.html
+          test -s _site/v10/data.json
+          cmp v10-site/index.html _site/v10/index.html
+          cmp v10-site/app.js _site/v10/app.js
+          cmp v10-site/style.css _site/v10/style.css
+          cmp v10-site/data.json _site/v10/data.json
           cmp site/data/research.json _site/lab/data/research.json
           cmp site/math.mjs _site/lab/math.mjs
       - name: Upload checked site
@@ -127,3 +153,4 @@ jobs:
       - name: Deploy checked artifact
         id: deployment
         uses: actions/deploy-pages@v5.0.1
+

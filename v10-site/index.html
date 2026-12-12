@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Race v10: воспроизводимые расчёты институциональных правил, доверительные интервалы и карта условий.">
+  <title>AI Race v10 · Исходная спецификация</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside id="sensitivity-notice" class="notice critical" hidden></aside>
+    <header class="hero">
+      <a class="eyebrow" href="../">AI RACE / ИССЛЕДОВАНИЕ</a>
+      <div class="version">v10 · исходная спецификация</div>
+      <h1>Кто умеет<br><span>менять курс</span></h1>
+      <p class="lead">Голосование, единоличное решение и смешанные правила в одной вычислительной модели. Проверяем, какие правила дают результат и какой ценой.</p>
+      <nav class="links" aria-label="Материалы исследования">
+        <a data-link="math" href="https://github.com/megamen32/ai-race/blob/main/docs/v10-model.md">Математика ↗</a>
+        <a data-link="report" href="https://github.com/megamen32/ai-race/blob/main/docs/v10-results.md">Полный отчёт ↗</a>
+        <a data-link="raw" href="https://github.com/megamen32/ai-race/tree/main/benchmarks/v10/study">Исходные данные ↗</a>
+        <a data-link="russia" href="https://github.com/megamen32/ai-race/blob/main/docs/v10-russia.md">Условия для России ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="context" aria-label="Область применимости">
+        <strong>Условный эксперимент по исходной спецификации v10.</strong>
+        <p>Одна страна выбирает правила против двух фиксированных соперников при одинаковой начальной экономике. D, T и H — классы правил внутри модели. Числа не являются прогнозом для реальных стран.</p>
+      </section>
+      <div id="status" role="status" aria-live="polite">Загрузка результатов…</div>
+      <div id="warnings"></div>
+      <section id="overview" class="cards" aria-label="Сводка расчётов"></section>
+
+      <section class="panel" aria-labelledby="map-title">
+        <div class="section-heading"><div><div class="eyebrow">01 / КАРТА УСЛОВИЙ</div><h2 id="map-title">Кто впереди при этих условиях</h2></div></div>
+        <p class="muted">Цвет показывает наибольшую оценку на финальной выборке среди заранее выбранных финалистов. Знак * означает, что H превзошёл оба полюса по парным интервалам; ** — также после поправки на всю карту. Нажмите на ячейку, чтобы увидеть расчёт.</p>
+        <div class="filters">
+          <label>Цель<select id="objective"><option value="gdp">Ожидаемый конечный ВВП</option><option value="race">Победа в гонке ИИ</option><option value="p5">5-й перцентиль ВВП</option><option value="catastrophe">Минимальный риск катастрофы</option></select></label>
+          <label>Окно оценки элит<select id="horizon" disabled></select></label>
+          <label>Базовый шум информации σ<select id="sigma" disabled></select></label>
+        </div>
+        <div id="matrix" class="matrix-wrap"></div>
+        <div class="legend"><span><i class="swatch D"></i>D · голосование со сменой</span><span><i class="swatch T"></i>T · несменяемый лидер</span><span><i class="swatch H"></i>H · остальные сочетания</span><span><i class="swatch missing"></i>Нет результата / точная ничья</span></div>
+        <p class="footnote">Полный каталог перебирается в базовом сценарии. Для карты применяется эвристический поиск. Слово «лидер» обозначает наибольшую оценку среди найденных финалистов; оно не является доказательством глобального оптимума. σ — базовый шум; страх после чисток может дополнительно увеличивать ошибку информации.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="detail-title">
+        <div class="eyebrow">02 / ВЫБРАННЫЙ СЦЕНАРИЙ</div>
+        <h2 id="detail-title">Правила, результат, неопределённость</h2>
+        <div id="detail"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="sensitivity-title">
+        <div class="eyebrow">03 / ПРОВЕРКА ДОПУЩЕНИЙ</div>
+        <h2 id="sensitivity-title">Насколько устойчив вывод</h2>
+        <aside class="notice"><strong>Два существенных допущения основного ядра.</strong> Обычная плановая смена единоличного лидера и обычный отзыв осуществляются автоматически. После политического решения остаётся отдельный внешний этап одобрения с вероятностью α. Сопротивление возврату делегированных полномочий уже моделируется отдельно.</aside>
+        <h3>Оспариваемая смена власти и дополнительное одобрение</h3>
+        <p class="muted">Три отдельных опыта меняют эти допущения и заново ищут правила. Их результаты не включаются в основную карту и её знаменатель. Отличающиеся исходники и фактические константы сохраняются в манифестах.</p>
+        <div id="assumption-stress"></div>
+        <h3>Параметры основного замороженного ядра</h3>
+        <p class="muted">В контрольных опытах меняются отдельные предположения: возврат полномочий, информация, укоренённость, цена делегирования и смысл влияния. Для каждого опыта правила снова ищутся на отдельных выборках.</p>
+        <div id="ablations"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="checks-title">
+        <div class="eyebrow">04 / НЕЗАВИСИМЫЕ ПРОВЕРКИ</div>
+        <h2 id="checks-title">Какие расчёты уже подтверждены</h2>
+        <p class="muted">Дуэли, перенос исполнения в сценарий догоняющего, исторический повтор и сравнение NumPy имеют разные области применимости. Отсутствующий файл не считается успешно пройденной проверкой.</p>
+        <div id="supporting-checks"></div>
+        <p class="footnote" id="turn-crossing-status">Парная оценка первого поворота, после которого T проигрывает D, ещё не представлена. Визуального пересечения средних недостаточно.</p>
+      </section>
+
+      <section class="methodology">
+        <div class="eyebrow">КАК ЧИТАТЬ РЕЗУЛЬТАТ</div>
+        <div class="method-grid">
+          <div><h3>H не означает временного диктатора</h3><p>В H входят разные сочетания: временное делегирование, единоличное решение с плановой сменой или отзывом, голосование с правом чистки. Тип найденного правила подписан отдельно.</p></div>
+          <div><h3>Цели выбираются отдельно</h3><p>Средний ВВП, шанс выиграть гонку, нижний перцентиль и риск катастрофы могут приводить к разным правилам. P5 показывает неблагоприятную часть распределения, а не точность среднего.</p></div>
+          <div><h3>Проверка после выбора</h3><p>Поиск, проверка кандидатов и финальная оценка используют разные seeds. Интервалы считаются по парным траекториям. В P5 используется парный bootstrap; его интервалы поточечные.</p></div>
+          <div><h3>Границы модели</h3><p>Это расчёт конечного набора правил с ограниченным прогнозом действий. Общая динамическая игра по Беллману не решена. Основная карта не доказывает равновесие свободного выбора всех стран.</p></div>
+        </div>
+      </section>
+    </main>
+    <footer><span>AI Race · архив v9 сохранён</span><span id="updated"></span><a href="data.json">Данные этой страницы · JSON</a></footer>
+  </div>
+</body>
+</html>

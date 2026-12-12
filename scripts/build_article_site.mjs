@@ -10,7 +10,7 @@ const arg=(name,fallback)=>{const i=process.argv.indexOf(name);return i>=0?proce
 const articlePath=arg('--article',path.join(root,'article.md'));
 const output=arg('--output',path.join(root,'_site','index.html'));
 const outputDir=path.resolve(path.dirname(output));
-if([root,path.join(root,'site'),path.join(root,'article-site')].includes(outputDir))throw new Error('Build into a separate output directory, such as _site.');
+if([root,path.join(root,'site'),path.join(root,'article-site'),path.join(root,'v10-site')].includes(outputDir))throw new Error('Build into a separate output directory, such as _site.');
 const require=createRequire(path.join(root,'article-site','package.json'));
 let marked;
 try {({marked}=await import(require.resolve('marked')));}
@@ -81,9 +81,9 @@ body=body.replace(/(<table>[\s\S]*?<\/table>)/g,'<div class="table-scroll">$1</d
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const html=`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Как устройство власти, интересы групп и повторные перестройки меняют результат гонки ИИ. Интерактивная статья с проверяемыми расчётами."><title>${escape(title)}</title><link rel="stylesheet" href="site.css"><script type="application/json" id="article-chart-data">${JSON.stringify(charts).replaceAll('<','\\u003c')}</script><script src="site.js" defer></script></head><body>
-<a href="#article" class="skip">К статье</a><header class="topbar"><div class="topbar-inner"><a class="brand" href="#"><span class="dot"></span>AI RACE<span class="brand-caption"> / ИССЛЕДОВАНИЕ</span></a><nav class="toplinks" aria-label="Ресурсы"><a href="lab/">Лаборатория</a><a class="desktop" href="#computed">Границы модели</a><a href="#sources">Источники</a><a href="https://github.com/megamen32/ai-race">Код ↗</a></nav></div><div class="read-progress" aria-hidden="true"></div></header>
+<a href="#article" class="skip">К статье</a><header class="topbar"><div class="topbar-inner"><a class="brand" href="#"><span class="dot"></span>AI RACE<span class="brand-caption"> / ИССЛЕДОВАНИЕ</span></a><nav class="toplinks" aria-label="Ресурсы"><a href="lab/">Лаборатория</a><a href="v10/">Расчёты v10</a><a class="desktop" href="#computed">Границы модели</a><a href="#sources">Источники</a><a href="https://github.com/megamen32/ai-race">Код ↗</a></nav></div><div class="read-progress" aria-hidden="true"></div></header>
 <header class="hero"><p class="eyebrow">Интеллект · ресурсы · власть</p><h1>${escape(title)}</h1><div class="hero-meta"><span>Условные модели v7–v9</span><span>60 лет в эксперименте</span><span>12 декабря 2026</span></div><div class="hero-rule"></div></header>
-<div class="layout"><aside class="toc" aria-label="Оглавление"><details class="toc-details" id="toc-details" open><summary class="toc-mobile-summary">Оглавление · ${nav.length} разделов</summary><p class="toc-title">В этой статье</p><ol>${nav.map(x=>`<li><a href="#${x.id}">${x.text}</a></li>`).join('')}</ol><p class="toc-foot">Все графики подписаны.<br>Каждый результат ведёт к исходным данным.</p></details></aside><main class="article" id="article">${body}</main></div>
+<div class="layout"><aside class="toc" aria-label="Оглавление"><details class="toc-details" id="toc-details" open><summary class="toc-mobile-summary">Оглавление · ${nav.length} разделов</summary><p class="toc-title">В этой статье</p><ol>${nav.map(x=>`<li><a href="#${x.id}">${x.text}</a></li>`).join('')}</ol><p class="toc-foot">Все графики подписаны.<br>Каждый результат ведёт к исходным данным.</p></details></aside><main class="article" id="article"><aside aria-label="Версии исследования"><p><strong>Архив v7–v9.</strong> Эта статья сохраняет исторические результаты. Исходная спецификация v10, отдельные расчёты и их ограничения: <a href="v10/">Расчёты v10</a>.</p></aside>${body}</main></div>
 <footer class="endnote"><p>AI Race. Открытое исследование политических и экономических механизмов.</p><p><a href="https://github.com/megamen32/ai-race/blob/main/article.md">Текст статьи</a> · <a href="https://github.com/megamen32/ai-race/releases">Расчёты и архивы</a></p></footer></body></html>`;
 await fs.mkdir(path.dirname(output),{recursive:true});await fs.writeFile(output,html);
 if(path.resolve(path.dirname(output))!==path.join(root,'article-site')){
@@ -96,5 +96,9 @@ const labIndex=path.join(labOutput,'index.html');
 const labHtml=await fs.readFile(labIndex,'utf8');
 const labNav='<nav aria-label="Разделы исследования">';
 if(!labHtml.includes(labNav))throw new Error('The laboratory navigation changed; review its article return link.');
-await fs.writeFile(labIndex,labHtml.replace(labNav,labNav+'<a href="../" data-article-link>Статья</a>'));
-console.log(JSON.stringify({output,lab:labOutput,bytes:Buffer.byteLength(html),sections:nav.length,widgets:5,article:articlePath}));
+await fs.writeFile(labIndex,labHtml.replace(labNav,labNav+'<a href="../" data-article-link>Статья</a><a href="../v10/" data-v10-link>Расчёты v10</a>'));
+// Copy the separately generated v10 page and its committed data without recalculation.
+const v10Output=path.join(outputDir,'v10');
+await fs.cp(path.join(root,'v10-site'),v10Output,{recursive:true});
+console.log(JSON.stringify({output,lab:labOutput,v10:v10Output,bytes:Buffer.byteLength(html),sections:nav.length,widgets:5,article:articlePath}));
+
