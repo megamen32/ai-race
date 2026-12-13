@@ -5,12 +5,15 @@ on:
     branches: [main]
     paths:
       - "versions/v10*/**"
+      - "versions/v11/**"
       - "versions/v7/**"
       - "solvers/fast_country.py"
       - "solvers/country_kernel.cpp"
       - "solvers/project_kernel.cpp"
       - "scripts/*v10*.py"
+      - "scripts/*v11*.py"
       - "tests/test_v10*"
+      - "tests/test_v11*"
       - "tests/test_render_v10*.py"
       - "v10-site/**"
       - "requirements-v10.txt"
@@ -19,12 +22,15 @@ on:
     branches: [main]
     paths:
       - "versions/v10*/**"
+      - "versions/v11/**"
       - "versions/v7/**"
       - "solvers/fast_country.py"
       - "solvers/country_kernel.cpp"
       - "solvers/project_kernel.cpp"
       - "scripts/*v10*.py"
+      - "scripts/*v11*.py"
       - "tests/test_v10*"
+      - "tests/test_v11*"
       - "tests/test_render_v10*.py"
       - "v10-site/**"
       - "requirements-v10.txt"
@@ -86,3 +92,9 @@ jobs:
 
       - name: Smoke-test revised leader-coalition search
         run: python scripts/run_v10_coalition_study.py --mode baseline --workers 2 --quick --out "${{ runner.temp }}/v10-coalition-smoke"
+
+      - name: Validate v11 planning, frozen worlds and archived power
+        run: |
+          python -m unittest discover -s tests -p 'test_v11*.py' -v
+          python scripts/freeze_v11_design.py --protocol versions/v11/protocol.json --out "${{ runner.temp }}/v11-worlds.json"
+          python scripts/plan_v11_study.py --source versions/v10_width/results/confirmation-run --out "${{ runner.temp }}/v11-preflight"
