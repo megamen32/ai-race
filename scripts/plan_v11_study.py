@@ -94,6 +94,55 @@ def quantiles(values):
             for name, q in [("min", 0), ("median", .5), ("p90", .9), ("p95", .95), ("max", 1)]}
 
 
+def validate_frozen_world_binding(protocol_bytes, frozen_bytes):
+    """Accept a documented non-world amendment without regenerating inputs.
+
+    The historical protocol hash alone is insufficient: every prior, draw,
+    namespace, anchor and prefix must reproduce from the amended protocol.
+    This function performs input-only arithmetic and never writes worlds.
+    """
+    from scripts import freeze_v11_design as freeze
+
+    protocol = json.loads(protocol_bytes)
+    frozen = json.loads(frozen_bytes)
+    current_hash = hashlib.sha256(protocol_bytes).hexdigest()
+    frozen_hash = hashlib.sha256(frozen_bytes).hexdigest()
+    generator_hash = sha(freeze.__file__)
+    if frozen.get("generator_sha256") != generator_hash:
+        raise ValueError("Frozen worlds refer to a different generator")
+    amended = frozen.get("protocol_sha256") != current_hash
+    if amended:
+        receipt = protocol.get("pre_run_amendments", {})
+        required = {
+            "preserved_world_protocol_sha256": frozen.get("protocol_sha256"),
+            "preserved_world_generator_sha256": generator_hash,
+            "preserved_worlds_sha256": frozen_hash,
+            "preserved_parameter_priors_sha256": frozen.get("parameter_priors_sha256"),
+            "preserved_population_sha256": frozen.get("population_sha256"),
+            "primary_distribution_unchanged": True,
+            "frozen_world_file_must_not_be_rewritten": True,
+        }
+        if any(receipt.get(key) != value for key, value in required.items()):
+            raise ValueError("Incomplete or inconsistent preserved-world amendment")
+    regenerated = freeze.build_manifest(protocol_bytes)
+    ignored = {"protocol_sha256", "numpy_version"}
+    old_inputs = {key: value for key, value in frozen.items() if key not in ignored}
+    new_inputs = {key: value for key, value in regenerated.items() if key not in ignored}
+    if old_inputs != new_inputs:
+        raise ValueError("Amended protocol changes frozen worlds, priors, anchors or streams")
+    return dict(
+        mode="preserved_inputs_after_explicit_amendment" if amended else "exact_protocol_hash",
+        current_protocol_sha256=current_hash,
+        original_world_protocol_sha256=frozen["protocol_sha256"],
+        world_generator_sha256=generator_hash,
+        frozen_worlds_sha256=frozen_hash,
+        parameter_priors_sha256=frozen["parameter_priors_sha256"],
+        population_sha256=frozen["population_sha256"],
+        all_frozen_input_fields_reproduced=True,
+        frozen_files_written=False,
+    )
+
+
 def analyze(base, destination, effect_fraction=.01):
     from versions.v11.design import catalog_summary, stage_budgets
 
@@ -112,14 +161,13 @@ def analyze(base, destination, effect_fraction=.01):
     hashes = {"manifest.json": sha(manifest_path), "comparisons.csv": sha(base / "comparisons.csv")}
     cache = {key: read_archived_case(base, key, expected, hashes) for key in expected}
     protocol_path = ROOT / "versions/v11/protocol.json"
-    protocol = json.loads(protocol_path.read_text())
+    protocol_bytes = protocol_path.read_bytes()
+    protocol = json.loads(protocol_bytes)
     inference = protocol["inference"]
     worlds_path = ROOT / "versions/v11/worlds.json"
-    frozen = json.loads(worlds_path.read_text())
-    if frozen["protocol_sha256"] != sha(protocol_path):
-        raise ValueError("Frozen worlds refer to a different protocol")
-    if frozen["generator_sha256"] != sha(ROOT / "scripts/freeze_v11_design.py"):
-        raise ValueError("Frozen worlds refer to a different generator")
+    frozen_bytes = worlds_path.read_bytes()
+    frozen = json.loads(frozen_bytes)
+    world_binding = validate_frozen_world_binding(protocol_bytes, frozen_bytes)
     expected_checksum = f"{sha(worlds_path)}  {worlds_path.name}\n"
     if Path(str(worlds_path) + ".sha256").read_text() != expected_checksum:
         raise ValueError("Frozen world checksum differs")
@@ -128,7 +176,7 @@ def analyze(base, destination, effect_fraction=.01):
     scenarios = [
         ("single", 1, inference["alpha_effect"]),
         ("primary_64_worlds", inference["primary_family_size"], inference["alpha_effect"]),
-        ("secondary_reserve", 4096, inference["alpha_secondary_hypotheses"]),
+        ("secondary_reserve", inference["secondary_family_cap"], inference["alpha_secondary_hypotheses"]),
     ]
     records = []
     validation_error = 0.
@@ -256,6 +304,7 @@ def analyze(base, destination, effect_fraction=.01):
         v11_runtime_measured=False,
         source_sha256=hashes,
         design_protocol_sha256=sha(protocol_path),
+        frozen_world_binding=world_binding,
         frozen_worlds_sha256=sha(worlds_path),
         frozen_world_counts={name: len(values) for name, values in frozen["populations"].items()},
         analysis_script_sha256=sha(__file__),

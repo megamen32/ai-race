@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Mapping
+from copy import deepcopy
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 import hashlib
@@ -32,6 +33,24 @@ AMENDMENT_QUORUMS = (.51, .67, .8)
 BLOCKERS = ("none", "opposition_quorum")
 FAMILIES = ("D", "T", "H")
 WIDTH_GRID = (2, 3, 4, 6, 8, 12, 20)
+DISCOUNT_SENSITIVITY = (.9, .97, .995)
+COMPENSATION_CAP_SENSITIVITY = (0., .05, .1, .2)
+FORESIGHT_SENSITIVITY = (6, 12, 24)
+SHAPLEY_OFF_TRUST = {"perfect_trust_off": 1., "middle_trust_off": .5}
+PRIMARY_PREFIXES = (16, 32, 64)
+COMMON_REFERENCE_BUDGET = 615.394  # Billion constant-2025 USD; common to all actors.
+COMMON_REFERENCE_LOG_GROWTH = 1. / 35.  # Exact-real .01/(1-.65), rounded once.
+OPTIONAL_DEFERRAL_ORDER = (
+    "sensitivity_additional_training_batches",
+    "selected_reoptimization",
+    "dependent_prior_stress",
+)
+SECONDARY_DEFERRAL_ORDER = (
+    "shapley_middle_trust", "shapley", "global_sensitivity_validation",
+    "H9", "H8", "H10", "H7", "H5", "H4", "H1",
+    "imitation_control_factorial", "robust_regret",
+    "discount_compensation", "H6",
+)
 
 
 def _number(value: Any, allowed: tuple, name: str) -> float:
@@ -213,6 +232,175 @@ def catalog_summary() -> dict:
     return json.loads(_catalog_summary_payload())
 
 
+def normalized_monetary_utility(money_components: Mapping,
+                               cash_equivalent_weights: Mapping,
+                               year: int) -> float:
+    """One exogenous deflator for every monetary component of utility.
+
+    money_components already use the inherited real-money unit. Every
+    dimensionless cash-equivalent component (including office, influence and
+    attachment when present) is first converted at the same fixed B_ref(0).
+    Physical GDP, budgets and fiscal ledgers are not rescaled by this helper.
+    There is deliberately no country-, world- or regime-specific argument.
+    """
+    if isinstance(year, bool) or not isinstance(year, Integral) or year < 0:
+        raise ValueError("year must be a nonnegative integer")
+    for components in (money_components, cash_equivalent_weights):
+        if not isinstance(components, Mapping):
+            raise TypeError("utility components must be mappings")
+        if any(isinstance(v, bool) or not isinstance(v, Real) or not math.isfinite(v)
+               for v in components.values()):
+            raise ValueError("utility components must be finite numbers")
+    # Multiply by exp(-g*t), avoiding overflow of the positive denominator.
+    initial_units = (math.fsum(money_components.values()) / COMMON_REFERENCE_BUDGET
+                     + math.fsum(cash_equivalent_weights.values()))
+    return initial_units * math.exp(-COMMON_REFERENCE_LOG_GROWTH * int(year))
+
+
+def compensation_pool(last_completed_gdp: float, available_consumption: float,
+                      cap_fraction: float = .1) -> float:
+    """Finite cap before current decisions; affordability is never relaxed."""
+    for value, name in ((last_completed_gdp, "last_completed_gdp"),
+                        (available_consumption, "available_consumption")):
+        if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value) or value < 0:
+            raise ValueError(f"{name} must be finite and nonnegative")
+    fraction = _number(cap_fraction, COMPENSATION_CAP_SENSITIVITY, "cap_fraction")
+    return min(fraction * float(last_completed_gdp), float(available_consumption))
+
+
+def discount_compensation_settings(base_parameters: Mapping) -> list[dict]:
+    """Concrete 3x4x3 interventions; never modify the frozen world/prior.
+
+    Every entry is a full effective parameter mapping. The numeric cap is
+    consumed by compensation_pool; it is not merely a table annotation.
+    """
+    if not isinstance(base_parameters, Mapping):
+        raise TypeError("base_parameters must be a mapping")
+    baseline = deepcopy(dict(base_parameters))
+    result = []
+    for discount, cap, horizon in itertools.product(
+            DISCOUNT_SENSITIVITY, COMPENSATION_CAP_SENSITIVITY, FORESIGHT_SENSITIVITY):
+        overrides = dict(discount=discount, compensation_cap_fraction=cap, H=horizon)
+        effective = deepcopy(baseline)
+        effective.update(overrides)
+        result.append(dict(
+            id=_identity("discount-compensation", overrides),
+            overrides=overrides, parameters=effective,
+            base_parameters_sha256=hashlib.sha256(canonical_bytes(baseline)).hexdigest(),
+            terminal_solvability_required=True,
+        ))
+    return result
+
+
+def discount_compensation_budget(worlds: int = 8) -> dict:
+    """The separate 3x4 panel; the original E-duration H8 stays unchanged."""
+    if isinstance(worlds, bool) or not isinstance(worlds, Integral) or worlds < 1:
+        raise ValueError("worlds must be a positive integer")
+    worlds = int(worlds)
+    discounts, caps, horizons, classes = 3, 4, 3, 3
+    pairs = math.comb(classes, 2)
+    slots = worlds * discounts * caps * horizons * classes
+    components = dict(
+        within_cell_class_pairs=worlds * discounts * caps * horizons * pairs,
+        discount_response_differences=worlds * (discounts-1) * caps * horizons * pairs,
+        cap_response_differences=worlds * discounts * (caps-1) * horizons * pairs,
+        horizon_gap_differences=worlds * discounts * caps * pairs,
+        discount_horizon_DT_interactions=worlds * (discounts-1) * caps,
+    )
+    paths_per_slot = 44*16 + 3*(64-16) + (256-64) + 256
+    return dict(
+        worlds=worlds, policy_slots=slots, contrast_components=components,
+        contrast_slots=sum(components.values()),
+        search_validation_paths_per_slot=paths_per_slot,
+        search_validation_paths=slots * paths_per_slot,
+    )
+
+
+def shapley_belief_parameters(full_parameters: Mapping, mask: str,
+                             baseline: str = "perfect_trust_off") -> dict:
+    """Change ONLY the block-2 OFF intervention, never a full-model endpoint.
+
+    A static .5 intervention is a middle-trust baseline, not the sampled
+    world's mean. Static trust overrides initial Beta draws and subsequent
+    belief dynamics whenever block 2 is OFF. Metadata identifying the
+    decomposition is deliberately absent from the effective parameters, so
+    all block-2 ON configurations share identities and random streams.
+    """
+    if not isinstance(full_parameters, Mapping):
+        raise TypeError("full_parameters must be a mapping")
+    if not isinstance(mask, str) or len(mask) != 6 or set(mask) - {"0", "1"}:
+        raise ValueError("mask must contain exactly six binary digits")
+    if baseline not in SHAPLEY_OFF_TRUST:
+        raise ValueError("unknown Shapley OFF baseline")
+    effective = deepcopy(dict(full_parameters))
+    if mask[1] == "0":
+        trust = SHAPLEY_OFF_TRUST[baseline]
+        effective.update(
+            exogenous_static_trust=trust, trust_mean=trust,
+            imitation_eta=0., revision_nu=0., selection_rate=0.,
+            loyalty_trust_correlation=0., candidate_competence_value=1.,
+            candidate_loyalty_value=.5,
+        )
+    return effective
+
+
+def second_shapley_budget(worlds: int = 8) -> dict:
+    if isinstance(worlds, bool) or not isinstance(worlds, Integral) or worlds < 1:
+        raise ValueError("worlds must be a positive integer")
+    worlds = int(worlds)
+    summaries_per_outcome = 1 + 6 + 2  # Empty gap, contributions, interactions.
+    own_contrasts = worlds * 2 * summaries_per_outcome
+    return dict(
+        worlds=worlds, masks=64, policy_slots=worlds*64*2,
+        own_summary_contrasts=own_contrasts,
+        paired_summary_contrasts=own_contrasts,
+        contrast_slots=2*own_contrasts,
+        identical_block2_on_policy_slots=worlds*32*2,
+        unique_additional_policy_slots_at_common_N=worlds*32*2,
+        savings_counted_in_reservation=False,
+    )
+
+
+def primary_prefix_scope(frozen_ids: list[str], count: int) -> dict:
+    """Prespecified nested scope; this does not choose a run from outcomes."""
+    if not isinstance(frozen_ids, list) or len(frozen_ids) != 64 or len(set(frozen_ids)) != 64:
+        raise ValueError("the complete frozen 64-world ID sequence is required")
+    if any(not isinstance(identifier, str) or not identifier for identifier in frozen_ids):
+        raise ValueError("invalid frozen world ID")
+    count = _integer(count, PRIMARY_PREFIXES, "count")
+    mass_alpha = .01 / (48 * len(PRIMARY_PREFIXES))
+    return dict(
+        worlds=count, world_ids=frozen_ids[:count],
+        primary_contrasts_evaluated=count*15,
+        primary_family_cap=960,
+        mass_statements_per_look=48, mass_looks=len(PRIMARY_PREFIXES),
+        mass_family_cap=48*len(PRIMARY_PREFIXES), mass_alpha_per_statement=mass_alpha,
+        all_positive_one_sided_mass_lower=mass_alpha**(1/count),
+        general_superiority_claim_allowed=count == 64,
+        scope="full_frozen_population" if count == 64 else "partial_prespecified_prefix",
+        years=60, regimes=list(FAMILIES), matched_rights_cells=4,
+        paths_per_policy="unchanged_locked_power_N",
+        selected_by_outcomes=False,
+    )
+
+
+def compute_fallback_ladder() -> list[dict]:
+    """A fixed deferral order, used only after the required native benchmark."""
+    ladder = [
+        dict(order=i, tier="optional", defer=name, primary_worlds=64)
+        for i, name in enumerate(OPTIONAL_DEFERRAL_ORDER, 1)
+    ]
+    for name in SECONDARY_DEFERRAL_ORDER:
+        ladder.append(dict(order=len(ladder)+1, tier="secondary", defer=name,
+                           primary_worlds=64))
+    for count in (32, 16):
+        ladder.append(dict(order=len(ladder)+1, tier="primary_prefix",
+                           defer=None, primary_worlds=count))
+    ladder.append(dict(order=len(ladder)+1, tier="stop", defer=None,
+                       primary_worlds=16, action="no_scientific_run_if_still_unaffordable"))
+    return ladder
+
+
 def freeze_width_neighbors(validation_scores: Mapping[int, float]) -> dict:
     """Freeze refinement from a COMPLETE validation grid, before final data.
 
@@ -295,6 +483,8 @@ def stage_budgets(worlds: int, n_final: int) -> dict:
                   "robust-rule independent-world holdout",
                   "calibration", "terminal-value training", "numerical audit",
                   "probe-turn branches", "width panel", "persuasion panel",
-                  "mechanism Shapley", "selected reoptimization", "sensitivity validation"],
+                  "mechanism Shapley", "second Shapley baseline",
+                  "discount-compensation sensitivity",
+                  "selected reoptimization", "sensitivity validation"],
         v11_runtime=None,
     )

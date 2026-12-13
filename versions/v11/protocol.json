@@ -108,6 +108,370 @@
     "schema": "ai-race-v11-catalog/1"
   },
   "computational_protocol_document": "docs/v11-computation-protocol.md",
+  "compute_fallback": {
+    "affordability_downshift_order": [
+      64,
+      32,
+      16
+    ],
+    "affordability_rule": "Use measured p95 by width/policy component times1.5 against a declared numeric compute budget. Freeze the budget and selected execution manifest before final outcomes; runtime-only deferrals follow this order and are logged.",
+    "benchmark_trajectories": 240,
+    "claim_loss": {
+      "H6": "Width optimum remains untested. H6 is the last secondary panel deferred.",
+      "deferred_panel": "Its hypothesis and its robustness or mechanism claim are not tested.",
+      "discount_compensation": "No claim of robustness to discount/cap or its H8-related horizon interaction.",
+      "prefixes16_32": "Partial preregistered prefix only; full64-world general superiority remains unavailable.",
+      "shapley": "No mechanism attribution or complete general-superiority verdict requiring a mechanism explanation.",
+      "shapley_middle_trust": "Original decomposition remains explicitly conditional on the perfect-trust OFF baseline; robustness to the middle-trust baseline is not tested."
+    },
+    "compute_budget_lock_required": true,
+    "compute_budget_value": null,
+    "execution_order": [
+      16,
+      32,
+      64
+    ],
+    "forbidden_reductions": [
+      "60_year_horizon",
+      "power_locked_paths_per_policy",
+      "three_regimes",
+      "four_matched_rights_cells",
+      "paired_random_histories",
+      "required_numerical_audits"
+    ],
+    "if_minimum_plan_fails": "Stop; do not silently reduce N, H, horizon, regimes or matching.",
+    "invariants": "Deleting a panel never changes the policy rules or scientific task inside any retained panel. Recompute resource counts for retained panels without alpha recycling.",
+    "optional_deferral_order": [
+      "sensitivity_additional_training_batches",
+      "selected_reoptimization",
+      "dependent_prior_stress"
+    ],
+    "ordered_ladder": [
+      {
+        "defer": "sensitivity_additional_training_batches",
+        "order": 1,
+        "primary_worlds": 64,
+        "tier": "optional"
+      },
+      {
+        "defer": "selected_reoptimization",
+        "order": 2,
+        "primary_worlds": 64,
+        "tier": "optional"
+      },
+      {
+        "defer": "dependent_prior_stress",
+        "order": 3,
+        "primary_worlds": 64,
+        "tier": "optional"
+      },
+      {
+        "defer": "shapley_middle_trust",
+        "order": 4,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "shapley",
+        "order": 5,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "global_sensitivity_validation",
+        "order": 6,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "H9",
+        "order": 7,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "H8",
+        "order": 8,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "H10",
+        "order": 9,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "H7",
+        "order": 10,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "H5",
+        "order": 11,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "H4",
+        "order": 12,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "H1",
+        "order": 13,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "imitation_control_factorial",
+        "order": 14,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "robust_regret",
+        "order": 15,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "discount_compensation",
+        "order": 16,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": "H6",
+        "order": 17,
+        "primary_worlds": 64,
+        "tier": "secondary"
+      },
+      {
+        "defer": null,
+        "order": 18,
+        "primary_worlds": 32,
+        "tier": "primary_prefix"
+      },
+      {
+        "defer": null,
+        "order": 19,
+        "primary_worlds": 16,
+        "tier": "primary_prefix"
+      },
+      {
+        "action": "no_scientific_run_if_still_unaffordable",
+        "defer": null,
+        "order": 20,
+        "primary_worlds": 16,
+        "tier": "stop"
+      }
+    ],
+    "prerequisite": "Required240-path benchmark of the implemented native full solver after finite-value solvability. Component timings alone do not satisfy this gate.",
+    "primary_prefixes": [
+      {
+        "all_positive_one_sided_mass_lower": 0.5496703919037997,
+        "general_superiority_claim_allowed": false,
+        "mass_alpha_per_statement": 6.944444444444444e-05,
+        "mass_family_cap": 144,
+        "mass_looks": 3,
+        "mass_statements_per_look": 48,
+        "matched_rights_cells": 4,
+        "paths_per_policy": "unchanged_locked_power_N",
+        "primary_contrasts_evaluated": 240,
+        "primary_family_cap": 960,
+        "regimes": [
+          "D",
+          "T",
+          "H"
+        ],
+        "scope": "partial_prespecified_prefix",
+        "selected_by_outcomes": false,
+        "world_ids": [
+          "c000",
+          "c001",
+          "c002",
+          "c003",
+          "c004",
+          "c005",
+          "c006",
+          "c007",
+          "c008",
+          "c009",
+          "c010",
+          "c011",
+          "c012",
+          "c013",
+          "c014",
+          "c015"
+        ],
+        "worlds": 16,
+        "years": 60
+      },
+      {
+        "all_positive_one_sided_mass_lower": 0.7413975936727876,
+        "general_superiority_claim_allowed": false,
+        "mass_alpha_per_statement": 6.944444444444444e-05,
+        "mass_family_cap": 144,
+        "mass_looks": 3,
+        "mass_statements_per_look": 48,
+        "matched_rights_cells": 4,
+        "paths_per_policy": "unchanged_locked_power_N",
+        "primary_contrasts_evaluated": 480,
+        "primary_family_cap": 960,
+        "regimes": [
+          "D",
+          "T",
+          "H"
+        ],
+        "scope": "partial_prespecified_prefix",
+        "selected_by_outcomes": false,
+        "world_ids": [
+          "c000",
+          "c001",
+          "c002",
+          "c003",
+          "c004",
+          "c005",
+          "c006",
+          "c007",
+          "c008",
+          "c009",
+          "c010",
+          "c011",
+          "c012",
+          "c013",
+          "c014",
+          "c015",
+          "c016",
+          "c017",
+          "c018",
+          "c019",
+          "c020",
+          "c021",
+          "c022",
+          "c023",
+          "c024",
+          "c025",
+          "c026",
+          "c027",
+          "c028",
+          "c029",
+          "c030",
+          "c031"
+        ],
+        "worlds": 32,
+        "years": 60
+      },
+      {
+        "all_positive_one_sided_mass_lower": 0.8610444783359263,
+        "general_superiority_claim_allowed": true,
+        "mass_alpha_per_statement": 6.944444444444444e-05,
+        "mass_family_cap": 144,
+        "mass_looks": 3,
+        "mass_statements_per_look": 48,
+        "matched_rights_cells": 4,
+        "paths_per_policy": "unchanged_locked_power_N",
+        "primary_contrasts_evaluated": 960,
+        "primary_family_cap": 960,
+        "regimes": [
+          "D",
+          "T",
+          "H"
+        ],
+        "scope": "full_frozen_population",
+        "selected_by_outcomes": false,
+        "world_ids": [
+          "c000",
+          "c001",
+          "c002",
+          "c003",
+          "c004",
+          "c005",
+          "c006",
+          "c007",
+          "c008",
+          "c009",
+          "c010",
+          "c011",
+          "c012",
+          "c013",
+          "c014",
+          "c015",
+          "c016",
+          "c017",
+          "c018",
+          "c019",
+          "c020",
+          "c021",
+          "c022",
+          "c023",
+          "c024",
+          "c025",
+          "c026",
+          "c027",
+          "c028",
+          "c029",
+          "c030",
+          "c031",
+          "c032",
+          "c033",
+          "c034",
+          "c035",
+          "c036",
+          "c037",
+          "c038",
+          "c039",
+          "c040",
+          "c041",
+          "c042",
+          "c043",
+          "c044",
+          "c045",
+          "c046",
+          "c047",
+          "c048",
+          "c049",
+          "c050",
+          "c051",
+          "c052",
+          "c053",
+          "c054",
+          "c055",
+          "c056",
+          "c057",
+          "c058",
+          "c059",
+          "c060",
+          "c061",
+          "c062",
+          "c063"
+        ],
+        "worlds": 64,
+        "years": 60
+      }
+    ],
+    "schema": "ai-race-v11-compute-fallback/1",
+    "secondary_deferral_order": [
+      "shapley_middle_trust",
+      "shapley",
+      "global_sensitivity_validation",
+      "H9",
+      "H8",
+      "H10",
+      "H7",
+      "H5",
+      "H4",
+      "H1",
+      "imitation_control_factorial",
+      "robust_regret",
+      "discount_compensation",
+      "H6"
+    ],
+    "worlds": "Use exactly the existing frozen ID prefixes; no replacement, ranking, resampling or prior reweighting."
+  },
   "dimensions": {
     "all_countries_width": "separate intervention",
     "candidate_competence": {
@@ -183,6 +547,97 @@
     ],
     "years": 60
   },
+  "discount_compensation_sensitivity": {
+    "H8_scope": "Tests horizon effects and discount-by-horizon interactions of D/T/H gaps. Original H8 E-duration/capture panel is unchanged; this does not assert E-duration robustness across the12 cells.",
+    "affordability": "The cap changes only the declared upper limit. The same available-consumption constraint, payers, recipients and timing remain.",
+    "anchor_source": "unchanged worlds.json: panel_anchors.general.world_ids",
+    "anchor_world_ids": [
+      "c000",
+      "c038",
+      "c042",
+      "c030",
+      "c026",
+      "c052",
+      "c041",
+      "c025"
+    ],
+    "axes": {
+      "compensation_cap_fraction": [
+        0.0,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "discount": [
+        0.9,
+        0.97,
+        0.995
+      ]
+    },
+    "baseline_cell": {
+      "compensation_cap_fraction": 0.1,
+      "discount": 0.97
+    },
+    "contrast_components": {
+      "cap_response_differences": 648,
+      "discount_horizon_DT_interactions": 64,
+      "discount_response_differences": 576,
+      "horizon_gap_differences": 288,
+      "within_cell_class_pairs": 864
+    },
+    "contrast_definitions": {
+      "cap_response_differences": "Each class gap at cap0,.05,.2 minus the same gap at cap.1; discount and H held fixed.",
+      "discount_horizon_DT_interactions": "[(D-T)_H24-(D-T)_H6] at discount .9 or .995 minus the same horizon difference at .97, at each cap.",
+      "discount_response_differences": "Each class gap at discount .9 or .995 minus the same gap at .97; cap and H held fixed.",
+      "horizon_gap_differences": "Each class gap at H24 minus H6, for every anchor x discount x cap.",
+      "within_cell_class_pairs": "D-T, H-D, H-T at each anchor x discount x cap x H."
+    },
+    "contrast_slots": 2440,
+    "discount_interpretation": "Growth-adjusted discount under normalization.common_monetary_numeraire; all12 cells share exactly the same exogenous deflator.",
+    "effective_parameter_binding": {
+      "H": "effective world.parameters.H",
+      "compensation_cap_fraction": "effective world.parameters.compensation_cap_fraction",
+      "discount": "effective world.parameters.discount"
+    },
+    "fixed_inputs": "All other base-world parameters, economic state, reference GDP scale, opponents and addressed exogenous histories remain paired. No new IID worlds or mass weights are created.",
+    "focal_actors": 4,
+    "foresight_years": [
+      6,
+      12,
+      24
+    ],
+    "full_grid_required": true,
+    "inference": "Conditional intervention results on eight fixed anchors, not probability mass over worlds.",
+    "institutions": "Independent same-budget constrained search per class and cell; shared fixed rights. Three class finalists are frozen on validation before final outcomes.",
+    "matched_rights": {
+      "a_min": 0.25,
+      "blocker": "opposition_quorum",
+      "o_min": 0.5,
+      "q_a": 0.67,
+      "ts": 8
+    },
+    "opponent_actors": [
+      4,
+      4
+    ],
+    "policy_slots": 864,
+    "primary_defaults": {
+      "compensation_cap_fraction": 0.1,
+      "discount": 0.97
+    },
+    "primary_prior_unchanged": true,
+    "regimes": [
+      "D",
+      "T",
+      "H"
+    ],
+    "schema": "ai-race-v11-discount-compensation-panel/1",
+    "search_validation_paths": 1119744,
+    "search_validation_paths_per_slot": 1296,
+    "settings_generator": "versions.v11.design.discount_compensation_settings",
+    "status": "preregistered_design_approved_normalization_tail_certificate_required",
+    "worlds": 8
+  },
   "dynamic_solution": {
     "amendment_acceptance": "The relevant approving coalition C must satisfy the current q_a or explicit unilateral-authority rule. Every member of C weakly benefits after own costs and at least one member strictly benefits. This condition is NOT imposed on nonmembers; opponents block only if they hold an explicit veto.",
     "amendment_agenda": "At most one amendment passes per year. Incumbent proposal followed by a public rotating agenda of other positive-control holders; first feasible profitable proposal passes. A proposed reform does not waive its own current approval requirements.",
@@ -203,7 +658,7 @@
       59
     ],
     "audit_states_per_selected_policy": 64,
-    "concept": "Discounted information-constrained Markov strategies with future amendments active in both continuation branches.",
+    "concept": "Discounted information-constrained Markov strategies with future amendments active; monetary utility uses the approved common exogenous trend numeraire.",
     "continuation_double_lookahead": true,
     "continuation_fit_audit_replicates": 2,
     "exact_microgame": {
@@ -231,12 +686,60 @@
     "project_support": "A project needs its proposer and a consenting subset with total control at least s. Nonmembers may lose; a q-vote is not unanimity.",
     "protected_veto_boundary": "For protected-rights repeal, a dissenting holder coalition with weight>=1-q_a can exercise its stated veto. Veto prevails at exact equality; ordinary nonprotected amendments retain the >=q_a approval convention.",
     "stable_label": "On-path no-profitable-deviation-found within the declared audited search unless an actual omitted-action upper bound is available.",
-    "terminal_value": "Fitted stationary continuation at H; never zero at the reporting-year boundary.",
+    "terminal_solvability": {
+      "allowed_operations": [
+        "catalog_and_accounting_tests",
+        "finite_microgame_tests",
+        "explicitly_labeled_component_benchmarks"
+      ],
+      "approved_amendment_document": "docs/v11-step1-amendment-20261214.md",
+      "audit_document": "docs/v11-terminal-value-audit.md",
+      "blocked_operations": [
+        "full_game_scientific_pilot",
+        "scientific_policy_search",
+        "power_N_lock",
+        "final_confirmation"
+      ],
+      "checked_discount_status": {
+        "0.9": "amended_model_tail_certificate_required",
+        "0.97": "amended_model_tail_certificate_required",
+        "0.995": "amended_model_tail_certificate_required"
+      },
+      "failed_cell_status": "structurally_undefined_or_unresolved; retain its registered slot and report it, never count it as a regime win or silently remove it.",
+      "historical_unamended_discount_status": {
+        "0.9": "tail_certificate_required",
+        "0.97": "tail_certificate_required",
+        "0.995": "divergent_admissible_path"
+      },
+      "legacy_discount_diagnostic": {
+        "effective_discount": 0.0018859981793873937,
+        "effective_ratio": 0.9981140018206126,
+        "formula": "r=.97*exp(g_ref); effective discount=1-r; geometric tail fraction after60=r^60. Assumes constant growth at the reference frontier and an infinite convergent geometric stream.",
+        "frontier_log_growth": 0.02857142857142857,
+        "legacy_discount": 0.97,
+        "status": "analytic_constant_frontier_benchmark_not_a_model_result",
+        "tail_fraction_after_60": 0.8929124575260559
+      },
+      "mandatory": true,
+      "no_automatic_changes": [
+        "discount_grid",
+        "approved_utility_form",
+        "common_monetary_numeraire",
+        "60_year_reporting_horizon",
+        "H",
+        "regime_composition"
+      ],
+      "numerical_tail_fit_is_not_a_finiteness_proof": true,
+      "original_money_normalization": "Historical fixed initial-country project budget; superseded by the explicit common-trend Step1 amendment, not silently reused.",
+      "requirement": "Under the approved common exogenous monetary numeraire, demonstrate finite continuation and a valid tail-error argument for every executed discount cell before full scientific pilot/search/final. Removing the old growing-money counterexample is not a full-game finiteness proof.",
+      "status": "approved_normalization_finite_tail_certificate_and_audit_pending"
+    },
+    "terminal_value": "Fitted continuation only after the mandatory finite-value gate. Never zero at year60 and never a finite substitute for a divergent infinite value.",
     "termination": "Residual and cap are both reported; hitting the cap is not equilibrium convergence.",
     "unilateral_authority": "An incumbent has unilateral discretion only over actions already delegated by the current rule. Unilateral repeal of unprotected discretionary promises does not create power to bypass q_a for changing protected constitutional coordinates.",
     "unresolved": "Cycles, profitable audited deviations and endogenous drift remain reportable outcomes, never winner-based exclusions.",
     "utility_deviation_relative_tolerance": 0.005,
-    "utility_deviation_scale": "max(1,abs(current continuation utility_i)) in B_ref-normalized units; this is an approximate-solver tolerance, not an exact equilibrium assertion.",
+    "utility_deviation_scale": "max(1,abs(current continuation utility_i)) in the approved common B_ref(t)-normalized units; this is an approximate-solver tolerance, not an exact equilibrium assertion.",
     "utility_tie_tolerance": 1e-10
   },
   "exclusions": [
@@ -276,16 +779,20 @@
       "allowed_vector": "t_i=k_i*C_max/M, integers k_i>=0 with sum_i k_i<=M. The unused share remains with its original funding owners.",
       "audit_money_units": 32,
       "candidate_generation": "Ordinary lattice vectors plus affordable indifference-payment breakpoints when current utility is affine; wide optimization is capped and reports omitted-action uncertainty.",
+      "cap_fraction_of_last_gdp": 0.1,
       "count_identity": "C(n+M,M); this is a finite legal action set, not an exhaustive wide search budget.",
+      "effective_parameter": "compensation_cap_fraction",
       "funding": "Payments are funded by an explicit contemporaneous levy on available consumption in proportion to control shares. Total receipts equal total levy; transfers do not reduce aggregate GDP.",
+      "implementation_reference": "versions.v11.design.compensation_pool",
       "information_time": "All funding quantities are known at stage1, before current-year investments, votes and execution.",
       "main_money_units": 16,
       "main_vectors_n2": 153,
       "main_vectors_n20": 7307872110,
       "main_vectors_n4": 4845,
       "microgame_money_units": 4,
-      "pool": "C_max=min(0.10*GDP_last_completed_year, consumption_available_known_at_stage1_after_prior_commitments); atyear0 use the frozen initial GDP input. The post-execution current-year GDP is never read to finance a stage5 offer.",
-      "zero_pool": "Only the zero vector is feasible."
+      "pool": "C_max=min(compensation_cap_fraction*GDP_last_completed_year,consumption_available_known_at_stage1_after_prior_commitments); primary cap=.10. At year0 use the frozen initial GDP input. Current-year post-execution GDP is never read to fund a stage5 offer.",
+      "primary_cap_fraction": 0.1,
+      "zero_pool": "Only the zero transfer vector is feasible. Zero-transfer and otherwise legal uncompensated reforms remain available; a zero cap does not disable reform actions."
     },
     "exact_scope": "Exact coalition/budget primitives conditional on continuation; exact finite n=2 two-period microgame with enumerated information-respecting strategies. No exact claim for the 60-year continuous-state game.",
     "investment_fraction": [
@@ -336,7 +843,7 @@
     "planning_multiplicities": [
       1,
       960,
-      4096
+      8192
     ],
     "planning_scenarios": [
       {
@@ -351,28 +858,37 @@
       },
       {
         "alpha": 0.005,
-        "m": 4096,
-        "name": "secondary_4096_power_stress"
+        "m": 8192,
+        "name": "secondary_8192_power_stress"
       }
     ],
     "primary_family_definition": "64 worlds x (4 matched-rights cells x 3 regime pairs + 3 best-package regime pairs)",
     "primary_family_size": 960,
     "primary_objective": "Expected final real GDP at 60 years",
-    "reserve_4096": "Stress power scenario for secondary panels at alpha_secondary_hypotheses=.005; not expansion of the primary family and not use of alpha_effect=.025.",
     "secondary": "P5, rare events and mechanism contrasts need their own declared uncertainty; GDP power alone does not validate them.",
-    "secondary_alpha_scope": "One frozen scalar secondary family, capped at4096 contrasts, at alpha=.005. It includes H1-H10 required components, declared mechanism/width/persuasion tests and192 robust-regret contrasts. Each composite claim requires every declared component; unused slots do not retroactively shrink multiplicity.",
-    "secondary_family_cap": 4096,
+    "secondary_alpha_scope": "One frozen scalar secondary family capped at8192 at alpha=.005. 6616 slots are reserved, including2440 discount/cap contrasts and288 second-baseline Shapley contrasts. Each composite claim requires its declared components.",
+    "secondary_family_cap": 8192,
+    "secondary_power_reserve": "Fixed secondary family cap8192 at alpha=.005; deferred or unused slots never shrink the correction after outcomes.",
     "secondary_reserved_robust_regret": 192,
     "superiority_world_mass": 0.7,
     "surrogate": "May rank candidates and estimate exploratory sensitivity; never substitutes predicted signs or outcomes for direct simulation verdicts.",
-    "world_claim": "Lower confidence bound on confirmed positive mass must reach .70; unresolved and negative mass reported beside it.",
+    "world_claim": "General70% superiority claim requires all64 frozen worlds plus the stated mechanism/stability/precision gates. Prefix16/32 may report simultaneous per-world contrasts and prefix mass bounds only, without the full-population claim.",
+    "world_mass_alpha_per_statement": 6.944444444444444e-05,
     "world_mass_family_cap": 48,
-    "world_mass_method": "Exact binomial bounds with alpha_world_sampling/48 for predeclared mass statements; main64worlds or complete conditional-IID H6 stratum. Max-min panel anchors never yield probability-mass claims.",
-    "world_sampling_alpha_scope": "Up to48 prespecified world-mass scalar statements share alpha_world_sampling=.01 by Bonferroni. No separate unadjusted four-statement family."
+    "world_mass_looks": 3,
+    "world_mass_method": "Exact one-sided binomial bounds with alpha_world_sampling/(48*3) for up to48 prespecified statements at each of the3 nested looks16/32/64; partial prefix scope remains explicit. H6 conditional-IID mass uses the same conservative per-statement allocation; input-selected max-min anchors never support mass claims.",
+    "world_mass_prefixes": [
+      16,
+      32,
+      64
+    ],
+    "world_mass_total_family_cap": 144,
+    "world_sampling_alpha_scope": "All48 statements x3 looks share .01 by Bonferroni. No alpha recycling after panel deferral."
   },
   "mechanism_attribution": {
     "behavior": "Recompute information-constrained actor behavior and future amendment continuation under each mask while keeping only the selected INITIAL institutions fixed.",
     "blocks": 6,
+    "default_off_baseline": "perfect_trust_off",
     "empty_mask": {
       "acquired_veto_objects": 0,
       "added_flattery_and_tenure_penalties": 0.0,
@@ -402,12 +918,73 @@
       "purges_and_emergency"
     ],
     "masks": 64,
+    "off_baselines": {
+      "middle_trust_off": {
+        "exogenous_static_trust": 0.5,
+        "imitation_eta": 0.0,
+        "revision_nu": 0.0,
+        "selection_rate": 0.0
+      },
+      "perfect_trust_off": {
+        "exogenous_static_trust": 1.0,
+        "imitation_eta": 0.0,
+        "revision_nu": 0.0,
+        "selection_rate": 0.0
+      }
+    },
     "pair_interactions": "Uniform mean of the second difference over all16 masks of the other4 blocks, for autonomy x trust and lower x upper ossification.",
     "regimes": [
       "D",
       "T"
     ],
     "reoptimization_label": "Selected adaptation checks; not a full reoptimized Shapley decomposition.",
+    "second_baseline": {
+      "block2_on_reuse": "Every block2-ON mask has identical effective parameters and CRN in both decompositions; reuse only matching receipts/checksums. Baseline labels are analysis metadata, not random-stream salts.",
+      "changes_apply_only_when_block2_off": true,
+      "common_N": "Lock one N sufficient for both decompositions and their paired differences from an independent pilot.",
+      "contrast_slots": 288,
+      "effective_parameters_helper": "versions.v11.design.shapley_belief_parameters",
+      "fallback": "Deferred as a complete secondary panel; never substitute a single empty-mask check for the registered64-mask decomposition.",
+      "full_model_endpoints_unchanged": true,
+      "full_paired_decomposition": true,
+      "future_amendments_enabled": true,
+      "id": "middle_trust_off",
+      "identical_block2_on_policy_slots": 512,
+      "masks": 64,
+      "meaning": "Fixed middle trust .5, not the sampled world mean .2/.5/.8 and not an empirical trajectory average.",
+      "own_summary_contrasts": 144,
+      "paired_summary_components": [
+        "empty_mask_gap",
+        "six_shapley_contributions",
+        "autonomy_trust_interaction",
+        "lower_upper_interaction"
+      ],
+      "paired_summary_contrasts": 144,
+      "paired_summary_outcomes": [
+        "final_GDP",
+        "political_turn_cost_C"
+      ],
+      "panel": "shapley_middle_trust",
+      "policy_slots": 1024,
+      "reporting": "For each baseline report Delta(empty), six signed contributions and their sum. Compare summaries in paired differences; mechanism attribution is conditional on the declared OFF baseline.",
+      "same_anchor_world_ids": [
+        "c000",
+        "c038",
+        "c042",
+        "c030",
+        "c026",
+        "c052",
+        "c041",
+        "c025"
+      ],
+      "same_initial_institutions": true,
+      "savings_counted_in_reservation": false,
+      "static_override": "When block2 is OFF, set all actors' trust=.5 at every decision. No imitation, mean revision or return-based control selection. Off-neutral competence/loyalty and legal succession are unchanged.",
+      "trust_is_static": true,
+      "trust_value": 0.5,
+      "unique_additional_policy_slots_at_common_N": 512,
+      "worlds": 8
+    },
     "selected_reoptimization_masks": [
       "000000",
       "111111",
@@ -426,7 +1003,7 @@
       },
       "belief_and_selection_channels": {
         "legal_succession_retained": true,
-        "off": "Set latent trust to1 for all actors, initial candidate competence to1, loyalty type to the common neutral value. Set imitation_eta=revision_nu=selection_rate=0 and loyalty-trust association=0. Retain the legal selector electorate, candidate offices, elections, recalls, coups and their common utility calculations. No ruler becomes irremovable because this block is off.",
+        "off": "Use the declared OFF baseline: static trust1 in the original decomposition or static trust.5 in the second. Initial candidate competence1 and neutral loyalty.5 are unchanged; imitation_eta=revision_nu=selection_rate=0 and loyalty-trust association0. Legal selectors, elections, recalls, coups and common utility calculations remain. All block2-ON masks retain the full model.",
         "on": "Persistent heterogeneous trust/competence, common candidate channels, learning, revision and return-based control selection."
       },
       "lower_ossification": {
@@ -455,20 +1032,56 @@
   },
   "normalization": {
     "GDP_effect_denominator": "Predeclared reference-policy ensemble mean; diagnostic power tables may additionally use the archived right-hand mean and must label it.",
+    "common_monetary_numeraire": {
+      "B_ref0": 615.394,
+      "B_ref0_derivation": ".02 * 30769.7, the frozen inherited initial US project budget; selected once as a common scale, not recomputed by country",
+      "B_ref0_units": "billion constant-2025 USD",
+      "amendment_document": "docs/v11-step1-amendment-20261214.md",
+      "cash_equivalent_conversion": "B_ref0 times the dimensionless realized component, followed by division by B_ref(t); no component-specific trend indexing.",
+      "common_across": [
+        "actors",
+        "countries",
+        "worlds",
+        "regimes",
+        "interventions"
+      ],
+      "discount_interpretation": "The grid {.9,.97,.995} discounts growth-adjusted utility; it is not the former discount on un-deflated growing money.",
+      "endogenous_inputs_allowed": false,
+      "flow_formula": "u_money_i(t)=(income_i+net_transfers_i+rents_i+B_ref0*(weighted_influence_i+office_value_i-attachment_cost_i))/B_ref(t); every term appears exactly once, with its declared sign. Actual-money costs already in income must not be added again.",
+      "formula": "B_ref(t)=615.394*exp((.01/(1-.65))*t)",
+      "frozen_before_runs": true,
+      "g_ref": 0.02857142857142857,
+      "g_ref_display": 0.0285714,
+      "g_ref_formula": ".01 / (1 - .65)",
+      "helper": "versions.v11.design.normalized_monetary_utility",
+      "monetary_components": [
+        "income",
+        "net_compensation_transfers",
+        "rents",
+        "cash_equivalent_influence",
+        "cash_equivalent_office",
+        "cash_equivalent_attachment_cost"
+      ],
+      "physical_ledgers_unchanged": true,
+      "status": "approved_step1_amendment",
+      "time": "Common model year t from the frozen initial date; not tenure, office entry, intervention time or a restarted lookahead/continuation clock."
+    },
     "learning_return": "Observed realized incremental return per own invested resource unit; not raw currency and not an unobserved oracle counterfactual.",
     "learning_scale": 0.05,
     "money_outcomes": "Inherited real GDP units; transfers have a payer and recipient.",
     "ownership": "Each resource row z sums to c_i; autonomous and central ledgers cannot spend the same resource twice.",
-    "private_power_units": "Influence and office values are in B_ref utility units per year.",
+    "private_power_units": "Every dimensionless cash-equivalent weight, including office, influence and attachment, is first converted using the same fixed B_ref0, then divided by the same B_ref(t). No cash-equivalent term remains outside this deflator.",
     "reference_ensemble": "See reference_ensemble.policies:12 explicit IDs, no post-search additions.",
-    "utility_money": "Money flow divided by the country fixed initial project budget B_ref; B_ref is identical across paired institutional interventions."
+    "utility_money": "All monetary utility components use one exogenous B_ref(t)=B_ref0*exp(g_ref*t), common across every actor, country, world, regime and intervention. No own-GDP or own-growth denominator."
   },
   "numerical_gates": {
     "GDP_contrast_numerical_tolerance_fraction": 0.0025,
     "audit_prefix_paths": 128,
     "bounded_probability_tolerance": 1e-12,
+    "component_benchmarks_do_not_certify_full_game": true,
     "control_sum_error_max": 1e-12,
     "exact_vote_or_coalition_disagreement_allowed": 0,
+    "full_game_benchmark_requires_finite_value_gate": true,
     "maximum_checkpointed_job_wall_seconds": 21600,
     "minimum_final_paths": "The fixed power-derived N;1024/2048/4096/8192 are planning scenarios, not automatic overrides.",
     "normalized_fiscal_residual_max": 1e-10,
@@ -484,6 +1097,7 @@
       "years": 60
     },
     "split_record_relative_difference_max": 1e-12,
+    "terminal_solvability_required_before_scientific_pilot": true,
     "terminal_value_gate": "Two independent continuation fits and doubled-lookahead audit must satisfy the declared .005 relative utility-deviation tolerance and the .0025 GDP-contrast refinement tolerance, or the result remains unresolved."
   },
   "phase_gates": [
@@ -494,6 +1108,10 @@
     {
       "id": "G1",
       "requirement": "Accounting, split-record invariance, primitive and finite-microgame verification pass before simulation scale-up."
+    },
+    {
+      "id": "G_FINITE",
+      "requirement": "The common-trend Step1 amendment is approved. Before any full v11 scientific pilot/search/final, certify finite continuation and audit tail approximation in every executed discount cell. Component and finite-game benchmarks alone do not satisfy this gate."
     },
     {
       "id": "G2",
@@ -514,8 +1132,41 @@
     {
       "id": "G6",
       "requirement": "Robust rule uses16 separate discovery worlds; all primary world-mass and robust-generalization statements use the64 independent confirmation worlds only."
+    },
+    {
+      "id": "G_BUDGET",
+      "requirement": "After the required native benchmark, apply the immutable optional/secondary deferral order, preserving H6 until last; only then use fixed primary64/32/16 prefixes with reduced claims and the declared3-look correction."
     }
   ],
+  "pre_run_amendments": {
+    "frozen_world_file_must_not_be_rewritten": true,
+    "preserved_parameter_priors_sha256": "fd1bfbc8e5c3e785e62af0158a3bfae0a467e71fa98736d5802e6a65d03298bd",
+    "preserved_population_sha256": {
+      "confirmation": "5b8a3e6e995b0b114e8dbc66c13c47847e62bc3f36883529eab040a7fbe391d5",
+      "discovery": "8116dfe97c18b4e633851dd9f2d841f11349722a8d44237601bc9bcdcbf3cc75",
+      "sensitivity_validation": "c5a8007754f952a791e5462af96c06cb7259761f62743dbe8892ec4ad5bb6f9b"
+    },
+    "preserved_world_generator_sha256": "2d8b05a86f18fc96335ce5221db8188749fd2efc27e835cba65f1d97e72bf509",
+    "preserved_world_protocol_sha256": "a1f6f1f64cd96dd5a2c59144e2b2fee3eea44234f9fd4c0818a0c26e5e7f0372",
+    "preserved_worlds_sha256": "2b1880883cb523e4a42746471d221cb495c7364722848bbd2269bf4043a017d3",
+    "previous_committed_protocol": "6a8aa806a65a845f6b558f871a5f7991b0c99012",
+    "primary_distribution_unchanged": true,
+    "schema": "ai-race-v11-prerun-amendments/1",
+    "scope": [
+      "separate_discount_compensation_panel",
+      "compute_fallback_order",
+      "paired_second_shapley_off_baseline",
+      "approved_common_trend_monetary_utility_step1_amendment"
+    ],
+    "status": "amended_branch_draft_not_yet_committed",
+    "step1_amendment": {
+      "document": "docs/v11-step1-amendment-20261214.md",
+      "frozen_prior_metadata_scope": "worlds.json retains original prior metadata verbatim as provenance; current utility semantics are explicitly superseded by normalization.common_monetary_numeraire.",
+      "primary_input_draws_unchanged": true,
+      "status": "user_approved",
+      "utility_interpretation_explicitly_changed": true
+    }
+  },
   "primary_budget_scenarios": {
     "16384": {
       "deduplication_savings_counted": false,
@@ -530,6 +1181,8 @@
         "width panel",
         "persuasion panel",
         "mechanism Shapley",
+        "second Shapley baseline",
+        "discount-compensation sensitivity",
         "selected reoptimization",
         "sensitivity validation"
       ],
@@ -593,6 +1246,8 @@
         "width panel",
         "persuasion panel",
         "mechanism Shapley",
+        "second Shapley baseline",
+        "discount-compensation sensitivity",
         "selected reoptimization",
         "sensitivity validation"
       ],
@@ -656,6 +1311,8 @@
         "width panel",
         "persuasion panel",
         "mechanism Shapley",
+        "second Shapley baseline",
+        "discount-compensation sensitivity",
         "selected reoptimization",
         "sensitivity validation"
       ],
@@ -719,6 +1376,8 @@
         "width panel",
         "persuasion panel",
         "mechanism Shapley",
+        "second Shapley baseline",
+        "discount-compensation sensitivity",
         "selected reoptimization",
         "sensitivity validation"
       ],
@@ -1074,6 +1733,10 @@
     "selection": "Fixed equal-support D/T/H representatives crossed with4 common rights cells; never amended by search candidates."
   },
   "runtime": {
+    "legacy_timing_status": "historical_nonforecast",
+    "legacy_width20_caveat": "Archived3x1024 cases were about2.8s at width4 versus91s at width20 (roughly32.5x). Do not apply a width4 rate to H6 or to the new native solver.",
+    "legacy_width4_full_base_hours": 5.23,
+    "native_solver_benchmark_required": true,
     "note": "Legacy timings are reference-only. Benchmark the implemented v11 game before assigning a runtime.",
     "v11_seconds_per_trajectory": null,
     "v11_total_seconds": null
@@ -1082,7 +1745,7 @@
   "search": {
     "additional_proposals_per_class": 32,
     "archival_power_proposal_n_final": 16384,
-    "archival_power_proposal_status": "Root archival power preflight proposal only; n_final remains null until the implemented v11 pilot and immutable run manifest lock it.",
+    "archival_power_proposal_status": "Historical m4096 archival proxy remains a provisional reserve. Recompute from the same paired v10 archive with current m8192 before using the amended secondary proposal; n_final stays null until G_FINITE, implemented solver pilot and immutable manifest.",
     "cached_prefixes": true,
     "candidate_cap_per_world": 672,
     "common_rights_cells": 16,
@@ -1093,7 +1756,7 @@
     "initial_primary_budget_paths": 8192,
     "initial_secondary_budget_paths": 16384,
     "n_final": null,
-    "n_final_source": "Independent512-path v11 variance pilot; archival proxy reserves8192 primary and16384 secondary paths. Neither is a locked v11 final N.",
+    "n_final_source": "Independent512-path v11 variance pilot after G_FINITE. Historical archive reserves8192 primary and16384 secondary paths at m960/m4096; updated archive preflight uses current secondary cap8192. Neither proxy locks v11 final N.",
     "primary_matched_rights_cells": [
       {
         "a_min": 0.0,
@@ -1171,11 +1834,11 @@
   },
   "secondary_panels_manifest": {
     "continuation_branch_slots": 384,
-    "family_cap": 4096,
-    "final_policy_slots": 2974,
+    "family_cap": 8192,
+    "final_policy_slots": 4862,
     "path": "versions/v11/panels.json",
-    "reserved_contrast_slots": 3888,
-    "sha256": "cdef3fc695e3370dcd2a878bb4930a95c29fd37bbfe65c03c079a953d0fa5274"
+    "reserved_contrast_slots": 6616,
+    "sha256": "f467263a0a5906a1eeed90adf8f19193001c69bef3fa0eb6a4b2f73ab9dac285"
   },
   "status": "pre_run_design_no_v11_results",
   "thresholds": {
@@ -1195,6 +1858,7 @@
     "trusting_leader": 0.8
   },
   "width_panel": {
+    "all_positive_mass_lower_at_complete_stratum": 0.6338445178846773,
     "confirmation_count_gate": "Recompute from the frozen input manifest and require equality before generating the final cases; never resample by outcomes.",
     "confirmation_selection": "ALL c-worlds with trust_mean=.5, not the max-min diagnostic subset; conditional-IID world-mass uncertainty is reported.",
     "confirmation_world_count": 21,
@@ -1216,7 +1880,7 @@
     ],
     "selected_rule_source": "Validation-frozen finalists at each tested width; same fixed opponents and rights.",
     "selection": "Eight input-only max-min diagnostic/pilot anchors; no filling or resampling. H6 confirmation uses the complete medium-trust c-world stratum.",
-    "world_mass_verdict": "Conditional majority requires a lower bound above.50. At21worlds andalpha.01/48, even21/21 cannot reach.70, so H6 is not assigned the general70% superiority claim.",
+    "world_mass_verdict": "Conditional majority requires a lower bound above.50. At21 worlds and alpha.01/(48*3), even21/21 gives only about.634 and cannot reach.70. H6 does not receive the general70% superiority claim.",
     "worlds": 8
   },
   "world_design": {
@@ -1872,6 +2536,6 @@
     "sensitivity_validation_worlds": 32,
     "total_discovery_and_confirmation_worlds": 80,
     "total_distinct_worlds": 112,
-    "world_mass_inference": "All primary positive/unresolved/negative world masses use the64 confirmation worlds only. Prefixes16 and32 remain partial. Discovery-world outcomes never count toward the70% claim."
+    "world_mass_inference": "Primary mass uses only frozen confirmation worlds; all3 nested prefix looks are jointly adjusted. Discovery never counts. Prefix16/32 remain partial, and only the full64 plus all scientific gates can support general superiority."
   }
 }

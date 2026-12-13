@@ -5,6 +5,7 @@
     "calibration_policy_slots": 12,
     "continuation_fit_role": "Fit from allowed-information search trajectories. Additional rollouts and independent fit audits must be recorded separately and benchmarked; no unrecorded free solver work.",
     "deviation_audit": "Up to64 selected states per selected policy; ordinary128/80 action/amendment candidates versus512/320 audit. Count solver invocations and continuation years, not only completed trajectories.",
+    "discount_compensation_search_validation_paths": 1119744,
     "numerical_audit_paths": 128,
     "numerical_audit_precisions": 2,
     "primary_variance_pilot_policy_slots": 1024,
@@ -13,6 +14,8 @@
     "reoptimization_worlds": 8,
     "reoptimized_masks": 8,
     "robust_regret_extension_policy_slots": 256,
+    "second_shapley_identical_on_slots": 512,
+    "second_shapley_unique_additional_slots_at_common_N": 512,
     "selected_reoptimization_final_policy_slots": 128,
     "selected_reoptimization_search_paths": 165888,
     "selected_reoptimization_status": "Additional adaptation checks only; not a full reoptimized Shapley decomposition or a primary winner claim",
@@ -29,9 +32,30 @@
     "variance_pilot_paths": 512
   },
   "exact_contrasts": "Freeze every contrast ID, outcome and pairing before final outputs. Reserved slots may be unused; no post-outcome additions to use spare slots.",
-  "inference_family_cap": 4096,
+  "fallback_optional_order": [
+    "sensitivity_additional_training_batches",
+    "selected_reoptimization",
+    "dependent_prior_stress"
+  ],
+  "fallback_secondary_order": [
+    "shapley_middle_trust",
+    "shapley",
+    "global_sensitivity_validation",
+    "H9",
+    "H8",
+    "H10",
+    "H7",
+    "H5",
+    "H4",
+    "H1",
+    "imitation_control_factorial",
+    "robust_regret",
+    "discount_compensation",
+    "H6"
+  ],
+  "inference_family_cap": 8192,
   "inference_scope": "Panel anchors support conditional causal comparisons, not IID world-mass claims. H6 uses all conditional-IID medium-trust confirmation worlds. Primary world mass uses all64 c-worlds.",
-  "panel_n_lock": "Independent512-path pilot per selected policy. Same familywise alpha/m and90% target. Round power-of2,min2048,cap32768; zero variance not a certificate. No v11 final N is locked now.",
+  "panel_n_lock": "Independent512-path pilot only after finite continuation passes; alpha=.005 with fixed m=8192 and90% target. Round power-of2,min2048,cap32768; no v11 N is locked now. Both Shapley decompositions share a sufficient common N.",
   "panels": [
     {
       "contrast_slots": 192,
@@ -116,6 +140,38 @@
       "policy_slots": 0,
       "primary_charged_paths": "64*(15+1)*N_primary covers the robust policy and its3 class comparators at N_primary; primary slots include the3 comparators",
       "worlds": 64
+    },
+    {
+      "contrast_components": {
+        "cap_response_differences": 648,
+        "discount_horizon_DT_interactions": 64,
+        "discount_response_differences": 576,
+        "horizon_gap_differences": 288,
+        "within_cell_class_pairs": 864
+      },
+      "contrast_slots": 2440,
+      "definition": "8 fixed anchors x3 discount x4 cap x3 H xD/T/H under one common rights cell; original H8 unchanged.",
+      "id": "discount_compensation",
+      "parameter_source": "protocol.json: discount_compensation_sensitivity",
+      "policy_slots": 864,
+      "search_validation_paths": 1119744,
+      "search_validation_paths_per_slot": 1296,
+      "terminal_solvability_required": true,
+      "worlds": 8
+    },
+    {
+      "common_N_with": "shapley",
+      "contrast_slots": 288,
+      "definition": "Same8 anchors x64 masks xD/T. Block2-OFF static trust.5; all ON endpoints unchanged;144 own plus144 paired summary contrasts.",
+      "id": "shapley_middle_trust",
+      "identical_block2_on_policy_slots": 512,
+      "masks": 64,
+      "own_summary_contrasts": 144,
+      "paired_summary_contrasts": 144,
+      "policy_slots": 1024,
+      "savings_counted_in_reservation": false,
+      "unique_additional_policy_slots_at_common_N": 512,
+      "worlds": 8
     }
   ],
   "policy_slot_scope": "Full60-year policy trajectories unless continuation_branch_slots is explicit; duplicate savings not subtracted",
@@ -123,9 +179,9 @@
   "schema": "ai-race-v11-secondary-panels/1",
   "status": "pre_run_budget_no_simulation_results",
   "total_continuation_branch_slots": 384,
-  "total_contrast_slots": 3888,
-  "total_policy_slots": 2974,
-  "total_search_validation_paths": 952560,
+  "total_contrast_slots": 6616,
+  "total_policy_slots": 4862,
+  "total_search_validation_paths": 2072304,
   "width_confirmation_input_count": 21,
   "width_count_source": "All fixed c000..c063 vectors with trust_mean=.5 from freeze_v11_design.py; validate against worlds.json before execution"
 }
