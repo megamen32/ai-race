@@ -284,7 +284,8 @@ async function articleScenarios(width, height, page = 'article') {
 
 async function coalitionArticleScenarios(width, height) {
   const checks = [];
-  check(await evaluate("document.querySelectorAll('.article h2').length === 9 && document.querySelectorAll('.toc a').length === 9"), 'all nine revised chapters and navigation anchors are present', checks);
+  check(await evaluate("document.querySelectorAll('.article h2').length === 10 && document.querySelectorAll('.toc a').length === 10"), 'all ten revised chapters and navigation anchors are present', checks);
+  check(await evaluate("!!document.querySelector('#section-9') && document.querySelector('#section-9').textContent.includes('Кто согласует') && !!document.querySelector('a[href=\"v10/recursive/\"]')"), 'recursive section and its result link are present', checks);
   check(await evaluate("!!document.querySelector('#computed') && !!document.querySelector('#sources') && !document.querySelector('#rules-figure') && !document.querySelector('#veto-experiment')"), 'revised article exposes methods and sources without presenting old v9 games as new evidence', checks);
   check(await evaluate(`document.getElementById('toc-details').open === ${width > 760}`), 'revised contents default follows viewport', checks);
   if (width <= 760) await click('.toc-mobile-summary');

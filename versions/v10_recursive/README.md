@@ -175,6 +175,10 @@ known zero error. Insufficient P5 tail data or bootstrap resolution remains
 noncertifying. Higher-level delivery and joint-context approximations keep their
 partial-target scope even when a numerical refinement is stable. Whole-protocol
 planned comparison counts are supplied for multiplicity adjustment.
+The final-effect family and refinement-error family each receive alpha 0.025;
+their combined gate uses a 0.05 union-bound budget, subject to the stated interval
+assumptions and eligibility checks. Separate small-model F1 diagnostics use their
+own explicitly reported confidence level.
 
 ## Receipts and resuming
 
@@ -197,3 +201,50 @@ evidence. Completion means the requested calculation and audit ran successfully;
 it does not imply a statistically or economically established winner. Reports
 must preserve unresolved error, tail, grouping and residual-response sensitivity.
 This runner does not merge a branch, open a pull request or publish results.
+
+## Registered exploratory run and completion pipeline
+
+The engine for the registered run is frozen at
+`2ad06a83c6fc78a2d7aac9dfe73139a835b60058`. Its build receipt pins the executable,
+individual engine sources, physical reference, empirical inputs and compiler.
+F1 covers both nominal and PPP weights: 12 cases, 46 jobs and 8,640 path–policy
+evaluations. Exact finite-node references are distinct from an exact dynamic
+solution of the whole game.
+
+The timing-based decision is preserved in [planning/budget-plan.json](planning/budget-plan.json).
+The main series retains all 86 cases (58 F2, 58 F3, 28 F4). It uses 2 search
+paths, 8 validation paths, 32 final paths and 8 matched refinement paths per
+profile. The two empirical independent-USA d1 baselines instead use 1,024 final
+paths. The coordinate search uses one round and beam size 2. These are declared
+exploratory budgets, not evidence that the final comparison will resolve a
+winner. All prescribed mixed class sequences reach search and validation;
+only the independently selected finalists proceed to final evaluation.
+
+New receipts declare `observables_schema=course-r-v1`. They retain all six
+countries' course counters. Outside search and validation, they also retain the
+focal country's annual GDP, actual/current-plan work, persistent readiness,
+entrenchment by level and complete course episodes. Lag80 separates completed
+events from right-censored durations. D4 reports successes and its eligible
+denominator separately. Annual R measures entrenchment, not competence.
+
+`scripts/assess_f1.py` can issue a source-pinned **exploratory execution gate**
+only after all required measurements and integrity checks finish. In this gate,
+`f1_passed` means reproducible measurements and accounting invariants have
+passed; `global_convergence_certified=false` explicitly prevents interpreting
+that flag as a uniform accuracy theorem. Finite-refinement sign changes,
+sparse tails and unquantified deep/world closure errors remain visible.
+
+`scripts/complete_pipeline.py` is a separate, explicitly configured coordinator.
+It waits for the existing F1 service without stopping it, assesses completed
+evidence, runs the frozen main command, requires every stage marker, packages
+only hash-verified completed results, and runs article and browser checks.
+It can then commit the configured generated paths, push the existing branch and
+open the user-requested PR. It never merges. Source/HEAD drift, incomplete
+evidence or a failed check blocks publication while preserving calculation
+artifacts. The coordinator's check-config mode performs no calculations or
+publication writes.
+
+The public package lives under `v10-site/recursive/`, including raw gzip files,
+receipts, CSV, canonical JSON, model text and SVG figures. The scientific
+specification is [here](../../docs/v10-recursive-model.md); execution coverage
+and actual findings are published separately after the final receipts exist.

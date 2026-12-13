@@ -47,9 +47,12 @@ jobs:
         run: go test .
       - name: Verify independent audits and sealed selection
         run: python -m unittest discover -s versions/v10_recursive/audit -q
-      - name: Rebuild empirical and structural resource weights
+      - name: Verify resource inputs and completion guards
         run: python -m unittest discover -s versions/v10_recursive/tests -q
+      - name: Verify completed-only publication packaging
+        run: python versions/v10_recursive/scripts/render_report.py --self-test
       - name: Check publication modules
         run: |
           if test -f v10-site/recursive/recursive.js; then node --check v10-site/recursive/recursive.js; fi
-          python -m py_compile versions/v10_recursive/scripts/run_study.py versions/v10_recursive/scripts/f1_audit.py
+          node --check versions/v10_recursive/scripts/check_recursive_site.mjs
+          python -m py_compile versions/v10_recursive/scripts/run_study.py versions/v10_recursive/scripts/f1_audit.py versions/v10_recursive/scripts/assess_f1.py versions/v10_recursive/scripts/complete_pipeline.py versions/v10_recursive/scripts/render_report.py
