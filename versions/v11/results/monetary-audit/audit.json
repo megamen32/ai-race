@@ -1,0 +1,104 @@
+{
+  "schema": "ai-race-v11-monetary-tail-audit/1",
+  "status": "deterministic_reference_audit_not_v11_outcomes",
+  "common_reference": {
+    "initial_scale": 615.394,
+    "log_growth": 0.02857142857142857,
+    "scope": "same curve for all countries, worlds and rules"
+  },
+  "inherited_inputs": {
+    "gdp0": 30769.7,
+    "capital0": 153848.5,
+    "capital_elasticity": 0.65,
+    "depreciation": 0.04,
+    "ordinary": 0.2,
+    "fund": 0.02,
+    "base_log_growth": 0.01
+  },
+  "elementary_0995_ratio": 1.004999916248747,
+  "witness_500_terms_strictly_increasing": true,
+  "witness": [
+    {
+      "year": 0,
+      "capital": 153848.5,
+      "gdp": 30769.7,
+      "absolute_discounted_cash_lower_bound": 24000.366
+    },
+    {
+      "year": 1,
+      "capital": 153848.5,
+      "gdp": 31078.940626129723,
+      "absolute_discounted_cash_lower_bound": 24120.365819939278
+    },
+    {
+      "year": 59,
+      "capital": 278721.8660087828,
+      "gdp": 81678.46356984493,
+      "absolute_discounted_cash_lower_bound": 47398.42671258177
+    },
+    {
+      "year": 60,
+      "capital": 283908.68408240046,
+      "gdp": 83494.03851283655,
+      "absolute_discounted_cash_lower_bound": 48209.75399095277
+    },
+    {
+      "year": 100,
+      "capital": 678944.2600259002,
+      "gdp": 219532.74078620478,
+      "absolute_discounted_cash_lower_bound": 103729.42648385078
+    },
+    {
+      "year": 250,
+      "capital": 41238061.496915884,
+      "gdp": 14196873.11687661,
+      "absolute_discounted_cash_lower_bound": 3162696.296407136
+    },
+    {
+      "year": 499,
+      "capital": 50425990425.99397,
+      "gdp": 17392719286.705956,
+      "absolute_discounted_cash_lower_bound": 1112191015.5028853
+    }
+  ],
+  "discount_comparison": [
+    {
+      "discount": 0.9,
+      "absolute_constant_frontier_ratio": 0.9260851563284035,
+      "absolute_effective_discount": 0.07391484367159651,
+      "absolute_geometric_tail_from_year60": 0.009978273244879751,
+      "absolute_status": "convergent_geometric_reference",
+      "normalized_constant_frontier_ratio": 0.9,
+      "normalized_geometric_tail_from_year60": 0.001797010299914434
+    },
+    {
+      "discount": 0.97,
+      "absolute_constant_frontier_ratio": 0.9981140018206126,
+      "absolute_effective_discount": 0.0018859981793873937,
+      "absolute_geometric_tail_from_year60": 0.8929124575260559,
+      "absolute_status": "convergent_geometric_reference",
+      "normalized_constant_frontier_ratio": 0.97,
+      "normalized_geometric_tail_from_year60": 0.1608066690215766
+    },
+    {
+      "discount": 0.995,
+      "absolute_constant_frontier_ratio": 1.0238385894964015,
+      "absolute_effective_discount": -0.023838589496401497,
+      "absolute_geometric_tail_from_year60": null,
+      "absolute_status": "divergent_reference",
+      "normalized_constant_frontier_ratio": 0.995,
+      "normalized_geometric_tail_from_year60": 0.7402609576967045
+    }
+  ],
+  "source_sha256": {
+    "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+    "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+    "versions/v11/protocol.json": "cbc2a399dee918c02750b06320bbf9d9d0c6bfcf6fc2c8972e44dd9630157198",
+    "scripts/audit_v11_monetary_tail.py": "7ba12433ab332f389b49e905ad4d9f05c7f6fba13ffda3c8f4325397e509202c"
+  },
+  "limitations": [
+    "The geometric tail shares describe a fixed-frontier benchmark, not an observed political game's utility.",
+    "The new numeraire still needs a full-process finite-value proof and independent continuation audits.",
+    "The reporting boundary is year60; neither monetary time nor utility ends or restarts there."
+  ]
+}
