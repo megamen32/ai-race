@@ -1,0 +1,101 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+)
+
+type FrozenEconomicInput struct {
+	Initial Economy      `json:"initial"`
+	Model   EconomyModel `json:"model"`
+}
+type DiscountEnvelopeAudit struct {
+	Discount           float64         `json:"discount"`
+	Certificate        TailCertificate `json:"certificate"`
+	UtilityCoefficient float64         `json:"utility_coefficient"`
+	Tail               TailSeriesBound `json:"tail"`
+}
+type GrowthEnvelopeAudit struct {
+	Schema                 string                  `json:"schema"`
+	Scope                  string                  `json:"scope"`
+	GFinitePassed          bool                    `json:"g_finite_passed"`
+	ContinuationPassed     bool                    `json:"continuation_passed"`
+	RefinementPassed       bool                    `json:"refinement_passed"`
+	TransitionDomainStatus string                  `json:"transition_domain_status"`
+	Discounts              []DiscountEnvelopeAudit `json:"discounts"`
+}
+
+func AuditFrozenEconomicInput(input FrozenEconomicInput) (GrowthEnvelopeAudit, error) {
+	out := GrowthEnvelopeAudit{Schema: "ai-race-v11-growth-envelope-audit/1", Scope: "conditional summable utility-growth envelope; neither a complete transition-domain certificate nor a fitted-continuation accuracy claim", TransitionDomainStatus: "requires a complete funded transition for all evaluated admissible actions"}
+	for _, beta := range []float64{.9, .97, .995} {
+		model := input.Model
+		model.Discount = beta
+		certificate, err := CertifyEconomyTail(input.Initial, &model, TailAssumptions{SupplyLogGrowth: .06, ExogenousLogGrowth: .01, ReferenceBudget: 615.394, ReferenceLogGrowth: 1. / 35, MaxCompetence: 1.5})
+		if err != nil {
+			return out, err
+		}
+		// Grid maxima: all cash is in one prefunded ledger, attachment<=.2,
+		// influence<=2 and office<=1 in common initial-budget units.
+		coefficient, err := certificate.UtilityCoefficient(TailUtilityAssumptions{AbsoluteCashWeight: 1, AttachmentPerHistoricalInvestment: .2, OtherBoundedUtility: 3})
+		if err != nil {
+			return out, err
+		}
+		tail, err := certificate.DiscountedTailBound(60, beta, coefficient)
+		if err != nil {
+			return out, err
+		}
+		out.Discounts = append(out.Discounts, DiscountEnvelopeAudit{beta, certificate, coefficient, tail})
+	}
+	return out, nil
+}
+
+func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
+	if len(args) != 1 {
+		fmt.Fprintln(errors, "usage: v11-native audit-economy < economic-input.json; or v11-native capabilities")
+		return 2
+	}
+	switch args[0] {
+	case "capabilities":
+		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false}
+		if err := json.NewEncoder(out).Encode(value); err != nil {
+			fmt.Fprintln(errors, err)
+			return 1
+		}
+		return 0
+	case "run-batch":
+		fmt.Fprintln(errors, "scientific or full-solver batch refused: the full information-constrained annual adapter, transition-domain audit and numerical continuation/refinement gates are not complete; component tests are not a substitute")
+		return 2
+	case "audit-economy":
+		var input FrozenEconomicInput
+		decoder := json.NewDecoder(io.LimitReader(in, 64<<20))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&input); err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		var trailing any
+		if err := decoder.Decode(&trailing); err != io.EOF {
+			fmt.Fprintln(errors, "exactly one frozen economic input object is required")
+			return 2
+		}
+		report, err := AuditFrozenEconomicInput(input)
+		if err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		encoder := json.NewEncoder(out)
+		encoder.SetIndent("", "  ")
+		if err = encoder.Encode(report); err != nil {
+			fmt.Fprintln(errors, err)
+			return 1
+		}
+		return 0
+	default:
+		fmt.Fprintf(errors, "unsupported native command: %s\n", args[0])
+		return 2
+	}
+}
+
+func main() { os.Exit(RunNativeCommand(os.Args[1:], os.Stdin, os.Stdout, os.Stderr)) }
