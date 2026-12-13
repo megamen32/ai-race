@@ -1,0 +1,59 @@
+{
+  "schema": "ai-race-v11-step2-checks/1",
+  "scope": "Planning and legacy integrity only; zero v11 economic trajectories",
+  "commands": [
+    {
+      "name": "planning-tests",
+      "returncode": 0,
+      "seconds": 6.882716228719801,
+      "output_tail": "_currency_units_do_not_change_sample_requirement (test_v11_preflight.PowerPlanningTests) ... ok\ntest_invalid_or_unidentified_scale_is_not_a_zero_cost_result (test_v11_preflight.PowerPlanningTests) ... ok\ntest_multiplicity_and_power_raise_required_size (test_v11_preflight.PowerPlanningTests) ... ok\ntest_one_standard_deviation_effect_requires_eight_pairs (test_v11_preflight.PowerPlanningTests) ... ok\ntest_zero_observed_variance_is_marked_for_new_pilot (test_v11_preflight.PowerPlanningTests) ... ok\n\n----------------------------------------------------------------------\nRan 38 tests in 5.326s\n\nOK\n"
+    },
+    {
+      "name": "freeze",
+      "returncode": 0,
+      "seconds": 1.1255217320285738,
+      "output_tail": "{\"path\": \"versions/v11/worlds.json\", \"created\": true, \"sha256\": \"2b1880883cb523e4a42746471d221cb495c7364722848bbd2269bf4043a017d3\", \"worlds\": {\"discovery\": 16, \"confirmation\": 64, \"sensitivity_validation\": 32}, \"anchor_shortfalls\": {\"general\": 0, \"width\": 0}}\n"
+    },
+    {
+      "name": "power",
+      "returncode": 0,
+      "seconds": 7.0599619606509805,
+      "output_tail": "{\"status\": \"planning-only\", \"source_contrasts\": 472, \"source_cases\": 42, \"source_stderr_max_discrepancy\": 0.0, \"initial_budget_paths\": 16384, \"initial_primary_budget_paths\": 8192, \"initial_secondary_budget_paths\": 16384, \"final_v11_paths_locked\": false, \"v11_runtime_measured\": false}\n"
+    }
+  ],
+  "legacy_width_test_count": 66,
+  "legacy_width_log": "out/pr17-fixes-20261213/tests-final.log",
+  "legacy_evidence": [
+    {
+      "path": "out/v10-width-confirmation-20261213",
+      "primary_cases": 42,
+      "refinements": 18,
+      "publication_status": "completed",
+      "policies": 112,
+      "comparisons": 472,
+      "manifest_sha256": "ae46cf58584a5def583783e36e034469f7c32212427a84d1c22e12b5eefa6101"
+    },
+    {
+      "path": "versions/v10_width/results/confirmation-run",
+      "primary_cases": 42,
+      "refinements": 18,
+      "publication_status": "completed",
+      "policies": 112,
+      "comparisons": 472,
+      "manifest_sha256": "ae46cf58584a5def583783e36e034469f7c32212427a84d1c22e12b5eefa6101"
+    }
+  ],
+  "source_sha256": {
+    "versions/v10_width/kernel.cpp": "19a1ba9735ab113efc4c7fb3ebd4295221f159d0bd9c57477bd00de6190ae4c6",
+    "scripts/report_v10_width.py": "4d753f60a1858701353db3f119d84d5877a556258abaa75af55d577a6c8f9cca",
+    "versions/v11/protocol.json": "a1f6f1f64cd96dd5a2c59144e2b2fee3eea44234f9fd4c0818a0c26e5e7f0372",
+    "scripts/plan_v11_study.py": "39e9222a9bce20bd00c91f716561138f9f9e3ec55d89b9711c44e1eaaddef02e",
+    "scripts/freeze_v11_design.py": "2d8b05a86f18fc96335ce5221db8188749fd2efc27e835cba65f1d97e72bf509"
+  },
+  "legacy_final_validation_seconds": 12.007494956254959,
+  "final_power_check": {
+    "returncode": 0,
+    "seconds": 4.180389876011759,
+    "output": "{\"status\": \"planning-only\", \"source_contrasts\": 472, \"source_cases\": 42, \"source_stderr_max_discrepancy\": 0.0, \"initial_budget_paths\": 16384, \"initial_primary_budget_paths\": 8192, \"initial_secondary_budget_paths\": 16384, \"final_v11_paths_locked\": false, \"v11_runtime_measured\": false}"
+  }
+}

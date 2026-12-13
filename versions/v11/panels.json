@@ -1,0 +1,131 @@
+{
+  "alpha": 0.005,
+  "auxiliary": {
+    "calibration_paths_per_slot": 2048,
+    "calibration_policy_slots": 12,
+    "continuation_fit_role": "Fit from allowed-information search trajectories. Additional rollouts and independent fit audits must be recorded separately and benchmarked; no unrecorded free solver work.",
+    "deviation_audit": "Up to64 selected states per selected policy; ordinary128/80 action/amendment candidates versus512/320 audit. Count solver invocations and continuation years, not only completed trajectories.",
+    "numerical_audit_paths": 128,
+    "numerical_audit_precisions": 2,
+    "primary_variance_pilot_policy_slots": 1024,
+    "probe_cost": "For each selected policy and N_C predeclared probe paths:12 snapshot times x2 branches x10 years. Shared prehistory reused. Freeze N_C after512-path C pilot; C-precision is separate from GDP power.",
+    "reoptimization_policy_classes": 2,
+    "reoptimization_worlds": 8,
+    "reoptimized_masks": 8,
+    "robust_regret_extension_policy_slots": 256,
+    "selected_reoptimization_final_policy_slots": 128,
+    "selected_reoptimization_search_paths": 165888,
+    "selected_reoptimization_status": "Additional adaptation checks only; not a full reoptimized Shapley decomposition or a primary winner claim",
+    "sensitivity_additional_training_batches_max": 3,
+    "sensitivity_blocks": 10,
+    "sensitivity_final_policy_slots_per_world": 3,
+    "sensitivity_initial_final_paths": 49152,
+    "sensitivity_pilot_paths": 512,
+    "sensitivity_prediction_matrix_rows": 4096,
+    "sensitivity_predictions": 49152,
+    "sensitivity_search_validation_paths": 1253376,
+    "sensitivity_validation_worlds": 32,
+    "sensitivity_worlds_per_additional_batch": 32,
+    "variance_pilot_paths": 512
+  },
+  "exact_contrasts": "Freeze every contrast ID, outcome and pairing before final outputs. Reserved slots may be unused; no post-outcome additions to use spare slots.",
+  "inference_family_cap": 4096,
+  "inference_scope": "Panel anchors support conditional causal comparisons, not IID world-mass claims. H6 uses all conditional-IID medium-trust confirmation worlds. Primary world mass uses all64 c-worlds.",
+  "panel_n_lock": "Independent512-path pilot per selected policy. Same familywise alpha/m and90% target. Round power-of2,min2048,cap32768; zero variance not a certificate. No v11 final N is locked now.",
+  "panels": [
+    {
+      "contrast_slots": 192,
+      "definition": "8 input anchors x3 classes x4 influence values; matched institutions",
+      "id": "H1",
+      "policy_slots": 96,
+      "worlds": 8
+    },
+    {
+      "contrast_slots": 192,
+      "definition": "8 input anchors x3 classes x4 course rates; other parameters held fixed",
+      "id": "H4",
+      "policy_slots": 96,
+      "worlds": 8
+    },
+    {
+      "contrast_slots": 96,
+      "definition": "8 input anchors x3 classes x3 program expiry choices; matched power rule",
+      "id": "H5",
+      "policy_slots": 72,
+      "worlds": 8
+    },
+    {
+      "contrast_slots": 640,
+      "definition": "All21 medium-trust confirmation worlds x(up to9 widths x3 classes +3 all-country-width controls); 21x9x3x1296 search paths. Eight max-min anchors are diagnostic only.",
+      "id": "H6",
+      "policy_slots": 630,
+      "search_validation_paths": 734832,
+      "worlds": 21
+    },
+    {
+      "contrast_slots": 192,
+      "definition": "8 input anchors x3 classes xordinary/office-perfect intervention; accession and within-person belief changes separated",
+      "id": "H7",
+      "policy_slots": 48,
+      "worlds": 8
+    },
+    {
+      "contrast_slots": 192,
+      "definition": "8 worlds x3 foresight values x(5 D+E duration conditions +2 class comparators); constrained search1296 per policy slot",
+      "id": "H8",
+      "policy_slots": 168,
+      "search_validation_paths": 217728,
+      "worlds": 8
+    },
+    {
+      "continuation_branch_slots": 384,
+      "contrast_slots": 384,
+      "definition": "8 worlds x3 classes x8 declared state-years xaction/control; aggregate within original history for uncertainty",
+      "id": "H9",
+      "policy_slots": 0,
+      "worlds": 8
+    },
+    {
+      "contrast_slots": 1536,
+      "definition": "8x3x31: baseline plus2 dose budgets x3 audience sizes x(3 strengths both-channels +2 single-channel controls at strength.5)",
+      "id": "H10",
+      "policy_slots": 744,
+      "worlds": 8
+    },
+    {
+      "contrast_slots": 144,
+      "definition": "8x64 masks x2 initial institutions; GDP and C contrasts; future amendments remain active",
+      "id": "shapley",
+      "policy_slots": 1024,
+      "worlds": 8
+    },
+    {
+      "contrast_slots": 128,
+      "definition": "8x3x2 imitation states x2 control-selection states",
+      "id": "imitation_control_factorial",
+      "policy_slots": 96,
+      "worlds": 8
+    },
+    {
+      "contrast_slots": 192,
+      "definition": "64x3 regrets for one fixed robust rule; its64N trajectories already charged in the primary-plus-discovery budget",
+      "extension_at_primary8192_secondary16384": 2097152,
+      "extension_formula": "64*4*max(0,N_robust-N_primary), under the same paired addressed final prefixes",
+      "extension_policy_slots": 256,
+      "id": "robust_regret",
+      "policy_slots": 0,
+      "primary_charged_paths": "64*(15+1)*N_primary covers the robust policy and its3 class comparators at N_primary; primary slots include the3 comparators",
+      "worlds": 64
+    }
+  ],
+  "policy_slot_scope": "Full60-year policy trajectories unless continuation_branch_slots is explicit; duplicate savings not subtracted",
+  "scalar_nonGDP_inference": "GDP power does not establish power for autonomy, C, rare accession or survival. Separate pilot with relevant scale, binomial or path-cluster uncertainty; unresolved if insufficient.",
+  "schema": "ai-race-v11-secondary-panels/1",
+  "status": "pre_run_budget_no_simulation_results",
+  "total_continuation_branch_slots": 384,
+  "total_contrast_slots": 3888,
+  "total_policy_slots": 2974,
+  "total_search_validation_paths": 952560,
+  "width_confirmation_input_count": 21,
+  "width_count_source": "All fixed c000..c063 vectors with trust_mean=.5 from freeze_v11_design.py; validate against worlds.json before execution"
+}
