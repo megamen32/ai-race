@@ -1,0 +1,595 @@
+{
+  "equilibria": {
+    "integrity_passed": true,
+    "all_cases_certified": false,
+    "kind": "equilibrium",
+    "cases": 24,
+    "source_files_checked": 18,
+    "source_root": "/tmp/ai-race-pr5-audit-20261212/stable-source-6853bb5/out/project-stable-20261212/source_snapshot",
+    "families_checked": 12,
+    "paired_comparisons_checked": 26,
+    "skipped_cases": [
+      "macro-climate-cost-0p0-2/relative"
+    ],
+    "uncertified_cases": [
+      "constant-climate-cost-0p0-3/relative",
+      "constant-climate-cost-0p0-3/growth",
+      "constant-project-cost-0p0-2/relative",
+      "constant-project-cost-0p0-2/growth",
+      "constant-project-cost-0p0-3/relative",
+      "constant-project-cost-0p0-3/growth",
+      "macro-constant-cost-0p0-2/relative",
+      "macro-climate-cost-0p0-2/relative",
+      "macro-climate-cost-0p0-3/relative",
+      "macro-climate-cost-0p0-3/growth",
+      "macro-project-cost-0p0-2/relative",
+      "macro-project-cost-0p0-2/growth"
+    ],
+    "results": [
+      {
+        "case": "constant-constant-cost-0p0-2/relative",
+        "scans": 6,
+        "certified": true,
+        "selected_indices": [
+          0,
+          0
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "constant-constant-cost-0p0-2/growth",
+        "scans": 6,
+        "certified": true,
+        "selected_indices": [
+          0,
+          0
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "constant-constant-cost-0p0-3/relative",
+        "scans": 9,
+        "certified": true,
+        "selected_indices": [
+          0,
+          0,
+          0
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "constant-constant-cost-0p0-3/growth",
+        "scans": 9,
+        "certified": true,
+        "selected_indices": [
+          0,
+          0,
+          0
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "constant-climate-cost-0p0-2/relative",
+        "scans": 8,
+        "certified": true,
+        "selected_indices": [
+          11,
+          11
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "constant-climate-cost-0p0-2/growth",
+        "scans": 10,
+        "certified": true,
+        "selected_indices": [
+          11,
+          11
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "constant-climate-cost-0p0-3/relative",
+        "scans": 18,
+        "certified": false,
+        "selected_indices": [
+          11,
+          11,
+          33
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0,
+          0.0009235178162769753
+        ]
+      },
+      {
+        "case": "constant-climate-cost-0p0-3/growth",
+        "scans": 18,
+        "certified": false,
+        "selected_indices": [
+          11,
+          11,
+          33
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0,
+          0.0008930025822227461
+        ]
+      },
+      {
+        "case": "constant-project-cost-0p0-2/relative",
+        "scans": 8,
+        "certified": false,
+        "selected_indices": [
+          85,
+          85
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.003225759878554002
+        ]
+      },
+      {
+        "case": "constant-project-cost-0p0-2/growth",
+        "scans": 10,
+        "certified": false,
+        "selected_indices": [
+          85,
+          153
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0006226404237055227
+        ]
+      },
+      {
+        "case": "constant-project-cost-0p0-3/relative",
+        "scans": 18,
+        "certified": false,
+        "selected_indices": [
+          85,
+          85,
+          157
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.00045267292377693114,
+          0.0016586703047444251,
+          0.00041867640933812567
+        ]
+      },
+      {
+        "case": "constant-project-cost-0p0-3/growth",
+        "scans": 18,
+        "certified": false,
+        "selected_indices": [
+          85,
+          85,
+          157
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.00011843425293805998,
+          0.0017458530256307392,
+          0.00038816008298281357
+        ]
+      },
+      {
+        "case": "macro-constant-cost-0p0-2/relative",
+        "scans": 6,
+        "certified": false,
+        "selected_indices": [
+          4,
+          5
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.003061028447283176,
+          0.0
+        ]
+      },
+      {
+        "case": "macro-constant-cost-0p0-2/growth",
+        "scans": 10,
+        "certified": true,
+        "selected_indices": [
+          3,
+          5
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "macro-constant-cost-0p0-3/relative",
+        "scans": 18,
+        "certified": true,
+        "selected_indices": [
+          3,
+          5,
+          2
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "macro-constant-cost-0p0-3/growth",
+        "scans": 18,
+        "certified": true,
+        "selected_indices": [
+          3,
+          5,
+          2
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "macro-climate-cost-0p0-2/relative",
+        "scans": 12,
+        "certified": false,
+        "reason": "No selected pure profile"
+      },
+      {
+        "case": "macro-climate-cost-0p0-2/growth",
+        "scans": 16,
+        "certified": true,
+        "selected_indices": [
+          37,
+          5
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          2.7560958217542897e-05,
+          0.0
+        ]
+      },
+      {
+        "case": "macro-climate-cost-0p0-3/relative",
+        "scans": 18,
+        "certified": false,
+        "selected_indices": [
+          3,
+          5,
+          12
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0014443424438650987,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "macro-climate-cost-0p0-3/growth",
+        "scans": 18,
+        "certified": false,
+        "selected_indices": [
+          36,
+          5,
+          12
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.00011637033966832577,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "case": "macro-project-cost-0p0-2/relative",
+        "scans": 8,
+        "certified": false,
+        "selected_indices": [
+          107,
+          181
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0016465256551059237
+        ]
+      },
+      {
+        "case": "macro-project-cost-0p0-2/growth",
+        "scans": 10,
+        "certified": false,
+        "selected_indices": [
+          107,
+          181
+        ],
+        "training_regrets": [
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.001663676521937052
+        ]
+      },
+      {
+        "case": "macro-project-cost-0p0-3/relative",
+        "scans": 18,
+        "certified": true,
+        "selected_indices": [
+          107,
+          108,
+          84
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0,
+          1.0255473513909319e-05
+        ]
+      },
+      {
+        "case": "macro-project-cost-0p0-3/growth",
+        "scans": 18,
+        "certified": true,
+        "selected_indices": [
+          107,
+          108,
+          84
+        ],
+        "training_regrets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_regrets": [
+          0.0,
+          0.0,
+          8.60205705649486e-06
+        ]
+      }
+    ],
+    "scope": "Independent full rule-table/finance enumeration and saved-array checks for the declared v9 class. No resimulation, no proof over arbitrary state policies, no full macro Bellman solution, and no independent LP-bound or minimum-complexity proof."
+  },
+  "h12-n2": {
+    "integrity_passed": true,
+    "all_cases_certified": true,
+    "kind": "coordination",
+    "cases": 1,
+    "source_files_checked": 18,
+    "source_root": "/tmp/ai-race-pr5-audit-20261212/stable-source-6853bb5/out/project-stable-20261212/source_snapshot",
+    "families_checked": 1,
+    "paired_comparisons_checked": 0,
+    "skipped_cases": [],
+    "uncertified_cases": [],
+    "results": [
+      {
+        "case": "macro-project-cost-0p0-2",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 3,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      }
+    ],
+    "scope": "Independent full rule-table/finance enumeration and saved-array checks for the declared v9 class. No resimulation, no proof over arbitrary state policies, no full macro Bellman solution, and no independent LP-bound or minimum-complexity proof."
+  },
+  "h12-n3": {
+    "integrity_passed": true,
+    "all_cases_certified": true,
+    "kind": "coordination",
+    "cases": 3,
+    "source_files_checked": 18,
+    "source_root": "/tmp/ai-race-pr5-audit-20261212/stable-source-6853bb5/out/project-stable-20261212/source_snapshot",
+    "families_checked": 3,
+    "paired_comparisons_checked": 0,
+    "skipped_cases": [],
+    "uncertified_cases": [],
+    "results": [
+      {
+        "case": "macro-project-cost-0p0-3",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 3,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      },
+      {
+        "case": "macro-project-cost-0p02-3",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 3,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      },
+      {
+        "case": "macro-project-cost-0p1-3",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 2,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      }
+    ],
+    "scope": "Independent full rule-table/finance enumeration and saved-array checks for the declared v9 class. No resimulation, no proof over arbitrary state policies, no full macro Bellman solution, and no independent LP-bound or minimum-complexity proof."
+  },
+  "h24-n3": {
+    "integrity_passed": true,
+    "all_cases_certified": true,
+    "kind": "coordination",
+    "cases": 3,
+    "source_files_checked": 18,
+    "source_root": "/tmp/ai-race-pr5-audit-20261212/stable-source-6853bb5/out/project-stable-20261212/source_snapshot",
+    "families_checked": 3,
+    "paired_comparisons_checked": 0,
+    "skipped_cases": [],
+    "uncertified_cases": [],
+    "results": [
+      {
+        "case": "macro-project-cost-0p0-3",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 3,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      },
+      {
+        "case": "macro-project-cost-0p02-3",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 2,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      },
+      {
+        "case": "macro-project-cost-0p1-3",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 1,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      }
+    ],
+    "scope": "Independent full rule-table/finance enumeration and saved-array checks for the declared v9 class. No resimulation, no proof over arbitrary state policies, no full macro Bellman solution, and no independent LP-bound or minimum-complexity proof."
+  },
+  "h6-n3": {
+    "integrity_passed": true,
+    "all_cases_certified": true,
+    "kind": "coordination",
+    "cases": 3,
+    "source_files_checked": 18,
+    "source_root": "/tmp/ai-race-pr5-audit-20261212/stable-source-6853bb5/out/project-stable-20261212/source_snapshot",
+    "families_checked": 3,
+    "paired_comparisons_checked": 0,
+    "skipped_cases": [],
+    "uncertified_cases": [],
+    "results": [
+      {
+        "case": "macro-project-cost-0p0-3",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 4,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      },
+      {
+        "case": "macro-project-cost-0p02-3",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 2,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      },
+      {
+        "case": "macro-project-cost-0p1-3",
+        "certified": true,
+        "strategies_checked": 225,
+        "frozen_choices": 2,
+        "certificate_type": "shared-policy training maxima and frozen paired validation; not Nash"
+      }
+    ],
+    "scope": "Independent full rule-table/finance enumeration and saved-array checks for the declared v9 class. No resimulation, no proof over arbitrary state policies, no full macro Bellman solution, and no independent LP-bound or minimum-complexity proof."
+  }
+}

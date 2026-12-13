@@ -114,10 +114,10 @@ test('exact veto threshold is retained, with no epsilon band around it', () => {
 
 test('public site data preserve the frozen coefficient tables', () => {
   const research = readJSON('../site/data/research.json');
-  const item = research.veto;
-  assert.deepEqual(item.partition.money, published.partition.money);
-  assert.deepEqual(item.partition.power, published.partition.power);
-  assert.deepEqual(localVeto(research, 1), localVeto(published, 1));
+  const corrected = readJSON('../benchmarks/solver/project-valued-stable-20261212/local-veto.json');
+  assert.equal(research.metadata.numericalVersion, 'stable-political-decisions');
+  assert.deepEqual(research.veto, corrected);
+  assert.deepEqual(localVeto(research, 1), localVeto(corrected, 1));
 });
 
 const ledger = { gdp: 1000, fundShare: .02, creditRatio: 1, debtServiceRatio: .1,

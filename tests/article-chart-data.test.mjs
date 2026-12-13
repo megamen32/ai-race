@@ -12,15 +12,16 @@ const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read=async file=>JSON.parse(await fs.readFile(path.join(root,file),'utf8'));
 const research=await read(chartSources.research), countries=await read(chartSources.countries);
 
-test('archived v9 article figures and embedded data use the saved legacy results', async () => {
+test('corrected v9 article figures and embedded data use the stabilized saved results', async () => {
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'ai-race-article-data-'));
   try {
     const output=path.join(dir,'index.html');
     const revision='b'.repeat(40);
     const browserSources=['article-site/experiments.js','article-site/research.js','article-site/research-view.mjs','site/app.mjs','site/math.mjs','site/charts.mjs','site/coalition-state.mjs'];
     const originals=await Promise.all(browserSources.map(name=>fs.readFile(path.join(root,name),'utf8')));
-    execFileSync(process.execPath,['scripts/build_article_site.mjs','--article',path.join(root,'docs/archive/article-v9-447d102.md'),'--output',output],{cwd:root,env:{...process.env,GITHUB_SHA:revision}});
-    const html=await fs.readFile(output,'utf8');
+    execFileSync(process.execPath,['scripts/build_article_site.mjs','--output',output],{cwd:root,env:{...process.env,GITHUB_SHA:revision}});
+    const html=await fs.readFile(path.join(dir,'v9.html'),'utf8');
+    assert.ok((await fs.readFile(output,'utf8')).includes('href="v9.html"'));
     const data=JSON.parse(html.match(/<script type="application\/json" id="article-chart-data">(.*?)<\/script>/s)[1]);
     assert.deepEqual(data,articleChartData(research,countries));
     const sourceCells=research.sharedRules.cells.filter(cell=>cell.n===3);
@@ -43,9 +44,14 @@ test('archived v9 article figures and embedded data use the saved legacy results
       assert.deepEqual(cell.constantRule,source.constantRule);
     }
     const current=data.cells.find(cell=>cell.horizon===12&&cell.fee===0);
-    assert.equal(current.label,'+2,065%');
-    assert.ok(html.includes('интервал 1,93–2,20%'));
-    assert.ok(html.includes('<td>+7,152%</td>'), 'three-digit table rounds the full source value once');
+    assert.equal(current.label,'+3,567%');
+    assert.equal(current.bestRule.feature,'donor_largest');
+    assert.equal(current.bestRule.off.id,3);
+    assert.equal(current.bestRule.on.id,2);
+    assert.ok(html.includes('id="reform-experiment"'));
+    assert.ok(!html.includes('2,065%'));
+    assert.ok(html.includes('интервал 3,40–3,73%'));
+    assert.ok(html.includes('<td>+3,874%</td>'), 'three-digit table rounds the full source value once');
     assert.ok(html.includes('>×4,174</span>'));
     assert.ok(html.includes(`https://github.com/megamen32/ai-race/blob/${revision}/${chartSources.countries}`));
     // Audit every copied module reference, rather than only the entry scripts.

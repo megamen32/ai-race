@@ -1,0 +1,828 @@
+{
+  "numpy": "1.26.4",
+  "python": "3.12.16",
+  "source_sha256": {
+    "versions/v9/exact.py": "df3c9c50cdf1680aefd8be8d217e20e9306cb479ca282e17da5e965d5fc615a1",
+    "versions/v9/politics.py": "766791a78167345e0ff5d02a97b864c76e02752d3a78f9959d5ab7b34f78ef49",
+    "solvers/project_kernel.cpp": "80c42caf287686d14a5cffa5b2feaf589e28d08b25fa12c41fb795a1890aa87d",
+    "solvers/project_country.py": "6cabcdcaf883defea97c61457c13ca33f75b6c5e51cc57ff98bcb85c5b948348",
+    "solvers/project_economy.py": "4f9972ae392db2eb0e4f378a559bc7dacb5cc447bdd2d52ce439172469677e6b"
+  },
+  "cases": 159,
+  "fallback_cases": 20,
+  "mismatches": 0,
+  "actual_macro_cases": 9,
+  "compiled_audit_first_year_cases": 12,
+  "audit_outcomes_repeat_bit_identical": true,
+  "audit_decision_shape": [
+    1,
+    4,
+    6,
+    3,
+    4
+  ],
+  "audit_decisions_sha256": "a90c28bfb56ecf3fb391acce73107d2d1a5e9a24bd1a3cebe6bc9c6614be5f1d",
+  "precision_stats": {
+    "callback_calls": 20,
+    "interval_refinements": 0,
+    "max_precision_bits": 0,
+    "unresolved": 0
+  },
+  "records": [
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 0,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 2,
+      "fallback": false
+    },
+    {
+      "name": "random",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "one_ulp_preference",
+      "choice": 1,
+      "fallback": true
+    },
+    {
+      "name": "subnormal_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "overflow_enclosure",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "one_ulp_preference",
+      "choice": 1,
+      "fallback": true
+    },
+    {
+      "name": "subnormal_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "overflow_enclosure",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "one_ulp_preference",
+      "choice": 1,
+      "fallback": true
+    },
+    {
+      "name": "subnormal_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "overflow_enclosure",
+      "choice": 2,
+      "fallback": true
+    },
+    {
+      "name": "one_ulp_preference",
+      "choice": 1,
+      "fallback": true
+    },
+    {
+      "name": "subnormal_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "overflow_enclosure",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "one_ulp_preference",
+      "choice": 1,
+      "fallback": true
+    },
+    {
+      "name": "subnormal_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "overflow_enclosure",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "one_ulp_preference",
+      "choice": 1,
+      "fallback": true
+    },
+    {
+      "name": "subnormal_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "overflow_enclosure",
+      "choice": 2,
+      "fallback": true
+    },
+    {
+      "name": "one_ulp_preference",
+      "choice": 1,
+      "fallback": true
+    },
+    {
+      "name": "subnormal_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "overflow_enclosure",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "one_ulp_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "subnormal_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "overflow_enclosure",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "one_ulp_preference",
+      "choice": 1,
+      "fallback": true
+    },
+    {
+      "name": "subnormal_preference",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "overflow_enclosure",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "structural_true_tie",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "structural_true_tie",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "structural_true_tie",
+      "choice": 0,
+      "fallback": true
+    },
+    {
+      "name": "actual_macro_atoms",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "actual_macro_atoms",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "actual_macro_atoms",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "actual_macro_atoms",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "actual_macro_atoms",
+      "choice": 1,
+      "fallback": false
+    },
+    {
+      "name": "actual_macro_atoms",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "actual_macro_atoms",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "actual_macro_atoms",
+      "choice": 3,
+      "fallback": false
+    },
+    {
+      "name": "actual_macro_atoms",
+      "choice": 3,
+      "fallback": false
+    }
+  ]
+}

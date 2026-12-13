@@ -146,10 +146,10 @@ async function select(selector, value) {
 }
 async function navigate(width, height, page = 'article') {
   await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false});
-  const url = page === 'article' ? new URL(articleUrl) : new URL('lab/', articleUrl);
+  const url = page === 'article' ? new URL(articleUrl) : new URL(page === 'v9' ? 'v9.html' : 'lab/', articleUrl);
   url.searchParams.set('qa', String(Date.now()));
   await call('Page.navigate', {url: url.href});
-  await waitFor(`location.href === ${JSON.stringify(url.href)} && (${page === 'article' ? articleReady : labReady})`, page + ' did not initialize at ' + width + ' pixels.');
+  await waitFor(`location.href === ${JSON.stringify(url.href)} && (${page === 'lab' ? labReady : articleReady})`, page + ' did not initialize at ' + width + ' pixels.');
   await evaluate("document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important')");
 }
 async function screenshot(name, selector = null) {
@@ -201,9 +201,9 @@ async function failureSnapshot() {
   })()`);
 }
 
-async function articleScenarios(width, height) {
+async function articleScenarios(width, height, page = 'article') {
   const checks = [];
-  await navigate(width, height);
+  await navigate(width, height, page);
   if (await evaluate("document.documentElement.dataset.articleModel === 'v10-coalition'")) {
     return coalitionArticleScenarios(width, height);
   }
@@ -453,6 +453,7 @@ try {
   await call('Page.enable'); await call('Runtime.enable');
   for (const [width, height] of [[1440, 1000], [390, 844], [360, 844]]) {
     await articleScenarios(width, height);
+    await articleScenarios(width, height, 'v9');
     await labScenarios(width, height);
   }
   if (errors.length) throw new Error(errors.join('\n'));

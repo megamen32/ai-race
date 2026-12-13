@@ -1,0 +1,2055 @@
+{
+  "version": "v9",
+  "horizons": [
+    6,
+    12,
+    24
+  ],
+  "source_sha256": {
+    "solvers/country_exhaustive.py": "1f91f41c3dd1646b972865f69127568f98157fe86ece19b9eb78e07ef86bbb3a",
+    "solvers/country_kernel.cpp": "ff077df0abde3a41d88ffdb5ed20fe7fcdf5eff8e3275292ccb133f9032024ae",
+    "solvers/dynamic_country.py": "0ec67d30a90f14dc6f91933ddb91850b59aff6783c76a1ed8c9bffb230b65a3e",
+    "solvers/dynamic_exhaustive.py": "5729121c0ce026b626a3db9babf33f16dde4645c0cb9ba20bea6a0e65e2f57ec",
+    "solvers/exhaustive.py": "8c9dcd3580f249453489ee3b09b768fe457f42d8b12d12579b5a3066dcf4b926",
+    "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+    "solvers/project_coordination.py": "8dcecf861d0a9c15bf1b10c80926e0387ba0d9988ec54eb831416a426e4b6f4b",
+    "solvers/project_country.py": "6cabcdcaf883defea97c61457c13ca33f75b6c5e51cc57ff98bcb85c5b948348",
+    "solvers/project_economy.py": "4f9972ae392db2eb0e4f378a559bc7dacb5cc447bdd2d52ce439172469677e6b",
+    "solvers/project_exhaustive.py": "556409c71093a128d6e0cbde9a42446ce1e3cfd011911863fe6058e987bdd013",
+    "solvers/project_kernel.cpp": "80c42caf287686d14a5cffa5b2feaf589e28d08b25fa12c41fb795a1890aa87d",
+    "solvers/project_precision.py": "9937eec973a785a8d7fb0ee291603f374154b8d8f3ac5d090af029da1579850d",
+    "versions/v6/country_model.py": "92eb3bab63f1387317edd32b0e66577e4dbcc0b03cc19657e0cb3bf24e461deb",
+    "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4",
+    "versions/v7/politics.py": "9a547d2ca9b428113ee5c9f8459b8ae2cf1434a228a5ea81b9392a8a1940482c",
+    "versions/v8/politics.py": "8c228693437e0aab5ed2560ba9691c3c84bfc13297187bb46f9903f10d5142ff",
+    "versions/v9/exact.py": "df3c9c50cdf1680aefd8be8d217e20e9306cb479ca282e17da5e965d5fc615a1",
+    "versions/v9/politics.py": "766791a78167345e0ff5d02a97b864c76e02752d3a78f9959d5ab7b34f78ef49",
+    "scripts/project_mechanism.py": "5be54985f88e29bb28c6cdb2ca7c2624f66d03b9292c74ef0c06d02bb7cbbdc0"
+  },
+  "modes": [
+    "distributed",
+    "compensated",
+    "central"
+  ],
+  "finance_policy": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "economic_scale": "Nominal-price convention (nominal=True), unchanged from the original diagnostic.",
+  "time_inputs": "Canonical v9 declared-decimal arrays, with a buffer covering the largest forecast horizon.",
+  "rates": "Canonical v9 declared-decimal acceptance and execution rates.",
+  "forecast": "Current events integrated exactly; future compensated plans succeed, with current finance policy.",
+  "unit": "Net discounted consumption change divided by the current unborrowed strategic fund.",
+  "pause": "Same already-installed constitution fee; no project in the current year.",
+  "current_rivals": "Same compensated technical plan in all counterfactual branches.",
+  "threshold_sweep": "Synthetic USA states just below the first research threshold. Current smooth frontier is fully adopted; both jump settings use identical stocks at each point. Other stocks are initial values.",
+  "scope": "Economic mechanism diagnostic, not a political equilibrium or a national prediction.",
+  "initial_values": [
+    {
+      "country": "USA",
+      "climate": 0,
+      "horizon": 6,
+      "cash_per_fund": [
+        -0.3881275648678746,
+        -0.390096357903845,
+        -0.6081301963811385
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.2258182932890544,
+        0.0
+      ],
+      "productive_probability": [
+        0.66607272,
+        0.9118092598441199,
+        0.8648
+      ]
+    },
+    {
+      "country": "USA",
+      "climate": 1,
+      "horizon": 6,
+      "cash_per_fund": [
+        -0.05670310848569557,
+        -0.17734191470201577,
+        -0.5824471407276733
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.082866796875,
+        0.0
+      ],
+      "productive_probability": [
+        0.089886589375,
+        0.334599609375,
+        0.801
+      ]
+    },
+    {
+      "country": "CHN",
+      "climate": 0,
+      "horizon": 6,
+      "cash_per_fund": [
+        -0.6165551245587501,
+        -0.6988632402663478,
+        -0.8958302037830342
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.2258182932890544,
+        0.0
+      ],
+      "productive_probability": [
+        0.66607272,
+        0.9118092598441199,
+        0.8648
+      ]
+    },
+    {
+      "country": "CHN",
+      "climate": 1,
+      "horizon": 6,
+      "cash_per_fund": [
+        -0.08752943366512496,
+        -0.29200412965914596,
+        -0.8489222863439065
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.08286679687500001,
+        0.0
+      ],
+      "productive_probability": [
+        0.089886589375,
+        0.334599609375,
+        0.801
+      ]
+    },
+    {
+      "country": "RUS",
+      "climate": 0,
+      "horizon": 6,
+      "cash_per_fund": [
+        -0.5482242144527852,
+        -0.6478581141267533,
+        -0.8459185332955307
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.22581829328905437,
+        0.0
+      ],
+      "productive_probability": [
+        0.66607272,
+        0.9118092598441199,
+        0.8648
+      ]
+    },
+    {
+      "country": "RUS",
+      "climate": 1,
+      "horizon": 6,
+      "cash_per_fund": [
+        -0.07830816956904413,
+        -0.26954796365227734,
+        -0.8026928135635061
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.08286679687499998,
+        0.0
+      ],
+      "productive_probability": [
+        0.089886589375,
+        0.334599609375,
+        0.801
+      ]
+    },
+    {
+      "country": "USA",
+      "climate": 0,
+      "horizon": 12,
+      "cash_per_fund": [
+        0.4510054084582401,
+        0.6758386800304804,
+        0.39953878094589484
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.2258182932890544,
+        0.0
+      ],
+      "productive_probability": [
+        0.66607272,
+        0.9118092598441199,
+        0.8648
+      ]
+    },
+    {
+      "country": "USA",
+      "climate": 1,
+      "horizon": 12,
+      "cash_per_fund": [
+        0.056537981773018685,
+        0.22422611188707092,
+        0.35088178022393823
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.082866796875,
+        0.0
+      ],
+      "productive_probability": [
+        0.089886589375,
+        0.334599609375,
+        0.801
+      ]
+    },
+    {
+      "country": "CHN",
+      "climate": 0,
+      "horizon": 12,
+      "cash_per_fund": [
+        -0.17479974040322793,
+        -0.17230919590720753,
+        -0.39276315464223366
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.2258182932890544,
+        0.0
+      ],
+      "productive_probability": [
+        0.66607272,
+        0.9118092598441199,
+        0.8648
+      ]
+    },
+    {
+      "country": "CHN",
+      "climate": 1,
+      "horizon": 12,
+      "cash_per_fund": [
+        -0.02791449429366593,
+        -0.09146075174732834,
+        -0.382968648090228
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.08286679687500001,
+        0.0
+      ],
+      "productive_probability": [
+        0.089886589375,
+        0.334599609375,
+        0.801
+      ]
+    },
+    {
+      "country": "RUS",
+      "climate": 0,
+      "horizon": 12,
+      "cash_per_fund": [
+        -0.15818450098527692,
+        -0.22603974564221696,
+        -0.44333030490835673
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.22581829328905437,
+        0.0
+      ],
+      "productive_probability": [
+        0.66607272,
+        0.9118092598441199,
+        0.8648
+      ]
+    },
+    {
+      "country": "RUS",
+      "climate": 1,
+      "horizon": 12,
+      "cash_per_fund": [
+        -0.025672265843101744,
+        -0.10260507856145294,
+        -0.42980524309851265
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.08286679687499998,
+        0.0
+      ],
+      "productive_probability": [
+        0.089886589375,
+        0.334599609375,
+        0.801
+      ]
+    },
+    {
+      "country": "USA",
+      "climate": 0,
+      "horizon": 24,
+      "cash_per_fund": [
+        3.6359572338612756,
+        4.895525029910802,
+        4.397826275664959
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.2258182932890544,
+        0.0
+      ],
+      "productive_probability": [
+        0.66607272,
+        0.9118092598441199,
+        0.8648
+      ]
+    },
+    {
+      "country": "USA",
+      "climate": 1,
+      "horizon": 24,
+      "cash_per_fund": [
+        0.4863475931156952,
+        1.7901905405440783,
+        4.054198481507439
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.082866796875,
+        0.0
+      ],
+      "productive_probability": [
+        0.089886589375,
+        0.334599609375,
+        0.801
+      ]
+    },
+    {
+      "country": "CHN",
+      "climate": 0,
+      "horizon": 24,
+      "cash_per_fund": [
+        0.3629162082753361,
+        0.4282457120780458,
+        0.18414537985184934
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.2258182932890544,
+        0.0
+      ],
+      "productive_probability": [
+        0.66607272,
+        0.9118092598441199,
+        0.8648
+      ]
+    },
+    {
+      "country": "CHN",
+      "climate": 1,
+      "horizon": 24,
+      "cash_per_fund": [
+        0.04465033418220778,
+        0.14076181297280566,
+        0.15137887287387988
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.08286679687500001,
+        0.0
+      ],
+      "productive_probability": [
+        0.089886589375,
+        0.334599609375,
+        0.801
+      ]
+    },
+    {
+      "country": "RUS",
+      "climate": 0,
+      "horizon": 24,
+      "cash_per_fund": [
+        0.1426579492608834,
+        0.016807279776802422,
+        -0.20921924547224735
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.22581829328905437,
+        0.0
+      ],
+      "productive_probability": [
+        0.66607272,
+        0.9118092598441199,
+        0.8648
+      ]
+    },
+    {
+      "country": "RUS",
+      "climate": 1,
+      "horizon": 24,
+      "cash_per_fund": [
+        0.014926457058874314,
+        0.004896222406963984,
+        -0.21296555923134847
+      ],
+      "transfer_per_fund": [
+        0.0,
+        0.08286679687499998,
+        0.0
+      ],
+      "productive_probability": [
+        0.089886589375,
+        0.334599609375,
+        0.801
+      ]
+    }
+  ],
+  "threshold_values": [
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": -0.08185274477567568,
+      "successful_net_pv_per_fund": -0.12038191321763736,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 0.024245307428901477,
+      "successful_net_pv_per_fund": 0.031766519175170066,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": -0.2143496725790931,
+      "successful_net_pv_per_fund": -0.20721284988331762,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 0.7554832804507688,
+      "successful_net_pv_per_fund": 1.1367421215670999,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.1685564762458405,
+      "successful_net_pv_per_fund": 1.286734911660923,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 0.8708992045392977,
+      "successful_net_pv_per_fund": 1.0477002827697708,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 0.7515721166542455,
+      "successful_net_pv_per_fund": 1.1308701444104265,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.1630299797097525,
+      "successful_net_pv_per_fund": 1.2806719030847598,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 0.8656709225915697,
+      "successful_net_pv_per_fund": 1.0416546283436283,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.170099154120245,
+      "successful_net_pv_per_fund": 1.7592205105175978,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.7968231125121112,
+      "successful_net_pv_per_fund": 1.9757475972269578,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.4078391823017564,
+      "successful_net_pv_per_fund": 1.6685836983137798,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.168198147321385,
+      "successful_net_pv_per_fund": 1.7563664575864708,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.7940935620799527,
+      "successful_net_pv_per_fund": 1.9727532741740945,
+      "expected_transfer_per_fund": 0.22581829328905434,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.4053125969354028,
+      "successful_net_pv_per_fund": 1.665662114865174,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.166703897832515,
+      "successful_net_pv_per_fund": 1.7541230846873823,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.7919474802143014,
+      "successful_net_pv_per_fund": 1.970399012445333,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.403326231482817,
+      "successful_net_pv_per_fund": 1.6633652075425727,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.166333946119465,
+      "successful_net_pv_per_fund": 1.7535676622808771,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.7914160671350308,
+      "successful_net_pv_per_fund": 1.9698160491516854,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.4028343861785457,
+      "successful_net_pv_per_fund": 1.6627964687541004,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 2.1458821554298626,
+      "successful_net_pv_per_fund": 3.2242001921800116,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 2.9851453631208846,
+      "successful_net_pv_per_fund": 3.277380437868612,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 2.5905930668841433,
+      "successful_net_pv_per_fund": 3.0362454519936906,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 2.9638562262442774,
+      "successful_net_pv_per_fund": 4.452255397345018,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 4.10034589118667,
+      "successful_net_pv_per_fund": 4.500370267887057,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 3.648166022407385,
+      "successful_net_pv_per_fund": 4.259155900101047,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 2.9529505541230225,
+      "successful_net_pv_per_fund": 4.435882302045072,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 4.085169951136075,
+      "successful_net_pv_per_fund": 4.483723645769623,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 3.6337792312396506,
+      "successful_net_pv_per_fund": 4.2425199251152295,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 3.2894178781636185,
+      "successful_net_pv_per_fund": 4.941033337266265,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 4.684178734677436,
+      "successful_net_pv_per_fund": 5.1406249973109315,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 4.068129658370645,
+      "successful_net_pv_per_fund": 4.744775275636731,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 3.2849555996035185,
+      "successful_net_pv_per_fund": 4.934333950808733,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 4.677856709616748,
+      "successful_net_pv_per_fund": 5.13369038115779,
+      "expected_transfer_per_fund": 0.22581829328905434,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 4.062246697660093,
+      "successful_net_pv_per_fund": 4.73797259211389,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 3.281453019287635,
+      "successful_net_pv_per_fund": 4.929075395382707,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 4.672892903289054,
+      "successful_net_pv_per_fund": 5.12824557749756,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "central",
+      "expected_net_pv_per_fund": 4.057627982018326,
+      "successful_net_pv_per_fund": 4.73263180159381,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 3.280586512396594,
+      "successful_net_pv_per_fund": 4.927774476031077,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 4.671664702586379,
+      "successful_net_pv_per_fund": 5.126898360998953,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "central",
+      "expected_net_pv_per_fund": 4.056485216210192,
+      "successful_net_pv_per_fund": 4.731310379521499,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 5.466744628657055,
+      "successful_net_pv_per_fund": 8.209935793582801,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 7.380383454046204,
+      "successful_net_pv_per_fund": 8.094884277587566,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 6.754689811339085,
+      "successful_net_pv_per_fund": 7.851343445119201,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 6.180454997950417,
+      "successful_net_pv_per_fund": 9.281455986292933,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 8.349484569808828,
+      "successful_net_pv_per_fund": 9.157578941345715,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 7.673489552655967,
+      "successful_net_pv_per_fund": 8.913785329158149,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 6.153602428570735,
+      "successful_net_pv_per_fund": 9.241141214987358,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 8.312506032023563,
+      "successful_net_pv_per_fund": 9.117022146419762,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 7.638394401020437,
+      "successful_net_pv_per_fund": 8.873203516443615,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 6.356158818384307,
+      "successful_net_pv_per_fund": 9.545246733396178,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 8.856199045532561,
+      "successful_net_pv_per_fund": 9.713225515851608,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 7.897260962465541,
+      "successful_net_pv_per_fund": 9.17254042838291,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 6.345676589942631,
+      "successful_net_pv_per_fund": 9.52950937000187,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 8.841588537605544,
+      "successful_net_pv_per_fund": 9.69720116696742,
+      "expected_transfer_per_fund": 0.22581829328905434,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 7.883558193249536,
+      "successful_net_pv_per_fund": 9.156695413100758,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 6.3374483176487155,
+      "successful_net_pv_per_fund": 9.517155955657087,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 8.830117294749842,
+      "successful_net_pv_per_fund": 9.684619836904709,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "central",
+      "expected_net_pv_per_fund": 7.872800047651682,
+      "successful_net_pv_per_fund": 9.144255374250328,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 6.335412669890403,
+      "successful_net_pv_per_fund": 9.514099761194847,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 8.82727901903587,
+      "successful_net_pv_per_fund": 9.681506893528447,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "base",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "central",
+      "expected_net_pv_per_fund": 7.870138265214875,
+      "successful_net_pv_per_fund": 9.14117745746401,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": -0.45512538425015037,
+      "successful_net_pv_per_fund": -0.6807901513368547,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": -0.4864929124521049,
+      "successful_net_pv_per_fund": -0.5283706085924518,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": -0.6987487026615562,
+      "successful_net_pv_per_fund": -0.7673412380452779,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": -0.4576579448366453,
+      "successful_net_pv_per_fund": -0.6845923796978883,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": -0.4903259644065825,
+      "successful_net_pv_per_fund": -0.5325785740771027,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": -0.7023532405188815,
+      "successful_net_pv_per_fund": -0.7715092975472728,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": -0.4587620356855466,
+      "successful_net_pv_per_fund": -0.6862499927718801,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": -0.49201187913308936,
+      "successful_net_pv_per_fund": -0.5344295581726777,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": -0.7039386411853613,
+      "successful_net_pv_per_fund": -0.7733425545621662,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": -0.45897127296159945,
+      "successful_net_pv_per_fund": -0.6865641285558122,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": -0.492332568254271,
+      "successful_net_pv_per_fund": -0.534781659635757,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": -0.7042402098691545,
+      "successful_net_pv_per_fund": -0.7736912695064229,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": -0.45937878451053404,
+      "successful_net_pv_per_fund": -0.6871759409551168,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": -0.4929583197397273,
+      "successful_net_pv_per_fund": -0.5354687183053467,
+      "expected_transfer_per_fund": 0.22581829328905434,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": -0.7048286509795886,
+      "successful_net_pv_per_fund": -0.7743717055730673,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": -0.45969458982596023,
+      "successful_net_pv_per_fund": -0.687650071340499,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": -0.49344436924167123,
+      "successful_net_pv_per_fund": -0.5360024003699859,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "central",
+      "expected_net_pv_per_fund": -0.7052857185430371,
+      "successful_net_pv_per_fund": -0.7749002295826054,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": -0.4597721610595081,
+      "successful_net_pv_per_fund": -0.6877665319479052,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": -0.49356391261085625,
+      "successful_net_pv_per_fund": -0.536133660649683,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 6,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "central",
+      "expected_net_pv_per_fund": -0.7053981336395488,
+      "successful_net_pv_per_fund": -0.7750302192871749,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 0.20148724952649255,
+      "successful_net_pv_per_fund": 0.30500706578478787,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 0.3285301004807776,
+      "successful_net_pv_per_fund": 0.36389345912783255,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 0.07119764217315355,
+      "successful_net_pv_per_fund": 0.12297599696248096,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 0.19015434757000563,
+      "successful_net_pv_per_fund": 0.2879925542814689,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 0.3124778953915278,
+      "successful_net_pv_per_fund": 0.3462823978251367,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 0.055995092835954725,
+      "successful_net_pv_per_fund": 0.10539673084638618,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 0.1850892021469094,
+      "successful_net_pv_per_fund": 0.2803880611518055,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 0.3052834832825551,
+      "successful_net_pv_per_fund": 0.3383890369673957,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 0.049180089982885165,
+      "successful_net_pv_per_fund": 0.09751629276466829,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 0.18411950615195366,
+      "successful_net_pv_per_fund": 0.27893222012148106,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 0.3039045742181967,
+      "successful_net_pv_per_fund": 0.33687614212656086,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 0.0478737932311545,
+      "successful_net_pv_per_fund": 0.09600577385656164,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 0.18222131800153754,
+      "successful_net_pv_per_fund": 0.2760823989331639,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 0.3012038003861954,
+      "successful_net_pv_per_fund": 0.33391291753329366,
+      "expected_transfer_per_fund": 0.22581829328905434,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 0.0453151366982921,
+      "successful_net_pv_per_fund": 0.09304710534030076,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 0.18074121462256748,
+      "successful_net_pv_per_fund": 0.2738602641203614,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 0.2990964186997177,
+      "successful_net_pv_per_fund": 0.3316007277402192,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "central",
+      "expected_net_pv_per_fund": 0.04331855021881161,
+      "successful_net_pv_per_fund": 0.09073837906893113,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 0.18037640055117507,
+      "successful_net_pv_per_fund": 0.27331255504830626,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 0.29857679118368713,
+      "successful_net_pv_per_fund": 0.331030596790285,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 12,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "central",
+      "expected_net_pv_per_fund": 0.042826228676644984,
+      "successful_net_pv_per_fund": 0.09016908958908995,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.1348933334518911,
+      "successful_net_pv_per_fund": 1.7063646892067448,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.4719435192523134,
+      "successful_net_pv_per_fund": 1.615352990063772,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -10.0,
+      "accumulated_research": 41.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.151726360780605,
+      "successful_net_pv_per_fund": 1.372431036980348,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.0960874934341396,
+      "successful_net_pv_per_fund": 1.6481040235879043,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.418279516046411,
+      "successful_net_pv_per_fund": 1.5564936178498145,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -5.0,
+      "accumulated_research": 46.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.100801696450082,
+      "successful_net_pv_per_fund": 1.3135449773937118,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.0783968357371538,
+      "successful_net_pv_per_fund": 1.621544374519878,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.393789944472057,
+      "successful_net_pv_per_fund": 1.5296327097503823,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.5,
+      "accumulated_research": 49.048454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.077558631940037,
+      "successful_net_pv_per_fund": 1.28666816829329,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.0749833329273117,
+      "successful_net_pv_per_fund": 1.6164195545004627,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.3890625714876745,
+      "successful_net_pv_per_fund": 1.524447549718455,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -2.0,
+      "accumulated_research": 49.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.0730716091410513,
+      "successful_net_pv_per_fund": 1.2814796590437691,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.0682754010815545,
+      "successful_net_pv_per_fund": 1.6063486843922306,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.3797707870812272,
+      "successful_net_pv_per_fund": 1.5142559394432376,
+      "expected_transfer_per_fund": 0.22581829328905434,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1.0,
+      "accumulated_research": 50.548454853771354,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.0642519787762803,
+      "successful_net_pv_per_fund": 1.2712811965498154,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.0630204629566178,
+      "successful_net_pv_per_fund": 1.5984592483484659,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.3724898406774328,
+      "successful_net_pv_per_fund": 1.5062698679935052,
+      "expected_transfer_per_fund": 0.2258182932890544,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -0.2,
+      "accumulated_research": 51.34845485377135,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.0573407625921531,
+      "successful_net_pv_per_fund": 1.2632895034599363,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "distributed",
+      "expected_net_pv_per_fund": 1.061721867158769,
+      "successful_net_pv_per_fund": 1.596509617686743,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.66607272
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "compensated",
+      "expected_net_pv_per_fund": 1.3706903256771374,
+      "successful_net_pv_per_fund": 1.5042960742783271,
+      "expected_transfer_per_fund": 0.22581829328905437,
+      "productive_probability": 0.9118092598441199
+    },
+    {
+      "environment": "no_jumps",
+      "horizon": 24,
+      "country": "USA",
+      "climate": "calm",
+      "research_offset": -1e-06,
+      "accumulated_research": 51.548453853771356,
+      "mode": "central",
+      "expected_net_pv_per_fund": 1.0556325943898526,
+      "successful_net_pv_per_fund": 1.2613142858347046,
+      "expected_transfer_per_fund": 0.0,
+      "productive_probability": 0.8648
+    }
+  ]
+}
