@@ -35,3 +35,13 @@ The completed 196-case width pilot is preserved at `out/v10-width-20261213` (eng
 The scoped perfect-incumbent extension is commit 648578e; default behavior replays the pilot bit-for-bit on the actual 60-year path. `scripts/confirm_v10_width.py` freezes 42 cases / 112 GDP policies and 472 comparisons from pilot validation, then uses a new seed and 1024 paths. Five cohorts cover baseline, no imitation, matched autonomy zero/half, and fixed incumbent share; a sixth intervention changes only the focal T incumbent trust. Selected policies also receive joint precision refinement on 128 paths. GDP is the sole primary outcome; finite refinement is not a rigorous exact-game error bound.
 
 Owner: this continuation session. Working copy remains `/home/roomhacker/worktrees/ai-race/v10-f-width-20261213`; unique results will be preserved under `versions/v10_width/results`, with raw run data at `out/v10-width-confirmation-20261213`. Submit a separate PR after full numerical execution, report validation and CI; merge remains manual by the repository owner.
+
+## Width confirmation completion, 13 December 2026
+
+The full run completed successfully at 2026-12-13 17:26:17 UTC (20:26:17 Moscow): 42 primary cases, 112 frozen policies, 1024 fresh paths each, and 18 joint-precision audit cases on 128 paths. The original 196-case pilot is preserved. Computation used engine commit a96ea34447cafef7de775a87e6a7e7f4b9bf1fb7. The owned transient systemd service exited with status 0 and was stopped.
+
+Published evidence: `docs/v10-width-results.md`, `docs/figures/v10-width/`, and `versions/v10_width/results/`, including raw confirmation/audit paths, frozen inputs, runtime completion, 48 passing width tests, source-compatibility evidence and independent recomputation of all 472 primary intervals. The largest independent interval discrepancy is 1.0732037480920553e-10.
+
+Findings: after measured finite refinement the baseline D/T/H candidate sets all retain n = 6, 8, 12, 20. The focal fully trusting T incumbent has the interior candidate set {8, 12}; no unique width or exact-large-game convergence is certified. Baseline D-T separation largely disappears with equal autonomous budget fractions, and removing imitation leaves the separately selected baseline gap almost unchanged. These are conditional synthetic-model findings for frozen best-found policies.
+
+A separate PR is the delivery target. The working copy, original pilot and completed full run remain preserved until review/merge; they contain the scientific source data. No additional worktrees were created. Merge remains manual by the repository owner.
