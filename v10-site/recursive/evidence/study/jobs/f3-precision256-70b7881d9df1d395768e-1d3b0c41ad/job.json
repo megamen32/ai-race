@@ -1,0 +1,66 @@
+{
+  "case": {
+    "gdp_measure": "ppp",
+    "focal": "USA",
+    "depth": 1,
+    "width": 5,
+    "grouping": "interest",
+    "world": "independent",
+    "world_leader": "largest",
+    "country_leader": "weighted",
+    "equal_votes": false,
+    "coverage": 0.8,
+    "interest_correlation": 0.2,
+    "missing_players": 16,
+    "pivotal_samples": 256,
+    "action_candidates": 32,
+    "coup_grid": 9,
+    "block_size": 64,
+    "exact_limit": 6,
+    "force_approx": false,
+    "nonlinear_subproject_values": false,
+    "cost_per_stage": false,
+    "small_actors": 0,
+    "trades": 0,
+    "course_rate": 0.25,
+    "trace_state_digest": false,
+    "gdp_resource_model": "empirical",
+    "wealth_resource_model": "empirical",
+    "residual_response": "adaptive",
+    "id": "ppp-USA-d1-w5-interest-independent-missing16"
+  },
+  "profiles": [
+    {
+      "id": "p-0000",
+      "rule_ids": [
+        0
+      ]
+    },
+    {
+      "id": "p-0075",
+      "rule_ids": [
+        75
+      ]
+    },
+    {
+      "id": "p-0175",
+      "rule_ids": [
+        175
+      ]
+    },
+    {
+      "id": "p-0563",
+      "rule_ids": [
+        563
+      ]
+    }
+  ],
+  "paths": 8,
+  "years": 60,
+  "seed": 2026121306,
+  "split": "precision_refined",
+  "workers": 30,
+  "data": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/out/f-build-3418553c712a/inputs/empirical.json",
+  "physical": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/out/f-build-3418553c712a/inputs/physical_reference.json",
+  "output": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/out/recursive-study-3418553c712a/epochs/b33ee05c55ecdc20076e/jobs/f3-precision256-70b7881d9df1d395768e/raw.attempt1.ndjson"
+}

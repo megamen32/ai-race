@@ -1,0 +1,1109 @@
+{
+  "schema": "stage-f-independent-approximation-audit/1",
+  "profiles": [
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "profile_id": "p-0000",
+      "n": 8,
+      "focal": "DEU",
+      "metrics": {
+        "gdp": {
+          "signed_mean_error": 5.029620683302028,
+          "max_path_absolute_error": 698.625720816708,
+          "mean_path_absolute_error": 191.27112154932342,
+          "different_paths": 7
+        },
+        "p5": {
+          "signed_error": 13.292523928865194
+        },
+        "gdp_ratio": {
+          "signed_mean_error": 0.0010734225393660979,
+          "max_path_absolute_error": 0.14910082539528657,
+          "mean_path_absolute_error": 0.040821116726059536,
+          "different_paths": 7
+        },
+        "p5_ratio": {
+          "signed_error": 0.002836892817320358
+        },
+        "race": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "catastrophe": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "will": {
+          "signed_mean_error": -0.006304031893674813,
+          "max_path_absolute_error": 0.35674630749642133,
+          "mean_path_absolute_error": 0.10737218930289785,
+          "different_paths": 7
+        }
+      },
+      "diagnostic_errors": {
+        "world_gdp": {
+          "signed_mean_error": 2581.059508314538,
+          "max_path_absolute_error": 21867.250578179606
+        },
+        "naive_product": {
+          "signed_mean_error": -0.0035994279580295087,
+          "max_path_absolute_error": 0.24746649568138993
+        },
+        "path_accounting_w": {
+          "signed_mean_error": -0.006304031893674813,
+          "max_path_absolute_error": 0.35674630749642133
+        },
+        "max_mass_error": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "max_ledger_error": {
+          "signed_mean_error": 3.4637432677139382e-19,
+          "max_path_absolute_error": 3.8918069529687786e-17
+        },
+        "max_chip_excess": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "trade_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "world_transfer_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "parent_refund_deviation": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "transfer_forecast_error": {
+          "signed_mean_error": 1.8762769116165146e-14,
+          "max_path_absolute_error": 2.113864638886298e-13
+        },
+        "transfer_settled": {
+          "signed_mean_error": 130.78332732759668,
+          "max_path_absolute_error": 1358.5660899432878
+        },
+        "parent_transfer_settled": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "path_factor_average": {
+          "signed_mean_error": -0.003599427958029505,
+          "max_path_absolute_error": 0.24746649568138993
+        },
+        "gate_covariance_gap": {
+          "signed_mean_error": 3.469446951953614e-18,
+          "max_path_absolute_error": 1.1102230246251565e-16
+        },
+        "world_factor_average": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "unfunded_project_commits": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        }
+      },
+      "all_economic_actors": {
+        "max_GDP_absolute_error": 18880.37095725414,
+        "max_race_credit_error": 1,
+        "hit_year_mismatches": 1,
+        "world_GDP_mean_error": 2581.059508314589
+      }
+    },
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "profile_id": "p-0034",
+      "n": 8,
+      "focal": "DEU",
+      "metrics": {
+        "gdp": {
+          "signed_mean_error": -103.27266894207492,
+          "max_path_absolute_error": 370.2318693572124,
+          "mean_path_absolute_error": 104.65905956156143,
+          "different_paths": 6
+        },
+        "p5": {
+          "signed_error": -44.993811157462915
+        },
+        "gdp_ratio": {
+          "signed_mean_error": -0.022040471344279944,
+          "max_path_absolute_error": 0.07901495130220537,
+          "mean_path_absolute_error": 0.022336355076479297,
+          "different_paths": 6
+        },
+        "p5_ratio": {
+          "signed_error": -0.00960258716700979
+        },
+        "race": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "catastrophe": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "will": {
+          "signed_mean_error": -0.06456057880961498,
+          "max_path_absolute_error": 0.2303668309695468,
+          "mean_path_absolute_error": 0.06567232149827387,
+          "different_paths": 6
+        }
+      },
+      "diagnostic_errors": {
+        "world_gdp": {
+          "signed_mean_error": 2472.7572186891557,
+          "max_path_absolute_error": 21792.84053582803
+        },
+        "naive_product": {
+          "signed_mean_error": -0.04572138696991128,
+          "max_path_absolute_error": 0.16187706961992226
+        },
+        "path_accounting_w": {
+          "signed_mean_error": -0.06456057880961498,
+          "max_path_absolute_error": 0.2303668309695468
+        },
+        "max_mass_error": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "max_ledger_error": {
+          "signed_mean_error": 3.024285800893422e-18,
+          "max_path_absolute_error": 3.8918069529687786e-17
+        },
+        "max_chip_excess": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "trade_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "world_transfer_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "parent_refund_deviation": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "transfer_forecast_error": {
+          "signed_mean_error": -1.7985612998927536e-14,
+          "max_path_absolute_error": 2.255973186038318e-13
+        },
+        "transfer_settled": {
+          "signed_mean_error": 67.03394962413859,
+          "max_path_absolute_error": 1336.4456961229098
+        },
+        "parent_transfer_settled": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "path_factor_average": {
+          "signed_mean_error": -0.04572138696991126,
+          "max_path_absolute_error": 0.16187706961992226
+        },
+        "gate_covariance_gap": {
+          "signed_mean_error": 2.7755575615628914e-17,
+          "max_path_absolute_error": 5.551115123125783e-17
+        },
+        "world_factor_average": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "unfunded_project_commits": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        }
+      },
+      "all_economic_actors": {
+        "max_GDP_absolute_error": 18880.37095725414,
+        "max_race_credit_error": 1,
+        "hit_year_mismatches": 1,
+        "world_GDP_mean_error": 2472.757218689243
+      }
+    },
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "profile_id": "p-0075",
+      "n": 8,
+      "focal": "DEU",
+      "metrics": {
+        "gdp": {
+          "signed_mean_error": -33.0253625056946,
+          "max_path_absolute_error": 170.3018201414725,
+          "mean_path_absolute_error": 70.24157660337664,
+          "different_paths": 6
+        },
+        "p5": {
+          "signed_error": -54.55274385154553
+        },
+        "gdp_ratio": {
+          "signed_mean_error": -0.007048278730449886,
+          "max_path_absolute_error": 0.03634584469596858,
+          "mean_path_absolute_error": 0.014990969751852878,
+          "different_paths": 6
+        },
+        "p5_ratio": {
+          "signed_error": -0.011642656280010044
+        },
+        "race": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "catastrophe": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "will": {
+          "signed_mean_error": -0.021811396108799664,
+          "max_path_absolute_error": 0.11601490296756556,
+          "mean_path_absolute_error": 0.043427987162120193,
+          "different_paths": 6
+        }
+      },
+      "diagnostic_errors": {
+        "world_gdp": {
+          "signed_mean_error": 2543.0045251254924,
+          "max_path_absolute_error": 21644.785353079787
+        },
+        "naive_product": {
+          "signed_mean_error": -0.014807919610662613,
+          "max_path_absolute_error": 0.0783859958558997
+        },
+        "path_accounting_w": {
+          "signed_mean_error": -0.021811396108799664,
+          "max_path_absolute_error": 0.11601490296756556
+        },
+        "max_mass_error": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "max_ledger_error": {
+          "signed_mean_error": 3.4637432677139382e-19,
+          "max_path_absolute_error": 3.8918069529687786e-17
+        },
+        "max_chip_excess": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "trade_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "world_transfer_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "parent_refund_deviation": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "transfer_forecast_error": {
+          "signed_mean_error": 1.2323475573339238e-14,
+          "max_path_absolute_error": 2.113864638886298e-13
+        },
+        "transfer_settled": {
+          "signed_mean_error": 113.52883659067697,
+          "max_path_absolute_error": 1281.9731266722374
+        },
+        "parent_transfer_settled": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "path_factor_average": {
+          "signed_mean_error": -0.014807919610662652,
+          "max_path_absolute_error": 0.07838599585589967
+        },
+        "gate_covariance_gap": {
+          "signed_mean_error": -3.8163916471489756e-17,
+          "max_path_absolute_error": 1.1102230246251565e-16
+        },
+        "world_factor_average": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "unfunded_project_commits": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        }
+      },
+      "all_economic_actors": {
+        "max_GDP_absolute_error": 18880.37095725414,
+        "max_race_credit_error": 1,
+        "hit_year_mismatches": 1,
+        "world_GDP_mean_error": 2543.0045251256015
+      }
+    },
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "profile_id": "p-0175",
+      "n": 8,
+      "focal": "DEU",
+      "metrics": {
+        "gdp": {
+          "signed_mean_error": -272.55952990772334,
+          "max_path_absolute_error": 648.6813867744768,
+          "mean_path_absolute_error": 272.55952990772334,
+          "different_paths": 8
+        },
+        "p5": {
+          "signed_error": -427.9484182230499
+        },
+        "gdp_ratio": {
+          "signed_mean_error": -0.05816970327271265,
+          "max_path_absolute_error": 0.13844169675511964,
+          "mean_path_absolute_error": 0.05816970327271265,
+          "different_paths": 8
+        },
+        "p5_ratio": {
+          "signed_error": -0.09133282741017856
+        },
+        "race": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "catastrophe": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "will": {
+          "signed_mean_error": -0.15511461608769886,
+          "max_path_absolute_error": 0.4061531845180701,
+          "mean_path_absolute_error": 0.1555384299380887,
+          "different_paths": 8
+        }
+      },
+      "diagnostic_errors": {
+        "world_gdp": {
+          "signed_mean_error": 2303.470357723505,
+          "max_path_absolute_error": 21466.196999097592
+        },
+        "naive_product": {
+          "signed_mean_error": -0.11158562862897359,
+          "max_path_absolute_error": 0.29223811527331567
+        },
+        "path_accounting_w": {
+          "signed_mean_error": -0.15511461608769886,
+          "max_path_absolute_error": 0.4061531845180701
+        },
+        "max_mass_error": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "max_ledger_error": {
+          "signed_mean_error": 3.140350487846842e-18,
+          "max_path_absolute_error": 3.8918069529687786e-17
+        },
+        "max_chip_excess": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "trade_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "world_transfer_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "parent_refund_deviation": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "transfer_forecast_error": {
+          "signed_mean_error": -7.438494264988549e-15,
+          "max_path_absolute_error": 2.007283228522283e-13
+        },
+        "transfer_settled": {
+          "signed_mean_error": -20.583378544924017,
+          "max_path_absolute_error": 1121.8959616015072
+        },
+        "parent_transfer_settled": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "path_factor_average": {
+          "signed_mean_error": -0.1115856286289736,
+          "max_path_absolute_error": 0.2922381152733158
+        },
+        "gate_covariance_gap": {
+          "signed_mean_error": -1.734723475976807e-17,
+          "max_path_absolute_error": 2.7755575615628914e-16
+        },
+        "world_factor_average": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "unfunded_project_commits": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        }
+      },
+      "all_economic_actors": {
+        "max_GDP_absolute_error": 18880.37095725414,
+        "max_race_credit_error": 1,
+        "hit_year_mismatches": 1,
+        "world_GDP_mean_error": 2303.4703577235996
+      }
+    },
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "profile_id": "p-0563",
+      "n": 8,
+      "focal": "DEU",
+      "metrics": {
+        "gdp": {
+          "signed_mean_error": -21.738922195298528,
+          "max_path_absolute_error": 194.15116151165785,
+          "mean_path_absolute_error": 39.78731729518813,
+          "different_paths": 5
+        },
+        "p5": {
+          "signed_error": 5.164180990557725
+        },
+        "gdp_ratio": {
+          "signed_mean_error": -0.004639524635213554,
+          "max_path_absolute_error": 0.04143577536624443,
+          "mean_path_absolute_error": 0.00849141632237882,
+          "different_paths": 5
+        },
+        "p5_ratio": {
+          "signed_error": 0.001102140424035003
+        },
+        "race": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "catastrophe": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "will": {
+          "signed_mean_error": -0.008396516156541248,
+          "max_path_absolute_error": 0.09611891922775448,
+          "mean_path_absolute_error": 0.022434267041801303,
+          "different_paths": 5
+        }
+      },
+      "diagnostic_errors": {
+        "world_gdp": {
+          "signed_mean_error": 2554.290965435932,
+          "max_path_absolute_error": 21792.840535828145
+        },
+        "naive_product": {
+          "signed_mean_error": -0.007111333570085403,
+          "max_path_absolute_error": 0.07155232272039669
+        },
+        "path_accounting_w": {
+          "signed_mean_error": -0.008396516156541248,
+          "max_path_absolute_error": 0.09611891922775448
+        },
+        "max_mass_error": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "max_ledger_error": {
+          "signed_mean_error": 3.4637432677139382e-19,
+          "max_path_absolute_error": 3.8918069529687786e-17
+        },
+        "max_chip_excess": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "trade_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "world_transfer_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "parent_refund_deviation": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "transfer_forecast_error": {
+          "signed_mean_error": 7.882583474838611e-15,
+          "max_path_absolute_error": 2.078337502098293e-13
+        },
+        "transfer_settled": {
+          "signed_mean_error": 121.64363016910261,
+          "max_path_absolute_error": 1336.4456961229062
+        },
+        "parent_transfer_settled": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "path_factor_average": {
+          "signed_mean_error": -0.007111333570085395,
+          "max_path_absolute_error": 0.07155232272039669
+        },
+        "gate_covariance_gap": {
+          "signed_mean_error": 8.673617379884035e-18,
+          "max_path_absolute_error": 6.938893903907228e-17
+        },
+        "world_factor_average": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "unfunded_project_commits": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        }
+      },
+      "all_economic_actors": {
+        "max_GDP_absolute_error": 18880.37095725414,
+        "max_race_credit_error": 1,
+        "hit_year_mismatches": 1,
+        "world_GDP_mean_error": 2554.2909654359974
+      }
+    },
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "profile_id": "p-1307",
+      "n": 8,
+      "focal": "DEU",
+      "metrics": {
+        "gdp": {
+          "signed_mean_error": 49.77694804571547,
+          "max_path_absolute_error": 210.66476677119317,
+          "mean_path_absolute_error": 50.35269966722399,
+          "different_paths": 5
+        },
+        "p5": {
+          "signed_error": 35.88336771064496
+        },
+        "gdp_ratio": {
+          "signed_mean_error": 0.010623405091066851,
+          "max_path_absolute_error": 0.04496011193314109,
+          "mean_path_absolute_error": 0.010746282104368454,
+          "different_paths": 5
+        },
+        "p5_ratio": {
+          "signed_error": 0.007658234708801004
+        },
+        "race": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "catastrophe": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0,
+          "mean_path_absolute_error": 0.0,
+          "different_paths": 0
+        },
+        "will": {
+          "signed_mean_error": 0.04311342794742608,
+          "max_path_absolute_error": 0.16214605807990745,
+          "mean_path_absolute_error": 0.043483297106512775,
+          "different_paths": 6
+        }
+      },
+      "diagnostic_errors": {
+        "world_gdp": {
+          "signed_mean_error": 2625.806835676958,
+          "max_path_absolute_error": 21792.840535828145
+        },
+        "naive_product": {
+          "signed_mean_error": 0.030643288282238643,
+          "max_path_absolute_error": 0.11538242623241826
+        },
+        "path_accounting_w": {
+          "signed_mean_error": 0.04311342794742608,
+          "max_path_absolute_error": 0.16214605807990745
+        },
+        "max_mass_error": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "max_ledger_error": {
+          "signed_mean_error": 3.4637432677139382e-19,
+          "max_path_absolute_error": 3.8918069529687786e-17
+        },
+        "max_chip_excess": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "trade_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "world_transfer_net": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "parent_refund_deviation": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "transfer_forecast_error": {
+          "signed_mean_error": 1.454392162258955e-14,
+          "max_path_absolute_error": 2.078337502098293e-13
+        },
+        "transfer_settled": {
+          "signed_mean_error": 241.88013023749818,
+          "max_path_absolute_error": 1336.4456961229062
+        },
+        "parent_transfer_settled": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "path_factor_average": {
+          "signed_mean_error": 0.03064328828223865,
+          "max_path_absolute_error": 0.11538242623241828
+        },
+        "gate_covariance_gap": {
+          "signed_mean_error": 8.890457814381136e-18,
+          "max_path_absolute_error": 2.7755575615628914e-17
+        },
+        "world_factor_average": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        },
+        "unfunded_project_commits": {
+          "signed_mean_error": 0.0,
+          "max_path_absolute_error": 0.0
+        }
+      },
+      "all_economic_actors": {
+        "max_GDP_absolute_error": 18880.37095725414,
+        "max_race_credit_error": 1,
+        "hit_year_mismatches": 1,
+        "world_GDP_mean_error": 2625.8068356770164
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "a": "p-0000",
+      "b": "p-0075",
+      "contrast_absolute_errors": {
+        "gdp": 38.05498318899663,
+        "race": 0.0,
+        "p5": 67.84526778041072,
+        "catastrophe": 0.0
+      },
+      "contrast_error_intervals": {
+        "gdp": {
+          "difference": 38.05498318899663,
+          "lower": -1219.3326731522375,
+          "upper": 1295.4426395302307,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 125.23320497560238,
+          "method": "paired Student; approximate for nonnormal finite samples",
+          "sample_degenerate": false,
+          "absolute_upper_bound": 1295.4426395302307,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "race": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "p5": {
+          "difference": 67.84526778041072,
+          "lower": -257.2392535277392,
+          "upper": 354.4536682859458,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "q": 0.05,
+          "method": "four-arm paired percentile bootstrap; linear quantile; approximate",
+          "repetitions": 4000,
+          "bootstrap_seed": 413063,
+          "expected_tail_observations": 0.4,
+          "tail_exploratory": true,
+          "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+          "bootstrap_resolution_insufficient": true,
+          "absolute_upper_bound": 354.4536682859458,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": false,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "catastrophe": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        }
+      }
+    },
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "a": "p-0034",
+      "b": "p-0175",
+      "contrast_absolute_errors": {
+        "gdp": 169.28686096564843,
+        "race": 0.0,
+        "p5": 382.95460706558697,
+        "catastrophe": 0.0
+      },
+      "contrast_error_intervals": {
+        "gdp": {
+          "difference": 169.28686096564843,
+          "lower": -411.3828336910458,
+          "upper": 749.9565556223426,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 57.83349830684792,
+          "method": "paired Student; approximate for nonnormal finite samples",
+          "sample_degenerate": false,
+          "absolute_upper_bound": 749.9565556223426,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "race": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "p5": {
+          "difference": 382.95460706558697,
+          "lower": -0.09483365886080719,
+          "upper": 538.296304047476,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "q": 0.05,
+          "method": "four-arm paired percentile bootstrap; linear quantile; approximate",
+          "repetitions": 4000,
+          "bootstrap_seed": 413064,
+          "expected_tail_observations": 0.4,
+          "tail_exploratory": true,
+          "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+          "bootstrap_resolution_insufficient": true,
+          "absolute_upper_bound": 538.296304047476,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": false,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "catastrophe": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        }
+      }
+    },
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "a": "p-0075",
+      "b": "p-0563",
+      "contrast_absolute_errors": {
+        "gdp": 11.286440310396074,
+        "race": 0.0,
+        "p5": 59.71692484210325,
+        "catastrophe": 0.0
+      },
+      "contrast_error_intervals": {
+        "gdp": {
+          "difference": -11.286440310396074,
+          "lower": -445.75915267873427,
+          "upper": 423.1862720579421,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 43.27258182464927,
+          "method": "paired Student; approximate for nonnormal finite samples",
+          "sample_degenerate": false,
+          "absolute_upper_bound": 445.75915267873427,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "race": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "p5": {
+          "difference": -59.71692484210325,
+          "lower": -225.59508609339719,
+          "upper": 89.26791738987231,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "q": 0.05,
+          "method": "four-arm paired percentile bootstrap; linear quantile; approximate",
+          "repetitions": 4000,
+          "bootstrap_seed": 413065,
+          "expected_tail_observations": 0.4,
+          "tail_exploratory": true,
+          "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+          "bootstrap_resolution_insufficient": true,
+          "absolute_upper_bound": 225.59508609339719,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": false,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "catastrophe": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        }
+      }
+    },
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "a": "p-0175",
+      "b": "p-0563",
+      "contrast_absolute_errors": {
+        "gdp": 250.82060771242482,
+        "race": 0.0,
+        "p5": 433.1125992136076,
+        "catastrophe": 0.0
+      },
+      "contrast_error_intervals": {
+        "gdp": {
+          "difference": -250.82060771242482,
+          "lower": -1024.3052769646797,
+          "upper": 522.6640615398301,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 77.0374702196582,
+          "method": "paired Student; approximate for nonnormal finite samples",
+          "sample_degenerate": false,
+          "absolute_upper_bound": 1024.3052769646797,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "race": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "p5": {
+          "difference": -433.1125992136076,
+          "lower": -627.9933767083037,
+          "upper": -97.77948999395448,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "q": 0.05,
+          "method": "four-arm paired percentile bootstrap; linear quantile; approximate",
+          "repetitions": 4000,
+          "bootstrap_seed": 413066,
+          "expected_tail_observations": 0.4,
+          "tail_exploratory": true,
+          "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+          "bootstrap_resolution_insufficient": true,
+          "absolute_upper_bound": 627.9933767083037,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": false,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "catastrophe": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        }
+      }
+    },
+    {
+      "case_id": "nominal-DEU-d1-w5-interest-independent",
+      "a": "p-0175",
+      "b": "p-1307",
+      "contrast_absolute_errors": {
+        "gdp": 322.3364779534388,
+        "race": 0.0,
+        "p5": 463.83178593369485,
+        "catastrophe": 0.0
+      },
+      "contrast_error_intervals": {
+        "gdp": {
+          "difference": -322.3364779534388,
+          "lower": -873.809031892895,
+          "upper": 229.13607598601732,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 54.92552359459173,
+          "method": "paired Student; approximate for nonnormal finite samples",
+          "sample_degenerate": false,
+          "absolute_upper_bound": 873.809031892895,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "race": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "p5": {
+          "difference": -463.83178593369485,
+          "lower": -599.835140087487,
+          "upper": -227.32057791977687,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "q": 0.05,
+          "method": "four-arm paired percentile bootstrap; linear quantile; approximate",
+          "repetitions": 4000,
+          "bootstrap_seed": 413067,
+          "expected_tail_observations": 0.4,
+          "tail_exploratory": true,
+          "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+          "bootstrap_resolution_insufficient": true,
+          "absolute_upper_bound": 599.835140087487,
+          "units": "gdp_input_units",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": false,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        },
+        "catastrophe": {
+          "difference": 0.0,
+          "lower": -2,
+          "upper": 2,
+          "n": 8,
+          "alpha": 2.0833333333333336e-05,
+          "standard_error": 0.0,
+          "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+          "sample_degenerate": true,
+          "absolute_upper_bound": 2,
+          "units": "probability",
+          "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+          "eligible_for_error_allowance": true,
+          "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+        }
+      }
+    }
+  ],
+  "error_inference": {
+    "familywise_alpha": 0.025,
+    "planned_objective_comparisons": 1200,
+    "reported_objective_comparisons": 20,
+    "adjusted_alpha": 2.0833333333333336e-05,
+    "multiplicity": "Bonferroni",
+    "bootstrap_repetitions": 4000,
+    "note": "GDP intervals are approximate Student; P5 intervals are approximate bootstrap and sparse tails cannot certify precision"
+  },
+  "scope": "measured paired samples at these exact structures/resources/policies; not a uniform bound for other trees",
+  "state_note": "terminal outcome agreement alone does not establish joint intermediate-state distribution equality",
+  "reference_job": "f3-precision256-1640359dfaf500e8eb54",
+  "approximate_job": "f3-precision64-d66b922a12094170f1e2",
+  "selection_sha256": "e655ae1dd3b27c11fafbc809847ff9b55d3416dfebbd393c17235e4fa2425393",
+  "independence": "separate precision seed; identical selected policies and paired paths; no reselection",
+  "certification": "finite refinement comparison, not proof of convergence or full action-space optimality"
+}
