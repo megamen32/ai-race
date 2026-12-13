@@ -1,0 +1,59 @@
+{
+  "date_utc": "2026-12-13T08:13:00.086251+00:00",
+  "host": "server-44",
+  "base_commit": "a5a36afa8c7f3a60197a9d0d7ee02e0312b1c333",
+  "branch": "feat/v10-f-width-recursion-20261213",
+  "worktree": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213",
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "scipy": "1.14.1",
+  "matplotlib": "3.8.4",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "tests": {
+    "passed": 39,
+    "log": "out/width-preflight-tests.log"
+  },
+  "smoke_cases": 2,
+  "smoke_completed": true,
+  "refined_smoke": [
+    {
+      "actors": 8,
+      "samples": 512,
+      "coup": null,
+      "reference": "8192 permutation samples",
+      "max_relative_gdp_error": 0.005918909603573243,
+      "regime_signs": {
+        "H-D": false,
+        "H-T": true
+      }
+    },
+    {
+      "actors": 8,
+      "samples": 2048,
+      "coup": null,
+      "reference": "8192 permutation samples",
+      "max_relative_gdp_error": 0.0012571114412897107,
+      "regime_signs": {
+        "H-D": true,
+        "H-T": true
+      }
+    },
+    {
+      "actors": 8,
+      "samples": 8192,
+      "coup": 8,
+      "reference": "32 coup orderings; structural convergence only",
+      "max_relative_gdp_error": 0.00016566559053903264,
+      "regime_signs": {
+        "H-D": true,
+        "H-T": true
+      }
+    }
+  ],
+  "resource_limit": {
+    "search_threads": 24,
+    "audit_threads": 6
+  },
+  "old_versions_changed": false,
+  "scope": "New one-level width study; empirical F2/F3 and recursive F4 remain separate stages."
+}
