@@ -420,7 +420,36 @@ func costDivisor(env TreeEnvironment) float64 {
 	}
 	return 1
 }
+
+// Weighted physical fractions are mathematical unit-interval quantities.
+// Correct only tiny endpoint roundoff; a genuine invalid value must still
+// reach the strict physical oracle/validation instead of being silently capped.
+func treeUnitDelivery(x float64) float64 {
+	if x < 0 && x >= -1e-12 {
+		return 0
+	}
+	if x > 1 && x <= 1+1e-12 {
+		return 1
+	}
+	return x
+}
+
+func councilExpectedDelivery(n *Council, children []*CouncilResponse) float64 {
+	if len(children) == 0 {
+		return 1
+	}
+	delivery, mass := 0., 0.
+	for i, child := range children {
+		delivery += n.State.Resource[i] * child.Expected
+		mass += n.State.Resource[i]
+	}
+	// Divide by the sum of the stored weights, without changing any actor's
+	// actual resource. This keeps all-one descendants exactly one at any depth.
+	return treeUnitDelivery(delivery / mass)
+}
+
 func nodeTreeInput(n *Council, env TreeEnvironment, childDelivery, bonus float64) NodeInput {
+	childDelivery = treeUnitDelivery(childDelivery)
 	in := NodeInput{Year: env.Year, Fund: env.Fund * n.Mass, Climate: env.Climate, Rotation: env.Year % len(n.State.Control), NearThreshold: env.Near, Behind: env.Behind, E0: [3]float64{1, 1, 1}}
 	// Physical technical risk is charged once, at the country root.
 	if n.Level == 0 {
@@ -471,14 +500,10 @@ func councilResponse(n *Council, env TreeEnvironment, bonus float64) *CouncilRes
 		return r
 	}
 	children := make([]*CouncilResponse, len(n.Children))
-	childW := 1.
-	if len(children) > 0 {
-		childW = 0
-		for i, c := range n.Children {
-			children[i] = councilResponse(c, env, 0)
-			childW += n.State.Resource[i] * children[i].Expected
-		}
+	for i, c := range n.Children {
+		children[i] = councilResponse(c, env, 0)
 	}
+	childW := councilExpectedDelivery(n, children)
 	in := nodeTreeInput(n, env, childW, bonus)
 	best := NodeChoice{Mode: 3, Target: -1, Utilities: make([]float64, len(n.State.Control))}
 	chosen := children
@@ -516,7 +541,7 @@ func councilResponse(n *Council, env TreeEnvironment, bonus float64) *CouncilRes
 						}
 						selected = append([]*CouncilResponse(nil), children...)
 						selected[target] = paid
-						cw = childW + n.State.Resource[target]*(paid.Expected-children[target].Expected)
+						cw = councilExpectedDelivery(n, selected)
 					}
 					trial := nodeTreeInput(n, env, cw, bonus)
 					compensated := nodeCompensated(n.State, trial.Values[g], mode, target, trial.Fund, env.Config)
@@ -542,7 +567,7 @@ func councilResponse(n *Council, env TreeEnvironment, bonus float64) *CouncilRes
 	}
 	r := &CouncilResponse{Choice: best, Children: chosen, ExpectedChild: chosenChildW, Incoming: bonus}
 	if best.Passed {
-		r.Expected = best.Execution * math.Min(1, n.State.Alignment+env.Config.RealignmentSpeed) * chosenChildW
+		r.Expected = treeUnitDelivery(best.Execution * math.Min(1, n.State.Alignment+env.Config.RealignmentSpeed) * chosenChildW)
 		rates := [3]float64{.005, .025, .22}
 		r.Overhead = rates[best.Mode] * n.Mass / costDivisor(env)
 		// Switching overhead is settled once by the country ledger, not per council.
@@ -627,7 +652,10 @@ func councilRootDeal(n *Council, base *CouncilResponse, env TreeEnvironment) *Co
 				if !nextPayer.Choice.Passed || !nextRecipient.Choice.Passed {
 					continue
 				}
-				delivery := base.ExpectedChild + n.State.Resource[payer]*(nextPayer.Expected-oldPayer.Expected) + n.State.Resource[recipient]*(nextRecipient.Expected-oldRecipient.Expected)
+				nextChildren := append([]*CouncilResponse(nil), base.Children...)
+				nextChildren[payer] = nextPayer
+				nextChildren[recipient] = nextRecipient
+				delivery := councilExpectedDelivery(n, nextChildren)
 				if delivery <= base.ExpectedChild+nodeSupportEpsilon {
 					continue
 				}
@@ -672,10 +700,8 @@ func councilRootDeal(n *Council, base *CouncilResponse, env TreeEnvironment) *Co
 				next := *base
 				next.Choice = choice
 				next.ExpectedChild = delivery
-				next.Expected = choice.Execution * math.Min(1, n.State.Alignment+env.Config.RealignmentSpeed) * delivery
-				next.Children = append([]*CouncilResponse(nil), base.Children...)
-				next.Children[payer] = nextPayer
-				next.Children[recipient] = nextRecipient
+				next.Expected = treeUnitDelivery(choice.Execution * math.Min(1, n.State.Alignment+env.Config.RealignmentSpeed) * delivery)
+				next.Children = nextChildren
 				if choice.Mode == 1 {
 					next.TransferAmount = trial.Values[grant].Transfer[choice.Mode]
 				}
@@ -721,9 +747,12 @@ func realizeCouncil(n *Council, r *CouncilResponse, env TreeEnvironment, parent 
 	childActual := 1.
 	if len(n.Children) > 0 {
 		childActual = 0
+		childMass := 0.
 		for i, c := range n.Children {
 			childActual += n.State.Resource[i] * realizeCouncil(c, r.Children[i], env, gate, result)
+			childMass += n.State.Resource[i]
 		}
+		childActual = treeUnitDelivery(childActual / childMass)
 	}
 	choice := r.Choice
 	if !accepted {
@@ -771,7 +800,7 @@ func realizeCouncil(n *Council, r *CouncilResponse, env TreeEnvironment, parent 
 			}
 		}
 	}
-	return local * childActual
+	return treeUnitDelivery(local * childActual)
 }
 func EvaluateCouncil(n *Council, env TreeEnvironment, parent bool) (*CouncilResponse, TreeRealization) {
 	r := PrepareCouncilResponse(n, env)

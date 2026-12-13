@@ -130,3 +130,28 @@ func TestPowerForecastRetainsAlignmentAfterDeniedCurrentGate(t *testing.T) {
 		t.Fatal("world continuation omitted or doubled persistent parent memory")
 	}
 }
+
+func TestFullActorDeepTreesStayInsidePhysicalUnitBounds(t *testing.T) {
+	for _, depth := range []int{3, 4} {
+		job := integrationJob("independent")
+		job.Case.Depth = depth
+		job.Case.Width = 5
+		job.Case.Grouping = "mixed"
+		job.Case.SmallActors = 0
+		job.Years = 1
+		job.Profiles = []Profile{{ID: "D", RuleIDs: make([]int, depth)}}
+		for i := range job.Profiles[0].RuleIDs {
+			job.Profiles[0].RuleIDs[i] = 563
+		}
+		ctx, err := prepareRun(job)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = ctx.simulate(job.Profiles[0], 0); err != nil {
+			t.Fatalf("depth%d: %v", depth, err)
+		}
+	}
+	if unitMemory(1.001) != 1.001 || unitMemory(-.001) != -.001 {
+		t.Fatal("true invalid physical inputs must not be hidden")
+	}
+}

@@ -117,7 +117,7 @@ def default_case(**changes):
                 equal_votes=False, coverage=.8, interest_correlation=.2, missing_players=32,
                 pivotal_samples=64, action_candidates=8, coup_grid=9, block_size=64,
                 exact_limit=6, force_approx=False, nonlinear_subproject_values=False,
-                cost_per_stage=False, small_actors=0, trades=0, course_rate=.25,
+                cost_per_stage=False, small_actors=0, trades=0, course_rate=.25, trace_state_digest=False,
                 gdp_resource_model="empirical", wealth_resource_model="empirical",
                 residual_response="adaptive")
     case.update(changes)
@@ -355,6 +355,8 @@ class Study:
                     timing_hegemon_multiplier=self.args.planning_hegemon_multiplier,
                     max_workers=30, workers=self.args.workers, one_job_at_a_time=True,
                     planned_comparisons=self.planned_comparisons, bootstrap_repetitions=self.args.bootstrap_repetitions,
+                    inferential_alpha=dict(combined=.05, final_effect_family=.025, refinement_error_family=.025,
+                                           combination="union bound across effect and approximation-error evidence families"),
                     multiplicity="Bonferroni over prospective F2/F3/F4 comparison count; unresolved P5 resolution/tail flags retained",
                     tie_rule="relative1e-10 quantization; catastrophe ties then P5,GDP; finally canonical rule vector",
                     accuracy="64 pivotal/8 power candidates vs256/32 at same target/paths; no extrapolation of small-model error",
@@ -730,7 +732,7 @@ class Study:
         pairs = sorted({tuple(sorted((a,b))) for _,_,a,b in contrasts if a != b})
         report = auditor(self.root).compare_approximations(refined, coarse, country_order=COUNTRIES, years=self.args.years,
                     contrast_pairs=pairs, planned_comparisons=self.planned_comparisons,
-                    bootstrap_repetitions=self.args.bootstrap_repetitions)
+                    bootstrap_repetitions=self.args.bootstrap_repetitions, alpha=.025)
         report.update(reference_job=rr["id"], approximate_job=cr["id"], selection_sha256=frozen_hash,
                       independence="separate precision seed; identical selected policies and paired paths; no reselection",
                       certification="finite refinement comparison, not proof of convergence or full action-space optimality")
@@ -787,7 +789,7 @@ class Study:
         audited_selection = dict(selection, selection_file_sha256=sha(frozen), final_job=receipt["id"], final_started_utc=receipt.get("started_utc"))
         report = auditor(self.root).analyze_records(list(earlier_rows)+final_rows, country_order=COUNTRIES,
                     selections=audited_selection, comparisons=additional, approximation_errors=allowances,
-                    planned_comparisons=self.planned_comparisons, bootstrap_repetitions=self.args.bootstrap_repetitions,
+                    planned_comparisons=self.planned_comparisons, bootstrap_repetitions=self.args.bootstrap_repetitions, alpha=.025,
                     receipt=receipt["engine_receipt"], rule_catalog=self.catalog, years=self.args.years)
         atomic(directory / "audit.json", report)
         complete = dict(status="completed", stage=stage, case_id=item["id"], source_epoch=self.epoch_id,
@@ -959,10 +961,10 @@ class Study:
                     self.transfer_case(item)
                 else:
                     self.search_case(stage,item)
-                finished = sum((self.case_dir(stage, other["id"])/"complete.json").exists() for other in selected)
+                finished = sum((self.case_dir(stage, other["id"])/"complete.json").exists() and read_json(self.case_dir(stage, other["id"])/"complete.json").get("status") == "completed" for other in selected)
                 self.journal("stage_progress", stage=stage, completed_cases=finished, requested_cases=len(selected))
             total = sum(stage in item["phases"] for item in self.cases.values())
-            covered = [item["id"] for item in self.cases.values() if stage in item["phases"] and (self.case_dir(stage,item["id"])/"complete.json").exists()]
+            covered = [item["id"] for item in self.cases.values() if stage in item["phases"] and (self.case_dir(stage,item["id"])/"complete.json").exists() and read_json(self.case_dir(stage,item["id"])/"complete.json").get("status") == "completed"]
             atomic(self.epoch/"stages"/(stage+".json"), dict(status="completed", covered=covered, requested=[x["id"] for x in selected], full_coverage=len(covered)==total,
                     source_epoch=self.epoch_id, completed_utc=now(), subset_scope=bool(self.args.only_case)))
 
@@ -1014,6 +1016,9 @@ def main(argv=None):
     if args.job_timeout_seconds < 0 or args.max_new_jobs < 0 or args.bootstrap_repetitions < 2:
         parser.error("timeouts/job limits must be nonnegative; bootstrap repetitions must be>=2")
     study = Study(args)
+    matchable = list(study.cases) + [f"F1-{gdp}-USA-d{depth}-small6" for gdp in ("nominal", "ppp") for depth in (1, 2)] + ["pilot-small-nominal-USA"]
+    if any(not any(fnmatch.fnmatchcase(identity, pattern) for identity in matchable) for pattern in args.only_case):
+        parser.error("--only-case contains a pattern that matches no declared case")
     if args.list_cases:
         for item in study.cases.values():
             print(json.dumps(dict(id=item["id"],phases=item["phases"],tags=item["tags"],aliases=item["aliases"],class_sequences=item["class_sequences"],budget=study.budget(item))))

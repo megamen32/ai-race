@@ -1,11 +1,120 @@
 package main
 
 import (
+	"encoding/json"
 	"math"
+	"os"
 	"reflect"
 	"sort"
 	"testing"
 )
+
+func TestFullForbesDeepExpectedAndRealizedDeliveryRemainBounded(t *testing.T) {
+	data, err := os.ReadFile("../inputs/empirical.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var input struct {
+		Forbes map[string]struct {
+			Q []float64 `json:"q"`
+		} `json:"forbes"`
+	}
+	if err = json.Unmarshal(data, &input); err != nil {
+		t.Fatal(err)
+	}
+	for _, iso := range []string{"USA", "CHN", "DEU", "JPN", "IND", "RUS"} {
+		q := input.Forbes[iso].Q
+		if len(q) == 0 {
+			t.Fatal("missing full Forbes input", iso)
+		}
+		leaves := make([]Leaf, len(q))
+		for i, share := range q {
+			id := nodeMix(stableHash(iso) ^ uint64(i+1))
+			leaves[i] = Leaf{ID: id, Weight: share, Interest: int(nodeMix(id) % 8)}
+		}
+		for _, depth := range []int{3, 4} {
+			n, err := BuildCouncil(leaves, depth, 5, "mixed", treeTestRules(depth), 7, 0, false, "weighted")
+			if err != nil {
+				t.Fatal(err)
+			}
+			weights := make(map[uint64][]float64)
+			var initialize func(*Council)
+			initialize = func(c *Council) {
+				c.State.Alignment = 1
+				c.State.Skill = 1
+				weights[c.ID] = append([]float64(nil), c.State.Resource...)
+				for _, child := range c.Children {
+					initialize(child)
+				}
+			}
+			initialize(n)
+			env := treeTestEnv(depth, 0)
+			calls := 0
+			env.DeliveredNodeValues = func(node *Council, grant bool, delivery float64) PhysicalValues {
+				calls++
+				if math.IsNaN(delivery) || delivery < 0 || delivery > 1 {
+					t.Fatalf("%s d%d node%d nonlinear oracle received delivery %.17g", iso, depth, node.ID, delivery)
+				}
+				v := env.Values[0]
+				// A strictly profitable nonlinear oracle keeps every internal stage
+				// at complete execution, exposing all-one weighted-mean roundoff.
+				v.BranchPV[0] = [2]float64{-1, -1 + 100*delivery*delivery}
+				return v
+			}
+			treeEnableRootDraw(n, &env)
+			r := PrepareCouncilResponse(n, env)
+			var inspect func(*Council, *CouncilResponse)
+			inspect = func(c *Council, response *CouncilResponse) {
+				if !response.Choice.Passed || response.ExpectedChild != 1 || response.Expected < 0 || response.Expected > 1 {
+					t.Fatalf("%s d%d incomplete all-one response at level%d: child=%.17g expected=%.17g", iso, depth, c.Level, response.ExpectedChild, response.Expected)
+				}
+				for i, child := range c.Children {
+					inspect(child, response.Children[i])
+				}
+			}
+			inspect(n, r)
+			z := NewTreeRealization(depth)
+			delivery := realizeCouncil(n, r, env, true, &z)
+			if delivery != 1 || !z.RootExecuted || calls == 0 {
+				t.Fatalf("%s d%d all-one realization=%.17g", iso, depth, delivery)
+			}
+			var verify func(*Council)
+			verify = func(c *Council) {
+				if !reflect.DeepEqual(c.State.Resource, weights[c.ID]) {
+					t.Fatal("weighted mean changed immutable resource weights")
+				}
+				for _, child := range c.Children {
+					verify(child)
+				}
+			}
+			verify(n)
+		}
+	}
+}
+
+func TestCouncilDeliveryToleranceDoesNotHideInvalidValues(t *testing.T) {
+	n, err := BuildCouncil(treeTestLeaves(2), 1, 2, "interest", treeTestRules(1), 7, 0, false, "largest")
+	if err != nil {
+		t.Fatal(err)
+	}
+	env := treeTestEnv(1, 0)
+	seen := 0.
+	env.DeliveredNodeValues = func(_ *Council, _ bool, delivery float64) PhysicalValues { seen = delivery; return env.Values[0] }
+	for _, x := range []float64{-0.001, 1.001} {
+		nodeTreeInput(n, env, x, 0)
+		if seen != x {
+			t.Fatal("true invalid delivery hidden", x, seen)
+		}
+	}
+	nodeTreeInput(n, env, 1+5e-13, 0)
+	if seen != 1 {
+		t.Fatal("roundoff above one reached strict physical oracle", seen)
+	}
+	nodeTreeInput(n, env, -5e-13, 0)
+	if seen != 0 {
+		t.Fatal("roundoff below zero reached strict physical oracle", seen)
+	}
+}
 
 func TestPhysicalStructuresKeepAllLeaves(t *testing.T) {
 	leaves := make([]Leaf, 149)

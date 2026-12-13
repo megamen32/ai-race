@@ -297,21 +297,23 @@ func councilSkill(n *Council) float64 {
 	if len(n.Children) == 0 {
 		return n.State.Skill
 	}
-	x := 0.
+	x, mass := 0., 0.
 	for i, c := range n.Children {
 		x += n.State.Resource[i] * councilSkill(c)
+		mass += n.State.Resource[i]
 	}
-	return n.State.Skill * x
+	return unitMemory(n.State.Skill * x / mass)
 }
 func councilAlignment(n *Council) float64 {
 	if len(n.Children) == 0 {
 		return n.State.Alignment
 	}
-	x := 0.
+	x, mass := 0., 0.
 	for i, c := range n.Children {
 		x += n.State.Resource[i] * councilAlignment(c)
+		mass += n.State.Resource[i]
 	}
-	return n.State.Alignment * x
+	return unitMemory(n.State.Alignment * x / mass)
 }
 func maxResearch(w World) float64 {
 	v := 0.

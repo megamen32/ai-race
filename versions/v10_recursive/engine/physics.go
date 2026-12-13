@@ -346,7 +346,7 @@ func (m *PhysicalModel) Step(w World, year int, a PhysicalActions) (Step, error)
 	}
 	for j := 0; j < m.N; j++ {
 		if fees[j] < 0 || align[j] < 0 || align[j] > 1 || skill[j] < 0 || skill[j] > 1 || preOver[j] < 0 || preComp[j] < 0 || preFee[j] < 0 {
-			return result, fmt.Errorf("invalid fee/alignment/skill/parent rate")
+			return result, fmt.Errorf("invalid fee/alignment/skill/parent rate at year%d country%d: fee=%.17g align=%.17g skill=%.17g preOver=%.17g preComp=%.17g preFee=%.17g", year, j, fees[j], align[j], skill[j], preOver[j], preComp[j], preFee[j])
 		}
 	}
 	result.Next = World{Stocks: make([][7]float64, m.N), Previous: make([]int, m.N)}

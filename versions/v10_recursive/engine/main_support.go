@@ -57,6 +57,19 @@ type residualDecision struct {
 	Execution, Exposure float64
 }
 
+// Weighted probabilities may exceed one by a few floating-point ulps. Only
+// this numerical neighbourhood is projected; actual invalid values still fail
+// the strict physical input validation with their country/year diagnostics.
+func unitMemory(x float64) float64 {
+	if x > 1 && x <= 1+1e-12 {
+		return 1
+	}
+	if x < 0 && x >= -1e-12 {
+		return 0
+	}
+	return x
+}
+
 func persistentPoliticalMemory(roots []*Council, restAlignment []float64, worldState NodeState, withWorld bool) (alignment, skill []float64) {
 	n := len(restAlignment)
 	alignment = make([]float64, n)
