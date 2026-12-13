@@ -46,8 +46,10 @@ import scipy
 
 try:
     from .audit_statistics import mean_ci, paired_quantile_ci, paired_quantile_contrast_ci, wilson
+    from .audit_observables import validate_observables, summarize_observables, SCHEMA as OBSERVABLES_SCHEMA
 except ImportError:
     from audit_statistics import mean_ci, paired_quantile_ci, paired_quantile_contrast_ci, wilson
+    from audit_observables import validate_observables, summarize_observables, SCHEMA as OBSERVABLES_SCHEMA
 
 COUNTRIES = ("USA", "CHN", "DEU", "JPN", "IND", "RUS")
 ARRAY_FIELDS = ("gdp", "gdp_ratio", "hit_year", "race", "catastrophe", "will")
@@ -139,7 +141,7 @@ def _focal_index(row, country_order):
         raise ValueError(f"unknown focal country {focal!r}; explicit country_order required") from exc
 
 
-def _validate(records, country_order, years=None):
+def _validate(records, country_order, years=None, require_observables=False):
     if len(country_order) != 6 or set(country_order) != set(COUNTRIES):
         raise ValueError("country_order must contain the same six explicit countries exactly once")
     grouped = defaultdict(list)
@@ -217,6 +219,7 @@ def _validate(records, country_order, years=None):
             raise ValueError(f"{key}: world GDP excludes some explicit-country output or uses different units")
         if "level_w" in row and not all(math.isfinite(x) and -1e-12 <= x <= 1 + 1e-12 for x in row["level_w"]):
             raise ValueError(f"{key}: invalid local-level W")
+        validate_observables(row,country_order=country_order,years=years,required=require_observables)
         grouped[_group_key(row)].append(row)
         split_paths[str(row["case_id"])][str(row["split"])].add(_path_key(row))
     for key, rows in grouped.items():
@@ -316,6 +319,9 @@ def _summary(rows, country_order, alpha):
         diagnostics["legacy_naive_scope"] = "legacy proxy has a different denominator from physical W; this difference alone does not test multilevel factorization"
     diagnostics["threshold_policy"] = "reported values only; physical/numerical tolerances must come from the run receipt"
     result["diagnostics"] = diagnostics
+    observables=summarize_observables(rows,country_order=country_order)
+    if observables is not None:
+        result["observables"]=observables
     return result
 
 
@@ -420,7 +426,13 @@ def analyze_records(records: Sequence[Mapping], *, country_order=COUNTRIES, comp
         if years is not None and years != receipt["years"]:
             raise ValueError("supplied horizon differs from run receipt")
         years = receipt["years"]
-    grouped, disjoint = _validate(records, country_order, years=years)
+    observable_schema=receipt.get("observables_schema") if receipt else None
+    if observable_schema not in (None,OBSERVABLES_SCHEMA):
+        raise ValueError("unsupported receipt observables_schema")
+    grouped, disjoint = _validate(records, country_order, years=years,require_observables=observable_schema==OBSERVABLES_SCHEMA)
+    if observable_schema==OBSERVABLES_SCHEMA and receipt.get("case",{}).get("world")=="hegemon":
+        if any(row["split"] not in ("search","validation") and "annual_world_r" not in row for row in records):
+            raise ValueError("new hegemon receipt requires annual_world_r outside search/validation")
     receipt_checks = []
     if receipt:
         if "country_order" in receipt and list(receipt["country_order"]) != list(country_order):

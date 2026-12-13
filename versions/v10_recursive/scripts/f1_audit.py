@@ -21,6 +21,13 @@ SEED=20261213041
 SUITES=("exact-small","large-d1","large-d2","coverage","noise")
 
 
+def f1_epoch_id(pins,harness_sha256,protocol):
+    # A later documentation/result commit does not change the pinned executable
+    # experiment. Keep checkout HEAD as provenance, not as execution identity.
+    scientific_pins={key:value for key,value in pins.items() if key!="actual_checkout_revision"}
+    return runner.fingerprint(dict(pins=scientific_pins,harness=harness_sha256,protocol=protocol))[:20]
+
+
 def manifest_cases(args):
     out=[]
     requested=set(args.suite or SUITES)
@@ -109,7 +116,7 @@ class F1Study(runner.Study):
             expected_p5_tail_counts=dict(small=.05*args.small_paths,large=.05*args.large_paths,nonlinear=.05*args.nonlinear_paths),
             gate_scope="measurement completion does not issue the scientific F1 gate or certify an H advantage")
         self.f1_protocol["planned_objective_comparisons"]=sum(4*(len(x["profiles"])*(len(x["profiles"])-1)//2)*len(x["pairs"]) for x in self.f1_cases if x["kind"]!="model_sensitivity")
-        self.epoch_id=runner.fingerprint(dict(pins=self.pins,harness=self.f1_source_sha,protocol=self.f1_protocol))[:20]
+        self.epoch_id=f1_epoch_id(self.pins,self.f1_source_sha,self.f1_protocol)
         self.epoch=self.output/"epochs"/self.epoch_id
         self.build=runner.read_json(args.build_receipt) if args.build_receipt else None
 

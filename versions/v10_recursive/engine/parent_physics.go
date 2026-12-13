@@ -76,6 +76,49 @@ func (m *PhysicalModel) valuesUnderParentAudited(w World, year, focal int, align
 // world, while delivery additionally scales the focal child's implementation.
 // Future course memory remains the explicitly declared technical continuation.
 func (m *PhysicalModel) valuesUnderParentContext(w World, year, focal int, alignment, competence []float64, ownGrant bool, parentMode int, parentGrant bool, parentLayers int, delivery, parentAlignment float64) (PhysicalValues, ParentValuationAudit, error) {
+	return m.valuesUnderParentContextCached(w, year, focal, alignment, competence, ownGrant, parentMode, parentGrant, parentLayers, delivery, parentAlignment, true, nil)
+}
+
+type parentContinuationStats struct{ Calls, Hits int }
+
+type parentContinuationEntry struct {
+	world     World
+	alignment []float64
+	cash      []float64
+}
+
+// Technical continuation always uses mode1. Its only dependence on a previous
+// mode is the first year's (previous != 1) switching charge; after that first
+// step all previous modes are1. Thus0 and2 are exactly equivalent here. Every
+// stock and alignment coordinate must nevertheless be bitwise identical.
+func parentContinuationEqual(a World, alignmentA []float64, b World, alignmentB []float64) bool {
+	if len(a.Stocks) != len(b.Stocks) || len(a.Previous) != len(b.Previous) || len(alignmentA) != len(alignmentB) {
+		return false
+	}
+	for j := range a.Stocks {
+		for k := range a.Stocks[j] {
+			if math.Float64bits(a.Stocks[j][k]) != math.Float64bits(b.Stocks[j][k]) {
+				return false
+			}
+		}
+	}
+	for j, previous := range a.Previous {
+		if (previous == 1) != (b.Previous[j] == 1) {
+			return false
+		}
+	}
+	for j, value := range alignmentA {
+		if math.Float64bits(value) != math.Float64bits(alignmentB[j]) {
+			return false
+		}
+	}
+	return true
+}
+
+// The uncached switch is retained only as a deterministic test reference. The
+// cache lives inside one valuation: year, horizon, skill and model are fixed.
+// Current physical steps and payment audits are always executed in full.
+func (m *PhysicalModel) valuesUnderParentContextCached(w World, year, focal int, alignment, competence []float64, ownGrant bool, parentMode int, parentGrant bool, parentLayers int, delivery, parentAlignment float64, useCache bool, stats *parentContinuationStats) (PhysicalValues, ParentValuationAudit, error) {
 	var values PhysicalValues
 	var audit ParentValuationAudit
 	if err := m.check(w, year, m.Horizon); err != nil {
@@ -100,6 +143,27 @@ func (m *PhysicalModel) valuesUnderParentContext(w World, year, focal int, align
 		if align[j] < 0 || align[j] > 1 || skill[j] < 0 || skill[j] > 1 {
 			return values, audit, fmt.Errorf("invalid parent valuation memory")
 		}
+	}
+	cache := make([]parentContinuationEntry, 0, 2)
+	continuation := func(next World, memory []float64, pausedOrFailed bool) ([]float64, error) {
+		if useCache && pausedOrFailed {
+			for _, entry := range cache {
+				if parentContinuationEqual(next, memory, entry.world, entry.alignment) {
+					if stats != nil {
+						stats.Hits++
+					}
+					return entry.cash, nil
+				}
+			}
+		}
+		if stats != nil {
+			stats.Calls++
+		}
+		cash, err := m.Continuation(next, year+1, m.Horizon-1, memory, skill)
+		if err == nil && useCache && pausedOrFailed {
+			cache = append(cache, parentContinuationEntry{next.Clone(), append([]float64(nil), memory...), cash})
+		}
+		return cash, err
 	}
 	base := PhysicalActions{Modes: make([]int, m.N), Accepted: make([]bool, m.N), Executed: make([]bool, m.N), Fees: make([]float64, m.N), Align: append([]float64(nil), align...), Skill: append([]float64(nil), skill...), PreFeeRate: make([]float64, m.N), PreOverheadRate: make([]float64, m.N), PreCompRate: make([]float64, m.N)}
 	for j := 0; j < m.N; j++ {
@@ -136,7 +200,7 @@ func (m *PhysicalModel) valuesUnderParentContext(w World, year, focal int, align
 	if err != nil {
 		return values, audit, fmt.Errorf("parent-conditioned pause: %w", err)
 	}
-	future, err := m.Continuation(pause.Next, year+1, m.Horizon-1, pauseMemory, skill)
+	future, err := continuation(pause.Next, pauseMemory, true)
 	if err != nil {
 		return values, audit, err
 	}
@@ -164,7 +228,7 @@ func (m *PhysicalModel) valuesUnderParentContext(w World, year, focal int, align
 			if e != nil {
 				return values, audit, fmt.Errorf("parent-conditioned mode%d branch%d: %w", mode, branch, e)
 			}
-			future, e = m.Continuation(step.Next, year+1, m.Horizon-1, memory, skill)
+			future, e = continuation(step.Next, memory, branch == 0)
 			if e != nil {
 				return values, audit, e
 			}

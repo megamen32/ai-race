@@ -85,49 +85,56 @@ type RunJob struct {
 	Output   string         `json:"output"`
 }
 type Record struct {
-	Years                  int       `json:"years"`
-	CaseID                 string    `json:"case_id"`
-	ProfileID              string    `json:"profile_id"`
-	Split                  string    `json:"split"`
-	Seed                   uint64    `json:"seed"`
-	Path                   int       `json:"path"`
-	Focal                  string    `json:"focal"`
-	RuleIDs                []int     `json:"rule_ids"`
-	GDP                    []float64 `json:"gdp"`
-	GDPRatio               []float64 `json:"gdp_ratio"`
-	HitYear                []int     `json:"hit_year"`
-	Race                   []float64 `json:"race"`
-	Cat                    []float64 `json:"catastrophe"`
-	Will                   []float64 `json:"will"`
-	WorldGDP               float64   `json:"world_gdp"`
-	LevelW                 []float64 `json:"level_w"`
-	NaiveProduct           float64   `json:"naive_product"`
-	PathAccountingW        float64   `json:"path_accounting_w"`
-	GDPAll                 []float64 `json:"gdp_all"`
-	HitAll                 []int     `json:"hit_year_all"`
-	RaceAll                []float64 `json:"race_all"`
-	WorldCapture           bool      `json:"world_capture"`
-	WorldEmergency         bool      `json:"world_emergency"`
-	WorldTurnovers         int       `json:"world_turnovers"`
-	WorldTransferNet       float64   `json:"world_transfer_net"`
-	MaxMassError           float64   `json:"max_mass_error"`
-	MaxLedgerError         float64   `json:"max_ledger_error"`
-	MaxChipExcess          float64   `json:"max_chip_excess"`
-	TradeNet               float64   `json:"trade_net"`
-	TradeCount             int       `json:"trade_count"`
-	TransferForecastError  float64   `json:"transfer_forecast_error"`
-	TransferSettled        float64   `json:"transfer_settled"`
-	Capture                []int     `json:"capture_nodes"`
-	Emergency              []int     `json:"emergency_nodes"`
-	Turnover               []int     `json:"turnovers"`
-	ElapsedMS              float64   `json:"elapsed_ms"`
-	ParentRefundDeviation  float64   `json:"parent_refund_deviation"`
-	ParentTransferSettled  float64   `json:"parent_transfer_settled"`
-	PathFactorAverage      float64   `json:"path_factor_average"`
-	GateCovarianceGap      float64   `json:"gate_covariance_gap"`
-	WorldFactorAverage     float64   `json:"world_factor_average"`
-	UnfundedProjectCommits int       `json:"unfunded_project_commits"`
-	StateDigest            string    `json:"state_digest,omitempty"`
+	Years                  int             `json:"years"`
+	CaseID                 string          `json:"case_id"`
+	ProfileID              string          `json:"profile_id"`
+	Split                  string          `json:"split"`
+	Seed                   uint64          `json:"seed"`
+	Path                   int             `json:"path"`
+	Focal                  string          `json:"focal"`
+	RuleIDs                []int           `json:"rule_ids"`
+	GDP                    []float64       `json:"gdp"`
+	GDPRatio               []float64       `json:"gdp_ratio"`
+	HitYear                []int           `json:"hit_year"`
+	Race                   []float64       `json:"race"`
+	Cat                    []float64       `json:"catastrophe"`
+	Will                   []float64       `json:"will"`
+	WorldGDP               float64         `json:"world_gdp"`
+	LevelW                 []float64       `json:"level_w"`
+	NaiveProduct           float64         `json:"naive_product"`
+	PathAccountingW        float64         `json:"path_accounting_w"`
+	GDPAll                 []float64       `json:"gdp_all"`
+	HitAll                 []int           `json:"hit_year_all"`
+	RaceAll                []float64       `json:"race_all"`
+	WorldCapture           bool            `json:"world_capture"`
+	WorldEmergency         bool            `json:"world_emergency"`
+	WorldTurnovers         int             `json:"world_turnovers"`
+	WorldTransferNet       float64         `json:"world_transfer_net"`
+	MaxMassError           float64         `json:"max_mass_error"`
+	MaxLedgerError         float64         `json:"max_ledger_error"`
+	MaxChipExcess          float64         `json:"max_chip_excess"`
+	TradeNet               float64         `json:"trade_net"`
+	TradeCount             int             `json:"trade_count"`
+	TransferForecastError  float64         `json:"transfer_forecast_error"`
+	TransferSettled        float64         `json:"transfer_settled"`
+	Capture                []int           `json:"capture_nodes"`
+	Emergency              []int           `json:"emergency_nodes"`
+	Turnover               []int           `json:"turnovers"`
+	ElapsedMS              float64         `json:"elapsed_ms"`
+	ParentRefundDeviation  float64         `json:"parent_refund_deviation"`
+	ParentTransferSettled  float64         `json:"parent_transfer_settled"`
+	PathFactorAverage      float64         `json:"path_factor_average"`
+	GateCovarianceGap      float64         `json:"gate_covariance_gap"`
+	WorldFactorAverage     float64         `json:"world_factor_average"`
+	UnfundedProjectCommits int             `json:"unfunded_project_commits"`
+	StateDigest            string          `json:"state_digest,omitempty"`
+	CourseMetrics          []CourseMetrics `json:"course_metrics"`
+	AnnualGDP              []float64       `json:"annual_focal_gdp,omitempty"`
+	AnnualActual           []float64       `json:"annual_actual,omitempty"`
+	AnnualPlan             []float64       `json:"annual_plan,omitempty"`
+	AnnualReadiness        []float64       `json:"annual_readiness,omitempty"`
+	AnnualR                [][]float64     `json:"annual_r_by_level,omitempty"`
+	AnnualWorldR           []float64       `json:"annual_world_r,omitempty"`
 }
 type runContext struct {
 	job     RunJob
@@ -333,6 +340,11 @@ func (ctx *runContext) simulate(profile Profile, path int) (Record, error) {
 	world := ctx.initial.Clone()
 	n := m.N
 	stateHasher := sha256.New()
+	storeAnnual := job.Split != "search" && job.Split != "validation"
+	trackers := make([]*CourseTracker, 6)
+	for j := range trackers {
+		trackers[j] = NewCourseTracker()
+	}
 	record := Record{Years: job.Years, CaseID: c.ID, ProfileID: profile.ID, Split: job.Split, Seed: job.Seed, Path: path, Focal: c.Focal, RuleIDs: append([]int(nil), profile.RuleIDs...), GDP: make([]float64, 6), GDPRatio: make([]float64, 6), HitYear: make([]int, 6), Race: make([]float64, 6), Cat: make([]float64, 6), Will: make([]float64, 6), LevelW: make([]float64, c.Depth), Capture: make([]int, 6), Emergency: make([]int, 6), Turnover: make([]int, 6)}
 	cfg := DefaultNodeConfig()
 	cfg.PivotalSamples = c.PivotalSamples
@@ -419,6 +431,9 @@ func (ctx *runContext) simulate(profile Profile, path int) (Record, error) {
 	for year := 0; year < job.Years; year++ {
 		if year > 0 && eventUniform(job.Seed, path, year, stableHash("world-course"), 1) < -math.Expm1(-c.CourseRate) {
 			course++
+			for _, tracker := range trackers {
+				tracker.StartCourse(year, course)
+			}
 			for _, r := range roots {
 				setCouncilCourse(r, course)
 			}
@@ -624,6 +639,9 @@ func (ctx *runContext) simulate(profile Profile, path int) (Record, error) {
 		// start from persistent post-project memory, even when this year's gate
 		// failed. This single pre-power snapshot is shared by every power proposal.
 		forecastAlignment, forecastSkill := persistentPoliticalMemory(roots, restAlignment, worldState, c.World == "hegemon")
+		for j, tracker := range trackers {
+			tracker.ObserveYear(forecastAlignment[j], step.Productive[j] && actions.Align[j] > 0)
+		}
 		future, err := m.FutureCash(step.Next, year+1, m.Horizon-1, forecastAlignment, forecastSkill)
 		if err != nil {
 			return record, err
@@ -728,6 +746,16 @@ func (ctx *runContext) simulate(profile Profile, path int) (Record, error) {
 					levelDen[l] += ideal.J[j] * realizations[j].IsolatedLevelMass[l]
 				}
 			}
+			if j == ctx.focal && storeAnnual {
+				record.AnnualGDP = append(record.AnnualGDP, step.GDP[j])
+				record.AnnualActual = append(record.AnnualActual, actual)
+				record.AnnualPlan = append(record.AnnualPlan, plan)
+				record.AnnualReadiness = append(record.AnnualReadiness, forecastAlignment[j])
+				record.AnnualR = append(record.AnnualR, AnnualLevelR(roots[j], c.Depth))
+				if c.World == "hegemon" {
+					record.AnnualWorldR = append(record.AnnualWorldR, NodeR(worldState))
+				}
+			}
 			if j == ctx.focal {
 				pathFactors += ideal.J[j] * realizations[j].Delivery * parentAlignment
 				factorWeight += ideal.J[j]
@@ -817,6 +845,14 @@ func (ctx *runContext) simulate(profile Profile, path int) (Record, error) {
 	}
 	record.GateCovarianceGap = record.PathFactorAverage - record.NaiveProduct
 	record.ElapsedMS = float64(time.Since(start).Microseconds()) / 1000
+	record.CourseMetrics = make([]CourseMetrics, 6)
+	for j, tracker := range trackers {
+		metrics := tracker.Finish(job.Years)
+		if j != ctx.focal || !storeAnnual {
+			metrics.Episodes = nil
+		}
+		record.CourseMetrics[j] = metrics
+	}
 	if c.TraceState {
 		record.StateDigest = hex.EncodeToString(stateHasher.Sum(nil))
 	}
@@ -913,7 +949,7 @@ func main() {
 	if e = os.Rename(job.Output+".partial", job.Output); e != nil {
 		panic(e)
 	}
-	receipt := map[string]interface{}{"schema_version": "recursive-f-run-v1", "case": job.Case, "profiles": job.Profiles, "paths": job.Paths, "years": job.Years, "seed": job.Seed, "split": job.Split, "records": completed, "workers": workers, "seconds": time.Since(start).Seconds(), "revision": sourceRevision, "input_sha256": fileHash(job.Data), "physical_sha256": fileHash(job.Physical), "output_sha256": fileHash(job.Output), "country_order": ctx.data.CountryOrder, "world_actors": ctx.iso, "tolerances": map[string]float64{"mass": 1e-10, "ledger": 1e-8, "chip": 1e-7}}
+	receipt := map[string]interface{}{"schema_version": "recursive-f-run-v1", "observables_schema": "course-r-v1", "case": job.Case, "profiles": job.Profiles, "paths": job.Paths, "years": job.Years, "seed": job.Seed, "split": job.Split, "records": completed, "workers": workers, "seconds": time.Since(start).Seconds(), "revision": sourceRevision, "input_sha256": fileHash(job.Data), "physical_sha256": fileHash(job.Physical), "output_sha256": fileHash(job.Output), "country_order": ctx.data.CountryOrder, "world_actors": ctx.iso, "tolerances": map[string]float64{"mass": 1e-10, "ledger": 1e-8, "chip": 1e-7}}
 	keys := []string{}
 	for k := range receipt {
 		keys = append(keys, k)

@@ -9,6 +9,14 @@ import f1_audit
 
 
 class F1Harness(unittest.TestCase):
+    def test_metadata_only_checkout_revision_preserves_epoch(self):
+        pins=dict(actual_checkout_revision="first-doc-commit",binary_sha256="binary",engine_source_sha256="engine",audit_sources={"audit.py":"abc"})
+        other=dict(pins,actual_checkout_revision="later-doc-commit")
+        first=f1_audit.f1_epoch_id(pins,"harness",{"paths":32})
+        self.assertEqual(first,f1_audit.f1_epoch_id(other,"harness",{"paths":32}))
+        self.assertNotEqual(first,f1_audit.f1_epoch_id(dict(other,binary_sha256="changed"),"harness",{"paths":32}))
+        self.assertNotEqual(first,f1_audit.f1_epoch_id(other,"harness",{"paths":64}))
+
     def args(self,*extra):
         args=f1_audit.parser().parse_args(list(extra))
         args.measure=args.measure or ["nominal"]

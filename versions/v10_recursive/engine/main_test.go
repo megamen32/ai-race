@@ -71,6 +71,17 @@ func TestIntegratedWorldLedgerAndReplay(t *testing.T) {
 			if a.ParentRefundDeviation > 1e-8 {
 				t.Fatalf("parent grant priority changed a promised refund by%g", a.ParentRefundDeviation)
 			}
+			if len(a.AnnualGDP) != a.Years || len(a.AnnualR) != a.Years || len(a.CourseMetrics) != 6 {
+				t.Fatal("required course observations are missing")
+			}
+			numerator, denominator := 0., 0.
+			for k := range a.AnnualPlan {
+				numerator += math.Min(a.AnnualActual[k], a.AnnualPlan[k])
+				denominator += a.AnnualPlan[k]
+			}
+			if denominator > 0 && math.Abs(numerator/denominator-a.Will[0]) > 1e-12 {
+				t.Fatal("annual actual/current-plan flows do not reconstruct W")
+			}
 			if a.PathFactorAverage < 0 || a.PathFactorAverage > 1+1e-10 || a.NaiveProduct < 0 || a.NaiveProduct > 1+1e-10 {
 				t.Fatal("political path diagnostic out of bounds")
 			}
