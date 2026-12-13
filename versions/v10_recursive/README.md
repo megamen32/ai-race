@@ -248,3 +248,13 @@ The public package lives under `v10-site/recursive/`, including raw gzip files,
 receipts, CSV, canonical JSON, model text and SVG figures. The scientific
 specification is [here](../../docs/v10-recursive-model.md); execution coverage
 and actual findings are published separately after the final receipts exist.
+
+### Точные ускорения расчёта
+
+Реализация использует кеш строго одинаковых физических оценок и продолжений,
+а также аналитическую подсказку цены с проверкой исходного 36-шагового поиска.
+В контрольной матрице 8 конфигураций / 20 записей научные выходы совпали побитно.
+CPU-ускорение составило 1,03–1,28× для обычной оценки и 4,71–4,74× для проверенных
+нелинейных d2-путей; это не прогноз коэффициента всего поиска.
+[Доказательство и воспроизводимый протокол](../../docs/v10-recursive-optimization.md).
+Новая сборка проходит собственный полный F1, без переноса прежнего gate.

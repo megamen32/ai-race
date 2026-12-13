@@ -489,13 +489,15 @@ func (ctx *runContext) simulate(profile Profile, path int) (Record, error) {
 			}
 			envs[j] = TreeEnvironment{Year: year, Seed: job.Seed, Path: path, CountryID: stableHash(ctx.iso[j]), Depth: c.Depth, CostLayers: layers, Fund: outputs[j] * m.Constants[0], Output: outputs[j], Near: m.NearThreshold(world, j), Behind: world.Stocks[j][StockD]+1e-12 < maxResearch(world), Climate: climate[j], Correlation: c.Correlation, Values: values[j], Config: cfg, CostPerStage: c.CostPerStage, PrivateBudget: outputs[j] * .5, DealFraction: .01, MaxDeals: c.Trades}
 			if c.ExactValues && c.World == "independent" {
-				jj := j
+				memo := independentDeliveryMemo(m, world, year, j, align, skill, optimizationDeliveryMemo != "off")
+				// These branches were evaluated immediately above with exactly the
+				// same frozen inputs and delivery1; no new approximation is made.
+				memo.Seed(align[j], skill[j], false, 1, values[j][0], ParentValuationAudit{})
+				if needGrant {
+					memo.Seed(align[j], skill[j], true, 1, values[j][1], ParentValuationAudit{})
+				}
 				envs[j].DeliveredNodeValues = func(node *Council, grant bool, delivery float64) PhysicalValues {
-					aa := append([]float64(nil), align...)
-					ss := append([]float64(nil), skill...)
-					aa[jj] = node.State.Alignment
-					ss[jj] = node.State.Skill
-					v, err := m.ValuesDelivery(world, year, jj, aa, ss, grant, delivery)
+					v, _, err := memo.Value(node.State.Alignment, node.State.Skill, grant, delivery)
 					if err != nil {
 						panic(err)
 					}

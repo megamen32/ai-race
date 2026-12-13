@@ -45,6 +45,8 @@ jobs:
       - name: Verify the native model and funding contracts
         working-directory: versions/v10_recursive/engine
         run: go test .
+      - name: Verify exact physical acceleration against the frozen baseline
+        run: python versions/v10_recursive/tests/physics_exact/check_physics_exact.py
       - name: Verify independent audits and sealed selection
         run: python -m unittest discover -s versions/v10_recursive/audit -q
       - name: Verify resource inputs and completion guards

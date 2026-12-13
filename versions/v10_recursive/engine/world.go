@@ -222,7 +222,8 @@ func PrepareWorldPlan(m *PhysicalModel, w World, state NodeState, rule Rule, env
 					plan.RefundAudits[country].MaxRefundDeviation = math.Max(plan.RefundAudits[country].MaxRefundDeviation, a.MaxRefundDeviation)
 					plan.MaxRefundDeviation = math.Max(plan.MaxRefundDeviation, a.MaxRefundDeviation)
 				}
-				v, a, e := m.valuesUnderParentContext(frozenWorld, env.Year, j, align, effectiveSkill, false, mode, grant, env.ParentLayers, 1, nextAlignment)
+				memo := parentDeliveryMemo(m, frozenWorld, env.Year, country, align, effectiveSkill, mode, grant, env.ParentLayers, nextAlignment, optimizationDeliveryMemo != "off")
+				v, a, e := memo.Value(align[country], effectiveSkill[country], false, 1)
 				if e != nil {
 					return result, e
 				}
@@ -230,7 +231,7 @@ func PrepareWorldPlan(m *PhysicalModel, w World, state NodeState, rule Rule, env
 				countryEnv.Values[0] = v
 				countryEnv.Values[1] = v
 				if councilMayGrant(root, countryEnv) {
-					v, a, e = m.valuesUnderParentContext(frozenWorld, env.Year, j, align, effectiveSkill, true, mode, grant, env.ParentLayers, 1, nextAlignment)
+					v, a, e = memo.Value(align[country], effectiveSkill[country], true, 1)
 					if e != nil {
 						return result, e
 					}
@@ -251,11 +252,9 @@ func PrepareWorldPlan(m *PhysicalModel, w World, state NodeState, rule Rule, env
 							}
 							return out
 						}
-						localAlign := append([]float64(nil), align...)
-						localAlign[country] = node.State.Alignment
-						localSkill := append([]float64(nil), effectiveSkill...)
-						localSkill[country] = node.State.Skill * state.Skill
-						out, a, e := m.valuesUnderParentContext(frozenWorld, env.Year, country, localAlign, localSkill, ownGrant, terms.Mode, terms.Grant, env.ParentLayers, delivery, nextAlignment)
+						// Custom NodeValues above remains uncached: it may inspect
+						// arbitrary node state beyond the physical coordinates.
+						out, a, e := memo.Value(node.State.Alignment, node.State.Skill*state.Skill, ownGrant, delivery)
 						if e != nil {
 							callbackErr = e
 						}

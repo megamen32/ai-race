@@ -20,6 +20,15 @@
 #include <cstdint>
 #include <limits>
 #include <array>
+#include <cstring>
+
+// Independent exact optimization switch for isolated comparison builds.
+#ifndef F_EXACT_CONTINUATION_MEMO
+#define F_EXACT_CONTINUATION_MEMO 1
+#endif
+#ifndef F_MARKET_ANALYTIC
+#define F_MARKET_ANALYTIC 1
+#endif
 namespace {
 constexpr int NMAX=256, FIELDS=10, METRICS=12, DYNAMIC_METRICS=15;
 enum Const { FUND, COMP, SWITCH, INERTIA, RD, RE, AMORT, PERSIST, DEBTCAP,
@@ -31,31 +40,61 @@ struct Tables {
     const double *cdf; const int32_t *initial;
     int memory=1; const double *rule_fees=nullptr; const int32_t *rule_changed=nullptr;
 };
+#ifdef F_MARKET_INSTRUMENT
+// Test-only counters; absent from normal Go/C++ builds.
+struct MarketCounters {
+    uint64_t calls=0, floor_equal=0, floor_clears=0, demand_calls=0;
+    uint64_t active_passes=0, guided_midpoints=0, certificate_hits=0;
+    uint64_t analytic_attempts=0, analytic_fallbacks=0, fallback_midpoints=0;
+};
+thread_local MarketCounters market_counters;
+#define F_MARKET_COUNT(field) (++market_counters.field)
+#else
+#define F_MARKET_COUNT(field) ((void)0)
+#endif
 inline double demand(double p,const double *w,const double *a,const double *cap,
                      const double *ec,int n) {
+    F_MARKET_COUNT(demand_calls);
     double sum=0;
     for(int j=0;j<n;++j) sum+=std::min(cap[j],std::min(w[j]/p,a[j]/(p+ec[j])));
     return sum;
 }
 // Identical 36-step market bracket as the original model. If the floor
 // clears, all 36 decisions would lower hi; shortcut that common case.
-// At equal local prices, try a quadratic active-set root and validate the
-// two adjacent dyadic grid points. Otherwise retain all 36 original steps.
+// At equal local prices, a quadratic active-set root only GUIDES the original
+// rounded midpoint operations. Original demand at the final endpoints must
+// certify D(lo)>supply and D(hi)<=supply. Monotonic demand then proves every
+// guide decision equals the original decision, hence the identical final hi.
+// A real-number dyadic grid formula is not a bitwise substitute for these
+// rounded midpoints. Any failed certificate retains the original full loop.
 inline double market(int n,const double *w,const double *a,const double *cap,
                       const double *ec,double supply,double floor,int analytic) {
+    F_MARKET_COUNT(calls);
     double total=0; for(int j=0;j<n;++j) total+=w[j];
     double hi0=std::max(floor,total/supply);
-    if(hi0==floor) return floor;
-    if(demand(floor,w,a,cap,ec,n)<=supply)
+    if(hi0==floor) { F_MARKET_COUNT(floor_equal); return floor; }
+    if(demand(floor,w,a,cap,ec,n)<=supply) {
+        F_MARKET_COUNT(floor_clears);
         return floor+std::ldexp(hi0-floor,-36);
+    }
     bool equal=true;for(int j=1;j<n;++j) equal=equal&&(ec[j]==ec[0]);
-    if(analytic && equal) {
-        const double e=ec[0], units=68719476736.0, span=hi0-floor;
-        double l=floor,h=hi0;
+    bool valid=analytic && equal && n>0 && std::isfinite(ec[0]) && ec[0]>0
+        && std::isfinite(floor) && floor>0 && std::isfinite(supply) && supply>0
+        && std::isfinite(hi0);
+    if(valid) for(int j=0;j<n;++j)
+        valid=valid && std::isfinite(w[j]) && w[j]>=0
+                    && std::isfinite(a[j]) && a[j]>=0
+                    && std::isfinite(cap[j]) && cap[j]>=0;
+    if(valid) {
+        F_MARKET_COUNT(analytic_attempts);
+        const double e=ec[0];
+        double l=floor,h=hi0,probe=(floor+hi0)*.5;
         for(int iter=0;iter<5;++iter) {
-            double mid=(l+h)*.5,A=0,B=0,C=0;
+            F_MARKET_COUNT(active_passes);
+            double mid=probe,A=0,B=0,C=0,current=0,next=std::numeric_limits<double>::quiet_NaN();
             for(int j=0;j<n;++j) {
                 double d1=w[j]/mid,d2=a[j]/(mid+e);
+                current+=std::min(cap[j],std::min(d1,d2));
                 if(cap[j]<=d1 && cap[j]<=d2) C+=cap[j];
                 else if(d1<=d2) B+=w[j];
                 else A+=a[j];
@@ -67,21 +106,35 @@ inline double market(int n,const double *w,const double *a,const double *cap,
                 double root=b<0 ? (-b+disc)/(2*T) :
                    (b+disc>0 ? (2*B*e)/(b+disc) : 0.);
                 if(std::isfinite(root)&&root>=floor&&root<=hi0) {
-                    double idx=std::ceil((root-floor)/span*units);
-                    for(int delta=-1;delta<=1;++delta) {
-                        double k=idx+delta;
-                        if(k<1||k>units)continue;
-                        double p=floor+span*(k/units), q=floor+span*((k-1)/units);
-                        if(demand(q,w,a,cap,ec,n)>supply &&
-                           demand(p,w,a,cap,ec,n)<=supply) return p;
+                    next=root;
+                    double lo=floor,hi=hi0;
+                    for(int k=0;k<36;++k) {
+                        F_MARKET_COUNT(guided_midpoints);
+                        double probe=(lo+hi)*.5;
+                        if(probe<root)lo=probe;else hi=probe;
+                    }
+                    if(std::isfinite(lo)&&std::isfinite(hi)&&lo<hi) {
+                        double dlo=demand(lo,w,a,cap,ec,n);
+                        double dhi=demand(hi,w,a,cap,ec,n);
+                        if(std::isfinite(dlo)&&std::isfinite(dhi)&&dlo>supply&&dhi<=supply) {
+                            F_MARKET_COUNT(certificate_hits);
+                            return hi;
+                        }
                     }
                 }
             }
-            if(demand(mid,w,a,cap,ec,n)>supply)l=mid;else h=mid;
+            if(current>supply)l=mid;else h=mid;
+            // Reclassify at the quadratic root, rather than spending another
+            // active-set scan at an unrelated bracket midpoint. The certificate
+            // alone decides acceptance; an unchanged guess cannot improve it.
+            if(next==mid)break;
+            probe=std::isfinite(next)&&next>l&&next<h?next:(l+h)*.5;
         }
     }
+    if(analytic) F_MARKET_COUNT(analytic_fallbacks);
     double lo=floor,hi=hi0;
     for(int k=0;k<36;++k) {
+        F_MARKET_COUNT(fallback_midpoints);
         double mid=(lo+hi)*.5;
         if(demand(mid,w,a,cap,ec,n)>supply)lo=mid;else hi=mid;
     }
@@ -230,7 +283,7 @@ inline World read_world(int n,const double*stocks,const int*previous) {
 inline Model make_model(int n,int horizon,double discount,const double*c,
  const double*country,const double*supply,const double*growth,const double*gridcap,
  const double*targets) {
- return Model{n,horizon,1,0,1,c,country,supply,growth,gridcap,targets,discount,1.,1.6,0.};
+ return Model{n,horizon,1,F_MARKET_ANALYTIC,1,c,country,supply,growth,gridcap,targets,discount,1.,1.6,0.};
 }
 
 inline int continuation_f(World world,int year,int steps,const double*pol,const Model&m,
@@ -250,6 +303,24 @@ inline int continuation_f(World world,int year,int steps,const double*pol,const 
  }
  return 0;
 }
+// Only used inside one physical valuation: model, year, horizon, policy,
+// competence, recovery and discount are fixed by that call. Every stock and
+// alignment coordinate must match bitwise. Technical continuation always uses
+// mode1, so previous0 and previous2 have identical first-step switch costs;
+// after that first step every previous mode is1. No current cash is cached.
+inline bool continuation_context_equal(const World&a,const double*aa,
+                                       const World&b,const double*ba,int n) {
+ for(int j=0;j<n;++j){
+  if((a.previous[j]==1)!=(b.previous[j]==1))return false;
+  if(std::memcmp(a.x[j],b.x[j],7*sizeof(double))!=0)return false;
+  if(std::memcmp(aa+j,ba+j,sizeof(double))!=0)return false;
+ }
+ return true;
+}
+struct ContinuationMemoEntry {
+ World world;
+ double alignment[NMAX],pv[NMAX];
+};
 } // private physical implementation
 
 extern "C" int f_physical_step(int n,int year,const double*c,const double*country,
@@ -297,11 +368,34 @@ extern "C" int f_physical_values_delivery(int n,int year,int horizon,int focal,i
  World world=read_world(n,stocks,previous);
  int modes[NMAX];bool accepted[NMAX],executed[NMAX];double fees[NMAX]{},align[NMAX],skill[NMAX],pv[NMAX];
  for(int j=0;j<n;++j){modes[j]=1;accepted[j]=executed[j]=true;align[j]=alignment0[j];skill[j]=skill0[j];}
+#if F_EXACT_CONTINUATION_MEMO
+ ContinuationMemoEntry memo[2];int used=0;
+#endif
+ auto next_pv=[&](const World&next,const double*next_alignment,bool reusable) {
+#if F_EXACT_CONTINUATION_MEMO
+  if(reusable)for(int k=0;k<used;++k){
+   if(continuation_context_equal(next,next_alignment,memo[k].world,memo[k].alignment,n)){
+    std::copy(memo[k].pv,memo[k].pv+n,pv);return 0;
+   }
+  }
+#endif
+  int result=continuation_f(next,year+1,horizon-1,policy,m,speed,recovery,next_alignment,skill,pv);
+#if F_EXACT_CONTINUATION_MEMO
+  // Cache successful pause/failure futures only. Productive branches are
+  // evaluated normally and cannot evict the two possible mode-history classes.
+  if(result==0&&reusable&&used<2){
+   auto&entry=memo[used++];entry.world=next;
+   std::copy(next_alignment,next_alignment+n,entry.alignment);
+   std::copy(pv,pv+n,entry.pv);
+  }
+#endif
+  return result;
+ };
  modes[focal]=3;accepted[focal]=executed[focal]=false;
  Step pause;int status=advance(world,year,modes,accepted,executed,fees,policy,m,pause);if(status)return status;
  for(int j=0;j<n;++j)if(pause.productive[j])align[j]=std::min(1.,alignment0[j]+speed);
  apply_alignment(world,m,align,skill,pause);
- if(continuation_f(pause.next,year+1,horizon-1,policy,m,speed,recovery,align,skill,pv))return 1;
+ if(next_pv(pause.next,align,true))return 1;
  double baseline=pause.C[focal]+discount*pv[focal];
  out[18]=baseline;out[19]=pause.B0[focal];
  fees[focal]=grant?grant_cost:0.;
@@ -317,7 +411,7 @@ extern "C" int f_physical_values_delivery(int n,int year,int horizon,int focal,i
    if(branch==1)align[focal]*=delivery;
    apply_alignment(world,m,align,skill,step);
    align[focal]=course_alignment;
-   if(continuation_f(step.next,year+1,horizon-1,policy,m,speed,recovery,align,skill,pv))return 1;
+   if(next_pv(step.next,align,branch==0))return 1;
    int idx=mode*2+branch;
    out[idx]=step.C[focal]+discount*pv[focal]-baseline;
    out[6+idx]=step.T[focal];out[12+idx]=double(step.productive[focal]);
