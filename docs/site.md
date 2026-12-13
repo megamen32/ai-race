@@ -60,7 +60,7 @@ node scripts/check_article_site.mjs --browser /path/to/chromium --site _site --o
 
 ## Обновить данные
 
-Экспорт использует опубликованные файлы из `benchmarks/solver/project-valued-20261212/`: `local-veto.json`, `summary.json`, `mechanism.json`, `threshold-values.csv`, `cost-mechanism.json` и `README.md`. Определения экономических параметров и конституций читаются из `versions/v7/economy.py` и `versions/v9/politics.py`; правило подсчёта неизменившихся траекторий — из `scripts/project_cost_mechanism.py`. Экспортёр не запускает исследовательские модели.
+Экспорт использует опубликованные файлы из `benchmarks/solver/project-valued-stable-20261212/`: `local-veto.json`, `summary.json`, `mechanism.json`, `threshold-values.csv`, `cost-mechanism.json` и `README.md`. Определения экономических параметров и конституций читаются из `versions/v7/economy.py` и `versions/v9/politics.py`; правило подсчёта неизменившихся траекторий — из `scripts/project_cost_mechanism.py`. Экспортёр не запускает исследовательские модели.
 
 После намеренного изменения источников:
 
@@ -110,3 +110,5 @@ gh api repos/megamen32/ai-race/pages --jq '{status, build_type, html_url}'
 - [Custom workflows для GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 - [Выбор источника публикации](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 - Закреплённые версии Pages Actions: [configure-pages v6.0.0](https://github.com/actions/configure-pages/releases/tag/v6.0.0), [upload-pages-artifact v5.0.0](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0), [deploy-pages v5.0.1](https://github.com/actions/deploy-pages/releases/tag/v5.0.1). Они проверены по официальным релизам; примеры в общей документации могут показывать предыдущие версии.
+
+Публичная статья v9 (`v9.html`) и лаборатория используют один исправленный набор данных PR #10, коммит `775d0f746f628926762af41dc5daffb766568cf8`. Архив `docs/archive/article-v9-447d102.md` сохраняет старый текст и не собирается с новым набором. Упражнение с двумя последовательными реформами доступно на странице v9; его условия и логика не заменены новым расчётом.

@@ -1,0 +1,649 @@
+{
+  "schema": "ai-race.v10-country-results.v1",
+  "status": "completed",
+  "diagnostic_only": false,
+  "protocol_sha256": "f2d03b36a79cbc88c8308796850bf77bdb194fec2921f4ea6f8588a7645e3b1e",
+  "cases_completed": 13,
+  "cases_expected": 13,
+  "main_grid_cells": 9,
+  "resource_counterfactual_cells": 4,
+  "country_comparisons": 348,
+  "compensation_contrasts": 348,
+  "rule_change_contrasts": 176,
+  "identity_controls": [
+    {
+      "pair": "CHN-central-identity--USA",
+      "compensation_enabled": false,
+      "passed": true,
+      "max_absolute_differences_by_role": [
+        0.0,
+        0.0
+      ],
+      "statement": "Identical numeric rules, economy and exogenous draws have identical outcomes; labels add no advantage."
+    },
+    {
+      "pair": "CHN-central-identity--USA",
+      "compensation_enabled": true,
+      "passed": true,
+      "max_absolute_differences_by_role": [
+        0.0,
+        0.0
+      ],
+      "statement": "Identical numeric rules, economy and exogenous draws have identical outcomes; labels add no advantage."
+    },
+    {
+      "pair": "CHN-central-identity--EU",
+      "compensation_enabled": false,
+      "passed": true,
+      "max_absolute_differences_by_role": [
+        0.0,
+        0.0
+      ],
+      "statement": "Identical numeric rules, economy and exogenous draws have identical outcomes; labels add no advantage."
+    },
+    {
+      "pair": "CHN-central-identity--EU",
+      "compensation_enabled": true,
+      "passed": true,
+      "max_absolute_differences_by_role": [
+        0.0,
+        0.0
+      ],
+      "statement": "Identical numeric rules, economy and exogenous draws have identical outcomes; labels add no advantage."
+    },
+    {
+      "pair": "CHN-central-identity--RUS",
+      "compensation_enabled": false,
+      "passed": true,
+      "max_absolute_differences_by_role": [
+        0.0,
+        0.0
+      ],
+      "statement": "Identical numeric rules, economy and exogenous draws have identical outcomes; labels add no advantage."
+    },
+    {
+      "pair": "CHN-central-identity--RUS",
+      "compensation_enabled": true,
+      "passed": true,
+      "max_absolute_differences_by_role": [
+        0.0,
+        0.0
+      ],
+      "statement": "Identical numeric rules, economy and exogenous draws have identical outcomes; labels add no advantage."
+    },
+    {
+      "pair": "CHN-central-identity--CHN",
+      "compensation_enabled": false,
+      "passed": true,
+      "max_absolute_differences_by_role": [
+        0.0,
+        0.0
+      ],
+      "statement": "Identical numeric rules, economy and exogenous draws have identical outcomes; labels add no advantage."
+    },
+    {
+      "pair": "CHN-central-identity--CHN",
+      "compensation_enabled": true,
+      "passed": true,
+      "max_absolute_differences_by_role": [
+        0.0,
+        0.0
+      ],
+      "statement": "Identical numeric rules, economy and exogenous draws have identical outcomes; labels add no advantage."
+    }
+  ],
+  "robustness": [
+    {
+      "a": "USA",
+      "b": "EU",
+      "metric": "gdp",
+      "status": "one_direction_without_uniform_confirmation",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 22,
+      "positive_estimates": 18,
+      "negative_estimates": 0,
+      "zero_estimates": 4,
+      "min_estimate": 0.0,
+      "max_estimate": 43566.429317325,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -218770.03513940217,
+        247995.76119263846
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "EU",
+      "metric": "W",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 22,
+      "positive_estimates": 17,
+      "negative_estimates": 1,
+      "zero_estimates": 4,
+      "min_estimate": -0.00028525682059603894,
+      "max_estimate": 0.26401417257021675,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.04714523810095098,
+        0.35888604749261716
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "EU",
+      "metric": "race_win",
+      "status": "one_direction_without_uniform_confirmation",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 22,
+      "positive_estimates": 15,
+      "negative_estimates": 0,
+      "zero_estimates": 7,
+      "min_estimate": 0.0,
+      "max_estimate": 0.556640625,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.95654296875,
+        0.9853515625
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "EU",
+      "metric": "capture",
+      "status": "all_point_estimates_tied",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 22,
+      "positive_estimates": 0,
+      "negative_estimates": 0,
+      "zero_estimates": 22,
+      "min_estimate": 0.0,
+      "max_estimate": 0.0,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        0.0,
+        0.0
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "RUS",
+      "metric": "gdp",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 26,
+      "positive_estimates": 9,
+      "negative_estimates": 17,
+      "zero_estimates": 0,
+      "min_estimate": -26333.35426445393,
+      "max_estimate": 2581.7233052081083,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -225798.18123424426,
+        229537.85987319704
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "RUS",
+      "metric": "W",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 26,
+      "positive_estimates": 6,
+      "negative_estimates": 20,
+      "zero_estimates": 0,
+      "min_estimate": -0.22101725228895094,
+      "max_estimate": 0.024715158099755864,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.13976697346248174,
+        0.034889961899905404
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "RUS",
+      "metric": "race_win",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 26,
+      "positive_estimates": 4,
+      "negative_estimates": 19,
+      "zero_estimates": 3,
+      "min_estimate": -0.373046875,
+      "max_estimate": 0.0498046875,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.95947265625,
+        0.9638671875
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "RUS",
+      "metric": "capture",
+      "status": "all_point_estimates_tied",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 26,
+      "positive_estimates": 0,
+      "negative_estimates": 0,
+      "zero_estimates": 26,
+      "min_estimate": 0.0,
+      "max_estimate": 0.0,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        0.0,
+        0.0
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "CHN",
+      "metric": "gdp",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 32,
+      "positive_estimates": 14,
+      "negative_estimates": 18,
+      "zero_estimates": 0,
+      "min_estimate": -16847.273075762227,
+      "max_estimate": 14951.773167423673,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -215510.4707706757,
+        233027.09315540252
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "CHN",
+      "metric": "W",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 32,
+      "positive_estimates": 6,
+      "negative_estimates": 26,
+      "zero_estimates": 0,
+      "min_estimate": -0.22198782561718491,
+      "max_estimate": 0.17237712424263102,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.14594095819931263,
+        0.042746218617713425
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "CHN",
+      "metric": "race_win",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 32,
+      "positive_estimates": 18,
+      "negative_estimates": 11,
+      "zero_estimates": 3,
+      "min_estimate": -0.12548828125,
+      "max_estimate": 0.1923828125,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.943359375,
+        0.9736328125
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "USA",
+      "b": "CHN",
+      "metric": "capture",
+      "status": "all_point_estimates_tied",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 32,
+      "positive_estimates": 0,
+      "negative_estimates": 0,
+      "zero_estimates": 32,
+      "min_estimate": 0.0,
+      "max_estimate": 0.0,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        0.0,
+        0.0
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "EU",
+      "b": "RUS",
+      "metric": "gdp",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 26,
+      "positive_estimates": 5,
+      "negative_estimates": 21,
+      "zero_estimates": 0,
+      "min_estimate": -70287.20476692778,
+      "max_estimate": 1897.824140661497,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -241960.49972129703,
+        215511.11906537286
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "EU",
+      "b": "RUS",
+      "metric": "W",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 26,
+      "positive_estimates": 2,
+      "negative_estimates": 24,
+      "zero_estimates": 0,
+      "min_estimate": -0.40221826555017604,
+      "max_estimate": 0.005534322102701033,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.3946113464620761,
+        0.009852445538943957
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "EU",
+      "b": "RUS",
+      "metric": "race_win",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 26,
+      "positive_estimates": 2,
+      "negative_estimates": 21,
+      "zero_estimates": 3,
+      "min_estimate": -0.7861328125,
+      "max_estimate": 0.0439453125,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.9794921875,
+        0.95458984375
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "EU",
+      "b": "RUS",
+      "metric": "capture",
+      "status": "all_point_estimates_tied",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 26,
+      "positive_estimates": 0,
+      "negative_estimates": 0,
+      "zero_estimates": 26,
+      "min_estimate": 0.0,
+      "max_estimate": 0.0,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        0.0,
+        0.0
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "EU",
+      "b": "CHN",
+      "metric": "gdp",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 32,
+      "positive_estimates": 2,
+      "negative_estimates": 28,
+      "zero_estimates": 2,
+      "min_estimate": -59423.463585185105,
+      "max_estimate": 1893.3344696190793,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -230847.94022601083,
+        219839.72226180247
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "EU",
+      "b": "CHN",
+      "metric": "W",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 32,
+      "positive_estimates": 2,
+      "negative_estimates": 28,
+      "zero_estimates": 2,
+      "min_estimate": -0.3971286902326822,
+      "max_estimate": 0.00020539897331875597,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.3980294214707969,
+        0.019582670383882124
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "EU",
+      "b": "CHN",
+      "metric": "race_win",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 32,
+      "positive_estimates": 3,
+      "negative_estimates": 23,
+      "zero_estimates": 6,
+      "min_estimate": -0.62255859375,
+      "max_estimate": 0.0859375,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.970703125,
+        0.9677734375
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "EU",
+      "b": "CHN",
+      "metric": "capture",
+      "status": "all_point_estimates_tied",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 32,
+      "positive_estimates": 0,
+      "negative_estimates": 0,
+      "zero_estimates": 32,
+      "min_estimate": 0.0,
+      "max_estimate": 0.0,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        0.0,
+        0.0
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "RUS",
+      "b": "CHN",
+      "metric": "gdp",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 36,
+      "positive_estimates": 25,
+      "negative_estimates": 9,
+      "zero_estimates": 2,
+      "min_estimate": -1037.9632820061886,
+      "max_estimate": 19991.306631970925,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -212093.39266435654,
+        226487.05055398
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "RUS",
+      "b": "CHN",
+      "metric": "W",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 36,
+      "positive_estimates": 21,
+      "negative_estimates": 13,
+      "zero_estimates": 2,
+      "min_estimate": -0.029792149285475356,
+      "max_estimate": 0.22101725228895094,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.04117656809122938,
+        0.05703910950892328
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "RUS",
+      "b": "CHN",
+      "metric": "race_win",
+      "status": "sign_changes_with_prespecified_assumptions",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 36,
+      "positive_estimates": 26,
+      "negative_estimates": 5,
+      "zero_estimates": 5,
+      "min_estimate": -0.03515625,
+      "max_estimate": 0.6240234375,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        -0.93505859375,
+        0.97265625
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    },
+    {
+      "a": "RUS",
+      "b": "CHN",
+      "metric": "capture",
+      "status": "all_point_estimates_tied",
+      "robust_over_tested_scope": false,
+      "direction": 0,
+      "checks": 36,
+      "positive_estimates": 0,
+      "negative_estimates": 0,
+      "zero_estimates": 36,
+      "min_estimate": 0.0,
+      "max_estimate": 0.0,
+      "resource_counterfactual_checks": 8,
+      "resource_estimate_range": [
+        0.0,
+        0.0
+      ],
+      "scope": "Only the frozen grid, both global compensation states and one-template-at-a-time listed variants; resource scale changes reported separately."
+    }
+  ],
+  "elapsed_seconds": 1841.5463468860835,
+  "cases": [
+    {
+      "id": "h6-lambda0-scale1x1",
+      "file": "cases/h6-lambda0-scale1x1/result.json",
+      "raw_sha256": "078368c64158e7228fad263eec9579b78f1a6c9b59e33a9a8a5b0da8d5a80b9d"
+    },
+    {
+      "id": "h6-lambda0p25-scale1x1",
+      "file": "cases/h6-lambda0p25-scale1x1/result.json",
+      "raw_sha256": "1c482a1b5224313f8e0ca65444939dccdb5d9daa641ab4d53443cfb5e50e0d24"
+    },
+    {
+      "id": "h6-lambda0p5-scale1x1",
+      "file": "cases/h6-lambda0p5-scale1x1/result.json",
+      "raw_sha256": "c437f6794ad4db3d19891fb78978b6b9d31ea5b54c40117bf1a8ee900d8b6267"
+    },
+    {
+      "id": "h12-lambda0-scale1x1",
+      "file": "cases/h12-lambda0-scale1x1/result.json",
+      "raw_sha256": "8b77659024aa85f67923c1d0580649c05a448558877c70001173573a9246307b"
+    },
+    {
+      "id": "h12-lambda0p25-scale1x1",
+      "file": "cases/h12-lambda0p25-scale1x1/result.json",
+      "raw_sha256": "5b7dfad8503463e1b9af553d7be43409e06bd4863d0e675e80791bf1a25ea295"
+    },
+    {
+      "id": "h12-lambda0p5-scale1x1",
+      "file": "cases/h12-lambda0p5-scale1x1/result.json",
+      "raw_sha256": "b88a582e76ccaf714276514e79bf516e2522e762a72f7cf96a3a8662bcdf6e9e"
+    },
+    {
+      "id": "h24-lambda0-scale1x1",
+      "file": "cases/h24-lambda0-scale1x1/result.json",
+      "raw_sha256": "450cf865add3fadabca8f23d2871e4dc89f0f5c94a7f92ed215273404fdb3b8a"
+    },
+    {
+      "id": "h24-lambda0p25-scale1x1",
+      "file": "cases/h24-lambda0p25-scale1x1/result.json",
+      "raw_sha256": "a7988f0b1b4125a9a3af4b497826372c9ca456023a2103ca929c55023136fe2f"
+    },
+    {
+      "id": "h24-lambda0p5-scale1x1",
+      "file": "cases/h24-lambda0p5-scale1x1/result.json",
+      "raw_sha256": "e6361c1fe696b8977eb1cf5915f2a685b6268e1d29a546517f3d510e9dc0f22e"
+    },
+    {
+      "id": "h12-lambda0p25-scale0p5x1",
+      "file": "cases/h12-lambda0p25-scale0p5x1/result.json",
+      "raw_sha256": "a1edd4de1592da9e16b566397b53831f005e4ba8fcf18b62879615504150c026"
+    },
+    {
+      "id": "h12-lambda0p25-scale1x0p5",
+      "file": "cases/h12-lambda0p25-scale1x0p5/result.json",
+      "raw_sha256": "f296bccf8374cf446617d8686211f83c476375238527f60617a13893e0e2742e"
+    },
+    {
+      "id": "h12-lambda0p25-scale2x1",
+      "file": "cases/h12-lambda0p25-scale2x1/result.json",
+      "raw_sha256": "f8bf7b02133da714dff3b46b660b6dd9d67e6cdb0505f6e830b92deb1e90b0ca"
+    },
+    {
+      "id": "h12-lambda0p25-scale1x2",
+      "file": "cases/h12-lambda0p25-scale1x2/result.json",
+      "raw_sha256": "73bc86184b0b0980d773c1066f8a2c91fc1aab7232bba996e22b36240760c5b0"
+    }
+  ],
+  "country_ranking": null,
+  "global_optimum_claim": false,
+  "nash_certificate": false,
+  "primary_interpretation": "Read pair, objective and assumption row together. Unresolved intervals and exact identity controls are retained."
+}

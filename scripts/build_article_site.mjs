@@ -9,12 +9,13 @@ import {figures,renderDelegationFigure} from './article_figures.mjs';
 import {renderResourceExperiment,renderControlExperiment,renderReformExperiment} from './article_experiments.mjs';
 import {localVeto} from '../site/math.mjs';
 import {vetoResultMarkup,ruleComparisonMarkup} from '../article-site/research-view.mjs';
+import {buildCoalitionArticle,COALITION_MARKER} from './build_coalition_article.mjs';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const arg=(name,fallback)=>{const i=process.argv.indexOf(name);return i>=0?process.argv[i+1]:fallback;};
 const articlePath=arg('--article',path.join(root,'article.md'));
 const output=arg('--output',path.join(root,'_site','index.html'));
 const outputDir=path.resolve(path.dirname(output));
-if([root,path.join(root,'site'),path.join(root,'article-site')].includes(outputDir))throw new Error('Build into a separate output directory, such as _site.');
+if([root,path.join(root,'site'),path.join(root,'article-site'),path.join(root,'v10-site')].includes(outputDir))throw new Error('Build into a separate output directory, such as _site.');
 const require=createRequire(path.join(root,'article-site','package.json'));
 let marked;
 try {({marked}=await import(require.resolve('marked')));}
@@ -26,7 +27,19 @@ catch(error){
 const revision=/^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA??'')?process.env.GITHUB_SHA:'main';
 const base=`https://github.com/megamen32/ai-race/blob/${revision}/`;
 const source=(p,label='Исходные данные')=>`<p class="source-note"><a href="${base+p}">${label}</a></p>`;
-const numericalAudit='<p class="caption">Это числа сохранённого эксперимента. Перенос расчёта в другое окружение меняет часть значений. <a href="https://github.com/megamen32/ai-race/blob/main/docs/numerical-audit-pr5.md">Проверка точности и воспроизводимости</a>.</p>';
+const numericalAudit='<p class="caption">Результаты численно стабилизированного v9: правила повторно отобраны и проверены на независимых траекториях. <a href="'+base+'docs/numerical-stability.md">Исправление и проверка воспроизводимости</a>.</p>';
+const sourceText=await fs.readFile(articlePath,'utf8');
+let html,nav,articleSummary;
+if(sourceText.includes(COALITION_MARKER)){
+  const data=JSON.parse(await fs.readFile(path.join(root,'v10-site','coalition','data.json'),'utf8'));
+  const rendered=buildCoalitionArticle({sourceText,marked,data,base,revision,renderResourceExperiment});
+  ({html,nav}=rendered);articleSummary={widgets:rendered.widgets,scenes:rendered.scenes,model:rendered.model};
+}else{
+  if(path.basename(articlePath)==='article-v9-447d102.md')throw new Error('Historical v9 text is preserved as an archive; use docs/article-v9-stable.md for the corrected figures.');
+  ({html,nav,articleSummary}=await renderV9Article(sourceText));
+}
+async function renderV9Article(sourceText){
+let html,nav,articleSummary;
 const charts=await readArticleChartData(root);
 const {veto: vetoData, countries: countryData}=charts;
 const winningRule=charts.winningRule;
@@ -51,12 +64,11 @@ const veto=`<section class="widget" id="veto-experiment" aria-labelledby="veto-t
 <div data-game-result>${vetoResultMarkup(initialGame,initialGame,false)}</div><p class="sr-only" role="status" data-game-status></p>
 <section data-history-wrap hidden aria-label="Ваши последние попытки"><h4>Ваши попытки</h4><ol class="game-history" data-game-history></ol></section>
 <div class="game-footer"><p>Одна опубликованная игра, фиксированные контроль и прогноз. Ваш ход меняет продолжение голосования. Цена влияния меняет оценки всех групп. Единица выигрыша: бюджет проекта; компенсация уже учтена.</p><button class="quiet-button" type="button" data-reset-game>Сбросить попытки</button></div>
-${numericalAudit}${source('benchmarks/solver/project-valued-20261212/local-veto.json')}</section>`;
+${numericalAudit}${source('benchmarks/solver/project-valued-stable-20261212/local-veto.json')}</section>`;
 const rules=`<section class="widget" id="rules-figure" aria-labelledby="rules-title"><p class="fig-kicker">04 / Сравните рассчитанные устройства</p><h3 id="rules-title">При каких условиях меняется победитель?</h3><p class="experiment-intro">Выберите два режима и оставьте их рядом. Сравните не только прибавку, но и правило, которое её дало.</p><div class="rules-explorer-top"><div><p class="matrix-caption">Цена смены правил, доля бюджета проекта</p><div class="matrix" role="group" aria-label="Выбор окна оценки и цены переключения"><div></div>${charts.fees.map(fee=>`<div class="col-label">${fee===0?'Бесплатно':`${fee*100}%`}</div>`).join('')}${ruleData.map(row=>`<div class="row-label">${row.h} лет</div>${row.cells.map(cell=>`<button type="button" data-rule-gain="${cell.gainPercent}" data-horizon="${row.h}" data-cost="${cell.fee*100}" aria-pressed="${cell===defaultCell}" aria-label="Окно ${row.h} лет, стоимость ${cell.fee*100} процентов бюджета: преимущество ${cell.displayGain} процента" style="--cell-bg:rgba(206,255,112,${(.035+(maxGain?cell.gainPercent/maxGain:0)*.22).toFixed(3)})">${cell.gainPercent===0?'0':`+${fmt(cell.gainPercent,cell.noise&&!cell.selectedConstant?3:2)}`}%</button>`).join('')}`).join('')}</div></div><div class="rules-selection"><div class="matrix-detail" aria-live="polite"><output data-rule-output>${defaultCell.label}</output><p data-rule-note>${defaultCell.note}</p></div><button class="research-button" type="button" data-pin-rule disabled>Закрепить для сравнения</button><p class="caption">До двух режимов. Третий заменяет самый ранний. Каждый клик выбирает завершённый расчёт.</p></div></div>
 <div class="rule-compare-header"><h4>Условия, правило и его эталон</h4><span role="status" data-comparison-count>1 из 2 режимов закреплено</span></div><div class="rule-comparison" data-rule-comparison>${ruleComparisonMarkup([defaultCell])}</div>
-<p class="caption">Экономический прогон всегда длится ${charts.simulationYears} лет. В каждой ячейке заново выбраны лучшие общее условное и постоянное правила. Поэтому разница ячеек не равна эффекту одной цены при неизменном правиле. Временное влияние не меняет веса голосов и возвращается автоматически.</p><details><summary>Числа и границы сравнения</summary><table><thead><tr><th>Окно оценки</th>${charts.fees.map(fee=>`<th>${fee*100}%</th>`).join('')}</tr></thead><tbody>${ruleData.map(r=>`<tr><td>${r.h} лет</td>${r.cells.map(cell=>`<td>${cell.gainPercent>0?'+':''}${fmt(cell.gainPercent,3)}%</td>`).join('')}</tr>`).join('')}</tbody></table><p>Окно оценки отсекает дальние поступления и платежи. Нулевой результат означает, что выбрано постоянное правило. ${charts.cells.filter(cell=>cell.noise&&!cell.selectedConstant).map(cell=>`Отличие ${fmt(cell.gainPercent,cell.digits)}% неотличимо от шума расчёта.`).join('')} Сравнивается общий конечный ВВП, а не устойчивое равновесие самостоятельных стран.</p></details>${numericalAudit}${source('benchmarks/solver/project-valued-20261212/README.md','Результаты v9 и анализ чувствительности')}</section>`;
+<p class="caption">Экономический прогон всегда длится ${charts.simulationYears} лет. В каждой ячейке заново выбраны лучшие общее условное и постоянное правила. Поэтому разница ячеек не равна эффекту одной цены при неизменном правиле. Временное влияние не меняет веса голосов и возвращается автоматически.</p><details><summary>Числа и границы сравнения</summary><table><thead><tr><th>Окно оценки</th>${charts.fees.map(fee=>`<th>${fee*100}%</th>`).join('')}</tr></thead><tbody>${ruleData.map(r=>`<tr><td>${r.h} лет</td>${r.cells.map(cell=>`<td>${cell.gainPercent>0?'+':''}${fmt(cell.gainPercent,3)}%</td>`).join('')}</tr>`).join('')}</tbody></table><p>Окно оценки отсекает дальние поступления и платежи. Нулевой результат означает, что выбрано постоянное правило. ${charts.cells.filter(cell=>cell.noise&&!cell.selectedConstant).map(cell=>`Отличие ${fmt(cell.gainPercent,cell.digits)}% неотличимо от шума расчёта.`).join('')} Сравнивается общий конечный ВВП, а не устойчивое равновесие самостоятельных стран.</p></details>${numericalAudit}${source('benchmarks/solver/project-valued-stable-20261212/README.md','Результаты v9 и анализ чувствительности')}</section>`;
 const countries=`<section class="widget" id="countries-figure" aria-labelledby="countries-title"><p class="fig-kicker">05 / Разные стартовые масштабы</p><h3 id="countries-title">Выпуск через 60 лет относительно старта</h3><div class="country-label-key"><span>Старт каждой страны = 1</span><span>Множитель · прирост</span></div><div class="country-axis" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="country-bars" role="img" aria-label="Условный профиль v7: ${countryData.map(country=>`${country.label} ${fmt(country.multiple,3)}`).join(', ')} начального ВВП">${countryData.map(({label:n,multiple:v})=>`<div class="country-row"><span class="country-name">${n}</span><div class="country-track"><div class="country-bar" style="--width:${v/5*100}%"></div><span class="country-baseline"></span></div><span class="country-number"><span data-country-value="${v}">×${fmt(v,3)}</span><small>${signed((v-1)*100,1)}%</small></span></div>`).join('')}</div><p class="caption">Полосы измеряют выпуск в долях начального ВВП. Пунктир отмечает старт. Множитель и процент рядом описывают один результат.</p><p class="caption">Условный профиль v7. Экономические масштабы различаются, политические группы абстрактны и имеют одинаковые предпочтения. Это не прогноз стран и не рейтинг политических режимов.</p>${source(charts.sources.countries,'Условия странового расчёта')}</section>`;
-const sourceText=await fs.readFile(articlePath,'utf8');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const title=sourceText.match(/^#\s+(.+)$/m)?.[1]??'Демократия против тирании: гонка ИИ';
 const tokens=marked.lexer(sourceText,{gfm:true});
@@ -132,20 +144,27 @@ sceneLists[6]=[
 sections.forEach((s,i)=>{if(s.used.size!==s.tokens.length)throw new Error(`Unplaced article blocks in section ${i+1}: ${s.tokens.map((_,n)=>n).filter(n=>!s.used.has(n))}`);});
 const chapterLabels=['Гонка','Модель','Вето','Соперники','Страны','Лидер','Следующий поворот'];
 const chapterTags=['Вычисления ещё не результат','Физика встречается с политикой','Общая выгода и личный интерес','Внутреннее решение имеет внешнюю цену','Разные старты, одинаковые предпочтения','Чью власть усиливает этот ИИ','Успех меняет следующий конфликт'];
-const nav=sections.map((s,i)=>({id:`section-${i+1}`,text:s.title.replace(/^\d+\.\s*/,''),short:chapterLabels[i]}));
+nav=sections.map((s,i)=>({id:`section-${i+1}`,text:s.title.replace(/^\d+\.\s*/,''),short:chapterLabels[i]}));
 let appendixHTML=appendix.map(render).join('');
 appendixHTML=appendixHTML.replace(/<h3>Что именно посчитано<\/h3>([\s\S]*?)(?=<h3>Источники)/,'<details class="method-details" id="computed"><summary>Что именно посчитано</summary>$1</details>');
 appendixHTML=appendixHTML.replace(/<h3>Источники и воспроизводимость<\/h3>([\s\S]*)$/,(_,rest)=>{let n=0;return `<section class="source-section" id="sources"><h3>Источники и воспроизводимость</h3>${rest.replace(/<li>/g,()=>`<li id="source-${++n}">`)}</section>`;});
 const body=sections.map((s,i)=>`<section class="chapter" data-chapter="${i+1}"><header class="chapter-head"><span class="chapter-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><p class="chapter-tag">${chapterTags[i]}</p><h2 id="section-${i+1}">${s.title.replace(/^\d+\.\s*/,'')}</h2></div></header>${sceneLists[i].join('')}</section>`).join('');
-const html=`<!doctype html>
+html=`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Как устройство власти, интересы групп и повторные перестройки меняют результат гонки ИИ. Интерактивная статья с проверяемыми расчётами."><title>${escape(title)}</title><link rel="stylesheet" href="site.css?v=${revision}"><link rel="stylesheet" href="figures.css?v=${revision}"><link rel="stylesheet" href="experiments.css?v=${revision}"><link rel="stylesheet" href="research.css?v=${revision}"><script type="application/json" id="article-chart-data">${JSON.stringify(charts).replaceAll('<','\\u003c')}</script><script src="site.js?v=${revision}" defer></script><script src="figures.js?v=${revision}" defer></script><script type="module" src="experiments.js?v=${revision}"></script><script type="module" src="research.js?v=${revision}"></script></head><body>
-<a href="#article" class="skip">К статье</a><header class="topbar"><div class="topbar-inner"><a class="brand" href="#"><span class="dot"></span>AI RACE<span class="brand-caption"> / ИССЛЕДОВАНИЕ</span></a><nav class="toplinks" aria-label="Ресурсы"><a href="lab/">Лаборатория</a><a class="desktop" href="#computed">Границы модели</a><a href="#sources">Источники</a><a href="https://github.com/megamen32/ai-race">Код ↗</a></nav></div><div class="read-progress" aria-hidden="true"></div></header>
+<a href="#article" class="skip">К статье</a><header class="topbar"><div class="topbar-inner"><a class="brand" href="#"><span class="dot"></span>AI RACE<span class="brand-caption"> / ИССЛЕДОВАНИЕ</span></a><nav class="toplinks" aria-label="Ресурсы"><a href="lab/">Лаборатория</a><a href="v10/">Расчёты v10</a><a href="v10/coalition/" aria-label="Лидер и коалиция">Коалиция</a><a class="desktop" href="#computed">Границы модели</a><a href="#sources">Источники</a><a href="https://github.com/megamen32/ai-race">Код ↗</a></nav></div><div class="read-progress" aria-hidden="true"></div></header>
 <header class="hero"><div class="hero-copy"><p class="eyebrow">Интеллект · ресурсы · власть</p><h1>${escape(title).replace('кто выиграет','<span>кто выиграет')}</span></h1><div class="hero-meta"><span>Условные модели v7–v9</span><span>60 лет в эксперименте</span></div><a class="hero-start" href="#section-1">Пройти путь от ИИ до власти <span aria-hidden="true">↓</span></a></div>${heroArt}</header>
 <nav class="toc chapter-nav" aria-label="Оглавление"><details class="toc-details" id="toc-details" open><summary class="toc-mobile-summary">Оглавление · ${nav.length} разделов</summary><ol>${nav.map((x,i)=>`<li><a href="#${x.id}" title="${escape(x.text)}"><span class="nav-number">${String(i+1).padStart(2,'0')}</span><span>${x.short}</span></a></li>`).join('')}</ol></details></nav>
 <main class="article" id="article">${body}<div class="article-appendix">${appendixHTML}</div></main>
-<footer class="endnote"><p>AI Race. Открытое исследование политических и экономических механизмов.</p><p><a href="https://github.com/megamen32/ai-race/blob/main/article.md">Текст статьи</a> · <a href="lab/">Лаборатория</a> · <a href="https://github.com/megamen32/ai-race/releases">Расчёты и архивы</a></p></footer></body></html>`;
+<footer class="endnote"><p>AI Race. Открытое исследование политических и экономических механизмов.</p><p><a href="${base}docs/article-v9-stable.md">Текст статьи v9</a> · <a href="./">Новая модель v10</a> · <a href="lab/">Лаборатория</a> · <a href="https://github.com/megamen32/ai-race/releases">Расчёты и архивы</a></p></footer></body></html>`;
+articleSummary={widgets:5,scenes:sceneLists.flat().length,model:'v7-v9-stable'};
+return {html,nav,articleSummary};
+}
 await fs.mkdir(path.dirname(output),{recursive:true});await fs.writeFile(output,html);
-for(const name of ['site.css','site.js','figures.css','figures.js','experiments.css','experiments.js','research.css','research.js','research-view.mjs'])await fs.copyFile(path.join(root,'article-site',name),path.join(path.dirname(output),name));
+if(sourceText.includes(COALITION_MARKER)){
+  const corrected=await renderV9Article(await fs.readFile(path.join(root,'docs/article-v9-stable.md'),'utf8'));
+  await fs.writeFile(path.join(outputDir,'v9.html'),corrected.html);
+}
+for(const name of ['site.css','site.js','figures.css','figures.js','experiments.css','experiments.js','research.css','research.js','research-view.mjs','coalition-article.css','coalition-article.js','coalition-article-view.mjs'])await fs.copyFile(path.join(root,'article-site',name),path.join(path.dirname(output),name));
 // Build the research laboratory alongside the article, preserving its source data.
 const labSource=path.join(root,'site'),labOutput=path.join(outputDir,'lab');
 await fs.cp(labSource,labOutput,{recursive:true});
@@ -153,7 +172,9 @@ const labIndex=path.join(labOutput,'index.html');
 const labHtml=await fs.readFile(labIndex,'utf8');
 const labNav='<nav aria-label="Разделы исследования">';
 if(!labHtml.includes(labNav))throw new Error('The laboratory navigation changed; review its article return link.');
-await fs.writeFile(labIndex,labHtml.replace(labNav,labNav+'<a href="../" data-article-link>Статья</a>'));
+await fs.writeFile(labIndex,labHtml.replace(labNav,labNav+'<a href="../" data-article-link>Статья</a><a href="../v10/" data-v10-link>Расчёты v10</a>'));
+const v10Output=path.join(outputDir,'v10');
+await fs.cp(path.join(root,'v10-site'),v10Output,{recursive:true});
 // A versioned module entry does not version its relative imports or data URLs.
 // Rewrite only copied browser output: source modules must remain Node-importable.
 const versionedDependencies=new Map();
@@ -171,6 +192,10 @@ function versionLocalAsset(reference,fromFile){
   query.set('v',revision);
   return `${pathname}?${query}${hash}`;
 }
+function pinV10EvidenceLink(reference,fromFile){
+  if(!fromFile.startsWith(v10Output+path.sep))return reference;
+  return reference.replace(/^(https:\/\/github\.com\/megamen32\/ai-race\/(?:blob|tree)\/)main(?=\/|[?#]|$)/,(_,prefix)=>prefix+revision);
+}
 async function versionBrowserOutput(directory){
   const entries=await fs.readdir(directory,{withFileTypes:true});
   for(const entry of entries){
@@ -180,7 +205,8 @@ async function versionBrowserOutput(directory){
     const original=await fs.readFile(file,'utf8');
     let built=original;
     if(entry.name.endsWith('.html')){
-      built=built.replace(/(\b(?:src|href)\s*=\s*)(['"])([^'"\s]+)\2/g,(_,prefix,quote,reference)=>`${prefix}${quote}${versionLocalAsset(reference,file)}${quote}`);
+      // Copied v10 evidence may exist only on the preview revision before merge.
+      built=built.replace(/(\b(?:src|href)\s*=\s*)(['"])([^'"\s]+)\2/g,(_,prefix,quote,reference)=>`${prefix}${quote}${versionLocalAsset(pinV10EvidenceLink(reference,file),file)}${quote}`);
     }else{
       // Static import/re-export (including multiline named imports), literal
       // dynamic import, and the actual fetch/new URL forms used by the lab.
@@ -195,4 +221,4 @@ await versionBrowserOutput(outputDir);
 for(const [target,reference] of versionedDependencies){
   if(!(await fs.stat(target).catch(()=>null))?.isFile())throw new Error(`Missing browser dependency in build output: ${reference}`);
 }
-console.log(JSON.stringify({output,lab:labOutput,bytes:Buffer.byteLength(html),sections:nav.length,widgets:5,scenes:sceneLists.flat().length,versionedDependencies:versionedDependencies.size,article:articlePath}));
+console.log(JSON.stringify({output,lab:labOutput,bytes:Buffer.byteLength(html),sections:nav.length,...articleSummary,versionedDependencies:versionedDependencies.size,article:articlePath}));

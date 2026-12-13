@@ -6,8 +6,19 @@ on:
     paths:
       - "site/**"
       - "article-site/**"
+      - "v10-site/**"
+      - "versions/v10*/**"
+      - "scripts/*v10*.py"
+      - "benchmarks/v10/**"
+      - "benchmarks/v10-coalition/**"
+      - "data/empirical/**"
+      - "docs/v10*.md"
+      - "tests/test_v10*"
+      - "tests/test_render_v10*.py"
+      - "requirements-v10.txt"
       - "article.md"
       - "scripts/build_article_site.mjs"
+      - "scripts/build_coalition_article.mjs"
       - "scripts/article_chart_data.mjs"
       - "scripts/article_figures.mjs"
       - "scripts/article_experiments.mjs"
@@ -18,6 +29,7 @@ on:
       - "solvers/project_kernel.cpp"
       - "tests/site*"
       - "tests/article-chart-data.test.mjs"
+      - "tests/test_coalition_article.mjs"
       - "tests/coalition-state.test.mjs"
       - "tests/local-veto-choice.test.mjs"
       - "tests/fixtures/**"
@@ -32,8 +44,19 @@ on:
     paths:
       - "site/**"
       - "article-site/**"
+      - "v10-site/**"
+      - "versions/v10*/**"
+      - "scripts/*v10*.py"
+      - "benchmarks/v10/**"
+      - "benchmarks/v10-coalition/**"
+      - "data/empirical/**"
+      - "docs/v10*.md"
+      - "tests/test_v10*"
+      - "tests/test_render_v10*.py"
+      - "requirements-v10.txt"
       - "article.md"
       - "scripts/build_article_site.mjs"
+      - "scripts/build_coalition_article.mjs"
       - "scripts/article_chart_data.mjs"
       - "scripts/article_figures.mjs"
       - "scripts/article_experiments.mjs"
@@ -44,6 +67,7 @@ on:
       - "solvers/project_kernel.cpp"
       - "tests/site*"
       - "tests/article-chart-data.test.mjs"
+      - "tests/test_coalition_article.mjs"
       - "tests/coalition-state.test.mjs"
       - "tests/local-veto-choice.test.mjs"
       - "tests/fixtures/**"
@@ -93,13 +117,17 @@ jobs:
           node --check site/app.mjs
           node --check site/charts.mjs
           node --check scripts/check_article_site.mjs
+          node --check scripts/build_coalition_article.mjs
           test -s site/index.html
           test -s site/style.css
+          node --check v10-site/app.js
+          node --check v10-site/coalition/coalition.js
+          node tests/test_v10_ui.cjs
       - name: Install pinned article renderer
         run: npm ci --prefix article-site --ignore-scripts
-      - name: Test article figures against research sources
-        run: node --test tests/article-chart-data.test.mjs
-      - name: Build article and preserve research laboratory
+      - name: Test article figures and coalition data contracts
+        run: node --test tests/article-chart-data.test.mjs tests/test_coalition_article.mjs
+      - name: Build article, laboratory and v10 page
         run: npm run --prefix article-site build
       - name: Check combined public artifact
         run: |
@@ -108,8 +136,23 @@ jobs:
           node --check article-site/experiments.js
           node --check article-site/research.js
           node --check article-site/research-view.mjs
+          node --check article-site/coalition-article.js
+          node --check article-site/coalition-article-view.mjs
           test -s _site/index.html
+          test -s _site/coalition-article.js
+          test -s _site/coalition-article-view.mjs
+          test -s _site/coalition-article.css
           test -s _site/lab/index.html
+          test -s _site/v9.html
+          test -s _site/v10/index.html
+          test -s _site/v10/data.json
+          test -s _site/v10/coalition/data.json
+          cmp v10-site/coalition/data.json _site/v10/coalition/data.json
+          grep -F "data.json?v=" _site/v10/app.js >/dev/null
+          grep -F "data.json?v=" _site/v10/coalition/coalition.js >/dev/null
+          grep -F "coalition.js?v=" _site/v10/coalition/index.html >/dev/null
+          cmp v10-site/style.css _site/v10/style.css
+          cmp v10-site/data.json _site/v10/data.json
           cmp site/data/research.json _site/lab/data/research.json
           cmp site/math.mjs _site/lab/math.mjs
       - name: Test article and laboratory interactions
@@ -155,3 +198,4 @@ jobs:
       - name: Deploy checked artifact
         id: deployment
         uses: actions/deploy-pages@v5.0.1
+

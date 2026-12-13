@@ -96,11 +96,18 @@ async function waitFor(expression, label) {
   }
   throw new Error(label);
 }
-const articleReady = `document.readyState === 'complete' &&
+const legacyArticleReady = `document.readyState === 'complete' &&
   !!document.querySelector('#resource-experiment .resource-cards') &&
   !!document.querySelector('#control-experiment .control-workbench') &&
   !!document.querySelector('#reform-experiment .reform-timeline') &&
   !!document.querySelector('#veto-experiment [data-game-result]')`;
+const coalitionArticleReady = `document.readyState === 'complete' &&
+  document.documentElement.dataset.articleModel === 'v10-coalition' &&
+  document.documentElement.dataset.articleResultsReady === 'true' &&
+  !!document.querySelector('#resource-experiment .resource-cards') &&
+  document.querySelectorAll('#coalition-summary .ca-regime').length === 3 &&
+  document.querySelectorAll('#coalition-countries .ca-country-row').length === 2`;
+const articleReady = `((${legacyArticleReady}) || (${coalitionArticleReady}))`;
 const labReady = `document.readyState === 'complete' && document.documentElement.dataset.ready === 'true' &&
   document.querySelectorAll('#veto-first-actions button').length === 4`;
 
@@ -139,10 +146,10 @@ async function select(selector, value) {
 }
 async function navigate(width, height, page = 'article') {
   await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false});
-  const url = page === 'article' ? new URL(articleUrl) : new URL('lab/', articleUrl);
+  const url = page === 'article' ? new URL(articleUrl) : new URL(page === 'v9' ? 'v9.html' : 'lab/', articleUrl);
   url.searchParams.set('qa', String(Date.now()));
   await call('Page.navigate', {url: url.href});
-  await waitFor(`location.href === ${JSON.stringify(url.href)} && (${page === 'article' ? articleReady : labReady})`, page + ' did not initialize at ' + width + ' pixels.');
+  await waitFor(`location.href === ${JSON.stringify(url.href)} && (${page === 'lab' ? labReady : articleReady})`, page + ' did not initialize at ' + width + ' pixels.');
   await evaluate("document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important')");
 }
 async function screenshot(name, selector = null) {
@@ -169,7 +176,7 @@ async function layout(checks) {
 async function failureSnapshot() {
   return evaluate(`(() => {
     const active = document.activeElement;
-    const panelIds = ['resource-experiment', 'control-experiment', 'reform-experiment',
+    const panelIds = ['resource-experiment', 'coalition-summary', 'coalition-countries', 'control-experiment', 'reform-experiment',
       'veto-experiment', 'rules-figure', 'resources', 'control', 'veto', 'finance',
       'technology', 'results', 'risk', 'metrics'];
     return {
@@ -194,9 +201,12 @@ async function failureSnapshot() {
   })()`);
 }
 
-async function articleScenarios(width, height) {
+async function articleScenarios(width, height, page = 'article') {
   const checks = [];
-  await navigate(width, height);
+  await navigate(width, height, page);
+  if (await evaluate("document.documentElement.dataset.articleModel === 'v10-coalition'")) {
+    return coalitionArticleScenarios(width, height);
+  }
   check(await evaluate("document.querySelectorAll('.article h2').length === 7 && document.querySelectorAll('.scene[data-scene]').length === 20"), 'seven chapters and twenty illustrated scenes', checks);
   check(await evaluate("document.querySelectorAll('.toc a').length === 7 && !!document.querySelector('#source-8')"), 'navigation and citation anchors', checks);
   check(await evaluate(`document.getElementById('toc-details').open === ${width > 760}`), 'responsive contents default', checks);
@@ -270,6 +280,61 @@ async function articleScenarios(width, height) {
   await click('.toplinks a[href="lab/"]');
   await waitFor(labReady, 'Article link did not open the initialized laboratory.');
   check(await evaluate("location.pathname.endsWith('/lab/') && !!document.querySelector('[data-article-link]')"), 'article opens laboratory with a return link', checks);
+}
+
+async function coalitionArticleScenarios(width, height) {
+  const checks = [];
+  check(await evaluate("document.querySelectorAll('.article h2').length === 9 && document.querySelectorAll('.toc a').length === 9"), 'all nine revised chapters and navigation anchors are present', checks);
+  check(await evaluate("!!document.querySelector('#computed') && !!document.querySelector('#sources') && !document.querySelector('#rules-figure') && !document.querySelector('#veto-experiment')"), 'revised article exposes methods and sources without presenting old v9 games as new evidence', checks);
+  check(await evaluate(`document.getElementById('toc-details').open === ${width > 760}`), 'revised contents default follows viewport', checks);
+  if (width <= 760) await click('.toc-mobile-summary');
+  await click('.toc a[href="#section-4"]');
+  check(await evaluate("location.hash === '#section-4'"), 'revised contents follows its real chapter anchor', checks);
+  if (width <= 760) check(await evaluate("!document.getElementById('toc-details').open"), 'revised mobile contents closes after selection', checks);
+
+  const resource = '#resource-experiment ';
+  await click(resource + '[data-action="upgrade"][data-resource="0"]');
+  check((await txt(resource + '[data-experiment-status]')).includes('Мощность осталась 3'), 'irrelevant resource still consumes a limited upgrade', checks);
+  await click(resource + '[data-action="undo"]');
+  for (let count = 0; count < 3; count++) await click(resource + '[data-action="upgrade"][data-resource="2"]');
+  await click(resource + '[data-action="upgrade"][data-resource="1"]');
+  await click(resource + '[data-action="launch"]');
+  check((await txt(resource + '[data-experiment-status]')).includes('Запуск остановлен'), 'reused physical demonstration distinguishes capacity and consent', checks);
+  await click(resource + '[data-action="support"][data-player="0"]');
+  await key(resource + '[data-action="launch"]', 'Enter', 'Enter', 13);
+  check((await txt(resource + '[data-experiment-status]')).includes('Запуск состоялся'), 'keyboard launch requires both resource allocation and support', checks);
+
+  check((await txt('#article-summary-result')).includes('бессрочно'), 'baseline winning emergency term is explicitly indefinite', checks);
+  await select('#article-objective', 'race');
+  check((await txt('#article-summary-result')).includes('первым достичь общего порога'), 'objective selector changes the displayed outcome and its definition', checks);
+  check(await evaluate(`(() => {
+    const data=JSON.parse(document.getElementById('coalition-article-data').textContent);
+    const expected=(data.baseline.objectives.race.regimes.H.win_probability*100).toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
+    return document.querySelector('[data-summary-value="H"]').textContent===expected;
+  })()`), 'race view reads its own frozen finalist rather than GDP results', checks);
+  await select('#article-objective', 'catastrophe');
+  check((await txt('#article-summary-result')).includes('Верхняя граница Уилсона') && (await txt('#article-summary-result')).includes('не означает отсутствие риска'), 'risk view keeps nonzero uncertainty visible', checks);
+  await select('#article-objective', 'gdp');
+
+  const pairOptions = await evaluate("Array.from(document.querySelector('#article-country-pair').options, x=>x.value)");
+  check(pairOptions.length === 6, 'all six predefined country pairs are available', checks);
+  await select('#article-country-pair', pairOptions.at(-1));
+  const compensated = await txt('#article-country-result');
+  await select('#article-compensation', 'off');
+  check((await txt('#article-country-result')) !== compensated && (await txt('#article-country-result')).includes('отключена у обеих сторон'), 'compensation control switches both participants and changes saved economic outcomes', checks);
+  check((await txt('#article-country-result')).includes('Одновременный 95%-ный интервал'), 'country comparison preserves simultaneous uncertainty', checks);
+  check(await evaluate(`Array.from(document.querySelectorAll('.coalition-prose a, .coalition-intro a, .coalition-article-appendix a')).every(a=>!String(a.getAttribute('href')).startsWith('docs/')) &&
+    !!document.querySelector('a[href*="github.com/megamen32/ai-race/blob/"][href$="docs/v10-coalition-model.md"]')`), 'Markdown source links resolve to the repository instead of missing Pages files', checks);
+  await layout(checks);
+  receipt.checks.push({page: 'coalition-article', width, height, checks});
+  if (width === 1440 || width === 390) {
+    receipt.captures.push(await screenshot('article-' + width));
+    receipt.captures.push(await screenshot('coalition-summary-' + width, '#coalition-summary'));
+    receipt.captures.push(await screenshot('coalition-countries-' + width, '#coalition-countries'));
+  }
+  await click('.toplinks a[href="lab/"]');
+  await waitFor(labReady, 'Revised article link did not open the initialized laboratory.');
+  check(await evaluate("location.pathname.endsWith('/lab/') && !!document.querySelector('[data-article-link]')"), 'revised article opens the preserved laboratory with its return link', checks);
 }
 
 async function labScenarios(width, height) {
@@ -388,6 +453,7 @@ try {
   await call('Page.enable'); await call('Runtime.enable');
   for (const [width, height] of [[1440, 1000], [390, 844], [360, 844]]) {
     await articleScenarios(width, height);
+    await articleScenarios(width, height, 'v9');
     await labScenarios(width, height);
   }
   if (errors.length) throw new Error(errors.join('\n'));

@@ -1,0 +1,517 @@
+{
+  "scope": "Two symmetric model economies with country-0 economic inputs. Selected institutional rules were frozen in the main experiment against a fixed reference opponent. The 3x3 matrices allow both players to choose among these finalists. Pure Nash is an empirical reduced-game label only; extended tests check frozen candidate deviations, not all population deviations.",
+  "selection_file": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10-coalition/study/cases/l0.25-b0-s0.15-h24/selection.json",
+  "selection_sha256": "e92da45fce07447eca219456fc5fa9d2b12fc84cbff7d5b02cf5c9a59e05be6d",
+  "fingerprint": "c83c7e1be3b82c9aab2cfeb90fc939d4b623864376225c2af38b054a13bba923",
+  "parameters": {
+    "search_paths": 8,
+    "validation_paths": 16,
+    "final_paths": 256,
+    "top_k": 3,
+    "full_deviations": false,
+    "reduced_only": true,
+    "bootstrap": 2000,
+    "workers": 8,
+    "batch_size": 64,
+    "tie_tolerance": 1e-10
+  },
+  "seeds": {
+    "search": 14731019745750873024,
+    "validation": 9875294782813035194,
+    "final": 17189848504326142003,
+    "bootstrap": 9590268416731210734
+  },
+  "config": {
+    "years": 60,
+    "horizon": 24,
+    "course_rate": 0.25,
+    "beta": 0.0,
+    "delta": 0.15,
+    "sigma": 0.15,
+    "influence": 1.0,
+    "office_value": 0.5,
+    "contest_m": 2.0,
+    "chi": 0.01,
+    "xi": 0.05,
+    "fear_increment": 0.1,
+    "fear_decay": 0.05,
+    "competence_recovery": 0.02,
+    "purge_transfer": 0.5,
+    "control_shift": 0.1,
+    "realignment_speed": 0.25,
+    "delegation_cost": 0.02,
+    "resistance_cost": 0.01,
+    "automatic_return": false,
+    "equal_information": false,
+    "elections_enabled": true,
+    "purges_enabled": true,
+    "forced_turns": -1,
+    "ai_threshold": 2.0,
+    "catastrophe_drawdown": 0.2,
+    "ossification_threshold": 0.5,
+    "ossification_duration": 3,
+    "duration_required": 4,
+    "valuation_scale": 1.0,
+    "tie_epsilon": 1e-10,
+    "symmetric_countries": true,
+    "control_weight": 0.5,
+    "groups": 3,
+    "compensation_enabled": true
+  },
+  "symmetric_override": false,
+  "selected": {
+    "gdp": {
+      "D": {
+        "id": 1307,
+        "selection_id": 1307,
+        "rule": {
+          "s": 0.67,
+          "purge": false,
+          "r": 0.51,
+          "te": 4,
+          "se": 0.0,
+          "tau": 0,
+          "trigger": "donor_largest",
+          "family": "D"
+        }
+      },
+      "T": {
+        "id": 24,
+        "selection_id": 24,
+        "rule": {
+          "s": 0.4,
+          "purge": false,
+          "r": 0.0,
+          "te": 0,
+          "se": 0.0,
+          "tau": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        }
+      },
+      "H": {
+        "id": 73,
+        "selection_id": 73,
+        "rule": {
+          "s": 0.4,
+          "purge": false,
+          "r": 0.0,
+          "te": 12,
+          "se": 0.3,
+          "tau": 0,
+          "trigger": "behind",
+          "family": "H"
+        }
+      }
+    },
+    "race": {
+      "D": {
+        "id": 563,
+        "selection_id": 563,
+        "rule": {
+          "s": 0.5,
+          "purge": false,
+          "r": 0.51,
+          "te": 4,
+          "se": 0.0,
+          "tau": 0,
+          "trigger": "donor_largest",
+          "family": "D"
+        }
+      },
+      "T": {
+        "id": 0,
+        "selection_id": 0,
+        "rule": {
+          "s": 0.3,
+          "purge": false,
+          "r": 0.0,
+          "te": 0,
+          "se": 0.0,
+          "tau": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        }
+      },
+      "H": {
+        "id": 1,
+        "selection_id": 1,
+        "rule": {
+          "s": 0.3,
+          "purge": false,
+          "r": 0.0,
+          "te": 4,
+          "se": 0.0,
+          "tau": 0,
+          "trigger": "donor_largest",
+          "family": "H"
+        }
+      }
+    },
+    "p5": {
+      "D": {
+        "id": 1307,
+        "selection_id": 1307,
+        "rule": {
+          "s": 0.67,
+          "purge": false,
+          "r": 0.51,
+          "te": 4,
+          "se": 0.0,
+          "tau": 0,
+          "trigger": "donor_largest",
+          "family": "D"
+        }
+      },
+      "T": {
+        "id": 25,
+        "selection_id": 25,
+        "rule": {
+          "s": 0.4,
+          "purge": false,
+          "r": 0.0,
+          "te": 0,
+          "se": 0.3,
+          "tau": 0,
+          "trigger": "behind",
+          "family": "T"
+        }
+      },
+      "H": {
+        "id": 704,
+        "selection_id": 704,
+        "rule": {
+          "s": 0.5,
+          "purge": false,
+          "r": 0.67,
+          "te": 4,
+          "se": 0.4,
+          "tau": 0,
+          "trigger": "donor_largest",
+          "family": "H"
+        }
+      }
+    },
+    "catastrophe": {
+      "D": {
+        "id": 1307,
+        "selection_id": 1307,
+        "rule": {
+          "s": 0.67,
+          "purge": false,
+          "r": 0.51,
+          "te": 4,
+          "se": 0.0,
+          "tau": 0,
+          "trigger": "donor_largest",
+          "family": "D"
+        }
+      },
+      "T": {
+        "id": 25,
+        "selection_id": 25,
+        "rule": {
+          "s": 0.4,
+          "purge": false,
+          "r": 0.0,
+          "te": 0,
+          "se": 0.3,
+          "tau": 0,
+          "trigger": "behind",
+          "family": "T"
+        }
+      },
+      "H": {
+        "id": 704,
+        "selection_id": 704,
+        "rule": {
+          "s": 0.5,
+          "purge": false,
+          "r": 0.67,
+          "te": 4,
+          "se": 0.4,
+          "tau": 0,
+          "trigger": "donor_largest",
+          "family": "H"
+        }
+      }
+    }
+  },
+  "source": {
+    "version": "v10-coalition",
+    "config": {
+      "years": 60,
+      "horizon": 24,
+      "course_rate": 0.25,
+      "beta": 0.0,
+      "delta": 0.15,
+      "sigma": 0.15,
+      "influence": 1.0,
+      "office_value": 0.5,
+      "contest_m": 2.0,
+      "chi": 0.01,
+      "xi": 0.05,
+      "fear_increment": 0.1,
+      "fear_decay": 0.05,
+      "competence_recovery": 0.02,
+      "purge_transfer": 0.5,
+      "control_shift": 0.1,
+      "realignment_speed": 0.25,
+      "delegation_cost": 0.02,
+      "resistance_cost": 0.01,
+      "automatic_return": false,
+      "equal_information": false,
+      "elections_enabled": true,
+      "purges_enabled": true,
+      "forced_turns": -1,
+      "ai_threshold": 2.0,
+      "catastrophe_drawdown": 0.2,
+      "ossification_threshold": 0.5,
+      "ossification_duration": 3,
+      "duration_required": 4,
+      "valuation_scale": 1.0,
+      "tie_epsilon": 1e-10,
+      "symmetric_countries": true,
+      "control_weight": 0.5,
+      "groups": 3,
+      "compensation_enabled": true
+    },
+    "paths": 8,
+    "seed": 14731019745750873024,
+    "countries": [
+      "USA",
+      "CHN"
+    ],
+    "compensation_by_country": null,
+    "actors": 4,
+    "country_inputs": [
+      [
+        30769.7,
+        1.0,
+        153848.5,
+        9.7,
+        10.67,
+        5.0,
+        1.0,
+        1.0,
+        0.2,
+        4536.0
+      ],
+      [
+        30769.7,
+        1.0,
+        153848.5,
+        9.7,
+        10.67,
+        5.0,
+        1.0,
+        1.0,
+        0.2,
+        4536.0
+      ]
+    ],
+    "economic_config": {
+      "p": [
+        0.9,
+        0.55
+      ],
+      "common": 0.0,
+      "uplift": 0.2,
+      "consent_cap": 0.99,
+      "comp": 0.12,
+      "over": [
+        0.005,
+        0.025,
+        0.22
+      ],
+      "switch": 0.04,
+      "center_accept": [
+        0.94,
+        0.9
+      ],
+      "center_execute": [
+        0.92,
+        0.89
+      ],
+      "other_execute": 0.94,
+      "persistence": 0.85,
+      "inertia": 0.0,
+      "fund": 0.02,
+      "ordinary": 0.2,
+      "rd": 0.04,
+      "re": 0.07,
+      "amort": 0.12,
+      "discount": 0.97,
+      "active_fraction": 0.5,
+      "russia_stock": 0.01,
+      "energy_share": 0.025,
+      "energy_intensity": 8.76,
+      "chip_floor": 25.0,
+      "energy_cost": 5.0,
+      "research_cost": 10.0,
+      "research_fraction": 0.25,
+      "supply0": 6.0,
+      "supply_growth": 0.06,
+      "access": [
+        1.0,
+        1.0,
+        0.02
+      ],
+      "external_access": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "jumps": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "research_scale": 30.0,
+      "capital_ratio": 5.0,
+      "domestic_price": false,
+      "base_growth": 0.01,
+      "grid_growth": 0.02
+    },
+    "numpy": "1.26.4",
+    "metrics": [
+      "gdp",
+      "W",
+      "R_mean",
+      "capture",
+      "unreturned",
+      "purges",
+      "purge_successes",
+      "turns",
+      "race_win",
+      "hit_year",
+      "catastrophe",
+      "competence_final",
+      "delegations",
+      "resistance",
+      "turnover",
+      "R_final",
+      "misallocated",
+      "lag_events",
+      "lag_censored",
+      "duration_success",
+      "duration_exposure",
+      "ossification_year",
+      "intelligence",
+      "fiscal_error",
+      "gdp_potential_next",
+      "cumulative_gdp",
+      "power_output_loss",
+      "purge_output_loss"
+    ],
+    "trace_fields": [
+      "gdp",
+      "W_annual",
+      "R",
+      "alignment",
+      "captured",
+      "leader",
+      "delegated",
+      "purge",
+      "course_change",
+      "control0",
+      "control1",
+      "control2",
+      "k0",
+      "k1",
+      "k2",
+      "competence",
+      "sigma",
+      "mode",
+      "episode_age",
+      "current_actual",
+      "current_plan",
+      "hit_year",
+      "duration_ok",
+      "control3",
+      "control4",
+      "control5",
+      "k3",
+      "k4",
+      "k5",
+      "support_threshold",
+      "coalition_mask",
+      "accepted_mask",
+      "compensation_target",
+      "compensated_donor",
+      "execution_probability",
+      "project_accepted",
+      "project_executed",
+      "purge_target",
+      "purge_success",
+      "power_cost",
+      "leader_before_power",
+      "capture_ever",
+      "emergency_expiry",
+      "current_consumption",
+      "coup_attempt",
+      "ordinary_vote",
+      "ordinary_vote_support",
+      "grant_requested",
+      "support_at_vote",
+      "leader_at_vote",
+      "vote_control0",
+      "vote_control1",
+      "vote_control2",
+      "vote_control3",
+      "vote_control4",
+      "vote_control5"
+    ],
+    "source_sha256": {
+      "versions/v10_coalition/engine.py": "49dec316060e62028431a6412d9d4e737698df0ec4b4606df5553cd991739fa2",
+      "versions/v10_coalition/politics.py": "f427e1b27d5730ffa71756991ef3663b9f6b65163c16d2fed6d9c83e74f4e11d",
+      "versions/v10_coalition/kernel.cpp": "5015c87d9fb0c6fb6f9a585e082840b0b9b5684f7069fc056ea4bce629e64984",
+      "versions/v10/kernel.cpp": "8bdfdf4f251e1cdcb00b37d73e1686b2061326691acfb1439d42a3e3795d4f9b",
+      "versions/v10/engine.py": "4ef38b5c2371ee839b995e988fad97552a1838d3bdd2fe082a130061a037ada2",
+      "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+      "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+      "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+    },
+    "rng": "splitmix64 addressed by seed,path,year,country,event; branch-independent draws",
+    "scope": "Exact current proposal and endorsement game; conditional deterministic technical continuation; no full Bellman solution",
+    "state_space": "continuous control with .1 actor floor; 84/126 states describe positive .1-grid audit only",
+    "ossification_onset": "ossification_threshold applies to R/Rmax, Rmax=(1-(actors-1)*.1)^2+(actors-1)*.1^2; reported R remains raw",
+    "terminal_gdp": "realized output in last simulated year, net of subsequent power-stage destruction; potential following-year output and cumulative losses are separate metrics",
+    "approval": "coalition threshold including incumbent control; alpha=1; technical e0 remains",
+    "compensation": "fixed physical mode-1 transfer; sufficient control-rent compensation suppresses donor sabotage; partial transfer is spent but does not suppress it",
+    "influence": "control_weight*c +(1-control_weight)*exact Shapley pivotal weight in mandatory-incumbent support game",
+    "office": "common finite contest proxy for next office, including challenger chances; actual turnover follows voting/coup game",
+    "power_stage": "after current implementation: purge, expiring emergency, then one legal challenge or costly coup; at most one turnover per year",
+    "ordinary_turnover": "sequential self-interested challenger coalition; scheduled election threshold .51; recall absolute r; no automatic replacement",
+    "capture": "ever won a contested finite emergency extension with no scheduled expiry; subsequent turnover can still end it; active authority at horizon reported separately"
+  },
+  "numerical_runtime": {
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "numpy": "1.26.4",
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+    "libc": [
+      "glibc",
+      "2.35"
+    ],
+    "kernel_binary_sha256": "6a890b930ea075048b78fb01b94461a2bf59594e70df0a439ba9518864526dd2",
+    "runner_sha256": "89bb7991660b168a9c942f66cca522f25250ce7f6d2333d09185b7232c364ec9"
+  },
+  "players": [
+    "symmetric_economy_0",
+    "symmetric_economy_1"
+  ],
+  "multiple_testing_family_size": 31104,
+  "stage_scope": {
+    "matrix_strategy_class": "three_frozen_D_T_H_finalists_per_objective",
+    "deviation_candidate_class": "three_frozen_strategies",
+    "wider_than_reduced_game": false,
+    "all_catalog_rules_scanned_on_search": false,
+    "all_catalog_rules_checked_on_final": false,
+    "pure_nash_scope": "empirical_reduced_3_by_3_game_only",
+    "population_equilibrium_proven": false,
+    "local_deviation_search_performed": false
+  },
+  "tie_rule": "highest utility; smallest canonical rule ID within declared absolute tolerance",
+  "deviation_search": "three_frozen_strategies",
+  "search_is_population_best_response_certificate": false
+}
