@@ -114,9 +114,15 @@ class WidthInputs(unittest.TestCase):
                        dict(imitation_eta=1.01), dict(shock_correlation=1.01),
                        dict(selection_rate=-.01),
                        dict(exact_limit=7), dict(shapley_samples=0),
-                       dict(enabled=False, actors=3), dict(leader_perfect=1)):
+                       dict(enabled=False, actors=3), dict(leader_perfect=1),
+                       dict(leader_perfect_country=-2), dict(leader_perfect_country=3),
+                       dict(leader_perfect_country=.5), dict(leader_perfect_country=True)):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 Config(**kwargs)
+
+    def test_perfect_leader_country_must_exist_in_the_run(self):
+        with self.assertRaisesRegex(ValueError, 'perfect-leader country'):
+            Evaluator(Config(leader_perfect=True, leader_perfect_country=2), n=2)
 
 
 def actor_columns(field, actors):
@@ -204,6 +210,37 @@ class WidthDynamics(unittest.TestCase):
         incumbent_choices = np.take_along_axis(choices, leaders[..., None], axis=-1)[..., 0]
         np.testing.assert_array_equal(incumbent_choices, 1.)
         np.testing.assert_array_equal(choices.sum(-1), 1.)
+
+    def test_focal_perfect_leader_preserves_opponents_trust_and_adoption_inputs(self):
+        config = Config(actors=4, years=3, horizon=1, trust_mean=0,
+                        imitation_eta=0, selection_rate=0, control_shift=0,
+                        course_rate=0, control_weight=1., influence=0, office_value=0,
+                        elections_enabled=False, purges_enabled=False)
+        profiles = [Rule(s=.3, r=0, te=0)] * 3
+        baseline = Evaluator(config, n=3, paths=3, workers=1, seed=612)
+        focal = Evaluator(replace(config, leader_perfect=True, leader_perfect_country=0),
+                          n=3, paths=3, workers=1, seed=612)
+        universal = Evaluator(replace(config, leader_perfect=True),
+                              n=3, paths=3, workers=1, seed=612)
+        np.testing.assert_array_equal(focal.trusts, baseline.trusts)
+        np.testing.assert_array_equal(focal.weights, baseline.weights)
+        _, original = baseline.trace(profiles, autonomy=.5)
+        _, isolated = focal.trace(profiles, autonomy=.5)
+        _, all_leaders = universal.trace(profiles, autonomy=.5)
+        choices = actor_columns('oracle_choice', 4)
+        probabilities = actor_columns('trust', 4)
+        # Rival realized economies may respond through the common chip market.
+        # Their latent trust, adoption rule and random choices are unchanged.
+        np.testing.assert_array_equal(isolated[:, :, 1:, choices], original[:, :, 1:, choices])
+        np.testing.assert_array_equal(isolated[:, :, 1:, probabilities], original[:, :, 1:, probabilities])
+        np.testing.assert_array_equal(original[..., choices], 0.)
+        leaders = trace_column(isolated, 'leader_at_vote').astype(int)
+        selected = np.take_along_axis(isolated[..., choices], leaders[..., None], axis=-1)[..., 0]
+        np.testing.assert_array_equal(selected[..., 0], 1.)
+        np.testing.assert_array_equal(selected[..., 1:], 0.)
+        universal_leaders = trace_column(all_leaders, 'leader_at_vote').astype(int)
+        universal_choices = np.take_along_axis(all_leaders[..., choices], universal_leaders[..., None], axis=-1)[..., 0]
+        np.testing.assert_array_equal(universal_choices, 1.)
 
     def test_learning_and_resource_selection_are_separate_and_follow_observed_results(self):
         config = Config(actors=4, years=2, horizon=1, imitation_eta=0,

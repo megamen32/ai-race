@@ -63,6 +63,9 @@ class Config(PhysicalConfig):
     initial_leader_share: float = -1.
     selection_rate: float = .1
     coup_orderings: int = 2
+    # -1 preserves the universal control; 0 isolates the focal incumbent.
+    # The switch still applies to the CURRENT incumbent after replacement.
+    leader_perfect_country: int = -1
 
     def __post_init__(self):
         super().__post_init__()
@@ -83,6 +86,10 @@ class Config(PhysicalConfig):
             raise ValueError('invalid numerical precision')
         if int(self.coup_orderings) != self.coup_orderings or not 2 <= self.coup_orderings <= 64:
             raise ValueError('coup_orderings must be an integer in [2,64]')
+        if (isinstance(self.leader_perfect_country, bool)
+            or int(self.leader_perfect_country) != self.leader_perfect_country
+            or not -1 <= self.leader_perfect_country <= 2):
+            raise ValueError('leader_perfect_country must be -1 (all) or a country index in [0,2]')
         if not self.enabled and self.actors not in (4, 6):
             raise ValueError('legacy replay supports only four or six actors')
         if not all(isinstance(getattr(self, name), bool) for name in
@@ -97,7 +104,8 @@ class Config(PhysicalConfig):
     def width_vector(self):
         names = ('enabled', 'control_floor', 'own_plan_quality', 'imitation_eta',
                  'adoption_persistence', 'leader_perfect', 'exact_limit',
-                 'shapley_samples', 'shock_correlation', 'selection_rate', 'coup_orderings')
+                 'shapley_samples', 'shock_correlation', 'selection_rate', 'coup_orderings',
+                 'leader_perfect_country')
         return np.ascontiguousarray([float(getattr(self, name)) for name in names])
 
 
@@ -134,7 +142,8 @@ def initial_trust(config, paths, countries, seed):
 def source_hashes():
     names = ('versions/v10_width/engine.py', 'versions/v10_width/kernel.cpp',
              'versions/v10_coalition/kernel.cpp', 'versions/v10_coalition/politics.py',
-             'versions/v10/engine.py', 'versions/v10/kernel.cpp',
+             'versions/v10_coalition/engine.py',
+             'versions/v10/engine.py', 'versions/v10/kernel.cpp', 'versions/v10/statistics_v10.py',
              'solvers/project_kernel.cpp', 'solvers/fast_country.py',
              'versions/v7/economy.py')
     return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in names}
@@ -182,6 +191,8 @@ class Evaluator:
         self.paths, self.seed, self.workers, self.n = int(paths), int(seed), int(workers), int(n)
         if min(self.paths, self.workers) < 1 or self.n not in (2, 3) or not 0 <= self.seed < 2**64:
             raise ValueError('invalid run size (n is the inherited country count, not actor count)')
+        if self.cfg.leader_perfect and self.cfg.leader_perfect_country >= self.n:
+            raise ValueError('perfect-leader country must exist in the requested run')
         if weights is None:
             if self.cfg.enabled:
                 weights = np.full((self.n, self.cfg.actors), 1 / self.cfg.actors)

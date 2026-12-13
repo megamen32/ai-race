@@ -12,14 +12,14 @@ constexpr int GROUPS=CONTROL_WEIGHT+1, COMP_ENABLED=GROUPS+1;
 constexpr double SUPPORT_EPS=1e-12;
 struct WidthConfig {
  bool enabled,leader_perfect; double floor,quality,eta,persistence,correlation,selection_rate;
- int exact_limit,samples,coup_orderings;
+ int exact_limit,samples,coup_orderings,leader_perfect_country;
 };
 struct Rule { double s,r,se; bool purge; int te,tau,trigger,compensation; };
 struct State {
  double c[ACTORS]{},k[ACTORS]{},alignment=0,skill=1,fear=0;
  double trust[ACTORS]{},private_alignment=0,actor_alignment[ACTORS]{},actor_private_alignment[ACTORS]{},returns[ACTORS]{};
  bool adopt[ACTORS]{}; double autonomy=0; const WidthConfig* spec=nullptr;
- bool proposal_oracle=true;
+ bool proposal_oracle=true,leader_perfect=false;
  int n=4,leader=0,expiry=-1,donor=0,recipient=1,age=0,turns=0;
  bool active=false,captured=false,capture_ever=false,lag_done=false,duration_ok=true,compensation=true;
 };
@@ -36,8 +36,9 @@ inline Rule rule_from(const double*x) {
 }
 inline double threshold(const State&s,const Rule&r) { return s.active?r.se:r.s; }
 inline void initialize(State&s,int actors,const double*weights,const double*trust,
- const WidthConfig&spec,double autonomy) {
+ const WidthConfig&spec,double autonomy,int country) {
  s.n=actors;s.spec=&spec;s.autonomy=autonomy;
+ s.leader_perfect=spec.leader_perfect&&(spec.leader_perfect_country<0||spec.leader_perfect_country==country);
  for(int i=0;i<s.n;++i){s.c[i]=weights[i];s.trust[i]=trust[i];}
 }
 inline double entrenched(const State&s) {
@@ -152,7 +153,7 @@ inline void political_delta(const State&from,const State&to,const Rule&r,int yea
 inline void restore(State&s) { s.active=false;s.captured=false;s.expiry=-1; }
 inline void replace(State&s,int next,const double*p) {
  s.k[s.leader]=0;s.k[next]=0;s.leader=next;restore(s);
- s.proposal_oracle=s.spec->leader_perfect||s.adopt[next];
+ s.proposal_oracle=s.leader_perfect||s.adopt[next];
  if(!p[EQUAL_INFO])s.fear*=.5;
 }
 inline void redistribute(State&s,int from,int to,double part) {
@@ -187,7 +188,7 @@ struct Detail {
  double central_budget[3]{},autonomous_budget[3]{};
 };
 inline double effective_trust(const State&s,int i) {
- return s.spec->leader_perfect&&i==s.leader?1.:s.trust[i];
+ return s.leader_perfect&&i==s.leader?1.:s.trust[i];
 }
 inline void update_adoption(State&s,uint64_t seed,int path,int year,int country,bool reset) {
  const bool common=uniform(seed,path,year,country,1000)<s.spec->correlation;
@@ -195,7 +196,7 @@ inline void update_adoption(State&s,uint64_t seed,int path,int year,int country,
  for(int i=0;i<s.n;++i){
   bool retain=!reset&&uniform(seed,path,year,country,1100+i)<s.spec->persistence;
   if(!retain)s.adopt[i]=(common?joint:uniform(seed,path,year,country,1200+i))<effective_trust(s,i);
-  if(s.spec->leader_perfect&&i==s.leader)s.adopt[i]=true;
+  if(s.leader_perfect&&i==s.leader)s.adopt[i]=true;
  }
  s.proposal_oracle=s.adopt[s.leader];
 }
@@ -575,7 +576,7 @@ inline int run(const double*profile,int n,int years,int path,uint64_t seed,const
  for(int j=0;j<n;++j){
   pol[j*8+4]=1;const double*v=m.country+j*FIELDS;
   world.x[j][K]=v[K0];world.x[j][H]=v[HINIT];world.x[j][E]=v[EINIT];world.x[j][F]=1;
-  initialize(states[j],actors,weights+j*actors,trusts+((size_t)path*n+j)*actors,spec,autonomy[j]);
+  initialize(states[j],actors,weights+j*actors,trusts+((size_t)path*n+j)*actors,spec,autonomy[j],j);
   rules[j]=rule_from(profile+j*8);
   states[j].compensation=rules[j].compensation?rules[j].compensation>0:bool(p[COMP_ENABLED]);
   climate[j]=uniform(seed,path,0,j,11)<.5;metrics[j][HIT]=years+1;metrics[j][OSS_YEAR]=years+1;peak[j]=v[GDP];
@@ -736,9 +737,11 @@ extern "C" int evaluate_v10_width(const double*profiles,int64_t count,int n,int 
  const double*targets,int traced,double*out,double*trace) {
  if(n<2||n>3||actors<2||actors>20||paths<1||count<1||workers<1)return 400;
  width::WidthConfig spec{bool(width_params[0]),bool(width_params[5]),width_params[1],width_params[2],
-  width_params[3],width_params[4],width_params[8],width_params[9],int(width_params[6]),int(width_params[7]),int(width_params[10])};
+  width_params[3],width_params[4],width_params[8],width_params[9],int(width_params[6]),int(width_params[7]),int(width_params[10]),int(width_params[11])};
  if(spec.exact_limit<2||spec.exact_limit>6||spec.samples<1||spec.coup_orderings<2||spec.floor<0||actors*spec.floor>=1||
-  spec.quality<0||spec.quality>1||spec.eta<0||spec.eta>1||spec.persistence<0||spec.persistence>1||spec.correlation<0||spec.correlation>1||spec.selection_rate<0)return 401;
+  spec.quality<0||spec.quality>1||spec.eta<0||spec.eta>1||spec.persistence<0||spec.persistence>1||spec.correlation<0||spec.correlation>1||spec.selection_rate<0||
+  spec.leader_perfect_country < -1 || spec.leader_perfect_country > 2 ||
+  (spec.leader_perfect && spec.leader_perfect_country >= n))return 401;
  if(!spec.enabled&&actors!=4&&actors!=6)return 402;
  int years=int(params[v10::YEARS]);
  Model m{n,int(params[v10::HORIZON]),1,1,1,c,country,supply,growth,gridcap,targets,.97,
