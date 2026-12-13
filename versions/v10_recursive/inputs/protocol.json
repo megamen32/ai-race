@@ -1,0 +1,186 @@
+{
+  "schema_version": "stage-f-inputs-1.0",
+  "catalog": {
+    "count": 2640,
+    "counts": {
+      "T": 96,
+      "H": 2526,
+      "D": 18
+    },
+    "sorted_fields": [
+      "s",
+      "purge",
+      "r",
+      "te",
+      "se",
+      "tau",
+      "trigger"
+    ],
+    "trigger_vector_order": [
+      "donor_largest",
+      "near_threshold",
+      "behind"
+    ],
+    "reference_full_equality": true,
+    "tau_zero": "indefinite when se>0; inactive when se=0",
+    "classification_scope": "operational model rules, not civil rights or freedoms"
+  },
+  "transfer": {
+    "experiment": "portability of previous GDP-selected rules",
+    "objective": "gdp",
+    "rule_ids": {
+      "D": 563,
+      "T": 0,
+      "H": 75
+    },
+    "rules": {
+      "D": {
+        "id": 563,
+        "s": 0.5,
+        "purge": false,
+        "r": 0.51,
+        "te": 4,
+        "se": 0.0,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "D"
+      },
+      "T": {
+        "id": 0,
+        "s": 0.3,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.0,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "H": {
+        "id": 75,
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 12,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "near_threshold",
+        "family": "H"
+      }
+    },
+    "prior_config_literals": {
+      "years": 60,
+      "horizon": 12,
+      "course_rate": 0.25,
+      "beta": 1.0,
+      "delta": 0.15,
+      "sigma": 0.15,
+      "influence": 1.0,
+      "office_value": 0.5,
+      "contest_m": 2.0,
+      "chi": 0.01,
+      "xi": 0.05,
+      "fear_increment": 0.1,
+      "fear_decay": 0.05,
+      "competence_recovery": 0.02,
+      "purge_transfer": 0.5,
+      "control_shift": 0.1,
+      "realignment_speed": 0.25,
+      "delegation_cost": 0.02,
+      "resistance_cost": 0.01,
+      "automatic_return": false,
+      "equal_information": false,
+      "elections_enabled": true,
+      "purges_enabled": true,
+      "forced_turns": -1,
+      "ai_threshold": 2.0,
+      "catastrophe_drawdown": 0.2,
+      "ossification_threshold": 0.5,
+      "ossification_duration": 3,
+      "duration_required": 4,
+      "valuation_scale": 1.0,
+      "tie_epsilon": 1e-10,
+      "symmetric_countries": false,
+      "control_weight": 0.5,
+      "groups": 3,
+      "compensation_enabled": true
+    },
+    "prior_study_baseline_override": {
+      "symmetric_countries": true
+    },
+    "scope": "parameters only; new empirical actor populations and no .1 floor"
+  },
+  "normalization": {
+    "empirical_resources": "continuous source proportions",
+    "control_floor": 0,
+    "leader_added_resource": 0,
+    "leader_added_vote_weight": 0,
+    "political_discretization": "separate runtime approximation",
+    "prior_positive_lattice_counts": {
+      "four_actors": 84,
+      "six_actors": 126
+    },
+    "prior_continuous_floor": 0.1,
+    "legacy_floor_compatible_with_2165_actors": false
+  },
+  "search_requirements": {
+    "method": "heuristic unless runtime proves full enumeration",
+    "must_record": [
+      "candidate_rule_ids_by_class",
+      "evaluated_count_by_class",
+      "catalog_fraction_by_class",
+      "search_paths",
+      "validation_paths",
+      "final_paths",
+      "search_seed",
+      "validation_seed",
+      "final_seed",
+      "elapsed_seconds",
+      "peak_memory_bytes",
+      "approximation_error"
+    ],
+    "disjoint_search_validation_final": true,
+    "common_random_numbers": true,
+    "full_catalog_does_not_prove_expected_value_optimality": true
+  },
+  "structural_requirements": {
+    "physical_depths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explicit_coverages": [
+      0.5,
+      0.8,
+      0.9
+    ],
+    "grouping_controls": [
+      "interest",
+      "random",
+      "mixed"
+    ],
+    "fixed_terminal_actors_and_resources": true,
+    "computational_blocks_have_no_political_offices": true,
+    "homogeneous_and_all_mixed_class_sequences_up_to_depth": 3,
+    "missing_world_weight_treatment": "runtime declared, not observed"
+  },
+  "fitted_resource_sensitivities": {
+    "gdp": [
+      "empirical",
+      "lognormal"
+    ],
+    "wealth": [
+      "empirical",
+      "pareto",
+      "gpd",
+      "lognormal"
+    ],
+    "fixed_midquantiles": true,
+    "constant_actor_count": true,
+    "preserve_total_mass": true,
+    "no_per_path_or_per_depth_draws": true
+  },
+  "no_source_fits_refitted": true,
+  "no_prior_stage_simulations_executed": true
+}
