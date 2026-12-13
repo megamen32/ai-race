@@ -1,0 +1,3116 @@
+{
+  "schema": "stage-f-independent-result-audit/1",
+  "country_order": [
+    "USA",
+    "CHN",
+    "DEU",
+    "JPN",
+    "IND",
+    "RUS"
+  ],
+  "record_count": 96,
+  "candidate_samples": 3,
+  "split_disjointness": [],
+  "runtime": {
+    "python": "3.10.12",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1"
+  },
+  "summaries": [
+    {
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "profile_id": "p-0000",
+      "focal": "RUS",
+      "rule_ids": [
+        0
+      ],
+      "n": 32,
+      "seeds": [
+        2026121307
+      ],
+      "path_key_sha256": "1863624a94974becdb14d6f3000167b47fdf5842dec7642aa123a83d68fa21b4",
+      "objective_scores": {
+        "gdp": 5827.730766780297,
+        "race": 0.0,
+        "p5": 5755.356535451368,
+        "catastrophe": -0.0
+      },
+      "gdp_mean": 5827.730766780297,
+      "gdp_p5": 5755.356535451368,
+      "gdp_ratio_mean": 2.6653699219533658,
+      "gdp_ratio_p5": 2.632268856199225,
+      "race_mean": 0.0,
+      "catastrophe_mean": 0.0,
+      "catastrophe_wilson": {
+        "rate": 0.0,
+        "lower": 0.0,
+        "upper": 0.13569310800863948,
+        "n": 32,
+        "successes": 0,
+        "alpha": 0.025,
+        "method": "Wilson score"
+      },
+      "W_mean": 0.1630030332484729,
+      "p5_tail_observations_expected": 1.6,
+      "country_outcomes": [
+        {
+          "country": "USA",
+          "gdp_mean": 117893.90694424324,
+          "gdp_p5": 101904.70738269576,
+          "gdp_ratio_mean": 4.023955718233973,
+          "race_mean": 0.5,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.7638583072307202
+        },
+        {
+          "country": "CHN",
+          "gdp_mean": 64657.244744644806,
+          "gdp_p5": 57970.737628817755,
+          "gdp_ratio_mean": 3.452129703529235,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.6508012425531153
+        },
+        {
+          "country": "DEU",
+          "gdp_mean": 12755.608205817554,
+          "gdp_p5": 12533.174167730129,
+          "gdp_ratio_mean": 2.722304168364945,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.24081559752125617
+        },
+        {
+          "country": "JPN",
+          "gdp_mean": 11800.391969234086,
+          "gdp_p5": 11252.696090452397,
+          "gdp_ratio_mean": 2.8163171618661864,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.5603604113105654
+        },
+        {
+          "country": "IND",
+          "gdp_mean": 10181.480202286402,
+          "gdp_p5": 10019.861033398725,
+          "gdp_ratio_mean": 2.7072547687217385,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.21788089234379932
+        },
+        {
+          "country": "RUS",
+          "gdp_mean": 5827.730766780297,
+          "gdp_p5": 5755.356535451368,
+          "gdp_ratio_mean": 2.6653699219533658,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.1630030332484729
+        }
+      ],
+      "world_capture_mean": 0.0,
+      "world_emergency_mean": 0.0,
+      "world_turnovers_mean": 0.0,
+      "focal_any_capture_frequency": 0.0,
+      "any_node_capture_frequency": 0.0,
+      "capture_scope_note": "finite-promise capture only; initially indefinite emergency power is not counted as capture",
+      "world_race": {
+        "all_actor_counts": [
+          232
+        ],
+        "explicit_six_credit_mean": 0.5,
+        "other_economies_credit_mean": 0.0,
+        "no_hit_frequency": 0.5,
+        "tie_frequency": 0.0
+      },
+      "world_gdp_mean": 359638.1033061048,
+      "naive_product_mean": 0.1148286570529167,
+      "path_accounting_w_mean": 0.1630030332484729,
+      "trade_count_mean": 0.0,
+      "elapsed_ms_mean": 1421.86003125,
+      "transfer_forecast_error_mean": 5.530714775048295e-13,
+      "transfer_settled_mean": 12741.624952690396,
+      "parent_transfer_settled_mean": 0.0,
+      "path_factor_average_mean": 0.1148286570529167,
+      "gate_covariance_gap_mean": -1.6046192152785466e-17,
+      "world_factor_average_mean": 1.0,
+      "unfunded_project_commits_mean": 0.0,
+      "diagnostics": {
+        "max_mass_error": 5.995204332975845e-15,
+        "max_ledger_error": 3.4171183625045498e-16,
+        "max_chip_excess": 0.0,
+        "trade_net": 0.0,
+        "world_transfer_net": 0.0,
+        "parent_refund_deviation": 0.0,
+        "W_vs_path_accounting_max_error": 0.0,
+        "naive_product_vs_path_factor_signed_mean_error": 1.6046192152785466e-17,
+        "naive_product_vs_path_factor_max_path_error": 8.326672684688674e-17,
+        "factor_scope": "plan-investment-weighted political gate/alignment factors; physical W has its separate budget/schedule denominator",
+        "threshold_policy": "reported values only; physical/numerical tolerances must come from the run receipt"
+      },
+      "observables": {
+        "schema": "course-r-v1",
+        "paths": 32,
+        "focal": "RUS",
+        "countries": [
+          {
+            "country": "USA",
+            "lag80_events": 164,
+            "lag80_censored": 241,
+            "lag80_observed_years": 1297,
+            "lag80_event_years": 737,
+            "d4_eligible": 205,
+            "d4_success": 127,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.4049382716049383,
+            "lag80_completed_event_mean_years": 4.4939024390243905,
+            "d4_pooled_success_fraction": 0.6195121951219512,
+            "d4_path_mean_success_fraction": 0.6178571428571429,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "CHN",
+            "lag80_events": 150,
+            "lag80_censored": 255,
+            "lag80_observed_years": 1361,
+            "lag80_event_years": 677,
+            "d4_eligible": 205,
+            "d4_success": 120,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.37037037037037035,
+            "lag80_completed_event_mean_years": 4.513333333333334,
+            "d4_pooled_success_fraction": 0.5853658536585366,
+            "d4_path_mean_success_fraction": 0.5803943452380952,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "DEU",
+            "lag80_events": 61,
+            "lag80_censored": 344,
+            "lag80_observed_years": 1687,
+            "lag80_event_years": 328,
+            "d4_eligible": 205,
+            "d4_success": 33,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.1506172839506173,
+            "lag80_completed_event_mean_years": 5.377049180327869,
+            "d4_pooled_success_fraction": 0.16097560975609757,
+            "d4_path_mean_success_fraction": 0.1599206349206349,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "JPN",
+            "lag80_events": 119,
+            "lag80_censored": 286,
+            "lag80_observed_years": 1433,
+            "lag80_event_years": 545,
+            "d4_eligible": 205,
+            "d4_success": 86,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.2938271604938272,
+            "lag80_completed_event_mean_years": 4.579831932773109,
+            "d4_pooled_success_fraction": 0.4195121951219512,
+            "d4_path_mean_success_fraction": 0.42857142857142855,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "IND",
+            "lag80_events": 52,
+            "lag80_censored": 353,
+            "lag80_observed_years": 1704,
+            "lag80_event_years": 268,
+            "d4_eligible": 205,
+            "d4_success": 30,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.12839506172839507,
+            "lag80_completed_event_mean_years": 5.153846153846154,
+            "d4_pooled_success_fraction": 0.14634146341463414,
+            "d4_path_mean_success_fraction": 0.14831349206349206,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "RUS",
+            "lag80_events": 36,
+            "lag80_censored": 369,
+            "lag80_observed_years": 1742,
+            "lag80_event_years": 196,
+            "d4_eligible": 205,
+            "d4_success": 16,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.08888888888888889,
+            "lag80_completed_event_mean_years": 5.444444444444445,
+            "d4_pooled_success_fraction": 0.07804878048780488,
+            "d4_path_mean_success_fraction": 0.07426835317460317,
+            "d4_paths_with_eligible_episodes": 32
+          }
+        ],
+        "interval_status": "not computed; any future intervals must resample complete paths, not correlated episodes",
+        "lag80_scope": "initial course excluded; next oracle change and horizon right-censor; completed-event mean is conditional on observed events",
+        "d4_scope": "stable episodes length>=4; all first four years have positive funded delivery; initial course may count; shorter episodes censored",
+        "focal_course": {
+          "country": "RUS",
+          "lag80_events": 36,
+          "lag80_censored": 369,
+          "lag80_observed_years": 1742,
+          "lag80_event_years": 196,
+          "d4_eligible": 205,
+          "d4_success": 16,
+          "d4_censored": 232,
+          "lag80_eligible_episodes": 405,
+          "lag80_observed_event_fraction": 0.08888888888888889,
+          "lag80_completed_event_mean_years": 5.444444444444445,
+          "d4_pooled_success_fraction": 0.07804878048780488,
+          "d4_path_mean_success_fraction": 0.07426835317460317,
+          "d4_paths_with_eligible_episodes": 32
+        },
+        "annual_trace_paths": 32,
+        "annual_focal_gdp_mean": [
+          2164.5976461249484,
+          2186.352214138501,
+          2208.9024236324008,
+          2232.2656268201204,
+          2256.4597630922417,
+          2281.5033746393397,
+          2307.415622548057,
+          2334.216303383741,
+          2361.9258662734287,
+          2390.565430503353,
+          2420.156803645581,
+          2450.722500228809,
+          2482.2857609687994,
+          2514.870572574382,
+          2548.5016881454267,
+          2583.20464817967,
+          2619.005802205775,
+          2655.932331060502,
+          2694.012269828425,
+          2733.274531463132,
+          2773.7489311094205,
+          2815.4662111465645,
+          2858.4580669733377,
+          2902.7571735560327,
+          2948.397212761405,
+          2995.4129014970426,
+          3043.8400206823717,
+          3093.7154450741536,
+          3145.0771739710476,
+          3197.964362822493,
+          3252.4173557679687,
+          3308.4777191333487,
+          3366.511249762514,
+          3425.915946107181,
+          3487.172640307841,
+          3550.4127428641536,
+          3615.5086588737586,
+          3682.6445795887107,
+          3751.450067147873,
+          3822.422096053054,
+          3895.4028355320656,
+          3970.7268045884125,
+          4048.598569787795,
+          4129.2070424966405,
+          4212.184469971812,
+          4297.732963303128,
+          4386.439182562451,
+          4477.682079706397,
+          4570.915146472569,
+          4668.1598112922575,
+          4768.736635401372,
+          4871.944753616812,
+          4978.884229749194,
+          5089.456057461375,
+          5204.443513975368,
+          5322.109366245713,
+          5443.070295033741,
+          5566.9994097851595,
+          5695.056173308393,
+          5827.730766780297
+        ],
+        "annual_actual_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.125195572760905,
+          0.0,
+          1.0786076888906264,
+          3.783698882930201,
+          3.5349426789269396,
+          5.252132563662064,
+          1.9789317074271966,
+          3.6246820302739686,
+          3.8301079144007724,
+          6.700047043574506,
+          9.346351751258634,
+          13.704090354863752,
+          14.591334737113616,
+          16.141678293234644,
+          22.323262814822634,
+          23.961653714711787,
+          18.61768130043517,
+          31.315821232113127,
+          35.229238947845296,
+          32.918044147630035,
+          39.00593833622043,
+          45.13919573333706,
+          55.54754183941492,
+          49.624520719974385,
+          48.78686833305313,
+          46.77393763687051,
+          52.09193176006354,
+          60.99312678619766,
+          76.08209886699159
+        ],
+        "annual_plan_mean": [
+          18.53026772819085,
+          32.16898440073575,
+          39.59185665085442,
+          40.010613306475214,
+          50.706240699033046,
+          57.37246412267772,
+          66.66595704918676,
+          61.820259909928765,
+          58.13111104587728,
+          52.440765338645996,
+          58.91683809632459,
+          64.90585371699737,
+          60.42931931828164,
+          61.89534676250776,
+          55.223569961162625,
+          65.65033593325937,
+          60.25449428464896,
+          58.26200042520504,
+          64.86293746248836,
+          70.19545955803044,
+          66.78273349759188,
+          67.03395758878078,
+          76.46916703787575,
+          76.87770951839806,
+          74.14269695537794,
+          70.51701205607623,
+          82.24277025579522,
+          81.9351199906358,
+          82.45403556949665,
+          73.5743789723224,
+          84.39807442370432,
+          90.27820594396538,
+          86.0142346089928,
+          87.46523634034202,
+          87.75219727299239,
+          87.88836731554608,
+          81.92485993270074,
+          77.90938023419362,
+          84.22660024620764,
+          91.66023280161308,
+          89.80767691514043,
+          102.30125193411877,
+          113.22010203177302,
+          110.14837758047628,
+          107.01944312514233,
+          107.49736993724807,
+          95.6868664616968,
+          90.092526240271,
+          91.80034744434164,
+          93.29892608120177,
+          99.72246061926232,
+          91.7427956220994,
+          95.52732189478795,
+          99.55818593768218,
+          85.22414325283343,
+          84.75220525122761,
+          80.51205270200445,
+          97.19287805829518,
+          97.535145430184,
+          93.31823100770838
+        ],
+        "annual_readiness_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0234375,
+          0.0078125,
+          0.015625,
+          0.03125,
+          0.046875,
+          0.046875,
+          0.0234375,
+          0.03125,
+          0.03125,
+          0.0625,
+          0.0859375,
+          0.1328125,
+          0.1484375,
+          0.15625,
+          0.21875,
+          0.2421875,
+          0.171875,
+          0.25,
+          0.296875,
+          0.3125,
+          0.390625,
+          0.4375,
+          0.515625,
+          0.4765625,
+          0.5234375,
+          0.4765625,
+          0.515625,
+          0.6015625,
+          0.6328125
+        ],
+        "annual_r_by_level_mean": [
+          [
+            0.0032172183448821996
+          ],
+          [
+            0.005368959368556378
+          ],
+          [
+            0.006868988331124274
+          ],
+          [
+            0.007892287455249582
+          ],
+          [
+            0.008417415401021014
+          ],
+          [
+            0.009018883190501101
+          ],
+          [
+            0.009583948184077254
+          ],
+          [
+            0.009989640988983778
+          ],
+          [
+            0.010600528892417218
+          ],
+          [
+            0.011451683765045474
+          ],
+          [
+            0.01213668536333511
+          ],
+          [
+            0.012906200860136096
+          ],
+          [
+            0.013463686085823554
+          ],
+          [
+            0.014076882085656125
+          ],
+          [
+            0.014621068363752005
+          ],
+          [
+            0.015115678817263316
+          ],
+          [
+            0.015522461974186727
+          ],
+          [
+            0.015887164904492365
+          ],
+          [
+            0.016212854373189468
+          ],
+          [
+            0.01652516810230196
+          ],
+          [
+            0.01678445209378562
+          ],
+          [
+            0.01704024411239094
+          ],
+          [
+            0.01724769623623279
+          ],
+          [
+            0.017433139383382822
+          ],
+          [
+            0.01762014429633833
+          ],
+          [
+            0.017770866484415598
+          ],
+          [
+            0.017911306927921984
+          ],
+          [
+            0.01805375285127698
+          ],
+          [
+            0.018187629075451964
+          ],
+          [
+            0.01830100520102322
+          ],
+          [
+            0.01840678280557575
+          ],
+          [
+            0.01850047252414885
+          ],
+          [
+            0.01858569777194498
+          ],
+          [
+            0.018650677343770173
+          ],
+          [
+            0.018713480266691097
+          ],
+          [
+            0.018768370770687392
+          ],
+          [
+            0.01881687215331388
+          ],
+          [
+            0.018846899531868282
+          ],
+          [
+            0.0188869913582003
+          ],
+          [
+            0.018931023401743772
+          ],
+          [
+            0.01897525573852304
+          ],
+          [
+            0.019014633339166157
+          ],
+          [
+            0.019057940137509367
+          ],
+          [
+            0.01909328485202892
+          ],
+          [
+            0.019130409117557902
+          ],
+          [
+            0.019163664173918883
+          ],
+          [
+            0.019186286498258025
+          ],
+          [
+            0.019209105283504144
+          ],
+          [
+            0.01923710899014924
+          ],
+          [
+            0.019262657270615487
+          ],
+          [
+            0.019284460708375403
+          ],
+          [
+            0.01929386684422159
+          ],
+          [
+            0.01930938930886829
+          ],
+          [
+            0.019329705994577083
+          ],
+          [
+            0.019339278203477417
+          ],
+          [
+            0.019352530012912404
+          ],
+          [
+            0.019364152743880075
+          ],
+          [
+            0.019381780047293445
+          ],
+          [
+            0.01939650819009718
+          ],
+          [
+            0.019397777901742953
+          ]
+        ],
+        "focal_lag80_events_by_duration": {
+          "4": 16,
+          "5": 10,
+          "6": 4,
+          "7": 1,
+          "8": 1,
+          "10": 3,
+          "13": 1
+        },
+        "focal_lag80_censors_by_duration": {
+          "1": 90,
+          "2": 67,
+          "3": 49,
+          "4": 33,
+          "5": 29,
+          "6": 24,
+          "7": 15,
+          "8": 16,
+          "9": 18,
+          "10": 6,
+          "11": 7,
+          "12": 4,
+          "13": 1,
+          "14": 3,
+          "15": 3,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "23": 1
+        }
+      },
+      "class_sequence": "T"
+    },
+    {
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "profile_id": "p-0075",
+      "focal": "RUS",
+      "rule_ids": [
+        75
+      ],
+      "n": 32,
+      "seeds": [
+        2026121307
+      ],
+      "path_key_sha256": "1863624a94974becdb14d6f3000167b47fdf5842dec7642aa123a83d68fa21b4",
+      "objective_scores": {
+        "gdp": 5855.496273796898,
+        "race": 0.0,
+        "p5": 5808.828233845887,
+        "catastrophe": -0.0
+      },
+      "gdp_mean": 5855.496273796898,
+      "gdp_p5": 5808.828233845887,
+      "gdp_ratio_mean": 2.6780687493754707,
+      "gdp_ratio_p5": 2.656724662803904,
+      "race_mean": 0.0,
+      "catastrophe_mean": 0.0,
+      "catastrophe_wilson": {
+        "rate": 0.0,
+        "lower": 0.0,
+        "upper": 0.13569310800863948,
+        "n": 32,
+        "successes": 0,
+        "alpha": 0.025,
+        "method": "Wilson score"
+      },
+      "W_mean": 0.1065834662976648,
+      "p5_tail_observations_expected": 1.6,
+      "country_outcomes": [
+        {
+          "country": "USA",
+          "gdp_mean": 117893.90694424324,
+          "gdp_p5": 101904.70738269576,
+          "gdp_ratio_mean": 4.023955718233973,
+          "race_mean": 0.5,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.7638583072307202
+        },
+        {
+          "country": "CHN",
+          "gdp_mean": 64657.244744644806,
+          "gdp_p5": 57970.737628817755,
+          "gdp_ratio_mean": 3.452129703529235,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.6508012425531153
+        },
+        {
+          "country": "DEU",
+          "gdp_mean": 12755.608205817554,
+          "gdp_p5": 12533.174167730129,
+          "gdp_ratio_mean": 2.722304168364945,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.24081559752125617
+        },
+        {
+          "country": "JPN",
+          "gdp_mean": 11800.391969234086,
+          "gdp_p5": 11252.696090452397,
+          "gdp_ratio_mean": 2.8163171618661864,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.5603604113105654
+        },
+        {
+          "country": "IND",
+          "gdp_mean": 10181.480202286402,
+          "gdp_p5": 10019.861033398725,
+          "gdp_ratio_mean": 2.7072547687217385,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.21788089234379932
+        },
+        {
+          "country": "RUS",
+          "gdp_mean": 5855.496273796898,
+          "gdp_p5": 5808.828233845887,
+          "gdp_ratio_mean": 2.6780687493754707,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.1065834662976648
+        }
+      ],
+      "world_capture_mean": 0.0,
+      "world_emergency_mean": 0.0,
+      "world_turnovers_mean": 0.0,
+      "focal_any_capture_frequency": 0.0,
+      "any_node_capture_frequency": 0.0,
+      "capture_scope_note": "finite-promise capture only; initially indefinite emergency power is not counted as capture",
+      "world_race": {
+        "all_actor_counts": [
+          232
+        ],
+        "explicit_six_credit_mean": 0.5,
+        "other_economies_credit_mean": 0.0,
+        "no_hit_frequency": 0.5,
+        "tie_frequency": 0.0
+      },
+      "world_gdp_mean": 359665.8688131214,
+      "naive_product_mean": 0.07438272965968458,
+      "path_accounting_w_mean": 0.1065834662976648,
+      "trade_count_mean": 0.0,
+      "elapsed_ms_mean": 1497.7035,
+      "transfer_forecast_error_mean": 5.500599975505338e-13,
+      "transfer_settled_mean": 12684.690230852317,
+      "parent_transfer_settled_mean": 0.0,
+      "path_factor_average_mean": 0.07438272965968457,
+      "gate_covariance_gap_mean": -1.2956215961201778e-17,
+      "world_factor_average_mean": 1.0,
+      "unfunded_project_commits_mean": 0.0,
+      "diagnostics": {
+        "max_mass_error": 5.995204332975845e-15,
+        "max_ledger_error": 3.4171183625045498e-16,
+        "max_chip_excess": 0.0,
+        "trade_net": 0.0,
+        "world_transfer_net": 0.0,
+        "parent_refund_deviation": 0.0,
+        "W_vs_path_accounting_max_error": 0.0,
+        "naive_product_vs_path_factor_signed_mean_error": 1.2956215961201778e-17,
+        "naive_product_vs_path_factor_max_path_error": 5.551115123125783e-17,
+        "factor_scope": "plan-investment-weighted political gate/alignment factors; physical W has its separate budget/schedule denominator",
+        "threshold_policy": "reported values only; physical/numerical tolerances must come from the run receipt"
+      },
+      "observables": {
+        "schema": "course-r-v1",
+        "paths": 32,
+        "focal": "RUS",
+        "countries": [
+          {
+            "country": "USA",
+            "lag80_events": 164,
+            "lag80_censored": 241,
+            "lag80_observed_years": 1297,
+            "lag80_event_years": 737,
+            "d4_eligible": 205,
+            "d4_success": 127,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.4049382716049383,
+            "lag80_completed_event_mean_years": 4.4939024390243905,
+            "d4_pooled_success_fraction": 0.6195121951219512,
+            "d4_path_mean_success_fraction": 0.6178571428571429,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "CHN",
+            "lag80_events": 150,
+            "lag80_censored": 255,
+            "lag80_observed_years": 1361,
+            "lag80_event_years": 677,
+            "d4_eligible": 205,
+            "d4_success": 120,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.37037037037037035,
+            "lag80_completed_event_mean_years": 4.513333333333334,
+            "d4_pooled_success_fraction": 0.5853658536585366,
+            "d4_path_mean_success_fraction": 0.5803943452380952,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "DEU",
+            "lag80_events": 61,
+            "lag80_censored": 344,
+            "lag80_observed_years": 1687,
+            "lag80_event_years": 328,
+            "d4_eligible": 205,
+            "d4_success": 33,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.1506172839506173,
+            "lag80_completed_event_mean_years": 5.377049180327869,
+            "d4_pooled_success_fraction": 0.16097560975609757,
+            "d4_path_mean_success_fraction": 0.1599206349206349,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "JPN",
+            "lag80_events": 119,
+            "lag80_censored": 286,
+            "lag80_observed_years": 1433,
+            "lag80_event_years": 545,
+            "d4_eligible": 205,
+            "d4_success": 86,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.2938271604938272,
+            "lag80_completed_event_mean_years": 4.579831932773109,
+            "d4_pooled_success_fraction": 0.4195121951219512,
+            "d4_path_mean_success_fraction": 0.42857142857142855,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "IND",
+            "lag80_events": 52,
+            "lag80_censored": 353,
+            "lag80_observed_years": 1704,
+            "lag80_event_years": 268,
+            "d4_eligible": 205,
+            "d4_success": 30,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.12839506172839507,
+            "lag80_completed_event_mean_years": 5.153846153846154,
+            "d4_pooled_success_fraction": 0.14634146341463414,
+            "d4_path_mean_success_fraction": 0.14831349206349206,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "RUS",
+            "lag80_events": 24,
+            "lag80_censored": 381,
+            "lag80_observed_years": 1780,
+            "lag80_event_years": 139,
+            "d4_eligible": 205,
+            "d4_success": 10,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.05925925925925926,
+            "lag80_completed_event_mean_years": 5.791666666666667,
+            "d4_pooled_success_fraction": 0.04878048780487805,
+            "d4_path_mean_success_fraction": 0.04729662698412698,
+            "d4_paths_with_eligible_episodes": 32
+          }
+        ],
+        "interval_status": "not computed; any future intervals must resample complete paths, not correlated episodes",
+        "lag80_scope": "initial course excluded; next oracle change and horizon right-censor; completed-event mean is conditional on observed events",
+        "d4_scope": "stable episodes length>=4; all first four years have positive funded delivery; initial course may count; shorter episodes censored",
+        "focal_course": {
+          "country": "RUS",
+          "lag80_events": 24,
+          "lag80_censored": 381,
+          "lag80_observed_years": 1780,
+          "lag80_event_years": 139,
+          "d4_eligible": 205,
+          "d4_success": 10,
+          "d4_censored": 232,
+          "lag80_eligible_episodes": 405,
+          "lag80_observed_event_fraction": 0.05925925925925926,
+          "lag80_completed_event_mean_years": 5.791666666666667,
+          "d4_pooled_success_fraction": 0.04878048780487805,
+          "d4_path_mean_success_fraction": 0.04729662698412698,
+          "d4_paths_with_eligible_episodes": 32
+        },
+        "annual_trace_paths": 32,
+        "annual_focal_gdp_mean": [
+          2164.5976461249484,
+          2186.352214138501,
+          2208.9024236324008,
+          2232.2656268201204,
+          2256.4597630922417,
+          2281.5033746393397,
+          2307.415622548057,
+          2334.216303383741,
+          2361.9258662734287,
+          2390.565430503353,
+          2420.156803645581,
+          2462.3262999458016,
+          2482.2857609687994,
+          2514.870572574382,
+          2548.5016881454267,
+          2583.20464817967,
+          2619.005802205775,
+          2655.932331060502,
+          2694.012269828425,
+          2733.274531463132,
+          2773.7489311094205,
+          2815.4662111465645,
+          2858.4580669733377,
+          2932.0779530869017,
+          2948.397212761405,
+          2995.4129014970426,
+          3043.8400206823717,
+          3093.7154450741536,
+          3145.0771739710476,
+          3197.964362822493,
+          3252.4173557679687,
+          3308.4777191333487,
+          3366.188275911958,
+          3425.593141258651,
+          3486.7377590260944,
+          3585.5241811851583,
+          3614.434897477329,
+          3681.0852933798424,
+          3749.671273001456,
+          3820.245510357338,
+          3892.990182946389,
+          3967.8361902235315,
+          4044.861497106427,
+          4124.512377559763,
+          4206.791903540732,
+          4291.4764799043905,
+          4378.940674029793,
+          4513.784736247397,
+          4560.453103674321,
+          4655.339364383574,
+          4754.003209825674,
+          4855.538462528479,
+          4960.46807388102,
+          5067.423993615401,
+          5178.955093949306,
+          5293.774820903675,
+          5413.223494825885,
+          5536.604677592144,
+          5663.8036226891545,
+          5855.496273796898
+        ],
+        "annual_actual_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.2028708638199004,
+          1.2257355099057212,
+          1.9520288165859583,
+          5.383759448668952,
+          8.3945590749595,
+          8.760807870545527,
+          11.225976610853301,
+          9.973054859541271,
+          6.524395445065819,
+          10.833210908401968,
+          21.085992156781057,
+          19.227356040948514,
+          21.82305687916521,
+          17.459007562086096,
+          30.06687782050937,
+          31.06713676850658,
+          42.251097514520794,
+          49.12513050449244,
+          53.18545310498642,
+          70.16335335627589,
+          79.71704277402667
+        ],
+        "annual_plan_mean": [
+          18.53026772819085,
+          32.16898440073575,
+          39.59185665085442,
+          40.010613306475214,
+          50.706240699033046,
+          57.37246412267772,
+          66.66595704918676,
+          61.820259909928765,
+          58.13111104587728,
+          52.440765338645996,
+          58.91683809632459,
+          64.90585371699737,
+          60.42931931828164,
+          61.89534676250776,
+          55.223569961162625,
+          65.65033593325937,
+          60.25449428464896,
+          58.26200042520504,
+          64.86293746248836,
+          70.19545955803044,
+          66.78273349759188,
+          67.03395758878078,
+          76.46916703787575,
+          76.87770951839806,
+          74.14269695537794,
+          70.51701205607623,
+          82.24277025579522,
+          81.9351199906358,
+          82.45403556949665,
+          73.5743789723224,
+          84.39807442370432,
+          90.27820594396538,
+          86.44983526773893,
+          87.97546021868808,
+          88.61299678774886,
+          89.26274496691114,
+          83.15596196421562,
+          78.7808026802883,
+          85.26418697248815,
+          93.0009104711281,
+          92.35068319407756,
+          105.89582166469512,
+          118.47795553878768,
+          115.50265506979088,
+          112.28178566699987,
+          114.75159291164873,
+          103.94292058131924,
+          96.20129884457177,
+          97.20254954129412,
+          100.8616476170672,
+          107.8670102327464,
+          104.33629742398648,
+          111.51918779428406,
+          121.60755325708047,
+          104.99461118408387,
+          105.29661309762979,
+          98.24661233743096,
+          112.91039008310233,
+          115.68735831259754,
+          107.33620809368539
+        ],
+        "annual_readiness_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0078125,
+          0.015625,
+          0.015625,
+          0.0390625,
+          0.0625,
+          0.078125,
+          0.1015625,
+          0.0859375,
+          0.0625,
+          0.109375,
+          0.1640625,
+          0.1796875,
+          0.1953125,
+          0.1640625,
+          0.234375,
+          0.2578125,
+          0.359375,
+          0.3828125,
+          0.4453125,
+          0.546875,
+          0.5859375
+        ],
+        "annual_r_by_level_mean": [
+          [
+            0.003219962236597252
+          ],
+          [
+            0.005369704654933869
+          ],
+          [
+            0.00682574671509921
+          ],
+          [
+            0.007690909545627083
+          ],
+          [
+            0.008308377058754745
+          ],
+          [
+            0.009008646253157535
+          ],
+          [
+            0.009486192106706393
+          ],
+          [
+            0.010138675497483093
+          ],
+          [
+            0.010709011232855926
+          ],
+          [
+            0.011336564518183689
+          ],
+          [
+            0.012040578168769075
+          ],
+          [
+            0.012267445888744484
+          ],
+          [
+            0.012942648786212539
+          ],
+          [
+            0.013602284490640059
+          ],
+          [
+            0.014170318093077457
+          ],
+          [
+            0.01469051555469771
+          ],
+          [
+            0.015128058219040206
+          ],
+          [
+            0.015523456934044902
+          ],
+          [
+            0.015857771244027666
+          ],
+          [
+            0.01619300996952269
+          ],
+          [
+            0.01646828280214018
+          ],
+          [
+            0.01673693921689053
+          ],
+          [
+            0.016955494850683497
+          ],
+          [
+            0.01559148677496908
+          ],
+          [
+            0.015802652686893074
+          ],
+          [
+            0.01595584657221849
+          ],
+          [
+            0.016177027100634997
+          ],
+          [
+            0.01640532173128541
+          ],
+          [
+            0.016619272862635676
+          ],
+          [
+            0.01680345920902408
+          ],
+          [
+            0.016971422845967424
+          ],
+          [
+            0.017118077479866243
+          ],
+          [
+            0.01724976649322953
+          ],
+          [
+            0.017352725116990476
+          ],
+          [
+            0.01744790434619504
+          ],
+          [
+            0.015976839539783773
+          ],
+          [
+            0.016011566238369333
+          ],
+          [
+            0.016110650216258418
+          ],
+          [
+            0.016204388873669397
+          ],
+          [
+            0.016332435936805032
+          ],
+          [
+            0.01645341368498963
+          ],
+          [
+            0.016563857144288714
+          ],
+          [
+            0.01666615317820298
+          ],
+          [
+            0.016756784305876647
+          ],
+          [
+            0.01683534842247662
+          ],
+          [
+            0.016902932145199116
+          ],
+          [
+            0.01695541777428434
+          ],
+          [
+            0.015515090836189271
+          ],
+          [
+            0.015496442250585656
+          ],
+          [
+            0.01553000346570196
+          ],
+          [
+            0.015623806247309819
+          ],
+          [
+            0.015718327674597753
+          ],
+          [
+            0.01580361090438196
+          ],
+          [
+            0.015880400508207788
+          ],
+          [
+            0.01594497930867953
+          ],
+          [
+            0.015997886573715564
+          ],
+          [
+            0.016045728236036377
+          ],
+          [
+            0.016093165439753664
+          ],
+          [
+            0.016133223507683585
+          ],
+          [
+            0.015497571792570159
+          ]
+        ],
+        "focal_lag80_events_by_duration": {
+          "4": 10,
+          "5": 5,
+          "6": 3,
+          "7": 1,
+          "8": 2,
+          "10": 2,
+          "13": 1
+        },
+        "focal_lag80_censors_by_duration": {
+          "1": 90,
+          "2": 67,
+          "3": 49,
+          "4": 35,
+          "5": 30,
+          "6": 25,
+          "7": 17,
+          "8": 17,
+          "9": 18,
+          "10": 8,
+          "11": 9,
+          "12": 5,
+          "13": 1,
+          "14": 3,
+          "15": 3,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "23": 1
+        }
+      },
+      "class_sequence": "H"
+    },
+    {
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "profile_id": "p-0563",
+      "focal": "RUS",
+      "rule_ids": [
+        563
+      ],
+      "n": 32,
+      "seeds": [
+        2026121307
+      ],
+      "path_key_sha256": "1863624a94974becdb14d6f3000167b47fdf5842dec7642aa123a83d68fa21b4",
+      "objective_scores": {
+        "gdp": 5836.278074016624,
+        "race": 0.0,
+        "p5": 5803.985049255913,
+        "catastrophe": -0.0
+      },
+      "gdp_mean": 5836.278074016624,
+      "gdp_p5": 5803.985049255913,
+      "gdp_ratio_mean": 2.6692791168927172,
+      "gdp_ratio_p5": 2.654509584748794,
+      "race_mean": 0.0,
+      "catastrophe_mean": 0.0,
+      "catastrophe_wilson": {
+        "rate": 0.0,
+        "lower": 0.0,
+        "upper": 0.13569310800863948,
+        "n": 32,
+        "successes": 0,
+        "alpha": 0.025,
+        "method": "Wilson score"
+      },
+      "W_mean": 0.07286976270187322,
+      "p5_tail_observations_expected": 1.6,
+      "country_outcomes": [
+        {
+          "country": "USA",
+          "gdp_mean": 117893.90694424324,
+          "gdp_p5": 101904.70738269576,
+          "gdp_ratio_mean": 4.023955718233973,
+          "race_mean": 0.5,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.7638583072307202
+        },
+        {
+          "country": "CHN",
+          "gdp_mean": 64657.244744644806,
+          "gdp_p5": 57970.737628817755,
+          "gdp_ratio_mean": 3.452129703529235,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.6508012425531153
+        },
+        {
+          "country": "DEU",
+          "gdp_mean": 12755.608205817554,
+          "gdp_p5": 12533.174167730129,
+          "gdp_ratio_mean": 2.722304168364945,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.24081559752125617
+        },
+        {
+          "country": "JPN",
+          "gdp_mean": 11800.391969234086,
+          "gdp_p5": 11252.696090452397,
+          "gdp_ratio_mean": 2.8163171618661864,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.5603604113105654
+        },
+        {
+          "country": "IND",
+          "gdp_mean": 10181.480202286402,
+          "gdp_p5": 10019.861033398725,
+          "gdp_ratio_mean": 2.7072547687217385,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.21788089234379932
+        },
+        {
+          "country": "RUS",
+          "gdp_mean": 5836.278074016624,
+          "gdp_p5": 5803.985049255913,
+          "gdp_ratio_mean": 2.6692791168927172,
+          "race_mean": 0.0,
+          "catastrophe_mean": 0.0,
+          "W_mean": 0.07286976270187322
+        }
+      ],
+      "world_capture_mean": 0.0,
+      "world_emergency_mean": 0.0,
+      "world_turnovers_mean": 0.0,
+      "focal_any_capture_frequency": 0.0,
+      "any_node_capture_frequency": 0.0,
+      "capture_scope_note": "finite-promise capture only; initially indefinite emergency power is not counted as capture",
+      "world_race": {
+        "all_actor_counts": [
+          232
+        ],
+        "explicit_six_credit_mean": 0.5,
+        "other_economies_credit_mean": 0.0,
+        "no_hit_frequency": 0.5,
+        "tie_frequency": 0.0
+      },
+      "world_gdp_mean": 359646.65061334113,
+      "naive_product_mean": 0.049858209160219914,
+      "path_accounting_w_mean": 0.07286976270187322,
+      "trade_count_mean": 0.0,
+      "elapsed_ms_mean": 1422.9308125,
+      "transfer_forecast_error_mean": 5.479228182281304e-13,
+      "transfer_settled_mean": 12647.493277263979,
+      "parent_transfer_settled_mean": 0.0,
+      "path_factor_average_mean": 0.04985820916021989,
+      "gate_covariance_gap_mean": -1.2088854223213374e-17,
+      "world_factor_average_mean": 1.0,
+      "unfunded_project_commits_mean": 0.0,
+      "diagnostics": {
+        "max_mass_error": 5.995204332975845e-15,
+        "max_ledger_error": 3.4171183625045498e-16,
+        "max_chip_excess": 0.0,
+        "trade_net": 0.0,
+        "world_transfer_net": 0.0,
+        "parent_refund_deviation": 0.0,
+        "W_vs_path_accounting_max_error": 0.0,
+        "naive_product_vs_path_factor_signed_mean_error": 1.2088854223213374e-17,
+        "naive_product_vs_path_factor_max_path_error": 1.3877787807814457e-16,
+        "factor_scope": "plan-investment-weighted political gate/alignment factors; physical W has its separate budget/schedule denominator",
+        "threshold_policy": "reported values only; physical/numerical tolerances must come from the run receipt"
+      },
+      "observables": {
+        "schema": "course-r-v1",
+        "paths": 32,
+        "focal": "RUS",
+        "countries": [
+          {
+            "country": "USA",
+            "lag80_events": 164,
+            "lag80_censored": 241,
+            "lag80_observed_years": 1297,
+            "lag80_event_years": 737,
+            "d4_eligible": 205,
+            "d4_success": 127,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.4049382716049383,
+            "lag80_completed_event_mean_years": 4.4939024390243905,
+            "d4_pooled_success_fraction": 0.6195121951219512,
+            "d4_path_mean_success_fraction": 0.6178571428571429,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "CHN",
+            "lag80_events": 150,
+            "lag80_censored": 255,
+            "lag80_observed_years": 1361,
+            "lag80_event_years": 677,
+            "d4_eligible": 205,
+            "d4_success": 120,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.37037037037037035,
+            "lag80_completed_event_mean_years": 4.513333333333334,
+            "d4_pooled_success_fraction": 0.5853658536585366,
+            "d4_path_mean_success_fraction": 0.5803943452380952,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "DEU",
+            "lag80_events": 61,
+            "lag80_censored": 344,
+            "lag80_observed_years": 1687,
+            "lag80_event_years": 328,
+            "d4_eligible": 205,
+            "d4_success": 33,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.1506172839506173,
+            "lag80_completed_event_mean_years": 5.377049180327869,
+            "d4_pooled_success_fraction": 0.16097560975609757,
+            "d4_path_mean_success_fraction": 0.1599206349206349,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "JPN",
+            "lag80_events": 119,
+            "lag80_censored": 286,
+            "lag80_observed_years": 1433,
+            "lag80_event_years": 545,
+            "d4_eligible": 205,
+            "d4_success": 86,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.2938271604938272,
+            "lag80_completed_event_mean_years": 4.579831932773109,
+            "d4_pooled_success_fraction": 0.4195121951219512,
+            "d4_path_mean_success_fraction": 0.42857142857142855,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "IND",
+            "lag80_events": 52,
+            "lag80_censored": 353,
+            "lag80_observed_years": 1704,
+            "lag80_event_years": 268,
+            "d4_eligible": 205,
+            "d4_success": 30,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.12839506172839507,
+            "lag80_completed_event_mean_years": 5.153846153846154,
+            "d4_pooled_success_fraction": 0.14634146341463414,
+            "d4_path_mean_success_fraction": 0.14831349206349206,
+            "d4_paths_with_eligible_episodes": 32
+          },
+          {
+            "country": "RUS",
+            "lag80_events": 15,
+            "lag80_censored": 390,
+            "lag80_observed_years": 1795,
+            "lag80_event_years": 86,
+            "d4_eligible": 205,
+            "d4_success": 7,
+            "d4_censored": 232,
+            "lag80_eligible_episodes": 405,
+            "lag80_observed_event_fraction": 0.037037037037037035,
+            "lag80_completed_event_mean_years": 5.733333333333333,
+            "d4_pooled_success_fraction": 0.03414634146341464,
+            "d4_path_mean_success_fraction": 0.03446180555555556,
+            "d4_paths_with_eligible_episodes": 32
+          }
+        ],
+        "interval_status": "not computed; any future intervals must resample complete paths, not correlated episodes",
+        "lag80_scope": "initial course excluded; next oracle change and horizon right-censor; completed-event mean is conditional on observed events",
+        "d4_scope": "stable episodes length>=4; all first four years have positive funded delivery; initial course may count; shorter episodes censored",
+        "focal_course": {
+          "country": "RUS",
+          "lag80_events": 15,
+          "lag80_censored": 390,
+          "lag80_observed_years": 1795,
+          "lag80_event_years": 86,
+          "d4_eligible": 205,
+          "d4_success": 7,
+          "d4_censored": 232,
+          "lag80_eligible_episodes": 405,
+          "lag80_observed_event_fraction": 0.037037037037037035,
+          "lag80_completed_event_mean_years": 5.733333333333333,
+          "d4_pooled_success_fraction": 0.03414634146341464,
+          "d4_path_mean_success_fraction": 0.03446180555555556,
+          "d4_paths_with_eligible_episodes": 32
+        },
+        "annual_trace_paths": 32,
+        "annual_focal_gdp_mean": [
+          2185.095729895071,
+          2186.352214138501,
+          2208.9024236324008,
+          2232.2656268201204,
+          2256.4597630922417,
+          2281.5033746393397,
+          2307.415622548057,
+          2334.216303383741,
+          2361.9258662734287,
+          2390.565430503353,
+          2421.6846804155593,
+          2456.1376067634055,
+          2500.3074063293684,
+          2537.0979639986504,
+          2567.8085191162254,
+          2592.98951427126,
+          2636.366636121912,
+          2680.244842929427,
+          2719.5237496563454,
+          2758.2950369594805,
+          2800.0154929570476,
+          2840.350382204678,
+          2876.5038881032197,
+          2924.7477582041847,
+          2976.317640912555,
+          3021.887510474921,
+          3064.977798603777,
+          3121.058889664456,
+          3174.8601017548644,
+          3223.200824019009,
+          3283.2167625460743,
+          3330.40891613518,
+          3395.9399399667354,
+          3441.8128057532467,
+          3518.6554973505126,
+          3573.1989418123344,
+          3645.239740353556,
+          3712.458179402966,
+          3782.9358758295466,
+          3854.1338790631426,
+          3931.078871506656,
+          4005.2727245039014,
+          4082.9844880425894,
+          4159.053203230617,
+          4245.439348455732,
+          4327.992441689713,
+          4417.60680632988,
+          4509.548067721907,
+          4600.802120858126,
+          4696.352805661369,
+          4791.175457094774,
+          4893.712102416997,
+          4996.038157327817,
+          5109.445383049794,
+          5218.962643538845,
+          5335.235819414887,
+          5447.107992550002,
+          5574.966694827376,
+          5700.5214567204475,
+          5836.278074016624
+        ],
+        "annual_actual_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.1590538447431797,
+          0.0,
+          0.0,
+          0.0,
+          1.0614020864510239,
+          1.2734650350201218,
+          3.6689042563341534,
+          7.972575395583991,
+          11.915962742876957,
+          9.781550319513629,
+          5.2929177931894005,
+          7.614906388865423,
+          5.245301498357736,
+          8.624171062718219,
+          8.037981086419148,
+          9.850284016604672,
+          18.2061529939536,
+          21.388043030550207,
+          26.712481574025063,
+          34.973957454344124,
+          45.57605831095701,
+          55.16491426650952,
+          59.697645929510834
+        ],
+        "annual_plan_mean": [
+          18.53026772819085,
+          32.16898440073575,
+          39.59185665085442,
+          40.010613306475214,
+          50.706240699033046,
+          57.37246412267772,
+          66.66595704918676,
+          61.820259909928765,
+          58.13111104587728,
+          52.440765338645996,
+          58.91683809632459,
+          64.90585371699737,
+          60.42931931828164,
+          61.89534676250776,
+          55.223569961162625,
+          65.65033593325937,
+          60.25449428464896,
+          58.26200042520504,
+          64.86293746248836,
+          70.19545955803044,
+          66.78273349759188,
+          67.03395758878078,
+          76.46916703787575,
+          76.87770951839806,
+          74.14269695537794,
+          70.51701205607623,
+          82.24277025579522,
+          81.9351199906358,
+          82.45403556949665,
+          73.5743789723224,
+          84.39807442370432,
+          90.27820594396538,
+          86.44983526773893,
+          87.97546021868808,
+          88.61299678774886,
+          89.26274496691114,
+          83.15596196421562,
+          78.7808026802883,
+          85.10267767367101,
+          92.92997208034689,
+          92.56127989895592,
+          105.9761143876995,
+          118.63931503741007,
+          116.2054926083847,
+          113.28843471708,
+          115.90818261601632,
+          104.63546775354149,
+          96.5919173375305,
+          97.96212443581878,
+          103.01297931637798,
+          113.08084516028588,
+          108.87287904564052,
+          115.14116561818862,
+          126.43930138301069,
+          111.20611433037456,
+          116.79781115467857,
+          108.78666028429359,
+          125.33241568415758,
+          129.37523060308283,
+          121.70415961357223
+        ],
+        "annual_readiness_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0078125,
+          0.0078125,
+          0.0,
+          0.0,
+          0.0078125,
+          0.015625,
+          0.03125,
+          0.0546875,
+          0.0859375,
+          0.0703125,
+          0.0546875,
+          0.078125,
+          0.0703125,
+          0.0859375,
+          0.0859375,
+          0.1015625,
+          0.1484375,
+          0.171875,
+          0.2109375,
+          0.2578125,
+          0.3125,
+          0.3828125,
+          0.40625
+        ],
+        "annual_r_by_level_mean": [
+          [
+            0.003111637792916809
+          ],
+          [
+            0.005305940821527452
+          ],
+          [
+            0.006751160552588719
+          ],
+          [
+            0.007549452002526846
+          ],
+          [
+            0.008218818753312793
+          ],
+          [
+            0.00883023429178948
+          ],
+          [
+            0.009268394050496492
+          ],
+          [
+            0.009787632903706928
+          ],
+          [
+            0.010327805340192928
+          ],
+          [
+            0.011140765708052093
+          ],
+          [
+            0.011785933284735527
+          ],
+          [
+            0.012349018990111886
+          ],
+          [
+            0.012287235873075114
+          ],
+          [
+            0.012383533983814863
+          ],
+          [
+            0.012835434835457933
+          ],
+          [
+            0.01323947182320052
+          ],
+          [
+            0.013325127269135588
+          ],
+          [
+            0.013242795291735663
+          ],
+          [
+            0.013209513501969757
+          ],
+          [
+            0.01331976427367177
+          ],
+          [
+            0.013554508810382285
+          ],
+          [
+            0.013761379519710452
+          ],
+          [
+            0.01404568862936261
+          ],
+          [
+            0.014220790523703711
+          ],
+          [
+            0.014199839945159054
+          ],
+          [
+            0.014236945892063852
+          ],
+          [
+            0.014379770923285488
+          ],
+          [
+            0.014124595682624917
+          ],
+          [
+            0.014190551183623189
+          ],
+          [
+            0.01400595873839919
+          ],
+          [
+            0.014085912071688115
+          ],
+          [
+            0.014134677550652314
+          ],
+          [
+            0.014191439509218154
+          ],
+          [
+            0.014393495990241477
+          ],
+          [
+            0.014277893816294272
+          ],
+          [
+            0.014300508990375651
+          ],
+          [
+            0.01408209290324808
+          ],
+          [
+            0.01396987066230589
+          ],
+          [
+            0.014012289298251311
+          ],
+          [
+            0.014044227499531497
+          ],
+          [
+            0.014055987034552759
+          ],
+          [
+            0.014129927995801312
+          ],
+          [
+            0.014238632336526356
+          ],
+          [
+            0.014347913993894087
+          ],
+          [
+            0.01434434788847513
+          ],
+          [
+            0.014428732210256435
+          ],
+          [
+            0.0144360882616662
+          ],
+          [
+            0.014446691835440497
+          ],
+          [
+            0.014378599060612672
+          ],
+          [
+            0.014350768578773362
+          ],
+          [
+            0.014405542745790624
+          ],
+          [
+            0.014451391235470163
+          ],
+          [
+            0.014472032851761721
+          ],
+          [
+            0.014389889025212635
+          ],
+          [
+            0.014339302946657312
+          ],
+          [
+            0.014324794573519437
+          ],
+          [
+            0.014379088549807037
+          ],
+          [
+            0.014327485515098671
+          ],
+          [
+            0.0143568089940109
+          ],
+          [
+            0.014319307313291209
+          ]
+        ],
+        "focal_lag80_events_by_duration": {
+          "4": 7,
+          "5": 3,
+          "6": 2,
+          "8": 2,
+          "15": 1
+        },
+        "focal_lag80_censors_by_duration": {
+          "1": 90,
+          "2": 67,
+          "3": 49,
+          "4": 36,
+          "5": 31,
+          "6": 27,
+          "7": 17,
+          "8": 20,
+          "9": 18,
+          "10": 9,
+          "11": 10,
+          "12": 5,
+          "13": 1,
+          "14": 3,
+          "15": 3,
+          "16": 1,
+          "18": 1,
+          "19": 1,
+          "23": 1
+        }
+      },
+      "class_sequence": "D"
+    }
+  ],
+  "rankings": {
+    "nominal-RUS-d1-w5-interest-independent": {
+      "final": {
+        "gdp": [
+          {
+            "profile_id": "p-0075",
+            "score": 5855.496273796898
+          },
+          {
+            "profile_id": "p-0563",
+            "score": 5836.278074016624
+          },
+          {
+            "profile_id": "p-0000",
+            "score": 5827.730766780297
+          }
+        ],
+        "race": [
+          {
+            "profile_id": "p-0000",
+            "score": 0.0
+          },
+          {
+            "profile_id": "p-0075",
+            "score": 0.0
+          },
+          {
+            "profile_id": "p-0563",
+            "score": 0.0
+          }
+        ],
+        "p5": [
+          {
+            "profile_id": "p-0075",
+            "score": 5808.828233845887
+          },
+          {
+            "profile_id": "p-0563",
+            "score": 5803.985049255913
+          },
+          {
+            "profile_id": "p-0000",
+            "score": 5755.356535451368
+          }
+        ],
+        "catastrophe": [
+          {
+            "profile_id": "p-0000",
+            "score": -0.0
+          },
+          {
+            "profile_id": "p-0075",
+            "score": -0.0
+          },
+          {
+            "profile_id": "p-0563",
+            "score": -0.0
+          }
+        ]
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "difference": 19.218199780274205,
+      "lower": -29.807748462253755,
+      "upper": 68.24414802280216,
+      "n": 32,
+      "alpha": 2.0833333333333336e-05,
+      "standard_error": 9.784385493051126,
+      "method": "paired Student; approximate for nonnormal finite samples",
+      "sample_degenerate": false,
+      "orientation": "benefit of a over b; risk(b)-risk(a) for catastrophe",
+      "objective": "gdp",
+      "units": "gdp_input_units",
+      "id": "nominal-RUS-d1-w5-interest-independent|final|gdp|H-D",
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "a": "p-0075",
+      "b": "p-0563",
+      "class_comparison": "H-D",
+      "decision": {
+        "verdict": "advantage_not_established",
+        "error_evidence_available": true,
+        "measured_absolute_error": 363.2180156892144,
+        "error_scope_matches_target": true,
+        "lower_after_measured_error": -393.02576415146814,
+        "error_evidence": {
+          "absolute_error": 363.2180156892144,
+          "units": "gdp_input_units",
+          "case_id": "nominal-RUS-d1-w5-interest-independent",
+          "scope": "same_target",
+          "evidence": {
+            "report": "approximation.json",
+            "reference_job": "f2-precision256-5e810e03b4054e5dee02",
+            "approximate_job": "f2-precision64-9d4263ad00470fb8ec33",
+            "point_absolute_error": 4.342107293964887,
+            "error_interval": {
+              "difference": 4.342107293964887,
+              "lower": -354.5338011012846,
+              "upper": 363.2180156892144,
+              "n": 8,
+              "alpha": 2.0833333333333336e-05,
+              "standard_error": 35.74329680286837,
+              "method": "paired Student; approximate for nonnormal finite samples",
+              "sample_degenerate": false,
+              "absolute_upper_bound": 363.2180156892144,
+              "units": "gdp_input_units",
+              "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+              "eligible_for_error_allowance": true,
+              "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+            },
+            "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+          }
+        },
+        "supports_H_class_verdict": false,
+        "limit": "measured target envelope is not a uniform accuracy proof over other structures"
+      }
+    },
+    {
+      "difference": 27.76550701660142,
+      "lower": -17.785898343084583,
+      "upper": 73.31691237628742,
+      "n": 32,
+      "alpha": 2.0833333333333336e-05,
+      "standard_error": 9.090951338352358,
+      "method": "paired Student; approximate for nonnormal finite samples",
+      "sample_degenerate": false,
+      "orientation": "benefit of a over b; risk(b)-risk(a) for catastrophe",
+      "objective": "gdp",
+      "units": "gdp_input_units",
+      "id": "nominal-RUS-d1-w5-interest-independent|final|gdp|H-T",
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "a": "p-0075",
+      "b": "p-0000",
+      "class_comparison": "H-T",
+      "decision": {
+        "verdict": "advantage_not_established",
+        "error_evidence_available": true,
+        "measured_absolute_error": 290.16936476343267,
+        "error_scope_matches_target": true,
+        "lower_after_measured_error": -307.95526310651724,
+        "error_evidence": {
+          "absolute_error": 290.16936476343267,
+          "units": "gdp_input_units",
+          "case_id": "nominal-RUS-d1-w5-interest-independent",
+          "scope": "same_target",
+          "evidence": {
+            "report": "approximation.json",
+            "reference_job": "f2-precision256-5e810e03b4054e5dee02",
+            "approximate_job": "f2-precision64-9d4263ad00470fb8ec33",
+            "point_absolute_error": 17.06773053112397,
+            "error_interval": {
+              "difference": -17.06773053112397,
+              "lower": -290.16936476343267,
+              "upper": 256.0339037011847,
+              "n": 8,
+              "alpha": 2.0833333333333336e-05,
+              "standard_error": 27.200356840233695,
+              "method": "paired Student; approximate for nonnormal finite samples",
+              "sample_degenerate": false,
+              "absolute_upper_bound": 290.16936476343267,
+              "units": "gdp_input_units",
+              "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+              "eligible_for_error_allowance": true,
+              "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+            },
+            "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+          }
+        },
+        "supports_H_class_verdict": false,
+        "limit": "measured target envelope is not a uniform accuracy proof over other structures"
+      }
+    },
+    {
+      "difference": 0.0,
+      "lower": -1,
+      "upper": 1,
+      "n": 32,
+      "alpha": 2.0833333333333336e-05,
+      "standard_error": 0.0,
+      "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+      "sample_degenerate": true,
+      "orientation": "benefit of a over b; risk(b)-risk(a) for catastrophe",
+      "objective": "race",
+      "units": "probability",
+      "id": "nominal-RUS-d1-w5-interest-independent|final|race|H-D",
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "a": "p-0075",
+      "b": "p-0563",
+      "class_comparison": "H-D",
+      "decision": {
+        "verdict": "advantage_not_established",
+        "error_evidence_available": true,
+        "measured_absolute_error": 2,
+        "error_scope_matches_target": true,
+        "lower_after_measured_error": -3,
+        "error_evidence": {
+          "absolute_error": 2,
+          "units": "probability",
+          "case_id": "nominal-RUS-d1-w5-interest-independent",
+          "scope": "same_target",
+          "evidence": {
+            "report": "approximation.json",
+            "reference_job": "f2-precision256-5e810e03b4054e5dee02",
+            "approximate_job": "f2-precision64-9d4263ad00470fb8ec33",
+            "point_absolute_error": 0.0,
+            "error_interval": {
+              "difference": 0.0,
+              "lower": -2,
+              "upper": 2,
+              "n": 8,
+              "alpha": 2.0833333333333336e-05,
+              "standard_error": 0.0,
+              "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+              "sample_degenerate": true,
+              "absolute_upper_bound": 2,
+              "units": "probability",
+              "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+              "eligible_for_error_allowance": true,
+              "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+            },
+            "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+          }
+        },
+        "supports_H_class_verdict": false,
+        "limit": "measured target envelope is not a uniform accuracy proof over other structures"
+      }
+    },
+    {
+      "difference": 0.0,
+      "lower": -1,
+      "upper": 1,
+      "n": 32,
+      "alpha": 2.0833333333333336e-05,
+      "standard_error": 0.0,
+      "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+      "sample_degenerate": true,
+      "orientation": "benefit of a over b; risk(b)-risk(a) for catastrophe",
+      "objective": "race",
+      "units": "probability",
+      "id": "nominal-RUS-d1-w5-interest-independent|final|race|H-T",
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "a": "p-0075",
+      "b": "p-0000",
+      "class_comparison": "H-T",
+      "decision": {
+        "verdict": "advantage_not_established",
+        "error_evidence_available": true,
+        "measured_absolute_error": 2,
+        "error_scope_matches_target": true,
+        "lower_after_measured_error": -3,
+        "error_evidence": {
+          "absolute_error": 2,
+          "units": "probability",
+          "case_id": "nominal-RUS-d1-w5-interest-independent",
+          "scope": "same_target",
+          "evidence": {
+            "report": "approximation.json",
+            "reference_job": "f2-precision256-5e810e03b4054e5dee02",
+            "approximate_job": "f2-precision64-9d4263ad00470fb8ec33",
+            "point_absolute_error": 0.0,
+            "error_interval": {
+              "difference": 0.0,
+              "lower": -2,
+              "upper": 2,
+              "n": 8,
+              "alpha": 2.0833333333333336e-05,
+              "standard_error": 0.0,
+              "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+              "sample_degenerate": true,
+              "absolute_upper_bound": 2,
+              "units": "probability",
+              "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+              "eligible_for_error_allowance": true,
+              "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+            },
+            "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+          }
+        },
+        "supports_H_class_verdict": false,
+        "limit": "measured target envelope is not a uniform accuracy proof over other structures"
+      }
+    },
+    {
+      "difference": 4.843184589974044,
+      "lower": -5.701999902180432,
+      "upper": 70.94769567962835,
+      "n": 32,
+      "alpha": 2.0833333333333336e-05,
+      "q": 0.05,
+      "method": "paired percentile bootstrap; linear quantile",
+      "repetitions": 4000,
+      "bootstrap_seed": 8501293554578628922,
+      "expected_tail_observations": 1.6,
+      "tail_exploratory": true,
+      "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+      "bootstrap_resolution_insufficient": true,
+      "orientation": "benefit of a over b; risk(b)-risk(a) for catastrophe",
+      "objective": "p5",
+      "units": "gdp_input_units",
+      "id": "nominal-RUS-d1-w5-interest-independent|final|p5|H-D",
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "a": "p-0075",
+      "b": "p-0563",
+      "class_comparison": "H-D",
+      "decision": {
+        "verdict": "bootstrap_resolution_insufficient_for_requested_interval",
+        "error_evidence_available": true,
+        "measured_absolute_error": 90.21288841487878,
+        "error_scope_matches_target": false,
+        "lower_after_measured_error": -95.91488831705921,
+        "error_evidence": {
+          "absolute_error": 90.21288841487878,
+          "units": "gdp_input_units",
+          "case_id": "nominal-RUS-d1-w5-interest-independent",
+          "scope": "partial_target_error",
+          "evidence": {
+            "report": "approximation.json",
+            "reference_job": "f2-precision256-5e810e03b4054e5dee02",
+            "approximate_job": "f2-precision64-9d4263ad00470fb8ec33",
+            "point_absolute_error": 27.617697350599883,
+            "error_interval": {
+              "difference": -27.617697350599883,
+              "lower": -88.25157525700706,
+              "upper": 90.21288841487878,
+              "n": 8,
+              "alpha": 2.0833333333333336e-05,
+              "q": 0.05,
+              "method": "four-arm paired percentile bootstrap; linear quantile; approximate",
+              "repetitions": 4000,
+              "bootstrap_seed": 413064,
+              "expected_tail_observations": 0.4,
+              "tail_exploratory": true,
+              "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+              "bootstrap_resolution_insufficient": true,
+              "absolute_upper_bound": 90.21288841487878,
+              "units": "gdp_input_units",
+              "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+              "eligible_for_error_allowance": false,
+              "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+            },
+            "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+          }
+        },
+        "supports_H_class_verdict": false,
+        "limit": "measured target envelope is not a uniform accuracy proof over other structures"
+      }
+    },
+    {
+      "difference": 53.47169839451908,
+      "lower": 14.874218974255239,
+      "upper": 62.729648043435986,
+      "n": 32,
+      "alpha": 2.0833333333333336e-05,
+      "q": 0.05,
+      "method": "paired percentile bootstrap; linear quantile",
+      "repetitions": 4000,
+      "bootstrap_seed": 9707318917786456754,
+      "expected_tail_observations": 1.6,
+      "tail_exploratory": true,
+      "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+      "bootstrap_resolution_insufficient": true,
+      "orientation": "benefit of a over b; risk(b)-risk(a) for catastrophe",
+      "objective": "p5",
+      "units": "gdp_input_units",
+      "id": "nominal-RUS-d1-w5-interest-independent|final|p5|H-T",
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "a": "p-0075",
+      "b": "p-0000",
+      "class_comparison": "H-T",
+      "decision": {
+        "verdict": "statistical_positive_error_scope_does_not_cover_target",
+        "error_evidence_available": true,
+        "measured_absolute_error": 113.99551137855833,
+        "error_scope_matches_target": false,
+        "lower_after_measured_error": -99.12129240430309,
+        "error_evidence": {
+          "absolute_error": 113.99551137855833,
+          "units": "gdp_input_units",
+          "case_id": "nominal-RUS-d1-w5-interest-independent",
+          "scope": "partial_target_error",
+          "evidence": {
+            "report": "approximation.json",
+            "reference_job": "f2-precision256-5e810e03b4054e5dee02",
+            "approximate_job": "f2-precision64-9d4263ad00470fb8ec33",
+            "point_absolute_error": 5.816958740712835,
+            "error_interval": {
+              "difference": -5.816958740712835,
+              "lower": -113.99551137855833,
+              "upper": 106.75801984829884,
+              "n": 8,
+              "alpha": 2.0833333333333336e-05,
+              "q": 0.05,
+              "method": "four-arm paired percentile bootstrap; linear quantile; approximate",
+              "repetitions": 4000,
+              "bootstrap_seed": 413063,
+              "expected_tail_observations": 0.4,
+              "tail_exploratory": true,
+              "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+              "bootstrap_resolution_insufficient": true,
+              "absolute_upper_bound": 113.99551137855833,
+              "units": "gdp_input_units",
+              "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+              "eligible_for_error_allowance": false,
+              "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+            },
+            "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+          }
+        },
+        "supports_H_class_verdict": false,
+        "limit": "measured target envelope is not a uniform accuracy proof over other structures"
+      }
+    },
+    {
+      "difference": 0.0,
+      "lower": -1,
+      "upper": 1,
+      "n": 32,
+      "alpha": 2.0833333333333336e-05,
+      "standard_error": 0.0,
+      "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+      "sample_degenerate": true,
+      "orientation": "benefit of a over b; risk(b)-risk(a) for catastrophe",
+      "objective": "catastrophe",
+      "units": "probability",
+      "id": "nominal-RUS-d1-w5-interest-independent|final|catastrophe|H-D",
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "a": "p-0075",
+      "b": "p-0563",
+      "class_comparison": "H-D",
+      "decision": {
+        "verdict": "advantage_not_established",
+        "error_evidence_available": true,
+        "measured_absolute_error": 2,
+        "error_scope_matches_target": true,
+        "lower_after_measured_error": -3,
+        "error_evidence": {
+          "absolute_error": 2,
+          "units": "probability",
+          "case_id": "nominal-RUS-d1-w5-interest-independent",
+          "scope": "same_target",
+          "evidence": {
+            "report": "approximation.json",
+            "reference_job": "f2-precision256-5e810e03b4054e5dee02",
+            "approximate_job": "f2-precision64-9d4263ad00470fb8ec33",
+            "point_absolute_error": 0.0,
+            "error_interval": {
+              "difference": 0.0,
+              "lower": -2,
+              "upper": 2,
+              "n": 8,
+              "alpha": 2.0833333333333336e-05,
+              "standard_error": 0.0,
+              "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+              "sample_degenerate": true,
+              "absolute_upper_bound": 2,
+              "units": "probability",
+              "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+              "eligible_for_error_allowance": true,
+              "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+            },
+            "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+          }
+        },
+        "supports_H_class_verdict": false,
+        "limit": "measured target envelope is not a uniform accuracy proof over other structures"
+      }
+    },
+    {
+      "difference": 0.0,
+      "lower": -1,
+      "upper": 1,
+      "n": 32,
+      "alpha": 2.0833333333333336e-05,
+      "standard_error": 0.0,
+      "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+      "sample_degenerate": true,
+      "orientation": "benefit of a over b; risk(b)-risk(a) for catastrophe",
+      "objective": "catastrophe",
+      "units": "probability",
+      "id": "nominal-RUS-d1-w5-interest-independent|final|catastrophe|H-T",
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "a": "p-0075",
+      "b": "p-0000",
+      "class_comparison": "H-T",
+      "decision": {
+        "verdict": "advantage_not_established",
+        "error_evidence_available": true,
+        "measured_absolute_error": 2,
+        "error_scope_matches_target": true,
+        "lower_after_measured_error": -3,
+        "error_evidence": {
+          "absolute_error": 2,
+          "units": "probability",
+          "case_id": "nominal-RUS-d1-w5-interest-independent",
+          "scope": "same_target",
+          "evidence": {
+            "report": "approximation.json",
+            "reference_job": "f2-precision256-5e810e03b4054e5dee02",
+            "approximate_job": "f2-precision64-9d4263ad00470fb8ec33",
+            "point_absolute_error": 0.0,
+            "error_interval": {
+              "difference": 0.0,
+              "lower": -2,
+              "upper": 2,
+              "n": 8,
+              "alpha": 2.0833333333333336e-05,
+              "standard_error": 0.0,
+              "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+              "sample_degenerate": true,
+              "absolute_upper_bound": 2,
+              "units": "probability",
+              "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+              "eligible_for_error_allowance": true,
+              "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+            },
+            "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+          }
+        },
+        "supports_H_class_verdict": false,
+        "limit": "measured target envelope is not a uniform accuracy proof over other structures"
+      }
+    }
+  ],
+  "H_claims": [
+    {
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "objective": "catastrophe",
+      "both_poles_compared": true,
+      "verdict": "H_advantage_not_established",
+      "scope": "preselected best-found candidates only; not a global-class optimum proof"
+    },
+    {
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "objective": "gdp",
+      "both_poles_compared": true,
+      "verdict": "H_advantage_not_established",
+      "scope": "preselected best-found candidates only; not a global-class optimum proof"
+    },
+    {
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "objective": "p5",
+      "both_poles_compared": true,
+      "verdict": "H_advantage_not_established",
+      "scope": "preselected best-found candidates only; not a global-class optimum proof"
+    },
+    {
+      "case_id": "nominal-RUS-d1-w5-interest-independent",
+      "split": "final",
+      "objective": "race",
+      "both_poles_compared": true,
+      "verdict": "H_advantage_not_established",
+      "scope": "preselected best-found candidates only; not a global-class optimum proof"
+    }
+  ],
+  "selection_provenance": {
+    "selection_split": "historical_gdp_transfer",
+    "evaluation_split": "final",
+    "experiment": "portability of previous GDP-selected rules; not new race/tail/risk optimization",
+    "prior_rule_ids": {
+      "D": 563,
+      "T": 0,
+      "H": 75
+    },
+    "source_epoch": "b33ee05c55ecdc20076e",
+    "selection_frozen_before_final": true,
+    "frozen_utc": "2026-12-13T12:42:02+00:00",
+    "selection_file_sha256": "f6e034011583ff6870db0127d8b207c0a409550284d8469970313bd4396208ed",
+    "final_job": "f2-final-15b39d2048728fffd91c",
+    "final_started_utc": "2026-12-13T12:42:02+00:00",
+    "audit_limit": "file metadata proves declared separation; chronological freeze additionally needs run receipt/hash provenance"
+  },
+  "receipt": {
+    "case": {
+      "id": "nominal-RUS-d1-w5-interest-independent",
+      "gdp_measure": "nominal",
+      "focal": "RUS",
+      "depth": 1,
+      "width": 5,
+      "grouping": "interest",
+      "world": "independent",
+      "world_leader": "largest",
+      "country_leader": "weighted",
+      "equal_votes": false,
+      "coverage": 0.8,
+      "interest_correlation": 0.2,
+      "missing_players": 32,
+      "pivotal_samples": 64,
+      "action_candidates": 8,
+      "coup_grid": 9,
+      "block_size": 64,
+      "exact_limit": 6,
+      "force_approx": false,
+      "nonlinear_subproject_values": false,
+      "cost_per_stage": false,
+      "small_actors": 0,
+      "trades": 0,
+      "course_rate": 0.25,
+      "gdp_resource_model": "empirical",
+      "wealth_resource_model": "empirical",
+      "residual_response": "adaptive",
+      "trace_state_digest": false
+    },
+    "country_order": [
+      "USA",
+      "CHN",
+      "DEU",
+      "JPN",
+      "IND",
+      "RUS"
+    ],
+    "input_sha256": "387cdd189707b272ff0cb75b759286f7644eb6957e89297553964ab9117d214a",
+    "observables_schema": "course-r-v1",
+    "output_sha256": "cd9d53c65e5efa9060df37b93b8585db7df78a759b246e041df2268392aafb4f",
+    "paths": 32,
+    "physical_sha256": "c1c82b5702ee82bc334864ef116d2513ef0bf0ee8f3bc901b0cc010b2368a8d1",
+    "profiles": [
+      {
+        "id": "p-0000",
+        "rule_ids": [
+          0
+        ]
+      },
+      {
+        "id": "p-0075",
+        "rule_ids": [
+          75
+        ]
+      },
+      {
+        "id": "p-0563",
+        "rule_ids": [
+          563
+        ]
+      }
+    ],
+    "records": 96,
+    "revision": "3418553c712a64ba510d5796f456bc269017a3db",
+    "schema_version": "recursive-f-run-v1",
+    "seconds": 6.005015109,
+    "seed": 2026121307,
+    "split": "final",
+    "tolerances": {
+      "chip": 1e-07,
+      "ledger": 1e-08,
+      "mass": 1e-10
+    },
+    "workers": 30,
+    "world_actors": [
+      "USA",
+      "CHN",
+      "DEU",
+      "JPN",
+      "IND",
+      "RUS",
+      "GBR",
+      "FRA",
+      "ITA",
+      "CAN",
+      "BRA",
+      "KOR",
+      "MEX",
+      "AUS",
+      "ESP",
+      "IDN",
+      "TUR",
+      "SAU",
+      "NLD",
+      "CHE",
+      "POL",
+      "BEL",
+      "ARG",
+      "IRL",
+      "SWE",
+      "SGP",
+      "ARE",
+      "ISR",
+      "AUT",
+      "THA",
+      "NOR",
+      "VNM",
+      "IRN",
+      "PHL",
+      "BGD",
+      "DNK",
+      "MYS",
+      "COL",
+      "HKG",
+      "ZAF",
+      "EGY",
+      "ROU",
+      "PAK",
+      "CZE",
+      "CHL",
+      "PRT",
+      "FIN",
+      "PER",
+      "KAZ",
+      "IRQ",
+      "DZA",
+      "NZL",
+      "GRC",
+      "NGA",
+      "HUN",
+      "QAT",
+      "UKR",
+      "KWT",
+      "MAR",
+      "ETH",
+      "SVK",
+      "PRI",
+      "DOM",
+      "ECU",
+      "UZB",
+      "VEN",
+      "KEN",
+      "BGR",
+      "GTM",
+      "OMN",
+      "AGO",
+      "LKA",
+      "CRI",
+      "LUX",
+      "HRV",
+      "SRB",
+      "CIV",
+      "PAN",
+      "LTU",
+      "GHA",
+      "URY",
+      "TZA",
+      "BLR",
+      "COD",
+      "AZE",
+      "MMR",
+      "SVN",
+      "JOR",
+      "BOL",
+      "UGA",
+      "CMR",
+      "TUN",
+      "SDN",
+      "MAC",
+      "LBY",
+      "BHR",
+      "KHM",
+      "PRY",
+      "TKM",
+      "LVA",
+      "NPL",
+      "EST",
+      "ZWE",
+      "CYP",
+      "HND",
+      "SLV",
+      "GEO",
+      "ISL",
+      "SEN",
+      "PNG",
+      "BIH",
+      "ALB",
+      "MLI",
+      "LBN",
+      "ARM",
+      "TTO",
+      "ZMB",
+      "MLT",
+      "GIN",
+      "GUY",
+      "HTI",
+      "MNG",
+      "BFA",
+      "MOZ",
+      "JAM",
+      "BEN",
+      "GAB",
+      "TCD",
+      "NER",
+      "NIC",
+      "BWA",
+      "MDA",
+      "KGZ",
+      "AFG",
+      "MDG",
+      "MKD",
+      "LAO",
+      "PSE",
+      "BHS",
+      "COG",
+      "BRN",
+      "RWA",
+      "MUS",
+      "TJK",
+      "NAM",
+      "GNQ",
+      "SOM",
+      "MWI",
+      "XKX",
+      "MCO",
+      "MRT",
+      "TGO",
+      "BMU",
+      "LIE",
+      "NCL",
+      "MNE",
+      "CYM",
+      "BRB",
+      "MDV",
+      "SLE",
+      "PYF",
+      "FJI",
+      "SWZ",
+      "LBR",
+      "SUR",
+      "ABW",
+      "DJI",
+      "FRO",
+      "AND",
+      "CUW",
+      "BTN",
+      "BLZ",
+      "BDI",
+      "CAF",
+      "CPV",
+      "LCA",
+      "GMB",
+      "LSO",
+      "SYC",
+      "GNB",
+      "ATG",
+      "TLS",
+      "SXM",
+      "TCA",
+      "COM",
+      "SLB",
+      "GRD",
+      "VUT",
+      "WSM",
+      "VCT",
+      "KNA",
+      "STP",
+      "DMA",
+      "TON",
+      "FSM",
+      "KIR",
+      "PLW",
+      "MHL",
+      "NRU",
+      "TUV",
+      "MISSING-000",
+      "MISSING-001",
+      "MISSING-002",
+      "MISSING-003",
+      "MISSING-004",
+      "MISSING-005",
+      "MISSING-006",
+      "MISSING-007",
+      "MISSING-008",
+      "MISSING-009",
+      "MISSING-010",
+      "MISSING-011",
+      "MISSING-012",
+      "MISSING-013",
+      "MISSING-014",
+      "MISSING-015",
+      "MISSING-016",
+      "MISSING-017",
+      "MISSING-018",
+      "MISSING-019",
+      "MISSING-020",
+      "MISSING-021",
+      "MISSING-022",
+      "MISSING-023",
+      "MISSING-024",
+      "MISSING-025",
+      "MISSING-026",
+      "MISSING-027",
+      "MISSING-028",
+      "MISSING-029",
+      "MISSING-030",
+      "MISSING-031"
+    ],
+    "years": 60
+  },
+  "receipt_tolerance_checks": [
+    {
+      "field": "max_chip_excess",
+      "receipt_key": "chip",
+      "measured": 0,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "field": "max_ledger_error",
+      "receipt_key": "ledger",
+      "measured": 3.4171183625045498e-16,
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "field": "max_mass_error",
+      "receipt_key": "mass",
+      "measured": 5.995204332975845e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    }
+  ],
+  "provenance_status": {
+    "reported_revision": "3418553c712a64ba510d5796f456bc269017a3db",
+    "revision_is_pinned": true,
+    "revision_kind": "git_commit",
+    "artifact_hashes_reported": {
+      "input_sha256": true,
+      "physical_sha256": true,
+      "output_sha256": true
+    },
+    "scope": "metadata presence only; content hashes must be checked against the actual artifacts; source pinning is separate from numeric/statistical checks"
+  },
+  "verified_catalog_class_counts": {
+    "D": 18,
+    "T": 96,
+    "H": 2526
+  },
+  "all_actor_race_first_hit_audited": true,
+  "inference": {
+    "family_alpha": 0.025,
+    "comparison_alpha": 2.0833333333333336e-05,
+    "family_count": 1200,
+    "multiplicity": "Bonferroni over supplied planned comparison count",
+    "independent_unit": "(seed,path); all country and paired-candidate outcomes stay together",
+    "p5": "paired percentile bootstrap; approximate and sensitive to tail sample size/resampling resolution",
+    "p5_tail_review_floor": "fewer than 50 expected observations below the estimated quantile is flagged exploratory; a prospective analysis convention, not a theorem guaranteeing accuracy above 50",
+    "rankings": "descriptive score order; final rankings do not change frozen finalists or certify a winner",
+    "risk_score": "negative catastrophe probability, so all ranking scores are maximized"
+  }
+}

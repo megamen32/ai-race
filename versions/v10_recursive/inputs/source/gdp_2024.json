@@ -1,0 +1,4106 @@
+{
+  "schema_version": "1.0",
+  "numeric_encoding": {
+    "decimal_values": "JSON strings, preserving source decimal tokens without rounding",
+    "counts_and_ranks": "JSON integers",
+    "missing_parameters": "JSON null",
+    "derived_decimal_precision": 50,
+    "derived_rounding": "ROUND_HALF_EVEN"
+  },
+  "datasets": {
+    "world_nominal_2024": {
+      "year": 2024,
+      "resource_unit": "current_USD",
+      "count": 200,
+      "source_member": "gdp_results/world_nominal_2024_ranked.csv",
+      "denominators": {
+        "source_member": "world_denominators.json",
+        "observed_sum": "110620750372595.44",
+        "official_world_total": "111669432109121",
+        "exact_sum_of_source_decimal_values": "110620750372595.4427026",
+        "exact_sum_minus_archived_observed_sum": "0.0027026"
+      },
+      "coverage": {
+        "archived_observed_sum_over_official_world": "0.99060905283819469544040804863095599273166761622937",
+        "uncovered_share_using_archived_observed_sum": "0.00939094716180530455959195136904400726833238377063",
+        "sum_of_row_values_over_official_world": "0.99060905283819471964219674725240698585330045644633"
+      },
+      "source_summary": {
+        "name": "Мир: номинальный ВВП",
+        "year": "2024",
+        "N": 200,
+        "sum": "110620750372595.44",
+        "top1_share": "0.26485096965368377",
+        "top5_share": "0.5483970725942635",
+        "top10_share": "0.6722070821161918",
+        "effective_N_HHI": "9.16343227559777",
+        "k50": 4,
+        "share_k50": "0.5143997126248763",
+        "share_before_k50": "0.47652247734807973",
+        "majority_members": [
+          "United States",
+          "China",
+          "Germany",
+          "Japan"
+        ],
+        "k80": 19,
+        "share_k80": "0.8041705318461035",
+        "share_before_k80": "0.7931966753682324",
+        "k90": 38,
+        "share_k90": "0.9015681046453818",
+        "share_before_k90": "0.8977667922177689",
+        "k95": 55,
+        "share_k95": "0.9500821075861812",
+        "share_before_k95": "0.9480675830934095",
+        "zipf_k50": 11,
+        "rank_alpha_all": "2.237121306559081",
+        "rank_R2_all": "0.8300612458632644",
+        "rank_alpha_top10": "1.1649020278350555",
+        "rank_R2_top10": "0.9224097853927117",
+        "rank_alpha_top20": "1.03333260649404",
+        "rank_R2_top20": "0.9470342420891191",
+        "lognormal_KS_bootstrap_p": "0.6774408530489837",
+        "pareto_KS_bootstrap_p": "0.0003332222592469177",
+        "lognormal_sigma": "2.337815840940465",
+        "pareto_survival_b": "0.14960910991647572",
+        "pareto_implied_rank_alpha": "6.684084950163017",
+        "best_AICc": "lognormal",
+        "competitive_models_delta_lt2": [
+          "lognormal"
+        ],
+        "dataset": "world_nominal_2024"
+      },
+      "source_world_denominator_summary": {
+        "world_total": "111669432109121",
+        "observed_sum": "110620750372595.44",
+        "top_sum": "56903282202011.26",
+        "top_world_share": "0.5095690121035681"
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "country_name": "United States",
+          "iso3": "USA",
+          "gdp": "29298013000000.0",
+          "share_observed_sum": "0.26485096965368377",
+          "cumulative_share_observed_sum": "0.26485096965368377",
+          "share_official_world": "0.26236376819191310340980556113886750460919008730644",
+          "cumulative_share_official_world": "0.26236376819191310340980556113886750460919008730644"
+        },
+        {
+          "rank": 2,
+          "country_name": "China",
+          "iso3": "CHN",
+          "gdp": "18729668435848.0",
+          "share_observed_sum": "0.1693142414308553",
+          "cumulative_share_observed_sum": "0.4341652110845391",
+          "share_official_world": "0.16772422033583698493902191932407240274525525785817",
+          "cumulative_share_official_world": "0.43008798852775008834882748046293990735444534516461"
+        },
+        {
+          "rank": 3,
+          "country_name": "Germany",
+          "iso3": "DEU",
+          "gdp": "4685592577804.69",
+          "share_observed_sum": "0.042357266263540666",
+          "cumulative_share_observed_sum": "0.47652247734807973",
+          "share_official_world": "0.041959491414141233720947863647559774199573522318698",
+          "cumulative_share_official_world": "0.47204747994189132206977534411049968155401886748330"
+        },
+        {
+          "rank": 4,
+          "country_name": "Japan",
+          "iso3": "JPN",
+          "gdp": "4190008188358.57",
+          "share_observed_sum": "0.037877235276796484",
+          "cumulative_share_observed_sum": "0.5143997126248763",
+          "share_official_world": "0.037521532161676822077734428684615691494750784873709",
+          "cumulative_share_official_world": "0.50956901210356814414750977279511537304876965235701"
+        },
+        {
+          "rank": 5,
+          "country_name": "India",
+          "iso3": "IND",
+          "gdp": "3760813470500.86",
+          "share_observed_sum": "0.033997359969387284",
+          "cumulative_share_observed_sum": "0.5483970725942635",
+          "share_official_world": "0.033678092558273895957029621134573073785977989172545",
+          "cumulative_share_official_world": "0.54324710466184204010453939392968844683474764152956"
+        },
+        {
+          "rank": 6,
+          "country_name": "United Kingdom",
+          "iso3": "GBR",
+          "gdp": "3695539513534.15",
+          "share_observed_sum": "0.03340729023340328",
+          "cumulative_share_observed_sum": "0.5818043628276668",
+          "share_official_world": "0.033093564136002296384164409614473506576616566732900",
+          "cumulative_share_official_world": "0.57634066879784433648870380354416195341136420826246"
+        },
+        {
+          "rank": 7,
+          "country_name": "France",
+          "iso3": "FRA",
+          "gdp": "3160442622465.08",
+          "share_observed_sum": "0.02857007036943794",
+          "cumulative_share_observed_sum": "0.6103744331971047",
+          "share_official_world": "0.028301770348189489473137238839020792732672017855505",
+          "cumulative_share_official_world": "0.60464243914603382596184104238318274614403622611796"
+        },
+        {
+          "rank": 8,
+          "country_name": "Italy",
+          "iso3": "ITA",
+          "gdp": "2383435562458.12",
+          "share_observed_sum": "0.0215460079092772",
+          "cumulative_share_observed_sum": "0.6319204411063819",
+          "share_official_world": "0.021343670487453337568141336576574054853504247790306",
+          "cumulative_share_official_world": "0.62598610963348716352998237895975680099754047390827"
+        },
+        {
+          "rank": 9,
+          "country_name": "Canada",
+          "iso3": "CAN",
+          "gdp": "2270076189683.46",
+          "share_observed_sum": "0.02052125104953036",
+          "cumulative_share_observed_sum": "0.6524416921559123",
+          "share_official_world": "0.020328537065230077528334062897630380376141568114854",
+          "cumulative_share_official_world": "0.64631464669871724105831644185738718137368204202312"
+        },
+        {
+          "rank": 10,
+          "country_name": "Russian Federation",
+          "iso3": "RUS",
+          "gdp": "2186462268813.08",
+          "share_observed_sum": "0.01976538996027948",
+          "cumulative_share_observed_sum": "0.6722070821161917",
+          "share_official_world": "0.019579774227530014270312553508906751209718577249003",
+          "cumulative_share_official_world": "0.66589442092624725532862899536629393258340061927213"
+        },
+        {
+          "rank": 11,
+          "country_name": "Brazil",
+          "iso3": "BRA",
+          "gdp": "2185821610689.31",
+          "share_observed_sum": "0.01975959847792547",
+          "cumulative_share_observed_sum": "0.6919666805941173",
+          "share_official_world": "0.019574037132680781380214600312551089176258303149581",
+          "cumulative_share_official_world": "0.68546845805892803670884359567884502175965892242171"
+        },
+        {
+          "rank": 12,
+          "country_name": "Korea, Rep.",
+          "iso3": "KOR",
+          "gdp": "1875388209406.8",
+          "share_observed_sum": "0.016953313036569297",
+          "cumulative_share_observed_sum": "0.7089199936306866",
+          "share_official_world": "0.016794105369625327976604327904747998849909020917193",
+          "cumulative_share_official_world": "0.70226256342855336468544792358359302060956794333890"
+        },
+        {
+          "rank": 13,
+          "country_name": "Mexico",
+          "iso3": "MEX",
+          "gdp": "1830489311088.89",
+          "share_observed_sum": "0.016547431697248413",
+          "cumulative_share_observed_sum": "0.725467425327935",
+          "share_official_world": "0.016392035640515971092888309115541438600699631734968",
+          "cumulative_share_official_world": "0.71865459906906933577833623269913445921026757507387"
+        },
+        {
+          "rank": 14,
+          "country_name": "Australia",
+          "iso3": "AUS",
+          "gdp": "1757022451652.83",
+          "share_observed_sum": "0.01588329898084026",
+          "cumulative_share_observed_sum": "0.7413507243087752",
+          "share_official_world": "0.015734139759356033397924960159061527441843234807701",
+          "cumulative_share_official_world": "0.73438873882842536917626119285819598665211080988157"
+        },
+        {
+          "rank": 15,
+          "country_name": "Spain",
+          "iso3": "ESP",
+          "gdp": "1725671652742.19",
+          "share_observed_sum": "0.015599891041506605",
+          "cumulative_share_observed_sum": "0.7569506153502819",
+          "share_official_world": "0.015453393289005896178556613443683709113983762161278",
+          "cumulative_share_official_world": "0.74984213211743126535481780630187969576609457204285"
+        },
+        {
+          "rank": 16,
+          "country_name": "Indonesia",
+          "iso3": "IDN",
+          "gdp": "1396301788461.69",
+          "share_observed_sum": "0.012622421957531774",
+          "cumulative_share_observed_sum": "0.7695730373078137",
+          "share_official_world": "0.012503885459874583357180733125615622551028088435242",
+          "cumulative_share_official_world": "0.76234601757730584871199853942749531831712266047809"
+        },
+        {
+          "rank": 17,
+          "country_name": "Turkiye",
+          "iso3": "TUR",
+          "gdp": "1359123768774.12",
+          "share_observed_sum": "0.012286336552557158",
+          "cumulative_share_observed_sum": "0.7818593738603709",
+          "share_official_world": "0.012170956215179934709825965126509113608012253648609",
+          "cumulative_share_official_world": "0.77451697379248578342182450455400443192513491412670"
+        },
+        {
+          "rank": 18,
+          "country_name": "Saudi Arabia",
+          "iso3": "SAU",
+          "gdp": "1254140800000.0",
+          "share_observed_sum": "0.011337301507861528",
+          "cumulative_share_observed_sum": "0.7931966753682324",
+          "share_official_world": "0.011230833508443745077212446942772132817490842926671",
+          "cumulative_share_official_world": "0.78574780730092952849903695149677656474262575705337"
+        },
+        {
+          "rank": 19,
+          "country_name": "Netherlands",
+          "iso3": "NLD",
+          "gdp": "1213936238063.28",
+          "share_observed_sum": "0.010973856477871205",
+          "cumulative_share_observed_sum": "0.8041705318461035",
+          "share_official_world": "0.010870801571526281800318287673098114538845873626424",
+          "cumulative_share_official_world": "0.79661860887245581029935523916987467928147163067980"
+        },
+        {
+          "rank": 20,
+          "country_name": "Switzerland",
+          "iso3": "CHE",
+          "gdp": "969919786394.884",
+          "share_observed_sum": "0.008767973306346027",
+          "cumulative_share_observed_sum": "0.8129385051524496",
+          "share_official_world": "0.0086856337323100108675810162992383799392013451152363",
+          "cumulative_share_official_world": "0.80530424260476582116693625546911305922067297579503"
+        },
+        {
+          "rank": 21,
+          "country_name": "Poland",
+          "iso3": "POL",
+          "gdp": "917767106146.761",
+          "share_observed_sum": "0.008296518537937196",
+          "cumulative_share_observed_sum": "0.8212350236903868",
+          "share_official_world": "0.0082186063707204891506980128938659071446558297750454",
+          "cumulative_share_official_world": "0.81352284897548631031763426836297896636532880557008"
+        },
+        {
+          "rank": 22,
+          "country_name": "Belgium",
+          "iso3": "BEL",
+          "gdp": "670983130618.828",
+          "share_observed_sum": "0.006065617240515967",
+          "cumulative_share_observed_sum": "0.8273006409309028",
+          "share_official_world": "0.0060086553495065464254040098235073770595434882115775",
+          "cumulative_share_official_world": "0.81953150432499285674303827818648634342487229378165"
+        },
+        {
+          "rank": 23,
+          "country_name": "Argentina",
+          "iso3": "ARG",
+          "gdp": "638365455340.04",
+          "share_observed_sum": "0.005770756871471965",
+          "cumulative_share_observed_sum": "0.8330713978023748",
+          "share_official_world": "0.0057165639986083462832322693754492414135463976185748",
+          "cumulative_share_official_world": "0.82524806832360120302627054756193558483841869140023"
+        },
+        {
+          "rank": 24,
+          "country_name": "Ireland",
+          "iso3": "IRL",
+          "gdp": "609157459747.205",
+          "share_observed_sum": "0.00550671964975311",
+          "cumulative_share_observed_sum": "0.838578117452128",
+          "share_official_world": "0.0054550063364874037646771411337944808597147019974730",
+          "cumulative_share_official_world": "0.83070307466008860679094768869573006569813339339770"
+        },
+        {
+          "rank": 25,
+          "country_name": "Sweden",
+          "iso3": "SWE",
+          "gdp": "604827393488.582",
+          "share_observed_sum": "0.005467576304186946",
+          "cumulative_share_observed_sum": "0.8440456937563149",
+          "share_official_world": "0.0054162305840111867179741300568981577166186009776146",
+          "cumulative_share_official_world": "0.83611930524409979350892181875262822341475199437532"
+        },
+        {
+          "rank": 26,
+          "country_name": "Singapore",
+          "iso3": "SGP",
+          "gdp": "572877260178.427",
+          "share_observed_sum": "0.005178750444639439",
+          "cumulative_share_observed_sum": "0.8492244442009543",
+          "share_official_world": "0.0051301170728496541013441609948121148147785619550438",
+          "cumulative_share_official_world": "0.84124942231694944761026597974744033822953055633036"
+        },
+        {
+          "rank": 27,
+          "country_name": "United Arab Emirates",
+          "iso3": "ARE",
+          "gdp": "552324919095.872",
+          "share_observed_sum": "0.004992959433338845",
+          "cumulative_share_observed_sum": "0.8542174036342932",
+          "share_official_world": "0.0049460708151193229547667472675324234784286752493770",
+          "cumulative_share_official_world": "0.84619549313206877056503272701497276170795923157974"
+        },
+        {
+          "rank": 28,
+          "country_name": "Israel",
+          "iso3": "ISR",
+          "gdp": "542284494490.778",
+          "share_observed_sum": "0.004902195046266117",
+          "cumulative_share_observed_sum": "0.8591195986805593",
+          "share_official_world": "0.0048561587916097674473776365798538754882335682772029",
+          "cumulative_share_official_world": "0.85105165192367853801241036359482663719619279985694"
+        },
+        {
+          "rank": 29,
+          "country_name": "Austria",
+          "iso3": "AUT",
+          "gdp": "534790720466.822",
+          "share_observed_sum": "0.004834452113780889",
+          "cumulative_share_observed_sum": "0.8639540507943402",
+          "share_official_world": "0.0047890520294240939051003093575469170703323973418998",
+          "cumulative_share_official_world": "0.85584070395310263191751067295237355426652519719884"
+        },
+        {
+          "rank": 30,
+          "country_name": "Thailand",
+          "iso3": "THA",
+          "gdp": "529385520941.539",
+          "share_observed_sum": "0.00478558967606394",
+          "cumulative_share_observed_sum": "0.8687396404704041",
+          "share_official_world": "0.0047406484562779427390881204658403313688121669742517",
+          "cumulative_share_official_world": "0.86058135240938057465659879341821388563533736417309"
+        },
+        {
+          "rank": 31,
+          "country_name": "Norway",
+          "iso3": "NOR",
+          "gdp": "500886328034.123",
+          "share_observed_sum": "0.004527959956400818",
+          "cumulative_share_observed_sum": "0.873267600426805",
+          "share_official_world": "0.0044854381236994874882482452834081150016884037065825",
+          "cumulative_share_official_world": "0.86506679053308006214484703870162200063702576787967"
+        },
+        {
+          "rank": 32,
+          "country_name": "Viet Nam",
+          "iso3": "VNM",
+          "gdp": "476324572783.807",
+          "share_observed_sum": "0.00430592426085919",
+          "cumulative_share_observed_sum": "0.8775735246876641",
+          "share_official_world": "0.0042654875536427259042470289147943365359709826665753",
+          "cumulative_share_official_world": "0.86933227808672278804909406761641633717299675054625"
+        },
+        {
+          "rank": 33,
+          "country_name": "Iran, Islamic Rep.",
+          "iso3": "IRN",
+          "gdp": "475252089215.416",
+          "share_observed_sum": "0.004296229121703303",
+          "cumulative_share_observed_sum": "0.8818697538093675",
+          "share_official_world": "0.0042558834610263777543826016153105903604461162592621",
+          "cumulative_share_official_world": "0.87358816154774916580347666923172692753344286680551"
+        },
+        {
+          "rank": 34,
+          "country_name": "Philippines",
+          "iso3": "PHL",
+          "gdp": "461671157904.74",
+          "share_observed_sum": "0.004173458924747194",
+          "cumulative_share_observed_sum": "0.8860432127341147",
+          "share_official_world": "0.0041342661925029289914171667455742709209462978448338",
+          "cumulative_share_official_world": "0.87772242774025209479489383597730119845438916465035"
+        },
+        {
+          "rank": 35,
+          "country_name": "Bangladesh",
+          "iso3": "BGD",
+          "gdp": "450119432068.852",
+          "share_observed_sum": "0.004069032532800121",
+          "cumulative_share_observed_sum": "0.8901122452669148",
+          "share_official_world": "0.0040308204632849286833113407180971708488722197476586",
+          "cumulative_share_official_world": "0.88175324820353702347820517669539836930326138439800"
+        },
+        {
+          "rank": 36,
+          "country_name": "Denmark",
+          "iso3": "DNK",
+          "gdp": "424524722037.047",
+          "share_observed_sum": "0.0038376590341970447",
+          "cumulative_share_observed_sum": "0.8939499043011119",
+          "share_official_world": "0.0038016197809818755761153755600611822178030218261620",
+          "cumulative_share_official_world": "0.88555486798451889905432055225545955152106440622417"
+        },
+        {
+          "rank": 37,
+          "country_name": "Malaysia",
+          "iso3": "MYS",
+          "gdp": "422227005428.688",
+          "share_observed_sum": "0.003816887916656983",
+          "cumulative_share_observed_sum": "0.8977667922177689",
+          "share_official_world": "0.0037810437239091242785520074070057632221154676549222",
+          "cumulative_share_official_world": "0.88933591170842802333287255966246531474317987387909"
+        },
+        {
+          "rank": 38,
+          "country_name": "Colombia",
+          "iso3": "COL",
+          "gdp": "420504033143.211",
+          "share_observed_sum": "0.0038013124276128967",
+          "cumulative_share_observed_sum": "0.9015681046453818",
+          "share_official_world": "0.0037656145034596699638266034511331373549827039389520",
+          "cumulative_share_official_world": "0.89310152621188769329669916311359845209816257781804"
+        },
+        {
+          "rank": 39,
+          "country_name": "Hong Kong SAR, China",
+          "iso3": "HKG",
+          "gdp": "408368682415.423",
+          "share_observed_sum": "0.003691610127755831",
+          "cumulative_share_observed_sum": "0.9052597147731377",
+          "share_official_world": "0.0036569424121040911809132284853707108893314927673784",
+          "cumulative_share_official_world": "0.89675846862399178447761239159896916298749407058542"
+        },
+        {
+          "rank": 40,
+          "country_name": "South Africa",
+          "iso3": "ZAF",
+          "gdp": "401144998373.585",
+          "share_observed_sum": "0.0036263087804271703",
+          "cumulative_share_observed_sum": "0.9088860235535648",
+          "share_official_world": "0.0035922543062777879791191334968959189627222284686537",
+          "cumulative_share_official_world": "0.90035072293026957245673152509586508195021629905407"
+        },
+        {
+          "rank": 41,
+          "country_name": "Egypt, Arab Rep.",
+          "iso3": "EGY",
+          "gdp": "389059910593.1",
+          "share_observed_sum": "0.0035170608523505684",
+          "cumulative_share_observed_sum": "0.9124030844059154",
+          "share_official_world": "0.0034840323197212905071433788484749108124376351913028",
+          "cumulative_share_official_world": "0.90383475524999086296387490394433999276265393424538"
+        },
+        {
+          "rank": 42,
+          "country_name": "Romania",
+          "iso3": "ROU",
+          "gdp": "382564217988.866",
+          "share_observed_sum": "0.0034583404713880907",
+          "cumulative_share_observed_sum": "0.9158614248773035",
+          "share_official_world": "0.0034258633787537520764591318030945395917704743515344",
+          "cumulative_share_official_world": "0.90726061862874461504033403574743453235442440859691"
+        },
+        {
+          "rank": 43,
+          "country_name": "Pakistan",
+          "iso3": "PAK",
+          "gdp": "371747087751.306",
+          "share_observed_sum": "0.003360554746728608",
+          "cumulative_share_observed_sum": "0.9192219796240321",
+          "share_official_world": "0.0033289959546677252950539154535900360967968536911823",
+          "cumulative_share_official_world": "0.91058961458341234033538795120102456845122126228809"
+        },
+        {
+          "rank": 44,
+          "country_name": "Czechia",
+          "iso3": "CZE",
+          "gdp": "347082562221.377",
+          "share_observed_sum": "0.003137590018620605",
+          "cumulative_share_observed_sum": "0.9223595696426526",
+          "share_official_world": "0.0031081250765403309611429074447976488025499741506426",
+          "cumulative_share_official_world": "0.91369773965995267129653085864582221725377123643873"
+        },
+        {
+          "rank": 45,
+          "country_name": "Chile",
+          "iso3": "CHL",
+          "gdp": "329260633698.726",
+          "share_observed_sum": "0.0029764816509533928",
+          "cumulative_share_observed_sum": "0.9253360512936061",
+          "share_official_world": "0.0029485296690412063167345073046634089480084769499353",
+          "cumulative_share_official_world": "0.91664626932899387761326536595048562620177971338867"
+        },
+        {
+          "rank": 46,
+          "country_name": "Portugal",
+          "iso3": "PRT",
+          "gdp": "313656884870.859",
+          "share_observed_sum": "0.002835425395456028",
+          "cumulative_share_observed_sum": "0.9281714766890621",
+          "share_official_world": "0.0028087980653860596900592077925232859290630807196611",
+          "cumulative_share_official_world": "0.91945506739437993730332457374300891213084279410833"
+        },
+        {
+          "rank": 47,
+          "country_name": "Finland",
+          "iso3": "FIN",
+          "gdp": "298729432711.719",
+          "share_observed_sum": "0.002700482791027284",
+          "cumulative_share_observed_sum": "0.9308719594800894",
+          "share_official_world": "0.0026751226998253822574503151648945806305483712589667",
+          "cumulative_share_official_world": "0.92213019009420531956077488890790349276139116536730"
+        },
+        {
+          "rank": 48,
+          "country_name": "Peru",
+          "iso3": "PER",
+          "gdp": "291751523018.903",
+          "share_observed_sum": "0.002637403218078151",
+          "cumulative_share_observed_sum": "0.9335093626981675",
+          "share_official_world": "0.0026126355038128035001417672587519762342636935893156",
+          "cumulative_share_official_world": "0.92474282559801812306091665616665546899565485895661"
+        },
+        {
+          "rank": 49,
+          "country_name": "Kazakhstan",
+          "iso3": "KAZ",
+          "gdp": "291480274648.826",
+          "share_observed_sum": "0.002634951161215732",
+          "cumulative_share_observed_sum": "0.9361443138593832",
+          "share_official_world": "0.0026102064740868177724873925914515552745733929844228",
+          "cumulative_share_official_world": "0.92735303207210494083340404875810702427022825194104"
+        },
+        {
+          "rank": 50,
+          "country_name": "Iraq",
+          "iso3": "IRQ",
+          "gdp": "279641257615.385",
+          "share_observed_sum": "0.0025279276869257412",
+          "cumulative_share_observed_sum": "0.938672241546309",
+          "share_official_world": "0.0025041880515889567309929672836279530556153821452069",
+          "cumulative_share_official_world": "0.92985722012369389756439701604173497732584363408624"
+        },
+        {
+          "rank": 51,
+          "country_name": "Algeria",
+          "iso3": "DZA",
+          "gdp": "269322281664.773",
+          "share_observed_sum": "0.0024346452248573194",
+          "cumulative_share_observed_sum": "0.9411068867711664",
+          "share_official_world": "0.0024117816001929425055671987375202347815564644441084",
+          "cumulative_share_official_world": "0.93226900172388684006996421477925521210740009853035"
+        },
+        {
+          "rank": 52,
+          "country_name": "New Zealand",
+          "iso3": "NZL",
+          "gdp": "261497198363.906",
+          "share_observed_sum": "0.0023639072912010175",
+          "cumulative_share_observed_sum": "0.9434707940623674",
+          "share_official_world": "0.0023417079627339421355569311056036545509197504626789",
+          "cumulative_share_official_world": "0.93461070968662078220552114588485886665831984899303"
+        },
+        {
+          "rank": 53,
+          "country_name": "Greece",
+          "iso3": "GRC",
+          "gdp": "256238371778.118",
+          "share_observed_sum": "0.002316368049530037",
+          "cumulative_share_observed_sum": "0.9457871621118975",
+          "share_official_world": "0.0022946151595696062927283895536531913542446432989242",
+          "cumulative_share_official_world": "0.93690532484619038849824953543851205801256449229195"
+        },
+        {
+          "rank": 54,
+          "country_name": "Nigeria",
+          "iso3": "NGA",
+          "gdp": "252261880140.271",
+          "share_observed_sum": "0.002280420981512027",
+          "cumulative_share_observed_sum": "0.9480675830934095",
+          "share_official_world": "0.0022590056685679751862639901284685242528267374459941",
+          "cumulative_share_official_world": "0.93916433051475836368451352556698058226539122973795"
+        },
+        {
+          "rank": 55,
+          "country_name": "Hungary",
+          "iso3": "HUN",
+          "gdp": "222848211034.367",
+          "share_observed_sum": "0.0020145244927716036",
+          "cumulative_share_observed_sum": "0.9500821075861812",
+          "share_official_world": "0.0019956061997038227603962305151046432291449841545936",
+          "cumulative_share_official_world": "0.94115993671446218644490975608208522549453621389254"
+        },
+        {
+          "rank": 56,
+          "country_name": "Qatar",
+          "iso3": "QAT",
+          "gdp": "216294505494.505",
+          "share_observed_sum": "0.001955279680945724",
+          "cumulative_share_observed_sum": "0.9520373872671269",
+          "share_official_world": "0.0019369177527754112504073124411011928413372491763049",
+          "cumulative_share_official_world": "0.94309685446723759769531706852318641833587346306885"
+        },
+        {
+          "rank": 57,
+          "country_name": "Ukraine",
+          "iso3": "UKR",
+          "gdp": "190833835445.1",
+          "share_observed_sum": "0.0017251178897478904",
+          "cumulative_share_observed_sum": "0.9537625051568749",
+          "share_official_world": "0.0017089173987973828372820127482420568495331696011679",
+          "cumulative_share_official_world": "0.94480577186603498053259908127142847518540663267002"
+        },
+        {
+          "rank": 58,
+          "country_name": "Kuwait",
+          "iso3": "KWT",
+          "gdp": "160903106639.233",
+          "share_observed_sum": "0.0014545472354623825",
+          "cumulative_share_observed_sum": "0.9552170523923372",
+          "share_official_world": "0.0014408876592298051425316144980643198252922371481596",
+          "cumulative_share_official_world": "0.94624665952526478567513069576949279501069886981817"
+        },
+        {
+          "rank": 59,
+          "country_name": "Morocco",
+          "iso3": "MAR",
+          "gdp": "160610994054.734",
+          "share_observed_sum": "0.0014519065682863318",
+          "cumulative_share_observed_sum": "0.9566689589606235",
+          "share_official_world": "0.0014382717904196767469688074861347620923287997535708",
+          "cumulative_share_official_world": "0.94768493131568446242209950325562755710302766957175"
+        },
+        {
+          "rank": 60,
+          "country_name": "Ethiopia",
+          "iso3": "ETH",
+          "gdp": "149740297952.375",
+          "share_observed_sum": "0.0013536366138180783",
+          "cumulative_share_observed_sum": "0.9580225955744416",
+          "share_official_world": "0.0013409246839014275416748992260020926904994523794122",
+          "cumulative_share_official_world": "0.94902585599958588996377440248162964979352712195116"
+        },
+        {
+          "rank": 61,
+          "country_name": "Slovak Republic",
+          "iso3": "SVK",
+          "gdp": "140934076532.375",
+          "share_observed_sum": "0.0012740292943021765",
+          "cumulative_share_observed_sum": "0.9592966248687438",
+          "share_official_world": "0.0012620649525167926914539608719049662193755779215884",
+          "cumulative_share_official_world": "0.95028792095210268265522836335353461601290269987275"
+        },
+        {
+          "rank": 62,
+          "country_name": "Puerto Rico (US)",
+          "iso3": "PRI",
+          "gdp": "126029527033.705",
+          "share_observed_sum": "0.0011392937275258878",
+          "cumulative_share_observed_sum": "0.9604359185962696",
+          "share_official_world": "0.0011285946803289159730643956360702191428392115123702",
+          "cumulative_share_official_world": "0.95141651563243159862829275898960483515574191138512"
+        },
+        {
+          "rank": 63,
+          "country_name": "Dominican Republic",
+          "iso3": "DOM",
+          "gdp": "124282245638.568",
+          "share_observed_sum": "0.0011234984866759408",
+          "cumulative_share_observed_sum": "0.9615594170829456",
+          "share_official_world": "0.0011129477717511988974631609580491321304179343618105",
+          "cumulative_share_official_world": "0.95252946340418279752575591994765396728615984574693"
+        },
+        {
+          "rank": 64,
+          "country_name": "Ecuador",
+          "iso3": "ECU",
+          "gdp": "123802374000.0",
+          "share_observed_sum": "0.0011191604973118145",
+          "cumulative_share_observed_sum": "0.9626785775802574",
+          "share_official_world": "0.0011086505202159794865215406706043150688093992935905",
+          "cumulative_share_official_world": "0.95363811392439877701227746061825828235496924504052"
+        },
+        {
+          "rank": 65,
+          "country_name": "Uzbekistan",
+          "iso3": "UZB",
+          "gdp": "121356065241.228",
+          "share_observed_sum": "0.0010970461222914653",
+          "cumulative_share_observed_sum": "0.9637756237025489",
+          "share_official_world": "0.0010867438201229628140703910338312176603289582209681",
+          "cumulative_share_official_world": "0.95472485774452173982634785165208950001529820326149"
+        },
+        {
+          "rank": 66,
+          "country_name": "Venezuela, RB",
+          "iso3": "VEN",
+          "gdp": "120566112397.063",
+          "share_observed_sum": "0.0010899050312981006",
+          "cumulative_share_observed_sum": "0.964865528733847",
+          "share_official_world": "0.0010796697907377943210537790314209763179623913839521",
+          "cumulative_share_official_world": "0.95580452753525953414740163068351047633326059464544"
+        },
+        {
+          "rank": 67,
+          "country_name": "Kenya",
+          "iso3": "KEN",
+          "gdp": "120397537849.826",
+          "share_observed_sum": "0.0010883811350429296",
+          "cumulative_share_observed_sum": "0.96595390986889",
+          "share_official_world": "0.0010781602053118357424453199685713834356166696372385",
+          "cumulative_share_official_world": "0.95688268774057136988984695065208185976887726428268"
+        },
+        {
+          "rank": 68,
+          "country_name": "Bulgaria",
+          "iso3": "BGR",
+          "gdp": "113349149166.793",
+          "share_observed_sum": "0.0010246644394022613",
+          "cumulative_share_observed_sum": "0.9669785743082923",
+          "share_official_world": "0.0010150418697932538613278730154017544271770376261251",
+          "cumulative_share_official_world": "0.95789772961036462375117482366748361419605430190880"
+        },
+        {
+          "rank": 69,
+          "country_name": "Guatemala",
+          "iso3": "GTM",
+          "gdp": "113215575150.885",
+          "share_observed_sum": "0.0010234569442853136",
+          "cumulative_share_observed_sum": "0.9680020312525776",
+          "share_official_world": "0.0010138457141991475502523807962855041219205763015962",
+          "cumulative_share_official_world": "0.95891157532456377130142720446376911831797487821040"
+        },
+        {
+          "rank": 70,
+          "country_name": "Oman",
+          "iso3": "OMN",
+          "gdp": "107137198699.61",
+          "share_observed_sum": "0.0009685090576473939",
+          "cumulative_share_observed_sum": "0.968970540310225",
+          "share_official_world": "0.00095941384026129731130760095648022348701407859649126",
+          "cumulative_share_official_world": "0.95987098916482506861273480542024934180498895680689"
+        },
+        {
+          "rank": 71,
+          "country_name": "Angola",
+          "iso3": "AGO",
+          "gdp": "103080538044.058",
+          "share_observed_sum": "0.0009318372701040237",
+          "cumulative_share_observed_sum": "0.969902377580329",
+          "share_official_world": "0.00092308643553707593916801454172388989309578838885376",
+          "cumulative_share_official_world": "0.96079407560036214455190281996197323169808474519574"
+        },
+        {
+          "rank": 72,
+          "country_name": "Sri Lanka",
+          "iso3": "LKA",
+          "gdp": "99616111265.7633",
+          "share_observed_sum": "0.0009005192147968076",
+          "cumulative_share_observed_sum": "0.9708028967951259",
+          "share_official_world": "0.00089206248643246031212913752691207728114733506483602",
+          "cumulative_share_official_world": "0.96168613808679460486403195748888530897923208026058"
+        },
+        {
+          "rank": 73,
+          "country_name": "Costa Rica",
+          "iso3": "CRI",
+          "gdp": "96715644330.6612",
+          "share_observed_sum": "0.0008742992974184433",
+          "cumulative_share_observed_sum": "0.9716771960925443",
+          "share_official_world": "0.00086608879891278325991519485739655254954669053247191",
+          "cumulative_share_official_world": "0.96255222688570738812394715234628186152877877079305"
+        },
+        {
+          "rank": 74,
+          "country_name": "Luxembourg",
+          "iso3": "LUX",
+          "gdp": "93279851863.4062",
+          "share_observed_sum": "0.0008432400932846577",
+          "cumulative_share_observed_sum": "0.972520436185829",
+          "share_official_world": "0.00083532127012390559739579670564253669422784162983084",
+          "cumulative_share_official_world": "0.96338754815583129372134294905192439822300661242288"
+        },
+        {
+          "rank": 75,
+          "country_name": "Croatia",
+          "iso3": "HRV",
+          "gdp": "92981894167.9687",
+          "share_observed_sum": "0.0008405465869177788",
+          "cumulative_share_observed_sum": "0.9733609827727467",
+          "share_official_world": "0.00083265305833299810839590294874725139042304057770839",
+          "cumulative_share_official_world": "0.96422020121416429182973885200067164961342965300059"
+        },
+        {
+          "rank": 76,
+          "country_name": "Serbia",
+          "iso3": "SRB",
+          "gdp": "90088366320.4062",
+          "share_observed_sum": "0.0008143893981641639",
+          "cumulative_share_observed_sum": "0.9741753721709109",
+          "share_official_world": "0.00080674151035686972642923462333286954183929172958411",
+          "cumulative_share_official_world": "0.96502694272452116155616808662400451915526894473017"
+        },
+        {
+          "rank": 77,
+          "country_name": "Cote d'Ivoire",
+          "iso3": "CIV",
+          "gdp": "87113179149.284",
+          "share_observed_sum": "0.0007874940176763158",
+          "cumulative_share_observed_sum": "0.9749628661885872",
+          "share_official_world": "0.00078009870296607982597814595590885368831525870640544",
+          "cumulative_share_official_world": "0.96580704142748724138214623257991337284358420343658"
+        },
+        {
+          "rank": 78,
+          "country_name": "Panama",
+          "iso3": "PAN",
+          "gdp": "86523959100.0",
+          "share_observed_sum": "0.0007821675301294554",
+          "cumulative_share_observed_sum": "0.9757450337187167",
+          "share_official_world": "0.00077482223618232984981555189121296114480953451001021",
+          "cumulative_share_official_world": "0.96658186366366957123196178447112633398839373794659"
+        },
+        {
+          "rank": 79,
+          "country_name": "Lithuania",
+          "iso3": "LTU",
+          "gdp": "85503938573.5664",
+          "share_observed_sum": "0.00077294665137933",
+          "cumulative_share_observed_sum": "0.976517980370096",
+          "share_official_world": "0.00076568795021733221661174466429729677936585795599657",
+          "cumulative_share_official_world": "0.96734755161388690344857352913542363076775959590259"
+        },
+        {
+          "rank": 80,
+          "country_name": "Ghana",
+          "iso3": "GHA",
+          "gdp": "83288585604.0268",
+          "share_observed_sum": "0.0007529200925096983",
+          "cumulative_share_observed_sum": "0.9772709004626057",
+          "share_official_world": "0.00074584945970387814910398319650828213770998445528897",
+          "cumulative_share_official_world": "0.96809340107359078159767751233193191290546958035787"
+        },
+        {
+          "rank": 81,
+          "country_name": "Uruguay",
+          "iso3": "URY",
+          "gdp": "82322859144.2816",
+          "share_observed_sum": "0.0007441900264371719",
+          "cumulative_share_observed_sum": "0.9780150904890429",
+          "share_official_world": "0.00073720137722055798149233437939914461269567432489524",
+          "cumulative_share_official_world": "0.96883060245081133957916984671133105751816525468277"
+        },
+        {
+          "rank": 82,
+          "country_name": "Tanzania",
+          "iso3": "TZA",
+          "gdp": "79235713444.9777",
+          "share_observed_sum": "0.0007162825525780117",
+          "cumulative_share_observed_sum": "0.978731373041621",
+          "share_official_world": "0.00070955598097382855677241068134418176355586318177942",
+          "cumulative_share_official_world": "0.96954015843178516813594225739267523928172111786455"
+        },
+        {
+          "rank": 83,
+          "country_name": "Belarus",
+          "iso3": "BLR",
+          "gdp": "78591839299.7087",
+          "share_observed_sum": "0.0007104619977264103",
+          "cumulative_share_observed_sum": "0.9794418350393473",
+          "share_official_world": "0.00070379008664529091502121377372072718877821934684267",
+          "cumulative_share_official_world": "0.97024394851843045905096347116639596647049933721139"
+        },
+        {
+          "rank": 84,
+          "country_name": "Congo, Dem. Rep.",
+          "iso3": "COD",
+          "gdp": "75716176105.0704",
+          "share_observed_sum": "0.0006844663035645789",
+          "cumulative_share_observed_sum": "0.9801263013429119",
+          "share_official_world": "0.00067803851667376761638799957299079929586881923099151",
+          "cumulative_share_official_world": "0.97092198703510422666735147073938676576636815644238"
+        },
+        {
+          "rank": 85,
+          "country_name": "Azerbaijan",
+          "iso3": "AZE",
+          "gdp": "74426000000.0",
+          "share_observed_sum": "0.0006728032466722254",
+          "cumulative_share_observed_sum": "0.9807991045895841",
+          "share_official_world": "0.00066648498693243547384521225699918123792366333641360",
+          "cumulative_share_official_world": "0.97158847202203666214119668299638594700429181977880"
+        },
+        {
+          "rank": 86,
+          "country_name": "Myanmar",
+          "iso3": "MMR",
+          "gdp": "74068349523.8095",
+          "share_observed_sum": "0.0006695701238179159",
+          "cumulative_share_observed_sum": "0.981468674713402",
+          "share_official_world": "0.00066328222616401845940038578947702091174313487230487",
+          "cumulative_share_official_world": "0.97225175424820068060059706878586296791603495465110"
+        },
+        {
+          "rank": 87,
+          "country_name": "Slovenia",
+          "iso3": "SVN",
+          "gdp": "72972015197.3859",
+          "share_observed_sum": "0.0006596593763068848",
+          "cumulative_share_observed_sum": "0.9821283340897089",
+          "share_official_world": "0.00065346454995919738217977523570784121570820436071265",
+          "cumulative_share_official_world": "0.97290521879815987798277684402157080913174315901181"
+        },
+        {
+          "rank": 88,
+          "country_name": "Jordan",
+          "iso3": "JOR",
+          "gdp": "58618380563.3803",
+          "share_observed_sum": "0.0005299040222195246",
+          "cumulative_share_observed_sum": "0.9826582381119284",
+          "share_official_world": "0.00052492772154603295642423736660566872336758033512167",
+          "cumulative_share_official_world": "0.97343014651970591093920108138817647785511073934694"
+        },
+        {
+          "rank": 89,
+          "country_name": "Bolivia",
+          "iso3": "BOL",
+          "gdp": "54881327452.9667",
+          "share_observed_sum": "0.0004961214534173209",
+          "cumulative_share_observed_sum": "0.9831543595653458",
+          "share_official_world": "0.00049146240306244085772213286769922085162744735237447",
+          "cumulative_share_official_world": "0.97392160892276835179692321425587569870673818669931"
+        },
+        {
+          "rank": 90,
+          "country_name": "Uganda",
+          "iso3": "UGA",
+          "gdp": "53911907079.0485",
+          "share_observed_sum": "0.00048735799474746946",
+          "cumulative_share_observed_sum": "0.9836417175600932",
+          "share_official_world": "0.00048278124156991259827174161111511056717390681990230",
+          "cumulative_share_official_world": "0.97440439016433826439519495586699080927391209351921"
+        },
+        {
+          "rank": 91,
+          "country_name": "Cameroon",
+          "iso3": "CMR",
+          "gdp": "53296694320.2057",
+          "share_observed_sum": "0.00048179653582795736",
+          "cumulative_share_observed_sum": "0.9841235140959211",
+          "share_official_world": "0.00047727201001725611888942889089528663490126310585102",
+          "cumulative_share_official_world": "0.97488166217435552051408438475788609590881335662506"
+        },
+        {
+          "rank": 92,
+          "country_name": "Tunisia",
+          "iso3": "TUN",
+          "gdp": "51412122479.8468",
+          "share_observed_sum": "0.0004647602037292214",
+          "cumulative_share_observed_sum": "0.9845882742996503",
+          "share_official_world": "0.00046039566521309040612190417332445726689701348690420",
+          "cumulative_share_official_world": "0.97534205783956861092020628893121055317571037011197"
+        },
+        {
+          "rank": 93,
+          "country_name": "Sudan",
+          "iso3": "SDN",
+          "gdp": "49672435513.1126",
+          "share_observed_sum": "0.00044903361571680474",
+          "cumulative_share_observed_sum": "0.9850373079153671",
+          "share_official_world": "0.00044481676475773378889283981691806604996507651764326",
+          "cumulative_share_official_world": "0.97578687460432634470909912874812861922567544662961"
+        },
+        {
+          "rank": 94,
+          "country_name": "Macao SAR, China",
+          "iso3": "MAC",
+          "gdp": "49467258923.3244",
+          "share_observed_sum": "0.00044717884082966",
+          "cumulative_share_observed_sum": "0.9854844867561968",
+          "share_official_world": "0.00044297940796355124313347743004577841280660059071610",
+          "cumulative_share_official_world": "0.97622985401228989595223260617817439763848204722033"
+        },
+        {
+          "rank": 95,
+          "country_name": "Libya",
+          "iso3": "LBY",
+          "gdp": "48487151215.345",
+          "share_observed_sum": "0.000438318769778992",
+          "cumulative_share_observed_sum": "0.9859228055259758",
+          "share_official_world": "0.00043420254137196994503338449530227798139172163419398",
+          "cumulative_share_official_world": "0.97666405655366186589726599067347667561987376885452"
+        },
+        {
+          "rank": 96,
+          "country_name": "Bahrain",
+          "iso3": "BHR",
+          "gdp": "47210732712.766",
+          "share_observed_sum": "0.0004267800801725688",
+          "cumulative_share_observed_sum": "0.9863495856061484",
+          "share_official_world": "0.00042277221098995715823614903795797206910650472232212",
+          "cumulative_share_official_world": "0.97708682876465182305550213971143464768898027357684"
+        },
+        {
+          "rank": 97,
+          "country_name": "Cambodia",
+          "iso3": "KHM",
+          "gdp": "46352647037.2406",
+          "share_observed_sum": "0.0004190230755180607",
+          "cumulative_share_observed_sum": "0.9867686086816665",
+          "share_official_world": "0.00041508805195629343473760396764620346100156246995192",
+          "cumulative_share_official_world": "0.97750191681660811649023974367908085114998183604680"
+        },
+        {
+          "rank": 98,
+          "country_name": "Paraguay",
+          "iso3": "PRY",
+          "gdp": "44738819362.3269",
+          "share_observed_sum": "0.0004044342423246682",
+          "cumulative_share_observed_sum": "0.9871730429239911",
+          "share_official_world": "0.00040063622172457252983245156089047764856608376507924",
+          "cumulative_share_official_world": "0.97790255303833268902007219523997132879854791981188"
+        },
+        {
+          "rank": 99,
+          "country_name": "Turkmenistan",
+          "iso3": "TKM",
+          "gdp": "44249447717.2312",
+          "share_observed_sum": "0.0004000103738963003",
+          "cumulative_share_observed_sum": "0.9875730532978874",
+          "share_official_world": "0.00039625389761086613603268508046120778455282682320629",
+          "cumulative_share_official_world": "0.97829880693594355515610488032043253658310074663508"
+        },
+        {
+          "rank": 100,
+          "country_name": "Latvia",
+          "iso3": "LVA",
+          "gdp": "44001275012.6141",
+          "share_observed_sum": "0.0003977669186333302",
+          "cumulative_share_observed_sum": "0.9879708202165207",
+          "share_official_world": "0.00039403151051773047024000922075917744277178555244465",
+          "cumulative_share_official_world": "0.97869283844646128562634488954119171402587253218753"
+        },
+        {
+          "rank": 101,
+          "country_name": "Nepal",
+          "iso3": "NPL",
+          "gdp": "43298911699.9284",
+          "share_observed_sum": "0.000391417627832825",
+          "cumulative_share_observed_sum": "0.9883622378443535",
+          "share_official_world": "0.00038774184557164777259166343218281162759724086699896",
+          "cumulative_share_official_world": "0.97908058029203293339893655297337452565346977305453"
+        },
+        {
+          "rank": 102,
+          "country_name": "Estonia",
+          "iso3": "EST",
+          "gdp": "43130419829.35",
+          "share_observed_sum": "0.0003898944789659905",
+          "cumulative_share_observed_sum": "0.9887521323233195",
+          "share_official_world": "0.00038623300051534128651039832883450883818634952014681",
+          "cumulative_share_official_world": "0.97946681329254827468544695130220903449165612257467"
+        },
+        {
+          "rank": 103,
+          "country_name": "Zimbabwe",
+          "iso3": "ZWE",
+          "gdp": "41521975830.2351",
+          "share_observed_sum": "0.00037535431363808143",
+          "cumulative_share_observed_sum": "0.9891274866369576",
+          "share_official_world": "0.00037182938111175049322096197667805284567861145229703",
+          "cumulative_share_official_world": "0.97983864267366002517866791327888708733733473402697"
+        },
+        {
+          "rank": 104,
+          "country_name": "Cyprus",
+          "iso3": "CYP",
+          "gdp": "37634551820.7367",
+          "share_observed_sum": "0.00034021240765385436",
+          "cumulative_share_observed_sum": "0.9894676990446114",
+          "share_official_world": "0.00033701749090978643443295381396980372270364058066361",
+          "cumulative_share_official_world": "0.98017566016456981161310086709285689106003837460763"
+        },
+        {
+          "rank": 105,
+          "country_name": "Honduras",
+          "iso3": "HND",
+          "gdp": "36980171442.0603",
+          "share_observed_sum": "0.00033429687755238334",
+          "cumulative_share_observed_sum": "0.9898019959221638",
+          "share_official_world": "0.00033115751323893239644896248748800624689146149084878",
+          "cumulative_share_official_world": "0.98050681767780874400954982958034489730692983609848"
+        },
+        {
+          "rank": 106,
+          "country_name": "El Salvador",
+          "iso3": "SLV",
+          "gdp": "34879730000.0",
+          "share_observed_sum": "0.00031530910685849867",
+          "cumulative_share_observed_sum": "0.9901173050290223",
+          "share_official_world": "0.00031234805569635446712362702975871404885178751760145",
+          "cumulative_share_official_world": "0.98081916573350509847667345661010361135578162361608"
+        },
+        {
+          "rank": 107,
+          "country_name": "Georgia",
+          "iso3": "GEO",
+          "gdp": "34189423333.141",
+          "share_observed_sum": "0.00030906880687378606",
+          "cumulative_share_observed_sum": "0.990426373835896",
+          "share_official_world": "0.00030616635803907215041998608781336595418267815415800",
+          "cumulative_share_official_world": "0.98112533209154417062709344269791697730996430177024"
+        },
+        {
+          "rank": 108,
+          "country_name": "Iceland",
+          "iso3": "ISL",
+          "gdp": "33186621855.0053",
+          "share_observed_sum": "0.0003000035865172251",
+          "cumulative_share_observed_sum": "0.9907263774224133",
+          "share_official_world": "0.00029718626868788978146238604631787660780567941529099",
+          "cumulative_share_official_world": "0.98142251836023206040855582874423485391776998118553"
+        },
+        {
+          "rank": 109,
+          "country_name": "Senegal",
+          "iso3": "SEN",
+          "gdp": "32169996051.8502",
+          "share_observed_sum": "0.0002908133957100676",
+          "cumulative_share_observed_sum": "0.9910171908181233",
+          "share_official_world": "0.00028808238247700912763419703776615237947945939403383",
+          "cumulative_share_official_world": "0.98171060074270906953619002578200100629724944057957"
+        },
+        {
+          "rank": 110,
+          "country_name": "Papua New Guinea",
+          "iso3": "PNG",
+          "gdp": "30803971189.4102",
+          "share_observed_sum": "0.00027846467399340115",
+          "cumulative_share_observed_sum": "0.9912956554921167",
+          "share_official_world": "0.00027584962695349979802178225944648037671527347620477",
+          "cumulative_share_official_world": "0.98198645036966256933421180804144748667396471405577"
+        },
+        {
+          "rank": 111,
+          "country_name": "Bosnia and Herzegovina",
+          "iso3": "BIH",
+          "gdp": "29737363103.0492",
+          "share_observed_sum": "0.0002688226485798289",
+          "cumulative_share_observed_sum": "0.9915644781406966",
+          "share_official_world": "0.00026629814929111916366874495915142544391590801800131",
+          "cumulative_share_official_world": "0.98225274851895368849788055300059891211788062207377"
+        },
+        {
+          "rank": 112,
+          "country_name": "Albania",
+          "iso3": "ALB",
+          "gdp": "27037474263.2977",
+          "share_observed_sum": "0.00024441593618041314",
+          "cumulative_share_observed_sum": "0.991808894076877",
+          "share_official_world": "0.00024212063903823970151033136383725074599390244365530",
+          "cumulative_share_official_world": "0.98249486915799192819939088436443616286387452451743"
+        },
+        {
+          "rank": 113,
+          "country_name": "Mali",
+          "iso3": "MLI",
+          "gdp": "26761281076.7658",
+          "share_observed_sum": "0.0002419191786950262",
+          "cumulative_share_observed_sum": "0.992050813255572",
+          "share_official_world": "0.00023964732847047385241444966560484375025328189301269",
+          "cumulative_share_official_world": "0.98273451648646240205180533403004100661412780641044"
+        },
+        {
+          "rank": 114,
+          "country_name": "Lebanon",
+          "iso3": "LBN",
+          "gdp": "25971643441.3408",
+          "share_observed_sum": "0.0002347809371556647",
+          "cumulative_share_observed_sum": "0.9922855941927277",
+          "share_official_world": "0.00023257612178023669911044941247994034446934797403788",
+          "cumulative_share_official_world": "0.98296709260824263875091578344252094695859715438448"
+        },
+        {
+          "rank": 115,
+          "country_name": "Armenia",
+          "iso3": "ARM",
+          "gdp": "25955275380.0321",
+          "share_observed_sum": "0.00023463297159537363",
+          "cumulative_share_observed_sum": "0.9925202271643231",
+          "share_official_world": "0.00023242954575670408655327174379485008973057338877223",
+          "cumulative_share_official_world": "0.98319952215399934283746905518631579704832772777325"
+        },
+        {
+          "rank": 116,
+          "country_name": "Trinidad and Tobago",
+          "iso3": "TTO",
+          "gdp": "25633544529.4849",
+          "share_observed_sum": "0.0002317245583956481",
+          "cumulative_share_observed_sum": "0.9927519517227187",
+          "share_official_world": "0.00022954844531166187089718648327886286515836496142520",
+          "cumulative_share_official_world": "0.98342907059931100470836624166959465991348609273468"
+        },
+        {
+          "rank": 117,
+          "country_name": "Zambia",
+          "iso3": "ZMB",
+          "gdp": "25303185342.2511",
+          "share_observed_sum": "0.00022873814593576982",
+          "cumulative_share_observed_sum": "0.9929806898686545",
+          "share_official_world": "0.00022659007809339769981430862475026136569429966755873",
+          "cumulative_share_official_world": "0.98365566067740440240818055029434492127918039240223"
+        },
+        {
+          "rank": 118,
+          "country_name": "Malta",
+          "iso3": "MLT",
+          "gdp": "25042712191.3281",
+          "share_observed_sum": "0.00022638349592620408",
+          "cumulative_share_observed_sum": "0.9932070733645807",
+          "share_official_world": "0.00022425754047765634668525637162153864517091912404734",
+          "cumulative_share_official_world": "0.98387991821788205875486580666596645992435131152628"
+        },
+        {
+          "rank": 119,
+          "country_name": "Guinea",
+          "iso3": "GIN",
+          "gdp": "25008678293.4073",
+          "share_observed_sum": "0.00022607583305277241",
+          "cumulative_share_observed_sum": "0.9934331491976335",
+          "share_official_world": "0.00022395276685001272441826122567503447848749300231926",
+          "cumulative_share_official_world": "0.98410387098473207147928406789164149440283880452860"
+        },
+        {
+          "rank": 120,
+          "country_name": "Guyana",
+          "iso3": "GUY",
+          "gdp": "24662714628.2974",
+          "share_observed_sum": "0.00022294835774687715",
+          "cumulative_share_observed_sum": "0.9936560975553803",
+          "share_official_world": "0.00022085466149946494294442982356139210256892264281936",
+          "cumulative_share_official_world": "0.98432472564623153642222849771520288650540772717142"
+        },
+        {
+          "rank": 121,
+          "country_name": "Haiti",
+          "iso3": "HTI",
+          "gdp": "24255657481.2502",
+          "share_observed_sum": "0.00021926860376151596",
+          "cumulative_share_observed_sum": "0.9938753661591418",
+          "share_official_world": "0.00021720946388934875294190065129217151413778975974168",
+          "cumulative_share_official_world": "0.98454193511012088517517039836649505801954551693116"
+        },
+        {
+          "rank": 122,
+          "country_name": "Mongolia",
+          "iso3": "MNG",
+          "gdp": "23794540024.5132",
+          "share_observed_sum": "0.00021510015023734575",
+          "cumulative_share_observed_sum": "0.9940904663093791",
+          "share_official_world": "0.00021308015609197045335636785686614563501056692185926",
+          "cumulative_share_official_world": "0.98475501526621285562852676622336120365455608385302"
+        },
+        {
+          "rank": 123,
+          "country_name": "Burkina Faso",
+          "iso3": "BFA",
+          "gdp": "23136514855.7646",
+          "share_observed_sum": "0.00020915167161527688",
+          "cumulative_share_observed_sum": "0.9942996179809944",
+          "share_official_world": "0.00020718753931833456914192966863719242906725741156946",
+          "cumulative_share_official_world": "0.98496220280553119019766869589199839608362334126459"
+        },
+        {
+          "rank": 124,
+          "country_name": "Mozambique",
+          "iso3": "MOZ",
+          "gdp": "22752244245.473",
+          "share_observed_sum": "0.00020567790553615258",
+          "cumulative_share_observed_sum": "0.9945052958865306",
+          "share_official_world": "0.00020374639519291178637099428390941159927741995567103",
+          "cumulative_share_official_world": "0.98516594920072410198403969017590780768290076122026"
+        },
+        {
+          "rank": 125,
+          "country_name": "Jamaica",
+          "iso3": "JAM",
+          "gdp": "22014429050.9995",
+          "share_observed_sum": "0.0001990081334365386",
+          "cumulative_share_observed_sum": "0.9947043040199671",
+          "share_official_world": "0.00019713925857066656312454686762700038859044335961718",
+          "cumulative_share_official_world": "0.98536308845929476854716423704353480807149120457988"
+        },
+        {
+          "rank": 126,
+          "country_name": "Benin",
+          "iso3": "BEN",
+          "gdp": "21482643706.4249",
+          "share_observed_sum": "0.00019420084960612317",
+          "cumulative_share_observed_sum": "0.9948985048695732",
+          "share_official_world": "0.00019237711968869436286243474785551213226604985879212",
+          "cumulative_share_official_world": "0.98555546557898346291002667179139032020375725443867"
+        },
+        {
+          "rank": 127,
+          "country_name": "Gabon",
+          "iso3": "GAB",
+          "gdp": "20895684425.6752",
+          "share_observed_sum": "0.0001888947991700821",
+          "cumulative_share_observed_sum": "0.9950873996687433",
+          "share_official_world": "0.00018712089809193603204957510885090124347619861996463",
+          "cumulative_share_official_world": "0.98574258647707539894207624690024122144723345305864"
+        },
+        {
+          "rank": 128,
+          "country_name": "Chad",
+          "iso3": "TCD",
+          "gdp": "19906706689.7582",
+          "share_observed_sum": "0.0001799545439956605",
+          "cumulative_share_observed_sum": "0.9952673542127389",
+          "share_official_world": "0.00017826460038147045058645559298228882581026883918204",
+          "cumulative_share_official_world": "0.98592085107745686939266270249322351027304372189782"
+        },
+        {
+          "rank": 129,
+          "country_name": "Niger",
+          "iso3": "NER",
+          "gdp": "19729786046.7618",
+          "share_observed_sum": "0.00017835519990876453",
+          "cumulative_share_observed_sum": "0.9954457094126477",
+          "share_official_world": "0.00017668027565038811732071851363805517586318323133079",
+          "cumulative_share_official_world": "0.98609753135310725750998342100686156544890690512915"
+        },
+        {
+          "rank": 130,
+          "country_name": "Nicaragua",
+          "iso3": "NIC",
+          "gdp": "19696311850.3289",
+          "share_observed_sum": "0.00017805259667817578",
+          "cumulative_share_observed_sum": "0.9956237620093258",
+          "share_official_world": "0.00017638051415074880935506271021747654271545629588540",
+          "cumulative_share_official_world": "0.98627391186725800631933848371707904199162236142503"
+        },
+        {
+          "rank": 131,
+          "country_name": "Botswana",
+          "iso3": "BWA",
+          "gdp": "19286251067.5078",
+          "share_observed_sum": "0.0001743456901399366",
+          "cumulative_share_observed_sum": "0.9957981076994658",
+          "share_official_world": "0.00017270841897594396838094437720703163077601667588038",
+          "cumulative_share_official_world": "0.98644662028623395028771942809428607362239837810091"
+        },
+        {
+          "rank": 132,
+          "country_name": "Moldova",
+          "iso3": "MDA",
+          "gdp": "18206842140.7615",
+          "share_observed_sum": "0.0001645879464696884",
+          "cumulative_share_observed_sum": "0.9959626956459354",
+          "share_official_world": "0.00016304230976092150371624066819808040257209572258709",
+          "cumulative_share_official_world": "0.98660966259599487179143566876248415402497047382350"
+        },
+        {
+          "rank": 133,
+          "country_name": "Kyrgyz Republic",
+          "iso3": "KGZ",
+          "gdp": "18161630698.9052",
+          "share_observed_sum": "0.00016417923976950766",
+          "cumulative_share_observed_sum": "0.996126874885705",
+          "share_official_world": "0.00016263744120376684443423835243015722283309199322542",
+          "cumulative_share_official_world": "0.98677230003719863863586990711491431124780356581673"
+        },
+        {
+          "rank": 134,
+          "country_name": "Afghanistan",
+          "iso3": "AFG",
+          "gdp": "17778508875.7396",
+          "share_observed_sum": "0.0001607158586057101",
+          "cumulative_share_observed_sum": "0.9962875907443106",
+          "share_official_world": "0.00015920658446947968980540625270435927621309662809381",
+          "cumulative_share_official_world": "0.98693150662166811832567531336761867052401666244482"
+        },
+        {
+          "rank": 135,
+          "country_name": "Madagascar",
+          "iso3": "MDG",
+          "gdp": "17592832696.1336",
+          "share_observed_sum": "0.00015903736538467694",
+          "cumulative_share_observed_sum": "0.9964466281096953",
+          "share_official_world": "0.00015754385388959672616328267564158856965722019335098",
+          "cumulative_share_official_world": "0.98708905047555771505183859604326025909367388263817"
+        },
+        {
+          "rank": 136,
+          "country_name": "North Macedonia",
+          "iso3": "MKD",
+          "gdp": "16951682221.3962",
+          "share_observed_sum": "0.00015324143222947902",
+          "cumulative_share_observed_sum": "0.9965998695419248",
+          "share_official_world": "0.00015180235003641261255521223843390450244122229249909",
+          "cumulative_share_official_world": "0.98724085282559412766439380828169416359611510493067"
+        },
+        {
+          "rank": 137,
+          "country_name": "Lao PDR",
+          "iso3": "LAO",
+          "gdp": "16502933121.3379",
+          "share_observed_sum": "0.00014918478735456348",
+          "cumulative_share_observed_sum": "0.9967490543292794",
+          "share_official_world": "0.00014778380089917161808507715757825557389692081106667",
+          "cumulative_share_official_world": "0.98738863662649329928247888543927241917001202574174"
+        },
+        {
+          "rank": 138,
+          "country_name": "West Bank and Gaza",
+          "iso3": "PSE",
+          "gdp": "16016900000.0",
+          "share_observed_sum": "0.00014479109883138106",
+          "cumulative_share_observed_sum": "0.9968938454281108",
+          "share_official_world": "0.00014343137327275583453405234997353325410071108608555",
+          "cumulative_share_official_world": "0.98753206799976605511701293778924595242411273682782"
+        },
+        {
+          "rank": 139,
+          "country_name": "Bahamas, The",
+          "iso3": "BHS",
+          "gdp": "15832800000.0",
+          "share_observed_sum": "0.00014312685410894057",
+          "cumulative_share_observed_sum": "0.9970369722822197",
+          "share_official_world": "0.00014178275738456808602231043751668283535051966883575",
+          "cumulative_share_official_world": "0.98767385075715062320303524822676263525946325649666"
+        },
+        {
+          "rank": 140,
+          "country_name": "Congo, Rep.",
+          "iso3": "COG",
+          "gdp": "15719986076.6464",
+          "share_observed_sum": "0.00014210702805484478",
+          "cumulative_share_observed_sum": "0.9971790793102745",
+          "share_official_world": "0.00014077250846306053660237450823079579456755302651664",
+          "cumulative_share_official_world": "0.98781462326561368373963762273499343105403080952317"
+        },
+        {
+          "rank": 141,
+          "country_name": "Brunei Darussalam",
+          "iso3": "BRN",
+          "gdp": "15340808592.48",
+          "share_observed_sum": "0.00013867930330257861",
+          "cumulative_share_observed_sum": "0.9973177586135771",
+          "share_official_world": "0.00013737697329282813310372440407495302118969362515213",
+          "cumulative_share_official_world": "0.98795200023890651187274134713906838407522050314833"
+        },
+        {
+          "rank": 142,
+          "country_name": "Rwanda",
+          "iso3": "RWA",
+          "gdp": "15111064181.9687",
+          "share_observed_sum": "0.0001366024378886534",
+          "cumulative_share_observed_sum": "0.9974543610514657",
+          "share_official_world": "0.00013531961161226725556603336896509756354057204095826",
+          "cumulative_share_official_world": "0.98808731985051877912830738050803348163876107518929"
+        },
+        {
+          "rank": 143,
+          "country_name": "Mauritius",
+          "iso3": "MUS",
+          "gdp": "14938055690.3609",
+          "share_observed_sum": "0.00013503845924065953",
+          "cumulative_share_observed_sum": "0.9975893995107064",
+          "share_official_world": "0.00013377032020511888059838275733527394620237319480994",
+          "cumulative_share_official_world": "0.98822109017072389800890576326536875558496344838409"
+        },
+        {
+          "rank": 144,
+          "country_name": "Tajikistan",
+          "iso3": "TJK",
+          "gdp": "14425113699.7925",
+          "share_observed_sum": "0.00013040151735732662",
+          "cumulative_share_observed_sum": "0.9977198010280637",
+          "share_official_world": "0.00012917692359800473347139551564001731411910173113453",
+          "cumulative_share_official_world": "0.98835026709432190274237715878100877289908255011523"
+        },
+        {
+          "rank": 145,
+          "country_name": "Namibia",
+          "iso3": "NAM",
+          "gdp": "13641190683.4641",
+          "share_observed_sum": "0.0001233149353762067",
+          "cumulative_share_observed_sum": "0.9978431159634399",
+          "share_official_world": "0.00012215689133382730791324729164198258202598557738471",
+          "cumulative_share_official_world": "0.98847242398565573005029040607265075548110853569261"
+        },
+        {
+          "rank": 146,
+          "country_name": "Equatorial Guinea",
+          "iso3": "GNQ",
+          "gdp": "13254388261.1258",
+          "share_observed_sum": "0.00011981828198129243",
+          "cumulative_share_observed_sum": "0.9979629342454212",
+          "share_official_world": "0.00011869307482618782355668790816156975503825744148560",
+          "cumulative_share_official_world": "0.98859111706048191787384709398081232523614679313410"
+        },
+        {
+          "rank": 147,
+          "country_name": "Somalia, Fed. Rep.",
+          "iso3": "SOM",
+          "gdp": "11967000000.0",
+          "share_observed_sum": "0.00010818042690627632",
+          "cumulative_share_observed_sum": "0.9980711146723275",
+          "share_official_world": "0.00010716451023325793829448922526414427584758658461911",
+          "cumulative_share_official_world": "0.98869828157071517581214158320607646951199437971872"
+        },
+        {
+          "rank": 148,
+          "country_name": "Malawi",
+          "iso3": "MWI",
+          "gdp": "11311971400.3864",
+          "share_observed_sum": "0.00010225903695540981",
+          "cumulative_share_observed_sum": "0.9981733737092828",
+          "share_official_world": "0.00010129872774254445504841294903928705026353100630254",
+          "cumulative_share_official_world": "0.98879958029845772026718999615511575656225791072502"
+        },
+        {
+          "rank": 149,
+          "country_name": "Kosovo",
+          "iso3": "XKX",
+          "gdp": "11203038332.3359",
+          "share_observed_sum": "0.00010127429342688021",
+          "cumulative_share_observed_sum": "0.9982746480027097",
+          "share_official_world": "0.00010032323188845922143760381352622295297611100187466",
+          "cumulative_share_official_world": "0.98889990353034617948862759996864197951523402172690"
+        },
+        {
+          "rank": 150,
+          "country_name": "Monaco",
+          "iso3": "MCO",
+          "gdp": "11125788838.2812",
+          "share_observed_sum": "0.00010057596608960845",
+          "cumulative_share_observed_sum": "0.9983752239687993",
+          "share_official_world": "0.000099631462506313412428287215810436563549005530438885",
+          "cumulative_share_official_world": "0.98899953499285249290105588718445241607878302725733"
+        },
+        {
+          "rank": 151,
+          "country_name": "Mauritania",
+          "iso3": "MRT",
+          "gdp": "10879212033.4823",
+          "share_observed_sum": "9.834693759388432e-05",
+          "cumulative_share_observed_sum": "0.9984735709063932",
+          "share_official_world": "0.000097423366699414794215064676253192793732266401741359",
+          "cumulative_share_official_world": "0.98909695835955190769527095186070560887251529365908"
+        },
+        {
+          "rank": 152,
+          "country_name": "Togo",
+          "iso3": "TGO",
+          "gdp": "10643440332.2445",
+          "share_observed_sum": "9.621558610292383e-05",
+          "cumulative_share_observed_sum": "0.9985697864924962",
+          "share_official_world": "0.000095312030617689144393312064797261565521870127437274",
+          "cumulative_share_official_world": "0.98919227039016959683966426392550287043803716378651"
+        },
+        {
+          "rank": 153,
+          "country_name": "Bermuda",
+          "iso3": "BMU",
+          "gdp": "9194499000.0",
+          "share_observed_sum": "8.311730818161033e-05",
+          "cumulative_share_observed_sum": "0.9986529038006777",
+          "share_official_world": "0.000082336757932245331360469866065175004607366842541471",
+          "cumulative_share_official_world": "0.98927460714810184217102473379156804544264453062906"
+        },
+        {
+          "rank": 154,
+          "country_name": "Liechtenstein",
+          "iso3": "LIE",
+          "gdp": "8905764270.4054",
+          "share_observed_sum": "8.050717646019207e-05",
+          "cumulative_share_observed_sum": "0.998733410977138",
+          "share_official_world": "0.000079751137819908281524650258915516281097229435987363",
+          "cumulative_share_official_world": "0.98935435828592175045254938405048356172374176006504"
+        },
+        {
+          "rank": 155,
+          "country_name": "New Caledonia",
+          "iso3": "NCL",
+          "gdp": "8548919387.12607",
+          "share_observed_sum": "7.7281336081444e-05",
+          "cumulative_share_observed_sum": "0.9988106923132194",
+          "share_official_world": "0.000076555591137709443524903106994571693188565177510445",
+          "cumulative_share_official_world": "0.98943091387705945989607428715747813341693032524255"
+        },
+        {
+          "rank": 156,
+          "country_name": "Montenegro",
+          "iso3": "MNE",
+          "gdp": "8274290505.96367",
+          "share_observed_sum": "7.47987197527951e-05",
+          "cumulative_share_observed_sum": "0.9988854910329722",
+          "share_official_world": "0.000074096288927825914399803774364850466307853632371128",
+          "cumulative_share_official_world": "0.98950501016598728581047409093184298388323817887492"
+        },
+        {
+          "rank": 157,
+          "country_name": "Cayman Islands",
+          "iso3": "CYM",
+          "gdp": "7765336505.34319",
+          "share_observed_sum": "7.019782888099927e-05",
+          "cumulative_share_observed_sum": "0.9989556888618532",
+          "share_official_world": "0.000069538604779104347086670545092012498541360039752582",
+          "cumulative_share_official_world": "0.98957454877076639015756076147693499638177953891468"
+        },
+        {
+          "rank": 158,
+          "country_name": "Barbados",
+          "iso3": "BRB",
+          "gdp": "7597571450.0",
+          "share_observed_sum": "6.868125034778447e-05",
+          "cumulative_share_observed_sum": "0.9990243701122009",
+          "share_official_world": "0.000068036268354761707401359825369723511227588233200061",
+          "cumulative_share_official_world": "0.98964258503912115186496212130230471989300712714788"
+        },
+        {
+          "rank": 159,
+          "country_name": "Maldives",
+          "iso3": "MDV",
+          "gdp": "7061608267.25451",
+          "share_observed_sum": "6.383619929777581e-05",
+          "cumulative_share_observed_sum": "0.9990882063114986",
+          "share_official_world": "0.000063236716923159922696014662951703595698840412600530",
+          "cumulative_share_official_world": "0.98970582175604431178765813596525642348870596756048"
+        },
+        {
+          "rank": 160,
+          "country_name": "Sierra Leone",
+          "iso3": "SLE",
+          "gdp": "6971127234.07241",
+          "share_observed_sum": "6.301826023229903e-05",
+          "cumulative_share_observed_sum": "0.9991512245717309",
+          "share_official_world": "0.000062426459080228619401470339907273416049778220124126",
+          "cumulative_share_official_world": "0.98976824821512454040705960630516369690475574578060"
+        },
+        {
+          "rank": 161,
+          "country_name": "French Polynesia",
+          "iso3": "PYF",
+          "gdp": "6323716355.05009",
+          "share_observed_sum": "5.716573367790761e-05",
+          "cumulative_share_observed_sum": "0.9992083903054088",
+          "share_official_world": "0.000056628893293472546138884115509594661782443031604549",
+          "cumulative_share_official_world": "0.98982487710841801295319849042067329156653818881221"
+        },
+        {
+          "rank": 162,
+          "country_name": "Fiji",
+          "iso3": "FJI",
+          "gdp": "5968125909.27126",
+          "share_observed_sum": "5.395123328280885e-05",
+          "cumulative_share_observed_sum": "0.9992623415386915",
+          "share_official_world": "0.000053444580101735754998006013667756327287137645780273",
+          "cumulative_share_official_world": "0.98987832168851974870819649643434104789382532645799"
+        },
+        {
+          "rank": 163,
+          "country_name": "Eswatini",
+          "iso3": "SWZ",
+          "gdp": "4858885840.77236",
+          "share_observed_sum": "4.392381921480866e-05",
+          "cumulative_share_observed_sum": "0.9993062653579063",
+          "share_official_world": "0.000043511332949417704902686266222917404500535382892402",
+          "cumulative_share_official_world": "0.98992183302146916641309918270056396529832586184088"
+        },
+        {
+          "rank": 164,
+          "country_name": "Liberia",
+          "iso3": "LBR",
+          "gdp": "4779300900.0",
+          "share_observed_sum": "4.320437968375956e-05",
+          "cumulative_share_observed_sum": "0.9993494697375901",
+          "share_official_world": "0.000042798649636990797561878233420675814764620943151836",
+          "cumulative_share_official_world": "0.98996463167110615721066106093398464111309048278403"
+        },
+        {
+          "rank": 165,
+          "country_name": "Suriname",
+          "iso3": "SUR",
+          "gdp": "4416775112.72266",
+          "share_observed_sum": "3.992718452773077e-05",
+          "cumulative_share_observed_sum": "0.9993893969221178",
+          "share_official_world": "0.000039552230447511195913821168094487310693596526664558",
+          "cumulative_share_official_world": "0.99000418390155366840657488210207912842378407931069"
+        },
+        {
+          "rank": 166,
+          "country_name": "Aruba",
+          "iso3": "ABW",
+          "gdp": "4167588070.29217",
+          "share_observed_sum": "3.7674559757141414e-05",
+          "cumulative_share_observed_sum": "0.9994270714818749",
+          "share_official_world": "0.000037320759957117820324539183904561811625855771824603",
+          "cumulative_share_official_world": "0.99004150466151078622689942128598369023540993508252"
+        },
+        {
+          "rank": 167,
+          "country_name": "Djibouti",
+          "iso3": "DJI",
+          "gdp": "4152145939.98458",
+          "share_observed_sum": "3.7534964516143884e-05",
+          "cumulative_share_observed_sum": "0.9994646064463911",
+          "share_official_world": "0.000037182475647652538206270337064072955517775849535482",
+          "cumulative_share_official_world": "0.99007868713715843876510569162304776319092771093206"
+        },
+        {
+          "rank": 168,
+          "country_name": "Faroe Islands",
+          "iso3": "FRO",
+          "gdp": "4052937169.76536",
+          "share_observed_sum": "3.663812762175415e-05",
+          "cumulative_share_observed_sum": "0.9995012445740129",
+          "share_official_world": "0.000036294060901150780281621972473981319629768372249624",
+          "cumulative_share_official_world": "0.99011498119805958954538731359552174451055747930430"
+        },
+        {
+          "rank": 169,
+          "country_name": "Andorra",
+          "iso3": "AND",
+          "gdp": "4044249678.65625",
+          "share_observed_sum": "3.6559593611816156e-05",
+          "cumulative_share_observed_sum": "0.9995378041676247",
+          "share_official_world": "0.000036216264399950516560458547710766566944241656467612",
+          "cumulative_share_official_world": "0.99015119746245954006194777214323251107750172096077"
+        },
+        {
+          "rank": 170,
+          "country_name": "Curacao",
+          "iso3": "CUW",
+          "gdp": "3561178212.2905",
+          "share_observed_sum": "3.219267813945987e-05",
+          "cumulative_share_observed_sum": "0.9995699968457642",
+          "share_official_world": "0.000031890358400055193269251850902814377865143903239139",
+          "cumulative_share_official_world": "0.99018308782085959525521702399413532545536686486401"
+        },
+        {
+          "rank": 171,
+          "country_name": "Bhutan",
+          "iso3": "BTN",
+          "gdp": "3346603858.7495",
+          "share_observed_sum": "3.0252948452052523e-05",
+          "cumulative_share_observed_sum": "0.9996002497942162",
+          "share_official_world": "0.000029968844611650480206007387495624298233109853666174",
+          "cumulative_share_official_world": "0.99021305666547124573542303138163094975359997471768"
+        },
+        {
+          "rank": 172,
+          "country_name": "Belize",
+          "iso3": "BLZ",
+          "gdp": "3203631800.0",
+          "share_observed_sum": "2.8960496011909623e-05",
+          "cumulative_share_observed_sum": "0.9996292102902281",
+          "share_official_world": "0.000028688529524082104848555481475188100768220968976281",
+          "cumulative_share_official_world": "0.99024174519499532784027158686310613785436819568665"
+        },
+        {
+          "rank": 173,
+          "country_name": "Burundi",
+          "iso3": "BDI",
+          "gdp": "3037579858.38142",
+          "share_observed_sum": "2.7459403847380998e-05",
+          "cumulative_share_observed_sum": "0.9996566696940755",
+          "share_official_world": "0.000027201534036755568026666381372497155696571805552252",
+          "cumulative_share_official_world": "0.99026894672903208340829825324447863501006476749221"
+        },
+        {
+          "rank": 174,
+          "country_name": "Central African Republic",
+          "iso3": "CAF",
+          "gdp": "2751494281.06887",
+          "share_observed_sum": "2.48732201851933e-05",
+          "cumulative_share_observed_sum": "0.9996815429142607",
+          "share_official_world": "0.000024639637088690199133859987577567908606790551642802",
+          "cumulative_share_official_world": "0.99029358636612077360743211323205620291867155804385"
+        },
+        {
+          "rank": 175,
+          "country_name": "Cabo Verde",
+          "iso3": "CPV",
+          "gdp": "2713721857.39153",
+          "share_observed_sum": "2.4531761430392648e-05",
+          "cumulative_share_observed_sum": "0.9997060746756911",
+          "share_official_world": "0.000024301384955013817678627909570547863803518285594005",
+          "cumulative_share_official_world": "0.99031788775107578742511074114162675078247507632944"
+        },
+        {
+          "rank": 176,
+          "country_name": "St. Lucia",
+          "iso3": "LCA",
+          "gdp": "2605148148.14815",
+          "share_observed_sum": "2.3550266467850094e-05",
+          "cumulative_share_observed_sum": "0.9997296249421589",
+          "share_official_world": "0.000023329107159804076890218437984554930204063198433770",
+          "cumulative_share_official_world": "0.99034121685823559150200095957961130571267913952788"
+        },
+        {
+          "rank": 177,
+          "country_name": "Gambia, The",
+          "iso3": "GMB",
+          "gdp": "2404888737.54853",
+          "share_observed_sum": "2.1739942365680278e-05",
+          "cumulative_share_observed_sum": "0.9997513648845245",
+          "share_official_world": "0.000021535783715623481859990566048155142781233656356101",
+          "cumulative_share_official_world": "0.99036275264195121498386095014565946085546037318423"
+        },
+        {
+          "rank": 178,
+          "country_name": "Lesotho",
+          "iso3": "LSO",
+          "gdp": "2391282547.80028",
+          "share_observed_sum": "2.1616943835093375e-05",
+          "cumulative_share_observed_sum": "0.9997729818283596",
+          "share_official_world": "0.000021413940257738298741730316162113604823153406279461",
+          "cumulative_share_official_world": "0.99038416658220895328260268046182157446028352659051"
+        },
+        {
+          "rank": 179,
+          "country_name": "Seychelles",
+          "iso3": "SYC",
+          "gdp": "2228608684.29911",
+          "share_observed_sum": "2.0146389143019345e-05",
+          "cumulative_share_observed_sum": "0.9997931282175027",
+          "share_official_world": "0.000019957195467076082857099074011144714561007864734086",
+          "cumulative_share_official_world": "0.99040412377767602936545977953583271917484453445525"
+        },
+        {
+          "rank": 180,
+          "country_name": "Guinea-Bissau",
+          "iso3": "GNB",
+          "gdp": "2197777209.94218",
+          "share_observed_sum": "1.9867675843271492e-05",
+          "cumulative_share_observed_sum": "0.9998129958933459",
+          "share_official_world": "0.000019681099549199450894420298644932326615275875921125",
+          "cumulative_share_official_world": "0.99042380487722522881635419983447765150145981033117"
+        },
+        {
+          "rank": 181,
+          "country_name": "Antigua and Barbuda",
+          "iso3": "ATG",
+          "gdp": "2162366666.66667",
+          "share_observed_sum": "1.954756823998513e-05",
+          "cumulative_share_observed_sum": "0.9998325434615859",
+          "share_official_world": "0.000019363998059501647395762886431865777464224717264849",
+          "cumulative_share_official_world": "0.99044316887528473046374996272090951727892403504843"
+        },
+        {
+          "rank": 182,
+          "country_name": "Timor-Leste",
+          "iso3": "TLS",
+          "gdp": "1865608515.41321",
+          "share_observed_sum": "1.6864905626922825e-05",
+          "cumulative_share_observed_sum": "0.9998494083672128",
+          "share_official_world": "0.000016706528189291559551017647606852726496295097408553",
+          "cumulative_share_official_world": "0.99045987540347402202330098036851637000542033014584"
+        },
+        {
+          "rank": 183,
+          "country_name": "Sint Maarten (Dutch part)",
+          "iso3": "SXM",
+          "gdp": "1797836648.04469",
+          "share_observed_sum": "1.6252255042468738e-05",
+          "cumulative_share_observed_sum": "0.9998656606222552",
+          "share_official_world": "0.000016099630974104732336014008764384288706882847152086",
+          "cumulative_share_official_world": "0.99047597503444812675563699437728075429412721299299"
+        },
+        {
+          "rank": 184,
+          "country_name": "Turks and Caicos Islands",
+          "iso3": "TCA",
+          "gdp": "1745378000.0",
+          "share_observed_sum": "1.577803435721758e-05",
+          "cumulative_share_observed_sum": "0.9998814386566125",
+          "share_official_world": "0.000015629863670251798598191611516092722310546417472159",
+          "cumulative_share_official_world": "0.99049160489811837855423518598879684701643775941047"
+        },
+        {
+          "rank": 185,
+          "country_name": "Comoros",
+          "iso3": "COM",
+          "gdp": "1610082688.26617",
+          "share_observed_sum": "1.455497890624545e-05",
+          "cumulative_share_observed_sum": "0.9998959936355187",
+          "share_official_world": "0.000014418293868395707025596691972605926528374109499342",
+          "cumulative_share_official_world": "0.99050602319198677426126078268076945294296613351996"
+        },
+        {
+          "rank": 186,
+          "country_name": "Solomon Islands",
+          "iso3": "SLB",
+          "gdp": "1583964703.75061",
+          "share_observed_sum": "1.4318875061102574e-05",
+          "cumulative_share_observed_sum": "0.9999103125105798",
+          "share_official_world": "0.000014184407261987266982469181356684795004394743266227",
+          "cumulative_share_official_world": "0.99052020759924876152824325186212613773797052826323"
+        },
+        {
+          "rank": 187,
+          "country_name": "Grenada",
+          "iso3": "GRD",
+          "gdp": "1351270370.37037",
+          "share_observed_sum": "1.2215342653335734e-05",
+          "cumulative_share_observed_sum": "0.9999225278532332",
+          "share_official_world": "0.000012100629015914912696559151582670974991144940524022",
+          "cumulative_share_official_world": "0.99053230822826467644093981101370880871296167320375"
+        },
+        {
+          "rank": 188,
+          "country_name": "Vanuatu",
+          "iso3": "VUT",
+          "gdp": "1297956614.77783",
+          "share_observed_sum": "1.1733391885392402e-05",
+          "cumulative_share_observed_sum": "0.9999342612451186",
+          "share_official_world": "0.000011623204222167928033096949262717014621360809352935",
+          "cumulative_share_official_world": "0.99054393143248684436897290796297152572758303401311"
+        },
+        {
+          "rank": 189,
+          "country_name": "Samoa",
+          "iso3": "WSM",
+          "gdp": "1175749785.65113",
+          "share_observed_sum": "1.062865494666183e-05",
+          "cumulative_share_observed_sum": "0.9999448899000652",
+          "share_official_world": "0.000010528841809656668199838741092239071595472790337381",
+          "cumulative_share_official_world": "0.99055446027429650103717274670406376479917850680345"
+        },
+        {
+          "rank": 190,
+          "country_name": "St. Vincent and the Grenadines",
+          "iso3": "VCT",
+          "gdp": "1157207407.40741",
+          "share_observed_sum": "1.0461033788956198e-05",
+          "cumulative_share_observed_sum": "0.9999553509338542",
+          "share_official_world": "0.000010362794773386251947026280220432618266260835482421",
+          "cumulative_share_official_world": "0.99056482306906988728911977298428419741744476763893"
+        },
+        {
+          "rank": 191,
+          "country_name": "St. Kitts and Nevis",
+          "iso3": "KNA",
+          "gdp": "1122388888.88889",
+          "share_observed_sum": "1.0146278027480677e-05",
+          "cumulative_share_observed_sum": "0.9999654972118818",
+          "share_official_world": "0.000010050994866635619577234480391308843276107894171682",
+          "cumulative_share_official_world": "0.99057487406393652290869700746467550626072087553310"
+        },
+        {
+          "rank": 192,
+          "country_name": "Sao Tome and Principe",
+          "iso3": "STP",
+          "gdp": "824992558.045383",
+          "share_observed_sum": "7.457846337749685e-06",
+          "cumulative_share_observed_sum": "0.9999729550582195",
+          "share_official_world": "0.0000073878100968510144693985767751084997344965934856013",
+          "cumulative_share_official_world": "0.99058226187403337392316640604145061476045537212658"
+        },
+        {
+          "rank": 193,
+          "country_name": "Dominica",
+          "iso3": "DMA",
+          "gdp": "688881481.481481",
+          "share_observed_sum": "6.227416458134428e-06",
+          "cumulative_share_observed_sum": "0.9999791824746777",
+          "share_official_world": "0.0000061689351192215308380491031191171798790810919000178",
+          "cumulative_share_official_world": "0.99058843080915259545400445514456973194033445321848"
+        },
+        {
+          "rank": 194,
+          "country_name": "Tonga",
+          "iso3": "TON",
+          "gdp": "647488243.847291",
+          "share_observed_sum": "5.8532259243081046e-06",
+          "cumulative_share_observed_sum": "0.9999850357006019",
+          "share_official_world": "0.0000057982585889268177214129353091157398036553222271725",
+          "cumulative_share_official_world": "0.99059422906774152227172586807987884768013810854071"
+        },
+        {
+          "rank": 195,
+          "country_name": "Micronesia, Fed. Sts.",
+          "iso3": "FSM",
+          "gdp": "481121300.0",
+          "share_observed_sum": "4.349286172616583e-06",
+          "cumulative_share_observed_sum": "0.9999893849867746",
+          "share_official_world": "0.0000043084422559779696254336457671160639578298202936830",
+          "cumulative_share_official_world": "0.99059853750999750024135130172564596374409593836101"
+        },
+        {
+          "rank": 196,
+          "country_name": "Kiribati",
+          "iso3": "KIR",
+          "gdp": "343153235.077124",
+          "share_observed_sum": "3.1020693126859755e-06",
+          "cumulative_share_observed_sum": "0.9999924870560872",
+          "share_official_world": "0.0000030729379436782837638851964197425440605919250092017",
+          "cumulative_share_official_world": "0.99060161044794117852511518692206570628815653028601"
+        },
+        {
+          "rank": 197,
+          "country_name": "Palau",
+          "iso3": "PLW",
+          "gdp": "321501812.5",
+          "share_observed_sum": "2.906342719761979e-06",
+          "cumulative_share_observed_sum": "0.9999953933988069",
+          "share_official_world": "0.0000028790494088465968865790461004548488298236033012223",
+          "cumulative_share_official_world": "0.99060448949735002512200176596816616113698635388932"
+        },
+        {
+          "rank": 198,
+          "country_name": "Marshall Islands",
+          "iso3": "MHL",
+          "gdp": "285000000.0",
+          "share_observed_sum": "2.576370156955691e-06",
+          "cumulative_share_observed_sum": "0.9999979697689639",
+          "share_official_world": "0.0000025521756009424678210018742542225385323441277359777",
+          "cumulative_share_official_world": "0.99060704167295096758982276784242038367551869801705"
+        },
+        {
+          "rank": 199,
+          "country_name": "Naoero",
+          "iso3": "NRU",
+          "gdp": "167833414.846177",
+          "share_observed_sum": "1.5171964959637005e-06",
+          "cumulative_share_observed_sum": "0.9999994869654599",
+          "share_official_world": "0.0000015029485838360290717985264907255280998074714682968",
+          "cumulative_share_official_world": "0.99060854462153480361889456636891110920361850548852"
+        },
+        {
+          "rank": 200,
+          "country_name": "Tuvalu",
+          "iso3": "TUV",
+          "gdp": "56752265.8012166",
+          "share_observed_sum": "5.130345401749877e-07",
+          "cumulative_share_observed_sum": "1.0",
+          "share_official_world": "5.0821665991602330218088349587664968195095780603442E-7",
+          "cumulative_share_official_world": "0.99060905283819471964219674725240698585330045644633"
+        }
+      ]
+    },
+    "world_ppp_2024": {
+      "year": 2024,
+      "resource_unit": "current_international_dollars",
+      "count": 195,
+      "source_member": "gdp_results/world_ppp_2024_ranked.csv",
+      "denominators": {
+        "source_member": "world_denominators.json",
+        "observed_sum": "196694421769348.66",
+        "official_world_total": "199814055759344",
+        "exact_sum_of_source_decimal_values": "196694421769348.6495792",
+        "exact_sum_minus_archived_observed_sum": "-0.0104208"
+      },
+      "coverage": {
+        "archived_observed_sum_over_official_world": "0.98438731460537177416422771420678425540867791487918",
+        "uncovered_share_using_archived_observed_sum": "0.01561268539462822583577228579321574459132208512082",
+        "sum_of_row_values_over_official_world": "0.98438731460537172201174044098507968611430087251481"
+      },
+      "source_summary": {
+        "name": "Мир: ВВП по ППС",
+        "year": "2024",
+        "N": 195,
+        "sum": "196694421769348.66",
+        "top1_share": "0.19440766169304072",
+        "top5_share": "0.49198939841712147",
+        "top10_share": "0.6151689542145915",
+        "effective_N_HHI": "13.3250220000649",
+        "k50": 6,
+        "share_k50": "0.52339159434412",
+        "share_before_k50": "0.49198939841712147",
+        "majority_members": [
+          "China",
+          "United States",
+          "India",
+          "Russian Federation",
+          "Japan",
+          "Germany"
+        ],
+        "k80": 25,
+        "share_k80": "0.8046389766904734",
+        "share_before_k80": "0.7962250269061306",
+        "k90": 44,
+        "share_k90": "0.9021152805155391",
+        "share_before_k90": "0.8987245715160735",
+        "k95": 65,
+        "share_k95": "0.9512337984424368",
+        "share_before_k95": "0.9496938652477326",
+        "zipf_k50": 10,
+        "rank_alpha_all": "2.226781484704679",
+        "rank_R2_all": "0.7735290430023537",
+        "rank_alpha_top10": "1.0787642464877312",
+        "rank_R2_top10": "0.9426653602155677",
+        "rank_alpha_top20": "0.9922900042130848",
+        "rank_R2_top20": "0.96655112014424",
+        "lognormal_KS_bootstrap_p": "0.03365544818393869",
+        "pareto_KS_bootstrap_p": "0.0003332222592469177",
+        "lognormal_sigma": "2.4084037928491617",
+        "pareto_survival_b": "0.1348841150892242",
+        "pareto_implied_rank_alpha": "7.413771438827412",
+        "best_AICc": "lognormal",
+        "competitive_models_delta_lt2": [
+          "lognormal"
+        ],
+        "dataset": "world_ppp_2024"
+      },
+      "source_world_denominator_summary": {
+        "world_total": "199814055759344",
+        "observed_sum": "196694421769348.66",
+        "top_sum": "102948207008454.17",
+        "top_world_share": "0.5152200460434323"
+      },
+      "rows": [
+        {
+          "rank": 1,
+          "country_name": "China",
+          "iso3": "CHN",
+          "gdp": "38238902604243.8",
+          "share_observed_sum": "0.19440766169304072",
+          "cumulative_share_observed_sum": "0.19440766169304072",
+          "share_official_world": "0.19137243603272196709670283512799578769655200975402",
+          "cumulative_share_official_world": "0.19137243603272196709670283512799578769655200975402"
+        },
+        {
+          "rank": 2,
+          "country_name": "United States",
+          "iso3": "USA",
+          "gdp": "29298012999999.9",
+          "share_observed_sum": "0.1489519262236926",
+          "cumulative_share_observed_sum": "0.3433595879167333",
+          "share_official_world": "0.14662638666063822711352475215373443374929096023340",
+          "cumulative_share_official_world": "0.33799882269336019421022758728173022144584296998741"
+        },
+        {
+          "rank": 3,
+          "country_name": "India",
+          "iso3": "IND",
+          "gdp": "15551990799136.2",
+          "share_observed_sum": "0.07906676081222605",
+          "cumulative_share_observed_sum": "0.42242634872895934",
+          "share_official_world": "0.077832316350492449458330954038809432281199090093363",
+          "cumulative_share_official_world": "0.41583113904385264366855854132053965372704206008077"
+        },
+        {
+          "rank": 4,
+          "country_name": "Russian Federation",
+          "iso3": "RUS",
+          "gdp": "6968620322317.93",
+          "share_observed_sum": "0.03542866269227298",
+          "cumulative_share_observed_sum": "0.4578550114212323",
+          "share_official_world": "0.034875526127706124016566907491887986545690235576518",
+          "cumulative_share_official_world": "0.45070666517155876768512544881242764027273229565729"
+        },
+        {
+          "rank": 5,
+          "country_name": "Japan",
+          "iso3": "JPN",
+          "gdp": "6714043512607.59",
+          "share_observed_sum": "0.034134386995889145",
+          "cumulative_share_observed_sum": "0.49198939841712147",
+          "share_official_world": "0.033601457550583840649795451604351468653920958595515",
+          "cumulative_share_official_world": "0.48430812272214260833492090041677910892665325425281"
+        },
+        {
+          "rank": 6,
+          "country_name": "Germany",
+          "iso3": "DEU",
+          "gdp": "6176636770148.76",
+          "share_observed_sum": "0.03140219592699847",
+          "cumulative_share_observed_sum": "0.52339159434412",
+          "share_official_world": "0.030911923321289768617720820183271900061052173332053",
+          "cumulative_share_official_world": "0.51522004604343237695264172060005100898770542758486"
+        },
+        {
+          "rank": 7,
+          "country_name": "Brazil",
+          "iso3": "BRA",
+          "gdp": "4742602740468.06",
+          "share_observed_sum": "0.024111526385986765",
+          "cumulative_share_observed_sum": "0.5475031207301068",
+          "share_official_world": "0.023735080710138077490299226879741887347360406124114",
+          "cumulative_share_official_world": "0.53895512675357045444294094747979289633506583370897"
+        },
+        {
+          "rank": 8,
+          "country_name": "Indonesia",
+          "iso3": "IDN",
+          "gdp": "4669750008876.41",
+          "share_observed_sum": "0.023741141039334283",
+          "cumulative_share_observed_sum": "0.5712442617694411",
+          "share_official_world": "0.023370478073377659533755593414086374827706668546564",
+          "cumulative_share_official_world": "0.56232560482694811397669654089387927116277250225554"
+        },
+        {
+          "rank": 9,
+          "country_name": "United Kingdom",
+          "iso3": "GBR",
+          "gdp": "4353581177831.03",
+          "share_observed_sum": "0.022133729765535518",
+          "cumulative_share_observed_sum": "0.5933779915349766",
+          "share_official_world": "0.021788162806096494574255366690829795909594745248650",
+          "cumulative_share_official_world": "0.58411376763304460855095190758470906707236724750419"
+        },
+        {
+          "rank": 10,
+          "country_name": "France",
+          "iso3": "FRA",
+          "gdp": "4286160804064.34",
+          "share_observed_sum": "0.021790962679615056",
+          "cumulative_share_observed_sum": "0.6151689542145917",
+          "share_official_world": "0.021450747234852141866088625181230614635109728194632",
+          "cumulative_share_official_world": "0.60556451486789675041704053276593968170747697569882"
+        },
+        {
+          "rank": 11,
+          "country_name": "Turkiye",
+          "iso3": "TUR",
+          "gdp": "3858852700979.86",
+          "share_observed_sum": "0.019618516205329388",
+          "cumulative_share_observed_sum": "0.6347874704199211",
+          "share_official_world": "0.019312218483906163495639774622295268364419218353226",
+          "cumulative_share_official_world": "0.62487673335180291391268030738823495007189619405205"
+        },
+        {
+          "rank": 12,
+          "country_name": "Italy",
+          "iso3": "ITA",
+          "gdp": "3672334968238.59",
+          "share_observed_sum": "0.018670254780000367",
+          "cumulative_share_observed_sum": "0.6534577251999215",
+          "share_official_world": "0.018378761965882667131592880238718622411273553222940",
+          "cumulative_share_official_world": "0.64325549531768558104427318762695357248316974727498"
+        },
+        {
+          "rank": 13,
+          "country_name": "Mexico",
+          "iso3": "MEX",
+          "gdp": "3378877367982.99",
+          "share_observed_sum": "0.017178308045487888",
+          "cumulative_share_observed_sum": "0.6706360332454094",
+          "share_official_world": "0.016910108526361674363489699171213345690492959716964",
+          "cumulative_share_official_world": "0.66016560384404725540776288679816691817366270699195"
+        },
+        {
+          "rank": 14,
+          "country_name": "Korea, Rep.",
+          "iso3": "KOR",
+          "gdp": "3159472343387.38",
+          "share_observed_sum": "0.016062846698785882",
+          "cumulative_share_observed_sum": "0.6866988799441953",
+          "share_official_world": "0.015812062526735595214753467603909259014723101549208",
+          "cumulative_share_official_world": "0.67597766637078285062251635440207617718838580854116"
+        },
+        {
+          "rank": 15,
+          "country_name": "Spain",
+          "iso3": "ESP",
+          "gdp": "2836346104923.08",
+          "share_observed_sum": "0.014420063769012663",
+          "cumulative_share_observed_sum": "0.7011189437132079",
+          "share_official_world": "0.014194927850016590207615787214709183862135571441111",
+          "cumulative_share_official_world": "0.69017259422079944083013214161678536105052137998227"
+        },
+        {
+          "rank": 16,
+          "country_name": "Canada",
+          "iso3": "CAN",
+          "gdp": "2701978839989.15",
+          "share_observed_sum": "0.013736936796090704",
+          "cumulative_share_observed_sum": "0.7148558805092986",
+          "share_official_world": "0.013522466323607447594047507389535683807630127494179",
+          "cumulative_share_official_world": "0.70369506054440688842417964900632104485815150747645"
+        },
+        {
+          "rank": 17,
+          "country_name": "Saudi Arabia",
+          "iso3": "SAU",
+          "gdp": "2539369804792.1",
+          "share_observed_sum": "0.012910227864874895",
+          "cumulative_share_observed_sum": "0.7277661083741735",
+          "share_official_world": "0.012708664538847639293508548176503624799872218848498",
+          "cumulative_share_official_world": "0.71640372508325452771768819718282466965802372632495"
+        },
+        {
+          "rank": 18,
+          "country_name": "Egypt, Arab Rep.",
+          "iso3": "EGY",
+          "gdp": "2228429994810.47",
+          "share_observed_sum": "0.011329401081966685",
+          "cumulative_share_observed_sum": "0.7390955094561402",
+          "share_official_world": "0.011152518707164377575075851769444358726332053404912",
+          "cumulative_share_official_world": "0.72755624379041890529276404895226902838435577972986"
+        },
+        {
+          "rank": 19,
+          "country_name": "Nigeria",
+          "iso3": "NGA",
+          "gdp": "2117352870850.15",
+          "share_observed_sum": "0.01076468184406896",
+          "cumulative_share_observed_sum": "0.7498601913002092",
+          "share_official_world": "0.010596616253064245295122926766188576162248956023905",
+          "cumulative_share_official_world": "0.73815286004348315058788697571845760454660473575376"
+        },
+        {
+          "rank": 20,
+          "country_name": "Australia",
+          "iso3": "AUS",
+          "gdp": "1961194326932.44",
+          "share_observed_sum": "0.009970767392845593",
+          "cumulative_share_observed_sum": "0.7598309586930548",
+          "share_official_world": "0.0098150969383980773044671476554374427300897851633245",
+          "cumulative_share_official_world": "0.74796795698188122789235412337389504727669452091709"
+        },
+        {
+          "rank": 21,
+          "country_name": "Poland",
+          "iso3": "POL",
+          "gdp": "1874118068301.56",
+          "share_observed_sum": "0.009528069232686334",
+          "cumulative_share_observed_sum": "0.7693590279257412",
+          "share_official_world": "0.0093793104853381653198588867702878733145299770121354",
+          "cumulative_share_official_world": "0.75734726746721939321221301014418292059122449792922"
+        },
+        {
+          "rank": 22,
+          "country_name": "Iran, Islamic Rep.",
+          "iso3": "IRN",
+          "gdp": "1822449658109.93",
+          "share_observed_sum": "0.009265385574823284",
+          "cumulative_share_observed_sum": "0.7786244135005644",
+          "share_official_world": "0.0091207280247836414648043179722749231712497438653679",
+          "cumulative_share_official_world": "0.76646799549200303467701732811645784376247424179459"
+        },
+        {
+          "rank": 23,
+          "country_name": "Thailand",
+          "iso3": "THA",
+          "gdp": "1785194726242.2",
+          "share_observed_sum": "0.009075980448167396",
+          "cumulative_share_observed_sum": "0.7877003939487318",
+          "share_official_world": "0.0089342800207823622412299171161683787326183767185878",
+          "cumulative_share_official_world": "0.77540227551278539691824724523262622249509261851318"
+        },
+        {
+          "rank": 24,
+          "country_name": "Bangladesh",
+          "iso3": "BGD",
+          "gdp": "1676747750351.48",
+          "share_observed_sum": "0.008524632957398751",
+          "cumulative_share_observed_sum": "0.7962250269061306",
+          "share_official_world": "0.0083915405449302054174843611349850003210031942760390",
+          "cumulative_share_official_world": "0.78379381605771560233573160636761122281609581278922"
+        },
+        {
+          "rank": 25,
+          "country_name": "Viet Nam",
+          "iso3": "VNM",
+          "gdp": "1654976987627.63",
+          "share_observed_sum": "0.008413949784342734",
+          "cumulative_share_observed_sum": "0.8046389766904734",
+          "share_official_world": "0.0082825854334335912788257215638377454720549613102437",
+          "cumulative_share_official_world": "0.79207640149114919361455732793144896828815077409946"
+        },
+        {
+          "rank": 26,
+          "country_name": "Pakistan",
+          "iso3": "PAK",
+          "gdp": "1573745745234.43",
+          "share_observed_sum": "0.008000967851949883",
+          "cumulative_share_observed_sum": "0.8126399445424233",
+          "share_official_world": "0.0078760512580248558267153623258316333655993528264682",
+          "cumulative_share_official_world": "0.79995245274917404944127269025728060165375012692593"
+        },
+        {
+          "rank": 27,
+          "country_name": "Netherlands",
+          "iso3": "NLD",
+          "gdp": "1533375443144.24",
+          "share_observed_sum": "0.007795724095024587",
+          "cumulative_share_observed_sum": "0.8204356686374479",
+          "share_official_world": "0.0076740119073056452523267300266600941291933517067246",
+          "cumulative_share_official_world": "0.80762646465647969469359942028394069578294347863265"
+        },
+        {
+          "rank": 28,
+          "country_name": "Argentina",
+          "iso3": "ARG",
+          "gdp": "1392608159721.26",
+          "share_observed_sum": "0.007080059247202675",
+          "cumulative_share_observed_sum": "0.8275157278846506",
+          "share_official_world": "0.0069695205096007706672972148951777373850711161588236",
+          "cumulative_share_official_world": "0.81459598516608046536089663517911843316801459479148"
+        },
+        {
+          "rank": 29,
+          "country_name": "Malaysia",
+          "iso3": "MYS",
+          "gdp": "1380903612305.24",
+          "share_observed_sum": "0.007020552997301265",
+          "cumulative_share_observed_sum": "0.8345362808819519",
+          "share_official_world": "0.0069109433120580865127258658310131894196087492111434",
+          "cumulative_share_official_world": "0.82150692847813855187362250101013162258762334400262"
+        },
+        {
+          "rank": 30,
+          "country_name": "Philippines",
+          "iso3": "PHL",
+          "gdp": "1368554635188.07",
+          "share_observed_sum": "0.006957770448583891",
+          "cumulative_share_observed_sum": "0.8414940513305358",
+          "share_official_world": "0.0068491409675221089985781614040296845325444360173741",
+          "cumulative_share_official_world": "0.82835606944566066087220066241416130712016778002000"
+        },
+        {
+          "rank": 31,
+          "country_name": "Colombia",
+          "iso3": "COL",
+          "gdp": "1186738261093.78",
+          "share_observed_sum": "0.006033410863503767",
+          "cumulative_share_observed_sum": "0.8475274621940395",
+          "share_official_world": "0.0059392131178353502422561506278637183837515965911834",
+          "cumulative_share_official_world": "0.83429528256349601111445681304202502550391937661118"
+        },
+        {
+          "rank": 32,
+          "country_name": "South Africa",
+          "iso3": "ZAF",
+          "gdp": "990744568514.299",
+          "share_observed_sum": "0.005036973390511723",
+          "cumulative_share_observed_sum": "0.8525644355845512",
+          "share_official_world": "0.0049583327096245497192019646366833572589391310114202",
+          "cumulative_share_official_world": "0.83925361527312056083365877767870838276285850762260"
+        },
+        {
+          "rank": 33,
+          "country_name": "Romania",
+          "iso3": "ROU",
+          "gdp": "934999930675.984",
+          "share_observed_sum": "0.004753566076075103",
+          "cumulative_share_observed_sum": "0.8573180016606263",
+          "share_official_world": "0.0046793501444267648936427552035903364890167487421446",
+          "cumulative_share_official_world": "0.84393296541754732572730153288229871925187525636474"
+        },
+        {
+          "rank": 34,
+          "country_name": "Singapore",
+          "iso3": "SGP",
+          "gdp": "924612573514.694",
+          "share_observed_sum": "0.004700756458660174",
+          "cumulative_share_observed_sum": "0.8620187581192865",
+          "share_official_world": "0.0046273650269543457839959218834601034112734023403409",
+          "cumulative_share_official_world": "0.84856033044450167151129745476575882266314865870508"
+        },
+        {
+          "rank": 35,
+          "country_name": "Belgium",
+          "iso3": "BEL",
+          "gdp": "880200003407.7",
+          "share_observed_sum": "0.004474961696879517",
+          "cumulative_share_observed_sum": "0.8664937198161661",
+          "share_official_world": "0.0044050955277531259829236251855398398131274392931997",
+          "cumulative_share_official_world": "0.85296542597225479749422107995129866247627609799828"
+        },
+        {
+          "rank": 36,
+          "country_name": "Switzerland",
+          "iso3": "CHE",
+          "gdp": "877753767387.646",
+          "share_observed_sum": "0.004462524963808752",
+          "cumulative_share_observed_sum": "0.8709562447799748",
+          "share_official_world": "0.0043928529654831310929462759932368271200520641420904",
+          "cumulative_share_official_world": "0.85735827893773792858716735594453548959632816214037"
+        },
+        {
+          "rank": 37,
+          "country_name": "United Arab Emirates",
+          "iso3": "ARE",
+          "gdp": "871702497011.261",
+          "share_observed_sum": "0.0044317601341712295",
+          "cumulative_share_observed_sum": "0.875388004914146",
+          "share_official_world": "0.0043625684574519586084402318066792679773649453087561",
+          "cumulative_share_official_world": "0.86172084739518988719560758775121475757369310744913"
+        },
+        {
+          "rank": 38,
+          "country_name": "Kazakhstan",
+          "iso3": "KAZ",
+          "gdp": "843272304926.095",
+          "share_observed_sum": "0.004287220234008202",
+          "cumulative_share_observed_sum": "0.8796752251481542",
+          "share_official_world": "0.0042202852132771478213045496963630412053091202167723",
+          "cumulative_share_official_world": "0.86594113260846703501691213744757779877900222766590"
+        },
+        {
+          "rank": 39,
+          "country_name": "Algeria",
+          "iso3": "DZA",
+          "gdp": "826100849354.316",
+          "share_observed_sum": "0.004199920068516398",
+          "cumulative_share_observed_sum": "0.8838751452166707",
+          "share_official_world": "0.0041343480378040655027080536697563927331963795860293",
+          "cumulative_share_official_world": "0.87007548064627110051962019111733419151219860725193"
+        },
+        {
+          "rank": 40,
+          "country_name": "Ireland",
+          "iso3": "IRL",
+          "gdp": "759615017802.817",
+          "share_observed_sum": "0.003861904221633547",
+          "cumulative_share_observed_sum": "0.8877370494383042",
+          "share_official_world": "0.0038016095259969956372255062079924018057599483840464",
+          "cumulative_share_official_world": "0.87387709017226809615684569732532659331795855563598"
+        },
+        {
+          "rank": 41,
+          "country_name": "Sweden",
+          "iso3": "SWE",
+          "gdp": "752795158344.899",
+          "share_observed_sum": "0.003827231863380728",
+          "cumulative_share_observed_sum": "0.891564281301685",
+          "share_official_world": "0.0037674784963654674274833194378899236330242826452064",
+          "cumulative_share_official_world": "0.87764456866863356358432901676321651695098283828119"
+        },
+        {
+          "rank": 42,
+          "country_name": "Chile",
+          "iso3": "CHL",
+          "gdp": "712932938839.983",
+          "share_observed_sum": "0.003624571212680323",
+          "cumulative_share_observed_sum": "0.8951888525143653",
+          "share_official_world": "0.0035679819226463190236044883196033102948596080864288",
+          "cumulative_share_official_world": "0.88121255059127988260793350508281982724584244636761"
+        },
+        {
+          "rank": 43,
+          "country_name": "Austria",
+          "iso3": "AUT",
+          "gdp": "695456204579.909",
+          "share_observed_sum": "0.003535719001708281",
+          "cumulative_share_observed_sum": "0.8987245715160735",
+          "share_official_world": "0.0034805169332908005385668708632257025724979261633479",
+          "cumulative_share_official_world": "0.88469306752457068314650037594604552981834037253096"
+        },
+        {
+          "rank": 44,
+          "country_name": "Iraq",
+          "iso3": "IRQ",
+          "gdp": "666933546038.017",
+          "share_observed_sum": "0.0033907089994656206",
+          "cumulative_share_observed_sum": "0.9021152805155391",
+          "share_official_world": "0.0033377709265922293280007265412766699781995231119956",
+          "cumulative_share_official_world": "0.88803083845116291247450110248732219979653989564296"
+        },
+        {
+          "rank": 45,
+          "country_name": "Ukraine",
+          "iso3": "UKR",
+          "gdp": "659616920504.447",
+          "share_observed_sum": "0.0033535110684426977",
+          "cumulative_share_observed_sum": "0.9054687915839819",
+          "share_official_world": "0.0033011537551636980838959343584820678429892865936440",
+          "cumulative_share_official_world": "0.89133199220632661055839703684580426763952918223660"
+        },
+        {
+          "rank": 46,
+          "country_name": "Czechia",
+          "iso3": "CZE",
+          "gdp": "628403287253.67",
+          "share_observed_sum": "0.003194820074717521",
+          "cumulative_share_observed_sum": "0.9086636116586994",
+          "share_official_world": "0.0031449403539985133269696813682377562034706179874674",
+          "cumulative_share_official_world": "0.89447693256032512388536671821404202384299980022407"
+        },
+        {
+          "rank": 47,
+          "country_name": "Peru",
+          "iso3": "PER",
+          "gdp": "611879061140.163",
+          "share_observed_sum": "0.003110810442086027",
+          "cumulative_share_observed_sum": "0.9117744221007854",
+          "share_official_world": "0.0030622423373314137216294168043535882704293692872560",
+          "cumulative_share_official_world": "0.89753917489765653760699613501839561211342916951133"
+        },
+        {
+          "rank": 48,
+          "country_name": "Norway",
+          "iso3": "NOR",
+          "gdp": "588750471306.345",
+          "share_observed_sum": "0.002993224037622867",
+          "cumulative_share_observed_sum": "0.9147676461384083",
+          "share_official_world": "0.0029464917724078226207498483521057973270127340867830",
+          "cumulative_share_official_world": "0.90048566667006436022774598337050140944044190359811"
+        },
+        {
+          "rank": 49,
+          "country_name": "Israel",
+          "iso3": "ISR",
+          "gdp": "572904642516.519",
+          "share_observed_sum": "0.0029126633961604094",
+          "cumulative_share_observed_sum": "0.9176803095345687",
+          "share_official_world": "0.0028671888988957073753242131980746332049625624364157",
+          "cumulative_share_official_world": "0.90335285556896006760307019656857604264540446603452"
+        },
+        {
+          "rank": 50,
+          "country_name": "Hong Kong SAR, China",
+          "iso3": "HKG",
+          "gdp": "566878474085.683",
+          "share_observed_sum": "0.0028820261855235845",
+          "cumulative_share_observed_sum": "0.9205623357200923",
+          "share_official_world": "0.0028370300173899242396890717629324998746849105042048",
+          "cumulative_share_official_world": "0.90618988558634999184275926833150854252008937653873"
+        },
+        {
+          "rank": 51,
+          "country_name": "Portugal",
+          "iso3": "PRT",
+          "gdp": "561605132240.166",
+          "share_observed_sum": "0.002855216366525765",
+          "cumulative_share_observed_sum": "0.923417552086618",
+          "share_official_world": "0.0028106387716616046482385359727970944800272587889685",
+          "cumulative_share_official_world": "0.90900052435801159649099780430430563700011663532770"
+        },
+        {
+          "rank": 52,
+          "country_name": "Denmark",
+          "iso3": "DNK",
+          "gdp": "483764583912.86",
+          "share_observed_sum": "0.0024594728186045902",
+          "cumulative_share_observed_sum": "0.9258770249052226",
+          "share_official_world": "0.0024210738432510771255323059791254256292780945812919",
+          "cumulative_share_official_world": "0.91142159820126267361653011028343106262939472990899"
+        },
+        {
+          "rank": 53,
+          "country_name": "Hungary",
+          "iso3": "HUN",
+          "gdp": "464144179174.887",
+          "share_observed_sum": "0.002359722126330355",
+          "cumulative_share_observed_sum": "0.928236747031553",
+          "share_official_world": "0.0023228805271532155682910728052217528531298426504230",
+          "cumulative_share_official_world": "0.91374447872841588918482118308865281548252457255941"
+        },
+        {
+          "rank": 54,
+          "country_name": "Greece",
+          "iso3": "GRC",
+          "gdp": "459604712611.1",
+          "share_observed_sum": "0.00233664335000842",
+          "cumulative_share_observed_sum": "0.9305733903815614",
+          "share_official_world": "0.0023001620725052886355544113567164785417396304689440",
+          "cumulative_share_official_world": "0.91604464080092117782037559444536929402426420302836"
+        },
+        {
+          "rank": 55,
+          "country_name": "Uzbekistan",
+          "iso3": "UZB",
+          "gdp": "455193470296.924",
+          "share_observed_sum": "0.002314216469395869",
+          "cumulative_share_observed_sum": "0.9328876068509573",
+          "share_official_world": "0.0022780853357241239552938396615360947259217360182180",
+          "cumulative_share_official_world": "0.91832272613664530177566943410690538875018593904657"
+        },
+        {
+          "rank": 56,
+          "country_name": "Ethiopia",
+          "iso3": "ETH",
+          "gdp": "434781603499.515",
+          "share_observed_sum": "0.0022104419616401547",
+          "cumulative_share_observed_sum": "0.9350980488125974",
+          "share_official_world": "0.0021759310267099820903686447861293430710937732334363",
+          "cumulative_share_official_world": "0.92049865716335528386603807889303473182127971228001"
+        },
+        {
+          "rank": 57,
+          "country_name": "Morocco",
+          "iso3": "MAR",
+          "gdp": "403355259929.214",
+          "share_observed_sum": "0.002050669542638091",
+          "cumulative_share_observed_sum": "0.9371487183552355",
+          "share_official_world": "0.0020186530842205364002829581115479461929979667647711",
+          "cumulative_share_official_world": "0.92251731024757582026632103700458267801427767904478"
+        },
+        {
+          "rank": 58,
+          "country_name": "Angola",
+          "iso3": "AGO",
+          "gdp": "377479074146.311",
+          "share_observed_sum": "0.001919114282706793",
+          "cumulative_share_observed_sum": "0.9390678326379422",
+          "share_official_world": "0.0018891517551745544106931474643594147159641227035853",
+          "cumulative_share_official_world": "0.92440646200275037467701418446894209273024180174837"
+        },
+        {
+          "rank": 59,
+          "country_name": "Kenya",
+          "iso3": "KEN",
+          "gdp": "375260973445.682",
+          "share_observed_sum": "0.001907837396048411",
+          "cumulative_share_observed_sum": "0.9409756700339906",
+          "share_official_world": "0.0018780509309998002585498185924495979561345296235392",
+          "cumulative_share_official_world": "0.92628451293375017493556400306139169068637633137191"
+        },
+        {
+          "rank": 60,
+          "country_name": "Finland",
+          "iso3": "FIN",
+          "gdp": "366065163904.528",
+          "share_observed_sum": "0.0018610856404142966",
+          "cumulative_share_observed_sum": "0.942836755674405",
+          "share_official_world": "0.0018320290958180479259336397318489245987170932470780",
+          "cumulative_share_official_world": "0.92811654202956822286149764279324061528509342461898"
+        },
+        {
+          "rank": 61,
+          "country_name": "Qatar",
+          "iso3": "QAT",
+          "gdp": "362122007020.082",
+          "share_observed_sum": "0.0018410385193573001",
+          "cumulative_share_observed_sum": "0.9446777941937623",
+          "share_official_world": "0.0018122949641551826408735210981456584485494933329121",
+          "cumulative_share_official_world": "0.92992883699372340550237116389138627373364291795190"
+        },
+        {
+          "rank": 62,
+          "country_name": "Sri Lanka",
+          "iso3": "LKA",
+          "gdp": "344105104200.35",
+          "share_observed_sum": "0.001749440076159662",
+          "cumulative_share_observed_sum": "0.9464272342699219",
+          "share_official_world": "0.0017221266186338267590841667942227209682909551535505",
+          "cumulative_share_official_world": "0.93165096361235723226145533068560899470193387310545"
+        },
+        {
+          "rank": 63,
+          "country_name": "Myanmar",
+          "iso3": "MMR",
+          "gdp": "327337091988.226",
+          "share_observed_sum": "0.0016641910281119914",
+          "cumulative_share_observed_sum": "0.9480914252980339",
+          "share_official_world": "0.0016382085371535159354215627901312989453646738395405",
+          "cumulative_share_official_world": "0.93328917214951074819687689347574029364729854694499"
+        },
+        {
+          "rank": 64,
+          "country_name": "Dominican Republic",
+          "iso3": "DOM",
+          "gdp": "315190999326.09",
+          "share_observed_sum": "0.0016024399496987005",
+          "cumulative_share_observed_sum": "0.9496938652477326",
+          "share_official_world": "0.0015774215589002705729506012079750780110606952187079",
+          "cumulative_share_official_world": "0.93486659370841101876982749468371537165835924216369"
+        },
+        {
+          "rank": 65,
+          "country_name": "Belarus",
+          "iso3": "BLR",
+          "gdp": "302896269295.772",
+          "share_observed_sum": "0.001539933194704218",
+          "cumulative_share_observed_sum": "0.9512337984424368",
+          "share_official_world": "0.0015158907022065564438080424509328225841714025955029",
+          "cumulative_share_official_world": "0.93638248441061757521363553713464819424253064475920"
+        },
+        {
+          "rank": 66,
+          "country_name": "New Zealand",
+          "iso3": "NZL",
+          "gdp": "295150254933.357",
+          "share_observed_sum": "0.0015005522387384295",
+          "cumulative_share_observed_sum": "0.9527343506811753",
+          "share_official_world": "0.0014771245887168012595782076708610186324365954515615",
+          "cumulative_share_official_world": "0.93785960899933437647321374480550921287496724021076"
+        },
+        {
+          "rank": 67,
+          "country_name": "Ecuador",
+          "iso3": "ECU",
+          "gdp": "287417221449.041",
+          "share_observed_sum": "0.001461237277923811",
+          "cumulative_share_observed_sum": "0.9541955879590991",
+          "share_official_world": "0.0014384234400166834678570109033800746027788717406665",
+          "cumulative_share_official_world": "0.93929803243935105994107075570888928747774611195143"
+        },
+        {
+          "rank": 68,
+          "country_name": "Tanzania",
+          "iso3": "TZA",
+          "gdp": "280833174205.384",
+          "share_observed_sum": "0.0014277637956337146",
+          "cumulative_share_observed_sum": "0.9556233517547328",
+          "share_official_world": "0.0014054725686746452235921051566501490694868747094871",
+          "cumulative_share_official_world": "0.94070350500802570516466286086553943654723298666091"
+        },
+        {
+          "rank": 69,
+          "country_name": "Ghana",
+          "iso3": "GHA",
+          "gdp": "277181782542.696",
+          "share_observed_sum": "0.0014092000172111127",
+          "cumulative_share_observed_sum": "0.9570325517719439",
+          "share_official_world": "0.0013871986206842909552839402055619746496198574302446",
+          "cumulative_share_official_world": "0.94209070362870999611994680107110141119685284409116"
+        },
+        {
+          "rank": 70,
+          "country_name": "Bulgaria",
+          "iso3": "BGR",
+          "gdp": "270343833634.098",
+          "share_observed_sum": "0.0013744356916797235",
+          "cumulative_share_observed_sum": "0.9584069874636236",
+          "share_official_world": "0.0013529770596303797930132036330186177368209194956354",
+          "cumulative_share_official_world": "0.94344368068834037591296000470412002893367376358679"
+        },
+        {
+          "rank": 71,
+          "country_name": "Guatemala",
+          "iso3": "GTM",
+          "gdp": "264923697499.69",
+          "share_observed_sum": "0.0013468795663679246",
+          "cumulative_share_observed_sum": "0.9597538670299915",
+          "share_official_world": "0.0013258511594337689467886738641568594025864384454958",
+          "cumulative_share_official_world": "0.94476953184777414485974867856827688833626020203229"
+        },
+        {
+          "rank": 72,
+          "country_name": "Kuwait",
+          "iso3": "KWT",
+          "gdp": "260139566256.117",
+          "share_observed_sum": "0.0013225569078983161",
+          "cumulative_share_observed_sum": "0.9610764239378898",
+          "share_official_world": "0.0013019082429788074074343792683109739646876781803873",
+          "cumulative_share_official_world": "0.94607144009075295226718305783658786230094788021268"
+        },
+        {
+          "rank": 73,
+          "country_name": "Slovak Republic",
+          "iso3": "SVK",
+          "gdp": "259427658332.387",
+          "share_observed_sum": "0.0013189375478914278",
+          "cumulative_share_observed_sum": "0.9623953614857813",
+          "share_official_world": "0.0012983453909010365536680755474957396838895794666524",
+          "cumulative_share_official_world": "0.94736978548165398882085113338408360198483745967933"
+        },
+        {
+          "rank": 74,
+          "country_name": "Azerbaijan",
+          "iso3": "AZE",
+          "gdp": "256564024816.801",
+          "share_observed_sum": "0.0013043787541553045",
+          "cumulative_share_observed_sum": "0.9636997402399367",
+          "share_official_world": "0.0012840138990312405694085016244881809863407591478390",
+          "cumulative_share_official_world": "0.94865379938068522939025963500857178297117821882717"
+        },
+        {
+          "rank": 75,
+          "country_name": "Cote d'Ivoire",
+          "iso3": "CIV",
+          "gdp": "245266695941.085",
+          "share_observed_sum": "0.0012469428148231577",
+          "cumulative_share_observed_sum": "0.9649466830547598",
+          "share_official_world": "0.0012274746889502315529994893082929315992491726755645",
+          "cumulative_share_official_world": "0.94988127406963546094325912431686471457042739150273"
+        },
+        {
+          "rank": 76,
+          "country_name": "Oman",
+          "iso3": "OMN",
+          "gdp": "220772429846.239",
+          "share_observed_sum": "0.0011224132736470033",
+          "cumulative_share_observed_sum": "0.9660690963284069",
+          "share_official_world": "0.0011048893883227977747281763865250001054758651482626",
+          "cumulative_share_official_world": "0.95098616345795825871798730070338971467590325665099"
+        },
+        {
+          "rank": 77,
+          "country_name": "Serbia",
+          "iso3": "SRB",
+          "gdp": "216248987968.538",
+          "share_observed_sum": "0.0010994159672820807",
+          "cumulative_share_observed_sum": "0.967168512295689",
+          "share_official_world": "0.0010822511316670746543600091778311249970328774932928",
+          "cumulative_share_official_world": "0.95206841458962533337234730988122083967293613414429"
+        },
+        {
+          "rank": 78,
+          "country_name": "Congo, Dem. Rep.",
+          "iso3": "COD",
+          "gdp": "199240906232.236",
+          "share_observed_sum": "0.0010129463989877326",
+          "cumulative_share_observed_sum": "0.9681814586946768",
+          "share_official_world": "0.00099713158553871554886711838294381673312175375553234",
+          "cumulative_share_official_world": "0.95306554617516404892121442826416465640605788789982"
+        },
+        {
+          "rank": 79,
+          "country_name": "Croatia",
+          "iso3": "HRV",
+          "gdp": "191573331317.946",
+          "share_observed_sum": "0.000973964231393365",
+          "cumulative_share_observed_sum": "0.9691554229260702",
+          "share_official_world": "0.00095875803426299936323596961946919041943164143356732",
+          "cumulative_share_official_world": "0.95402430420942704828445039788363384682548952933339"
+        },
+        {
+          "rank": 80,
+          "country_name": "Panama",
+          "iso3": "PAN",
+          "gdp": "187078139095.772",
+          "share_observed_sum": "0.0009511105470756407",
+          "cumulative_share_observed_sum": "0.9701065334731458",
+          "share_official_world": "0.00093626115732863590476377799115809828834135323132161",
+          "cumulative_share_official_world": "0.95496056536675568418921417587479194511383088256471"
+        },
+        {
+          "rank": 81,
+          "country_name": "Tunisia",
+          "iso3": "TUN",
+          "gdp": "178534905334.374",
+          "share_observed_sum": "0.0009076765051513804",
+          "cumulative_share_observed_sum": "0.9710142099782971",
+          "share_official_world": "0.00089350523743635631129215336307634163506745527716425",
+          "cumulative_share_official_world": "0.95585407060419204050050632923786828674889833784187"
+        },
+        {
+          "rank": 82,
+          "country_name": "Nepal",
+          "iso3": "NPL",
+          "gdp": "170364437629.599",
+          "share_observed_sum": "0.0008661376163955214",
+          "cumulative_share_observed_sum": "0.9718803475946927",
+          "share_official_world": "0.00085261488228228492148983533003332764129716928845092",
+          "cumulative_share_official_world": "0.95670668548647432542199616456790161439019550713032"
+        },
+        {
+          "rank": 83,
+          "country_name": "Uganda",
+          "iso3": "UGA",
+          "gdp": "163950515169.825",
+          "share_observed_sum": "0.0008335290533153991",
+          "cumulative_share_observed_sum": "0.972713876648008",
+          "share_official_world": "0.00082051542643870339364430199995971825977200501612205",
+          "cumulative_share_official_world": "0.95752720091291302881564046656786133264996751214645"
+        },
+        {
+          "rank": 84,
+          "country_name": "Cameroon",
+          "iso3": "CMR",
+          "gdp": "163008601218.629",
+          "share_observed_sum": "0.0008287403361635699",
+          "cumulative_share_observed_sum": "0.9735426169841715",
+          "share_official_world": "0.00081580147402120959664643520719355454764589766006387",
+          "cumulative_share_official_world": "0.95834300238693423841228690177505488719761340980651"
+        },
+        {
+          "rank": 85,
+          "country_name": "Costa Rica",
+          "iso3": "CRI",
+          "gdp": "161859684591.581",
+          "share_observed_sum": "0.0008228992115566135",
+          "cumulative_share_observed_sum": "0.9743655161957282",
+          "share_official_world": "0.00081005154505509244368063039131944645302316822795862",
+          "cumulative_share_official_world": "0.95915305393198933085596753216637433365063657803447"
+        },
+        {
+          "rank": 86,
+          "country_name": "Puerto Rico (US)",
+          "iso3": "PRI",
+          "gdp": "161192440885.93",
+          "share_observed_sum": "0.0008195069256969085",
+          "cumulative_share_observed_sum": "0.9751850231214251",
+          "share_official_world": "0.00080671222188728372777992231333617983430671010554390",
+          "cumulative_share_official_world": "0.95995976615387661458374745447971051348494328814001"
+        },
+        {
+          "rank": 87,
+          "country_name": "Lithuania",
+          "iso3": "LTU",
+          "gdp": "160875274926.687",
+          "share_observed_sum": "0.0008178944449951685",
+          "cumulative_share_observed_sum": "0.9760029175664202",
+          "share_official_world": "0.00080512491633944481796908938234640096789765116088919",
+          "cumulative_share_official_world": "0.96076489107021605940171654386205691445284093930090"
+        },
+        {
+          "rank": 88,
+          "country_name": "Bolivia",
+          "iso3": "BOL",
+          "gdp": "160086293712.381",
+          "share_observed_sum": "0.0008138832422004539",
+          "cumulative_share_observed_sum": "0.9768168008086207",
+          "share_official_world": "0.00080117633919201806846158160306645485574628823792296",
+          "cumulative_share_official_world": "0.96156606740940807747017812546512336930858722753882"
+        },
+        {
+          "rank": 89,
+          "country_name": "Turkmenistan",
+          "iso3": "TKM",
+          "gdp": "157578118693.028",
+          "share_observed_sum": "0.0008011316095064968",
+          "cumulative_share_observed_sum": "0.9776179324181271",
+          "share_official_world": "0.00078862379372757964386301435557415231466525657953754",
+          "cumulative_share_official_world": "0.96235469120313565711404113982069752162325248411836"
+        },
+        {
+          "rank": 90,
+          "country_name": "Cambodia",
+          "iso3": "KHM",
+          "gdp": "140784234185.091",
+          "share_observed_sum": "0.0007157510259756118",
+          "cumulative_share_observed_sum": "0.9783336834441028",
+          "share_official_world": "0.00070457623038617211844103018125784183721683316001180",
+          "cumulative_share_official_world": "0.96305926743352182923248217000195536346046931727837"
+        },
+        {
+          "rank": 91,
+          "country_name": "Jordan",
+          "iso3": "JOR",
+          "gdp": "137668256266.41",
+          "share_observed_sum": "0.0006999093061614376",
+          "cumulative_share_observed_sum": "0.9790335927502642",
+          "share_official_world": "0.00068898184235956660754078212347751182583273363890678",
+          "cumulative_share_official_world": "0.96374824927588139584002295212543287528630205091728"
+        },
+        {
+          "rank": 92,
+          "country_name": "Paraguay",
+          "iso3": "PRY",
+          "gdp": "129101509259.544",
+          "share_observed_sum": "0.0006563557222325976",
+          "cumulative_share_observed_sum": "0.9796899484724968",
+          "share_official_world": "0.00064610824683441602451723027331079535592772696219200",
+          "cumulative_share_official_world": "0.96439435752271581186454018239874367064222977787947"
+        },
+        {
+          "rank": 93,
+          "country_name": "Uruguay",
+          "iso3": "URY",
+          "gdp": "123938232024.731",
+          "share_observed_sum": "0.0006301054748266612",
+          "cumulative_share_observed_sum": "0.9803200539473235",
+          "share_official_world": "0.00062026783628275968938073013145586209668674134086065",
+          "cumulative_share_official_world": "0.96501462535899857155392091253019953273891651922033"
+        },
+        {
+          "rank": 94,
+          "country_name": "Slovenia",
+          "iso3": "SVN",
+          "gdp": "122475674025.953",
+          "share_observed_sum": "0.0006226697886205061",
+          "cumulative_share_observed_sum": "0.9809427237359439",
+          "share_official_world": "0.00061294824110603446191800355360054881822374736439189",
+          "cumulative_share_official_world": "0.96562757360010460601583891608380008155714026658472"
+        },
+        {
+          "rank": 95,
+          "country_name": "Sudan",
+          "iso3": "SDN",
+          "gdp": "106895751228.665",
+          "share_observed_sum": "0.0005434610207401561",
+          "cumulative_share_observed_sum": "0.9814861847566841",
+          "share_official_world": "0.00053497613479909649947855203529080265807197970337467",
+          "cumulative_share_official_world": "0.96616254973490370251531746811909088421521224628810"
+        },
+        {
+          "rank": 96,
+          "country_name": "Bahrain",
+          "iso3": "BHR",
+          "gdp": "106806443006.379",
+          "share_observed_sum": "0.0005430069752136859",
+          "cumulative_share_observed_sum": "0.9820291917318978",
+          "share_official_world": "0.00053452917814258599452624181303194831176950110515349",
+          "cumulative_share_official_world": "0.96669707891304628850984370993212283252698174739325"
+        },
+        {
+          "rank": 97,
+          "country_name": "Libya",
+          "iso3": "LBY",
+          "gdp": "105730068245.886",
+          "share_observed_sum": "0.0005375346555067489",
+          "cumulative_share_observed_sum": "0.9825667263874046",
+          "share_official_world": "0.00052914229604161214962870386596349036409785774561492",
+          "cumulative_share_official_world": "0.96722622120908790065947241379808632289107960513887"
+        },
+        {
+          "rank": 98,
+          "country_name": "Luxembourg",
+          "iso3": "LUX",
+          "gdp": "105667605468.017",
+          "share_observed_sum": "0.0005372170929785027",
+          "cumulative_share_observed_sum": "0.9831039434803831",
+          "share_official_world": "0.00052882969151721257408320818645795643786053752149331",
+          "cumulative_share_official_world": "0.96775505090060511323355562198454427932894014266036"
+        },
+        {
+          "rank": 99,
+          "country_name": "Georgia",
+          "iso3": "GEO",
+          "gdp": "104794210320.744",
+          "share_observed_sum": "0.0005327767273625567",
+          "cumulative_share_observed_sum": "0.9836367202077456",
+          "share_official_world": "0.00052445865193266544441451874232021205981531626317077",
+          "cumulative_share_official_world": "0.96827950955253777867797014072686449138875545892353"
+        },
+        {
+          "rank": 100,
+          "country_name": "Zimbabwe",
+          "iso3": "ZWE",
+          "gdp": "98689576199.0155",
+          "share_observed_sum": "0.000501740594935339",
+          "cumulative_share_observed_sum": "0.984138460802681",
+          "share_official_world": "0.00049390707687689999893144277168792015143983720527101",
+          "cumulative_share_official_world": "0.96877341662941467867690158349855241154019529612880"
+        },
+        {
+          "rank": 101,
+          "country_name": "Afghanistan",
+          "iso3": "AFG",
+          "gdp": "95368282081.0498",
+          "share_observed_sum": "0.00048485504176057554",
+          "cumulative_share_observed_sum": "0.9846233158444415",
+          "share_official_world": "0.00047728515253156832804413473071078286781753813073840",
+          "cumulative_share_official_world": "0.96925070178194624700494571822926319440801283425954"
+        },
+        {
+          "rank": 102,
+          "country_name": "Senegal",
+          "iso3": "SEN",
+          "gdp": "94309111914.9175",
+          "share_observed_sum": "0.0004794701906976698",
+          "cumulative_share_observed_sum": "0.9851027860351392",
+          "share_official_world": "0.00047198437345420470008373728374420205832138601173979",
+          "cumulative_share_official_world": "0.96972268615540045170502945551300739646633422027128"
+        },
+        {
+          "rank": 103,
+          "country_name": "Zambia",
+          "iso3": "ZMB",
+          "gdp": "89970727065.7637",
+          "share_observed_sum": "0.0004574137194966657",
+          "cumulative_share_observed_sum": "0.9855601997546359",
+          "share_official_world": "0.00045027226299897751799944411103728469425488658005423",
+          "cumulative_share_official_world": "0.97017295841839942922302889962404468116058910685134"
+        },
+        {
+          "rank": 104,
+          "country_name": "Macao SAR, China",
+          "iso3": "MAC",
+          "gdp": "87348132820.7461",
+          "share_observed_sum": "0.0004440803762252792",
+          "cumulative_share_observed_sum": "0.9860042801308612",
+          "share_official_world": "0.00043714708902134577487141839910129278519885866545253",
+          "cumulative_share_official_world": "0.97061010550742077499790031802314597394578796551679"
+        },
+        {
+          "rank": 105,
+          "country_name": "El Salvador",
+          "iso3": "SLV",
+          "gdp": "84032906864.9029",
+          "share_observed_sum": "0.00042722567375826786",
+          "cumulative_share_observed_sum": "0.9864315058046195",
+          "share_official_world": "0.00042055553372137199658892114782507296559252447989762",
+          "cumulative_share_official_world": "0.97103066104114214699448923917097104691138048999669"
+        },
+        {
+          "rank": 106,
+          "country_name": "Latvia",
+          "iso3": "LVA",
+          "gdp": "81873163245.5773",
+          "share_observed_sum": "0.0004162454761507415",
+          "cumulative_share_observed_sum": "0.9868477512807702",
+          "share_official_world": "0.00040974676648466270979021110050072274496095476341926",
+          "cumulative_share_official_world": "0.97144040780762680970427945027147176965634144476010"
+        },
+        {
+          "rank": 107,
+          "country_name": "Mali",
+          "iso3": "MLI",
+          "gdp": "81307517201.1442",
+          "share_observed_sum": "0.0004133697156724072",
+          "cumulative_share_observed_sum": "0.9872611209964426",
+          "share_official_world": "0.00040691590434994700211300873518381624851455136420692",
+          "cumulative_share_official_world": "0.97184732371197675670639245900665558590485599612431"
+        },
+        {
+          "rank": 108,
+          "country_name": "Honduras",
+          "iso3": "HND",
+          "gdp": "81220583993.8885",
+          "share_observed_sum": "0.00041292774478948285",
+          "cumulative_share_observed_sum": "0.9876740487412321",
+          "share_official_world": "0.00040648083381937130360656219520783278454612926028454",
+          "cumulative_share_official_world": "0.97225380454579612800999902120186341868940212538460"
+        },
+        {
+          "rank": 109,
+          "country_name": "Bosnia and Herzegovina",
+          "iso3": "BIH",
+          "gdp": "79574675069.8909",
+          "share_observed_sum": "0.00040455989729695123",
+          "cumulative_share_observed_sum": "0.988078608638529",
+          "share_official_world": "0.00039824363089717081383498636039034449881793473882302",
+          "cumulative_share_official_world": "0.97265204817669329882383400756225376318822006012342"
+        },
+        {
+          "rank": 110,
+          "country_name": "Lao PDR",
+          "iso3": "LAO",
+          "gdp": "76066725259.6296",
+          "share_observed_sum": "0.0003867253813065849",
+          "cumulative_share_observed_sum": "0.9884653340198356",
+          "share_official_world": "0.00038068755959412757900117080177835817752867478738003",
+          "cumulative_share_official_world": "0.97303273573628742640283517836403212136574873491080"
+        },
+        {
+          "rank": 111,
+          "country_name": "Armenia",
+          "iso3": "ARM",
+          "gdp": "69334662220.9121",
+          "share_observed_sum": "0.0003524993825306167",
+          "cumulative_share_observed_sum": "0.9888178334023662",
+          "share_official_world": "0.00034699592056936550179703686211378294172084944626104",
+          "cumulative_share_official_world": "0.97337973165685679190463221522614590430746958435706"
+        },
+        {
+          "rank": 112,
+          "country_name": "Lebanon",
+          "iso3": "LBN",
+          "gdp": "69192263555.9809",
+          "share_observed_sum": "0.00035177542369309474",
+          "cumulative_share_observed_sum": "0.9891696088260593",
+          "share_official_world": "0.00034628326467341239168502106044707099245785950494363",
+          "cumulative_share_official_world": "0.97372601492153020429631723628659297529992744386200"
+        },
+        {
+          "rank": 113,
+          "country_name": "Estonia",
+          "iso3": "EST",
+          "gdp": "69160179531.5933",
+          "share_observed_sum": "0.0003516123076062277",
+          "cumulative_share_observed_sum": "0.9895212211336656",
+          "share_official_world": "0.00034612269526669236598701103404342148686853962537968",
+          "cumulative_share_official_world": "0.97407213761679689666230424732063639678679598348738"
+        },
+        {
+          "rank": 114,
+          "country_name": "Burkina Faso",
+          "iso3": "BFA",
+          "gdp": "68316006082.688",
+          "share_observed_sum": "0.00034732050593075766",
+          "cumulative_share_observed_sum": "0.9898685416395964",
+          "share_official_world": "0.00034189790014055758447857154779078762309464248212580",
+          "cumulative_share_official_world": "0.97441403551693745424678281886842718440989062596951"
+        },
+        {
+          "rank": 115,
+          "country_name": "Mongolia",
+          "iso3": "MNG",
+          "gdp": "67579102218.002",
+          "share_observed_sum": "0.0003435740658535188",
+          "cumulative_share_observed_sum": "0.9902121157054499",
+          "share_official_world": "0.00033820995205359453902186864863424233531259794579711",
+          "cumulative_share_official_world": "0.97475224546899104878580468751706142674520322391531"
+        },
+        {
+          "rank": 116,
+          "country_name": "Guinea",
+          "iso3": "GIN",
+          "gdp": "67457857041.0153",
+          "share_observed_sum": "0.00034295765194662685",
+          "cumulative_share_observed_sum": "0.9905550733573965",
+          "share_official_world": "0.00033760316202310375282023231007685378657172809134712",
+          "cumulative_share_official_world": "0.97508984863101415253862491982713828053177495200665"
+        },
+        {
+          "rank": 117,
+          "country_name": "Guyana",
+          "iso3": "GUY",
+          "gdp": "66712538148.2432",
+          "share_observed_sum": "0.00033916842962874083",
+          "cumulative_share_observed_sum": "0.9908942417870252",
+          "share_official_world": "0.00033387309964115720000820326236295490797313716675259",
+          "cumulative_share_official_world": "0.97542372173065530973863312308950123543974808917341"
+        },
+        {
+          "rank": 118,
+          "country_name": "Benin",
+          "iso3": "BEN",
+          "gdp": "64229021427.9139",
+          "share_observed_sum": "0.0003265421604240068",
+          "cumulative_share_observed_sum": "0.9912207839474493",
+          "share_official_world": "0.00032144396040522453403017711357386340951024823138117",
+          "cumulative_share_official_world": "0.97574516569106053427266330020307509884925833740479"
+        },
+        {
+          "rank": 119,
+          "country_name": "Albania",
+          "iso3": "ALB",
+          "gdp": "63473513071.6897",
+          "share_observed_sum": "0.00032270113458591695",
+          "cumulative_share_observed_sum": "0.9915434850820352",
+          "share_official_world": "0.00031766290329513747348882504952467748874689168880027",
+          "cumulative_share_official_world": "0.97606282859435567174615212525259977633800522909359"
+        },
+        {
+          "rank": 120,
+          "country_name": "Cyprus",
+          "iso3": "CYP",
+          "gdp": "61312827973.1325",
+          "share_observed_sum": "0.0003117161504713654",
+          "cumulative_share_observed_sum": "0.9918552012325065",
+          "share_official_world": "0.00030684942428163139358884884782839305520623513639957",
+          "cumulative_share_official_world": "0.97636967801863730313974097410042816939321146422999"
+        },
+        {
+          "rank": 121,
+          "country_name": "Madagascar",
+          "iso3": "MDG",
+          "gdp": "60371062673.7196",
+          "share_observed_sum": "0.0003069281890694033",
+          "cumulative_share_observed_sum": "0.9921621294215759",
+          "share_official_world": "0.00030213621581471972699011320113802545769389043655057",
+          "cumulative_share_official_world": "0.97667181423445202286673108730156619485090535466654"
+        },
+        {
+          "rank": 122,
+          "country_name": "Nicaragua",
+          "iso3": "NIC",
+          "gdp": "60314752542.5872",
+          "share_observed_sum": "0.0003066419067710754",
+          "cumulative_share_observed_sum": "0.992468771328347",
+          "share_official_world": "0.00030185440315184970393129671693011498004691797376943",
+          "cumulative_share_official_world": "0.97697366863760387257066238401849630983095227264031"
+        },
+        {
+          "rank": 123,
+          "country_name": "Kyrgyz Republic",
+          "iso3": "KGZ",
+          "gdp": "59277315111.7175",
+          "share_observed_sum": "0.00030136754554853785",
+          "cumulative_share_observed_sum": "0.9927701388738955",
+          "share_official_world": "0.00029666238887173725083843350758954642411377648147798",
+          "cumulative_share_official_world": "0.97727033102647560982150081752608585625506604912179"
+        },
+        {
+          "rank": 124,
+          "country_name": "Mozambique",
+          "iso3": "MOZ",
+          "gdp": "59161570416.7195",
+          "share_observed_sum": "0.00030077909624755196",
+          "cumulative_share_observed_sum": "0.9930709179701431",
+          "share_official_world": "0.00029608312684455832763789164510040500725976488574510",
+          "cumulative_share_official_world": "0.97756641415332016814913870917118626126232581400753"
+        },
+        {
+          "rank": 125,
+          "country_name": "Tajikistan",
+          "iso3": "TJK",
+          "gdp": "57337489950.462",
+          "share_observed_sum": "0.0002915054195980103",
+          "cumulative_share_observed_sum": "0.9933624233897411",
+          "share_official_world": "0.00028695423719099750873100086843323847544373674365725",
+          "cumulative_share_official_world": "0.97785336839051116565786971003961949973776955075119"
+        },
+        {
+          "rank": 126,
+          "country_name": "Chad",
+          "iso3": "TCD",
+          "gdp": "56167294744.8605",
+          "share_observed_sum": "0.00028555611409623193",
+          "cumulative_share_observed_sum": "0.9936479795038373",
+          "share_official_world": "0.00028109781632433494110819285699967603977827284097011",
+          "cumulative_share_official_world": "0.97813446620683550059897790289661917577754782359216"
+        },
+        {
+          "rank": 127,
+          "country_name": "Niger",
+          "iso3": "NER",
+          "gdp": "55255576050.9831",
+          "share_observed_sum": "0.0002809209104861036",
+          "cumulative_share_observed_sum": "0.9939289004143235",
+          "share_official_world": "0.00027653498068991153611791630232456352145827097779378",
+          "cumulative_share_official_world": "0.97841100118752541213509581919894373929900609456995"
+        },
+        {
+          "rank": 128,
+          "country_name": "Gabon",
+          "iso3": "GAB",
+          "gdp": "54692609213.2757",
+          "share_observed_sum": "0.0002780587711704927",
+          "cumulative_share_observed_sum": "0.994206959185494",
+          "share_official_world": "0.00027371752705499089208692049235049779484533058733515",
+          "cumulative_share_official_world": "0.97868471871458040302718273969129423709385142515729"
+        },
+        {
+          "rank": 129,
+          "country_name": "Rwanda",
+          "iso3": "RWA",
+          "gdp": "53960577882.1655",
+          "share_observed_sum": "0.0002743371031916793",
+          "cumulative_share_observed_sum": "0.9944812962886856",
+          "share_official_world": "0.00027005396430747397887954117632863056105794137076102",
+          "cumulative_share_official_world": "0.97895477267888787700606228086762286765490936652805"
+        },
+        {
+          "rank": 130,
+          "country_name": "Botswana",
+          "iso3": "BWA",
+          "gdp": "51966923542.8224",
+          "share_observed_sum": "0.00026420130817822983",
+          "cumulative_share_observed_sum": "0.9947454975968639",
+          "share_official_world": "0.00026007641627279389211010003670436595528157385151244",
+          "cumulative_share_official_world": "0.97921484909516067089817238090432723361019094037956"
+        },
+        {
+          "rank": 131,
+          "country_name": "Papua New Guinea",
+          "iso3": "PNG",
+          "gdp": "51682414095.5894",
+          "share_observed_sum": "0.00026275485410661093",
+          "cumulative_share_observed_sum": "0.9950082524509706",
+          "share_official_world": "0.00025865254523353295488742346930482099031622179895863",
+          "cumulative_share_official_world": "0.97947350164039420385305980437363205460050716217852"
+        },
+        {
+          "rank": 132,
+          "country_name": "Trinidad and Tobago",
+          "iso3": "TTO",
+          "gdp": "49781695168.2817",
+          "share_observed_sum": "0.0002530915453548429",
+          "cumulative_share_observed_sum": "0.9952613439963254",
+          "share_official_world": "0.00024914010668117743184926607985534800271342587100580",
+          "cumulative_share_official_world": "0.97972264174707538128490907045348740260322058804952"
+        },
+        {
+          "rank": 133,
+          "country_name": "North Macedonia",
+          "iso3": "MKD",
+          "gdp": "49249522331.506",
+          "share_observed_sum": "0.00025038596361038576",
+          "cumulative_share_observed_sum": "0.9955117299599358",
+          "share_official_world": "0.00024647676633330596461496222378058503014492869818206",
+          "cumulative_share_official_world": "0.97996911851340868724952403267726798763336551674771"
+        },
+        {
+          "rank": 134,
+          "country_name": "Moldova",
+          "iso3": "MDA",
+          "gdp": "44831019342.3029",
+          "share_observed_sum": "0.0002279221695207679",
+          "cumulative_share_observed_sum": "0.9957396521294565",
+          "share_official_world": "0.00022436369239357900205313458187395563370906532714540",
+          "cumulative_share_official_world": "0.98019348220580226625157716725914194326707458207485"
+        },
+        {
+          "rank": 135,
+          "country_name": "Congo, Rep.",
+          "iso3": "COG",
+          "gdp": "44353919938.3409",
+          "share_observed_sum": "0.00022549658266543006",
+          "cumulative_share_observed_sum": "0.9959651487121219",
+          "share_official_world": "0.00022197597546271094337304361004704885736107869116619",
+          "cumulative_share_official_world": "0.98041545818126497719495021086918899212443566076602"
+        },
+        {
+          "rank": 136,
+          "country_name": "Brunei Darussalam",
+          "iso3": "BRN",
+          "gdp": "41649466888.9988",
+          "share_observed_sum": "0.0002117470669190535",
+          "cumulative_share_observed_sum": "0.996176895779041",
+          "share_official_world": "0.00020844112658001100662427436441293885472281395970548",
+          "cumulative_share_official_world": "0.98062389930784498820157448523360193097915847472572"
+        },
+        {
+          "rank": 137,
+          "country_name": "Malawi",
+          "iso3": "MWI",
+          "gdp": "40285660851.2269",
+          "share_observed_sum": "0.0002048134384739563",
+          "cumulative_share_observed_sum": "0.996381709217515",
+          "share_official_world": "0.00020161575069447036348197876426731001093093149558304",
+          "cumulative_share_official_world": "0.98082551505853945856505646399786924099008940622131"
+        },
+        {
+          "rank": 138,
+          "country_name": "Malta",
+          "iso3": "MLT",
+          "gdp": "39855071468.4125",
+          "share_observed_sum": "0.0002026243098807757",
+          "cumulative_share_observed_sum": "0.9965843335273958",
+          "share_official_world": "0.00019946080027730350637361944461930026116031758871757",
+          "cumulative_share_official_world": "0.98102497585881676207143008344248854125124972381002"
+        },
+        {
+          "rank": 139,
+          "country_name": "Mauritius",
+          "iso3": "MUS",
+          "gdp": "39487130721.6526",
+          "share_observed_sum": "0.00020075368872410988",
+          "cumulative_share_observed_sum": "0.9967850872161199",
+          "share_official_world": "0.00019761938454024921352839269090703444517898821611926",
+          "cumulative_share_official_world": "0.98122259524335701128495847613339557569642871202614"
+        },
+        {
+          "rank": 140,
+          "country_name": "Mauritania",
+          "iso3": "MRT",
+          "gdp": "38147313767.5582",
+          "share_observed_sum": "0.00019394202145849964",
+          "cumulative_share_observed_sum": "0.9969790292375784",
+          "share_official_world": "0.00019091406569266986599448819191563555625760977709562",
+          "cumulative_share_official_world": "0.98141350930904968115095296432531121125268632180324"
+        },
+        {
+          "rank": 141,
+          "country_name": "Haiti",
+          "iso3": "HTI",
+          "gdp": "37305809631.5936",
+          "share_observed_sum": "0.0001896637906454704",
+          "cumulative_share_observed_sum": "0.9971686930282239",
+          "share_official_world": "0.00018670262955137003984001259805135066071951336900000",
+          "cumulative_share_official_world": "0.98160021193860105119079297692336256191340583517224"
+        },
+        {
+          "rank": 142,
+          "country_name": "Jamaica",
+          "iso3": "JAM",
+          "gdp": "36650871022.6615",
+          "share_observed_sum": "0.00018633406424529772",
+          "cumulative_share_observed_sum": "0.9973550270924691",
+          "share_official_world": "0.00018342488912193344454470217565850245683052731410951",
+          "cumulative_share_official_world": "0.98178363682772298463533767909902106437023636248635"
+        },
+        {
+          "rank": 143,
+          "country_name": "Namibia",
+          "iso3": "NAM",
+          "gdp": "35446230511.307",
+          "share_observed_sum": "0.00018020963783544708",
+          "cumulative_share_observed_sum": "0.9975352367303046",
+          "share_official_world": "0.00017739608145484235292534445767720012553453333338391",
+          "cumulative_share_official_world": "0.98196103290917782698826302355669826449577089581973"
+        },
+        {
+          "rank": 144,
+          "country_name": "Equatorial Guinea",
+          "iso3": "GNQ",
+          "gdp": "32309841979.0526",
+          "share_observed_sum": "0.0001642641498849436",
+          "cumulative_share_observed_sum": "0.9976995008801895",
+          "share_official_world": "0.00016169954539117391118700052197838773473088839500559",
+          "cumulative_share_official_world": "0.98212273245456900089945002407867665223050178421474"
+        },
+        {
+          "rank": 145,
+          "country_name": "Iceland",
+          "iso3": "ISL",
+          "gdp": "32296993855.9635",
+          "share_observed_sum": "0.00016419882966399617",
+          "cumulative_share_observed_sum": "0.9978636997098536",
+          "share_official_world": "0.00016163524499428604521868522852140047822784876299394",
+          "cumulative_share_official_world": "0.98228436769956328694466870930719805270872963297773"
+        },
+        {
+          "rank": 146,
+          "country_name": "Togo",
+          "iso3": "TGO",
+          "gdp": "32069634435.3069",
+          "share_observed_sum": "0.00016304292794288273",
+          "cumulative_share_observed_sum": "0.9980267426377964",
+          "share_official_world": "0.00016049739000309147364779974078592796504054890089813",
+          "cumulative_share_official_world": "0.98244486508956637841831650904798398067377018187863"
+        },
+        {
+          "rank": 147,
+          "country_name": "Somalia, Fed. Rep.",
+          "iso3": "SOM",
+          "gdp": "30496212962.7557",
+          "share_observed_sum": "0.00015504360870242023",
+          "cumulative_share_observed_sum": "0.9981817862464989",
+          "share_official_world": "0.00015262296161730149480061256818056993051611562901404",
+          "cumulative_share_official_world": "0.98259748805118367991311712161616455060428629750764"
+        },
+        {
+          "rank": 148,
+          "country_name": "Sierra Leone",
+          "iso3": "SLE",
+          "gdp": "30484051984.6192",
+          "share_observed_sum": "0.00015498178194583452",
+          "cumulative_share_observed_sum": "0.9983367680284447",
+          "share_official_world": "0.00015256210014241533024019643400004208423012106727108",
+          "cumulative_share_official_world": "0.98275005015132609524335731805016459268851641857492"
+        },
+        {
+          "rank": 149,
+          "country_name": "Kosovo",
+          "iso3": "XKX",
+          "gdp": "28523549295.6061",
+          "share_observed_sum": "0.00014501453085972053",
+          "cumulative_share_observed_sum": "0.9984817825593044",
+          "share_official_world": "0.00014275046461175812281998451002549186151696339833683",
+          "cumulative_share_official_world": "0.98289280061593785336617730256019008455003338197325"
+        },
+        {
+          "rank": 150,
+          "country_name": "West Bank and Gaza",
+          "iso3": "PSE",
+          "gdp": "25232673502.1909",
+          "share_observed_sum": "0.00012828362530676996",
+          "cumulative_share_observed_sum": "0.9986100661846112",
+          "share_official_world": "0.00012628077342357299332847426050176020467404757459124",
+          "cumulative_share_official_world": "0.98301908138936142635950577682069184475470742954784"
+        },
+        {
+          "rank": 151,
+          "country_name": "Montenegro",
+          "iso3": "MNE",
+          "gdp": "21239022450.9469",
+          "share_observed_sum": "0.00010797979047851486",
+          "cumulative_share_observed_sum": "0.9987180459750897",
+          "share_official_world": "0.00010629393598079593288169089577750328142195777104831",
+          "cumulative_share_official_world": "0.98312537532534222229238746771646934803612938731889"
+        },
+        {
+          "rank": 152,
+          "country_name": "Burundi",
+          "iso3": "BDI",
+          "gdp": "16759504373.988",
+          "share_observed_sum": "8.520579395810641e-05",
+          "cumulative_share_observed_sum": "0.9988032517690478",
+          "share_official_world": "0.000083875502703238970228153907346871567065675919434603",
+          "cumulative_share_official_world": "0.98320925082804546126261562162381621960319506323833"
+        },
+        {
+          "rank": 153,
+          "country_name": "Bahamas, The",
+          "iso3": "BHS",
+          "gdp": "16556039743.5585",
+          "share_observed_sum": "8.417137402591285e-05",
+          "cumulative_share_observed_sum": "0.9988874231430738",
+          "share_official_world": "0.000082857232844012686611540066576631557201690776098004",
+          "cumulative_share_official_world": "0.98329210806088947394922716169039285116039675401442"
+        },
+        {
+          "rank": 154,
+          "country_name": "Eswatini",
+          "iso3": "SWZ",
+          "gdp": "14693836415.4464",
+          "share_observed_sum": "7.470387966912936e-05",
+          "cumulative_share_observed_sum": "0.9989621270227429",
+          "share_official_world": "0.000073537551498097075779924360621023963046989761576315",
+          "cumulative_share_official_world": "0.98336564561238757102500708605101387512344374377600"
+        },
+        {
+          "rank": 155,
+          "country_name": "Fiji",
+          "iso3": "FJI",
+          "gdp": "14370830974.8549",
+          "share_observed_sum": "7.30617108791559e-05",
+          "cumulative_share_observed_sum": "0.9990351887336221",
+          "share_official_world": "0.000071921021372806352119162655281814648562563516875271",
+          "cumulative_share_official_world": "0.98343756663376037737712624870629568977200630729288"
+        },
+        {
+          "rank": 156,
+          "country_name": "Bhutan",
+          "iso3": "BTN",
+          "gdp": "14059370168.3545",
+          "share_observed_sum": "7.147823533521988e-05",
+          "cumulative_share_observed_sum": "0.9991066669689573",
+          "share_official_world": "0.000070362268134367894519614976553563688219583626049671",
+          "cumulative_share_official_world": "0.98350792890189474527164586368284925346022589091893"
+        },
+        {
+          "rank": 157,
+          "country_name": "Suriname",
+          "iso3": "SUR",
+          "gdp": "13851016240.5246",
+          "share_observed_sum": "7.04189580768428e-05",
+          "cumulative_share_observed_sum": "0.9991770859270341",
+          "share_official_world": "0.000069319529038571543637082635495501671453010544189122",
+          "cumulative_share_official_world": "0.98357724843093331681528294631834475513167890146311"
+        },
+        {
+          "rank": 158,
+          "country_name": "Maldives",
+          "iso3": "MDV",
+          "gdp": "13839316145.1881",
+          "share_observed_sum": "7.035947446143952e-05",
+          "cumulative_share_observed_sum": "0.9992474454014956",
+          "share_official_world": "0.000069260974122141682506750820099185741776792939296702",
+          "cumulative_share_official_world": "0.98364650940505545849778969713844394087345569440241"
+        },
+        {
+          "rank": 159,
+          "country_name": "Liberia",
+          "iso3": "LBR",
+          "gdp": "10517079482.6778",
+          "share_observed_sum": "5.346912936356948e-05",
+          "cumulative_share_observed_sum": "0.9993009145308591",
+          "share_official_world": "0.000052634332668491389628107363289506548126922001153075",
+          "cumulative_share_official_world": "0.98369914373772394988741780450173344742158261640356"
+        },
+        {
+          "rank": 160,
+          "country_name": "Gambia, The",
+          "iso3": "GMB",
+          "gdp": "9606579860.65928",
+          "share_observed_sum": "4.8840123549229685e-05",
+          "cumulative_share_observed_sum": "0.9993497546544083",
+          "share_official_world": "0.000048077598065620781153053790716151185372995379599940",
+          "cumulative_share_official_world": "0.98374722133578957066857085829244959860695561178316"
+        },
+        {
+          "rank": 161,
+          "country_name": "Djibouti",
+          "iso3": "DJI",
+          "gdp": "9141300983.30277",
+          "share_observed_sum": "4.647463258527081e-05",
+          "cumulative_share_observed_sum": "0.9993962292869936",
+          "share_official_world": "0.000045749038767886032370637534159199222804507047108045",
+          "cumulative_share_official_world": "0.98379297037455745670094149582660879782976011883027"
+        },
+        {
+          "rank": 162,
+          "country_name": "Bermuda",
+          "iso3": "BMU",
+          "gdp": "7674101281.85475",
+          "share_observed_sum": "3.901534783153989e-05",
+          "cumulative_share_observed_sum": "0.9994352446348251",
+          "share_official_world": "0.000038406213480284068260499365126238842846071524437521",
+          "cumulative_share_official_world": "0.98383137658803774076920199519173503667260619035471"
+        },
+        {
+          "rank": 163,
+          "country_name": "Lesotho",
+          "iso3": "LSO",
+          "gdp": "7177748753.00503",
+          "share_observed_sum": "3.6491877545068005e-05",
+          "cumulative_share_observed_sum": "0.9994717365123702",
+          "share_official_world": "0.000035922141341497561346131911377219234588762224611432",
+          "cumulative_share_official_world": "0.98386729872937923833054812710311225590719495257932"
+        },
+        {
+          "rank": 164,
+          "country_name": "Barbados",
+          "iso3": "BRB",
+          "gdp": "6931634372.03052",
+          "share_observed_sum": "3.5240625075574425e-05",
+          "cumulative_share_observed_sum": "0.9995069771374457",
+          "share_official_world": "0.000034690424283159432719227802675095520209938521600517",
+          "cumulative_share_official_world": "0.98390198915366239776326735490578735142740489110092"
+        },
+        {
+          "rank": 165,
+          "country_name": "Cayman Islands",
+          "iso3": "CYM",
+          "gdp": "6865016286.97666",
+          "share_observed_sum": "3.4901936848147314e-05",
+          "cumulative_share_observed_sum": "0.9995418790742939",
+          "share_official_world": "0.000034357023888474011762739062635181840548456315901166",
+          "cumulative_share_official_world": "0.98393634617755087177503009396842253326795334741682"
+        },
+        {
+          "rank": 166,
+          "country_name": "Guinea-Bissau",
+          "iso3": "GNB",
+          "gdp": "6809806101.37745",
+          "share_observed_sum": "3.4621246704001025e-05",
+          "cumulative_share_observed_sum": "0.9995765003209979",
+          "share_official_world": "0.000034080716071241648819944530020513525918400370659703",
+          "cumulative_share_official_world": "0.98397042689362211342385003849844304679387174778748"
+        },
+        {
+          "rank": 167,
+          "country_name": "Central African Republic",
+          "iso3": "CAF",
+          "gdp": "6742985507.57026",
+          "share_observed_sum": "3.428152891634792e-05",
+          "cumulative_share_observed_sum": "0.9996107818499143",
+          "share_official_world": "0.000033746302190530130172445020618469047452589056516376",
+          "cumulative_share_official_world": "0.98400417319581264355402248351906151584132433684400"
+        },
+        {
+          "rank": 168,
+          "country_name": "Timor-Leste",
+          "iso3": "TLS",
+          "gdp": "6203708382.71607",
+          "share_observed_sum": "3.153982877049139e-05",
+          "cumulative_share_observed_sum": "0.9996423216786847",
+          "share_official_world": "0.000031047407346497259744222621360559535241839120232663",
+          "cumulative_share_official_world": "0.98403522060315914081376670614042207537656617596423"
+        },
+        {
+          "rank": 169,
+          "country_name": "Andorra",
+          "iso3": "AND",
+          "gdp": "6177703887.62295",
+          "share_observed_sum": "3.140762118240018e-05",
+          "cumulative_share_observed_sum": "0.9996737292998671",
+          "share_official_world": "0.000030917263873885704291162770110097097491557486295800",
+          "cumulative_share_official_world": "0.98406613786703302651805786891053217247405773345053"
+        },
+        {
+          "rank": 170,
+          "country_name": "Belize",
+          "iso3": "BLZ",
+          "gdp": "5992221037.38175",
+          "share_observed_sum": "3.0464621128953296e-05",
+          "cumulative_share_observed_sum": "0.9997041939209961",
+          "share_official_world": "0.000029988986583600402742752684638261334699624033273579",
+          "cumulative_share_official_world": "0.98409612685361662692080062159517043380875735748380"
+        },
+        {
+          "rank": 171,
+          "country_name": "Cabo Verde",
+          "iso3": "CPV",
+          "gdp": "5870602665.27225",
+          "share_observed_sum": "2.984630988750836e-05",
+          "cumulative_share_observed_sum": "0.9997340402308836",
+          "share_official_world": "0.000029380328841044107615583914488658207934993971038774",
+          "cumulative_share_official_world": "0.98412550718245767102841620550965909201669235145484"
+        },
+        {
+          "rank": 172,
+          "country_name": "Aruba",
+          "iso3": "ABW",
+          "gdp": "5584653977.9108",
+          "share_observed_sum": "2.8392538678395145e-05",
+          "cumulative_share_observed_sum": "0.999762432769562",
+          "share_official_world": "0.000027949254904454548924658302947479173107464211043040",
+          "cumulative_share_official_world": "0.98415345643736212557734086381260657118979981566588"
+        },
+        {
+          "rank": 173,
+          "country_name": "Curacao",
+          "iso3": "CUW",
+          "gdp": "5106480247.9862",
+          "share_observed_sum": "2.5961489919496818e-05",
+          "cumulative_share_observed_sum": "0.9997883942594815",
+          "share_official_world": "0.000025556161345007898566676514676535585244295065020606",
+          "cumulative_share_official_world": "0.98417901259870713347590754032728310677504411073090"
+        },
+        {
+          "rank": 174,
+          "country_name": "St. Lucia",
+          "iso3": "LCA",
+          "gdp": "5053820309.12313",
+          "share_observed_sum": "2.5693765301841816e-05",
+          "cumulative_share_observed_sum": "0.9998140880247833",
+          "share_official_world": "0.000025292616627580744105044699925132580788924610800851",
+          "cumulative_share_official_world": "0.98420430521533471422001258502720823935583303534170"
+        },
+        {
+          "rank": 175,
+          "country_name": "Faroe Islands",
+          "iso3": "FRO",
+          "gdp": "4485358437.19194",
+          "share_observed_sum": "2.2803689076915674e-05",
+          "cumulative_share_observed_sum": "0.9998368917138603",
+          "share_official_world": "0.000022447662253520866456378412327139804403951225376443",
+          "cumulative_share_official_world": "0.98422675287758823508646896343953537916023698656708"
+        },
+        {
+          "rank": 176,
+          "country_name": "Seychelles",
+          "iso3": "SYC",
+          "gdp": "4045880710.62887",
+          "share_observed_sum": "2.056937189288074e-05",
+          "cumulative_share_observed_sum": "0.9998574610857531",
+          "share_official_world": "0.000020248228760752085131826530759602045145826927093728",
+          "cumulative_share_official_world": "0.98424700110634898717160078997029498120538281349417"
+        },
+        {
+          "rank": 177,
+          "country_name": "Comoros",
+          "iso3": "COM",
+          "gdp": "3508069102.17537",
+          "share_observed_sum": "1.7835122473829304e-05",
+          "cumulative_share_observed_sum": "0.9998752962082269",
+          "share_official_world": "0.000017556668317670742696186349644458556809621133197838",
+          "cumulative_share_official_world": "0.98426455777466665791429697631993943976219243462737"
+        },
+        {
+          "rank": 178,
+          "country_name": "Antigua and Barbuda",
+          "iso3": "ATG",
+          "gdp": "3127445339.50755",
+          "share_observed_sum": "1.5900020505792028e-05",
+          "cumulative_share_observed_sum": "0.9998911962287327",
+          "share_official_world": "0.000015651778487866961690503452532837824345763840836874",
+          "cumulative_share_official_world": "0.98428020955315452487598747977247227758653819846821"
+        },
+        {
+          "rank": 179,
+          "country_name": "Sint Maarten (Dutch part)",
+          "iso3": "SXM",
+          "gdp": "2334256363.82371",
+          "share_observed_sum": "1.1867425333296678e-05",
+          "cumulative_share_observed_sum": "0.999903063654066",
+          "share_official_world": "0.000011682142955123676559612220204018272195116350139992",
+          "cumulative_share_official_world": "0.98429189169610964855254709199267629585873331481835"
+        },
+        {
+          "rank": 180,
+          "country_name": "Grenada",
+          "iso3": "GRD",
+          "gdp": "2332792591.32452",
+          "share_observed_sum": "1.1859983472536102e-05",
+          "cumulative_share_observed_sum": "0.9999149236375385",
+          "share_official_world": "0.000011674817281793903566861150432712987010958711543843",
+          "cumulative_share_official_world": "0.98430356651339144245611395314310900884574427352989"
+        },
+        {
+          "rank": 181,
+          "country_name": "Solomon Islands",
+          "iso3": "SLB",
+          "gdp": "2194730588.18497",
+          "share_observed_sum": "1.115807234614205e-05",
+          "cumulative_share_observed_sum": "0.9999260817098847",
+          "share_official_world": "0.000010983864872991232332897431441488602088047704832643",
+          "cumulative_share_official_world": "0.98431455037826443368844685057455049744783232123473"
+        },
+        {
+          "rank": 182,
+          "country_name": "St. Vincent and the Grenadines",
+          "iso3": "VCT",
+          "gdp": "2143419933.90909",
+          "share_observed_sum": "1.089720752946693e-05",
+          "cumulative_share_observed_sum": "0.9999369789174142",
+          "share_official_world": "0.000010727072856629387701258623800890640893787462454270",
+          "cumulative_share_official_world": "0.98432527745112106307614810919835138808872610869718"
+        },
+        {
+          "rank": 183,
+          "country_name": "Samoa",
+          "iso3": "WSM",
+          "gdp": "1907802601.32481",
+          "share_observed_sum": "9.699322350696716e-06",
+          "cumulative_share_observed_sum": "0.9999466782397649",
+          "share_official_world": "0.0000095478898822942015025879528555629058568749871725346",
+          "cumulative_share_official_world": "0.98433482534100335727765069715120695099458298368435"
+        },
+        {
+          "rank": 184,
+          "country_name": "Turks and Caicos Islands",
+          "iso3": "TCA",
+          "gdp": "1768772452.35929",
+          "share_observed_sum": "8.99248914355802e-06",
+          "cumulative_share_observed_sum": "0.9999556707289085",
+          "share_official_world": "0.0000088520922396450383351610476571604005925468695005118",
+          "cumulative_share_official_world": "0.98434367743324300231598585819886411139517553055385"
+        },
+        {
+          "rank": 185,
+          "country_name": "St. Kitts and Nevis",
+          "iso3": "KNA",
+          "gdp": "1634690029.75338",
+          "share_observed_sum": "8.310810317083012e-06",
+          "cumulative_share_observed_sum": "0.9999639815392255",
+          "share_official_world": "0.0000081810562502279633068199203041354344997231682488112",
+          "cumulative_share_official_world": "0.98435185848949323027929267811916824682967525372210"
+        },
+        {
+          "rank": 186,
+          "country_name": "Sao Tome and Principe",
+          "iso3": "STP",
+          "gdp": "1477834693.78268",
+          "share_observed_sum": "7.5133533553668595e-06",
+          "cumulative_share_observed_sum": "0.9999714948925809",
+          "share_official_world": "0.0000073960497331708423184501205910605819490610580945979",
+          "cumulative_share_official_world": "0.98435925453922640112161112823975930741162431478020"
+        },
+        {
+          "rank": 187,
+          "country_name": "Vanuatu",
+          "iso3": "VUT",
+          "gdp": "1431672587.31693",
+          "share_observed_sum": "7.2786639012862485e-06",
+          "cumulative_share_observed_sum": "0.9999787735564821",
+          "share_official_world": "0.0000071650244117022283698730957674978567825226680842452",
+          "cumulative_share_official_world": "0.98436641956363810334998100133552680526840683744828"
+        },
+        {
+          "rank": 188,
+          "country_name": "Dominica",
+          "iso3": "DMA",
+          "gdp": "1412259860.37773",
+          "share_observed_sum": "7.179969048811152e-06",
+          "cumulative_share_observed_sum": "0.999985953525531",
+          "share_official_world": "0.0000070678704509088961751215906348453359848685478701985",
+          "cumulative_share_official_world": "0.98437348743408901224615612292616165060439170599615"
+        },
+        {
+          "rank": 189,
+          "country_name": "Tonga",
+          "iso3": "TON",
+          "gdp": "851562745.490774",
+          "share_observed_sum": "4.329369068174942e-06",
+          "cumulative_share_observed_sum": "0.9999902828945991",
+          "share_official_world": "0.0000042617759909562916979152724613802835245280918169182",
+          "cumulative_share_official_world": "0.98437774921007996853785403819862303088791623408797"
+        },
+        {
+          "rank": 190,
+          "country_name": "Micronesia, Fed. Sts.",
+          "iso3": "FSM",
+          "gdp": "503824525.612222",
+          "share_observed_sum": "2.56145812921439e-06",
+          "cumulative_share_observed_sum": "0.9999928443527284",
+          "share_official_world": "0.0000025214668892914527279768738977202012491541273343475",
+          "cumulative_share_official_world": "0.98438027067696925999058201507252075108916538821530"
+        },
+        {
+          "rank": 191,
+          "country_name": "Kiribati",
+          "iso3": "KIR",
+          "gdp": "501488445.453292",
+          "share_observed_sum": "2.549581431655222e-06",
+          "cumulative_share_observed_sum": "0.99999539393416",
+          "share_official_world": "0.0000025097756188748030886072129584910555128245004720503",
+          "cumulative_share_official_world": "0.98438278045258813479367062228547924214467821271577"
+        },
+        {
+          "rank": 192,
+          "country_name": "Palau",
+          "iso3": "PLW",
+          "gdp": "372641388.767285",
+          "share_observed_sum": "1.8945193534987913e-06",
+          "cumulative_share_observed_sum": "0.9999972884535135",
+          "share_official_world": "0.0000018649408188585801876882498879273211141314172114219",
+          "cumulative_share_official_world": "0.98438464539340699337385831053536716946579234413299"
+        },
+        {
+          "rank": 193,
+          "country_name": "Marshall Islands",
+          "iso3": "MHL",
+          "gdp": "309318883.778787",
+          "share_observed_sum": "1.5725859482761849e-06",
+          "cumulative_share_observed_sum": "0.9999988610394618",
+          "share_official_world": "0.0000015480336586097355840991713151900093156027365855368",
+          "cumulative_share_official_world": "0.98438619342706560310944240970668235947510794686957"
+        },
+        {
+          "rank": 194,
+          "country_name": "Naoero",
+          "iso3": "NRU",
+          "gdp": "162623004.146925",
+          "share_observed_sum": "8.267799497518182e-07",
+          "cumulative_share_observed_sum": "0.9999996878194115",
+          "share_official_world": "8.1387169450575642442780560981704904101507130216366E-7",
+          "cumulative_share_official_world": "0.98438700729876010886586683751229217652414896194087"
+        },
+        {
+          "rank": 195,
+          "country_name": "Tuvalu",
+          "iso3": "TUV",
+          "gdp": "61404180.4280842",
+          "share_observed_sum": "3.1218058893448984e-07",
+          "cumulative_share_observed_sum": "1.0000000000000004",
+          "share_official_world": "3.0730661161314587360347278750959015191057393679147E-7",
+          "cumulative_share_official_world": "0.98438731460537172201174044098507968611430087251481"
+        }
+      ]
+    }
+  }
+}

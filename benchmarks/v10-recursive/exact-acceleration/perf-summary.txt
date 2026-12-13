@@ -1,0 +1,61 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 2K of event 'cpu-clock:u'
+# Event count (approx.): 26303030040
+#
+# Overhead  Symbol                                                                                                                                                                                                                                    IPC   [IPC Coverage]
+# ........  ........................................................................................................................................................................................................................................  ....................
+#
+    52.69%  [.] (anonymous namespace)::advance((anonymous namespace)::World const&, int, int const*, bool const*, bool const*, double const*, double const*, (anonymous namespace)::Model const&, (anonymous namespace)::Step&) [clone .constprop.0]  -      -            
+            |          
+             --52.61%--0xffffffffffffffff
+
+    17.05%  [.] __ieee754_pow_fma                                                                                                                                                                                                                     -      -            
+            |          
+            |--9.29%--exp_inline (inlined)
+            |          __ieee754_pow_fma
+            |          __pow (inlined)
+            |          (anonymous namespace)::advance((anonymous namespace)::World const&, int, int const*, bool const*, bool const*, double const*, double const*, (anonymous namespace)::Model const&, (anonymous namespace)::Step&) [clone .constprop.0]
+            |          0xffffffffffffffff
+            |          
+            |--4.92%--log_inline (inlined)
+            |          __ieee754_pow_fma
+            |          __pow (inlined)
+            |          (anonymous namespace)::advance((anonymous namespace)::World const&, int, int const*, bool const*, bool const*, double const*, double const*, (anonymous namespace)::Model const&, (anonymous namespace)::Step&) [clone .constprop.0]
+            |          0xffffffffffffffff
+            |          
+            |--1.57%--__ieee754_pow_fma
+            |          __pow (inlined)
+            |          (anonymous namespace)::advance((anonymous namespace)::World const&, int, int const*, bool const*, bool const*, double const*, double const*, (anonymous namespace)::Model const&, (anonymous namespace)::Step&) [clone .constprop.0]
+            |          0xffffffffffffffff
+            |          
+             --1.27%--top12 (inlined)
+
+    15.40%  [.] __expm1                                                                                                                                                                                                                               -      -            
+            |
+            ---(anonymous namespace)::advance((anonymous namespace)::World const&, int, int const*, bool const*, bool const*, double const*, double const*, (anonymous namespace)::Model const&, (anonymous namespace)::Step&) [clone .constprop.0]
+               0xffffffffffffffff
+
+     5.26%  [.] f_physical_values_delivery                                                                                                                                                                                                            -      -            
+            |
+            ---0xffffffffffffffff
+
+     3.57%  [.] __log1p                                                                                                                                                                                                                               -      -            
+            |
+            ---(anonymous namespace)::advance((anonymous namespace)::World const&, int, int const*, bool const*, bool const*, double const*, double const*, (anonymous namespace)::Model const&, (anonymous namespace)::Step&) [clone .constprop.0]
+               0xffffffffffffffff
+
+     2.00%  [.] __memmove_avx_unaligned_erms_rtm                                                                                                                                                                                                      -      -            
+     1.54%  [.] pow@@GLIBC_2.29                                                                                                                                                                                                                       -      -            
+            |
+            ---(anonymous namespace)::advance((anonymous namespace)::World const&, int, int const*, bool const*, bool const*, double const*, double const*, (anonymous namespace)::Model const&, (anonymous namespace)::Step&) [clone .constprop.0]
+               0xffffffffffffffff
+
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

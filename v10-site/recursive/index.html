@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="publication-version" content="3418553c712a64ba510d5796f456bc269017a3db">
+  <meta name="description" content="Рекурсивный этап F модели AI Race: завершённые расчёты, зафиксированные правила, парные интервалы и численная точность.">
+  <title>AI Race · Рекурсивный этап F</title>
+  <link rel="stylesheet" href="recursive.css?v=3418553c712a64ba510d5796f456bc269017a3db">
+  <script src="recursive.js?v=3418553c712a64ba510d5796f456bc269017a3db" defer></script>
+</head>
+<body>
+  <a class="skip" href="#results">К результатам</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span><span>AI Race <small>модель v10</small></span></a>
+      <nav aria-label="Документы">
+        <a href="model.md">Математическая модель</a>
+        <a href="report.md">Отчёт</a>
+        <a href="data/publication.json?v=3418553c712a64ba510d5796f456bc269017a3db">Данные JSON</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Рекурсивное согласование · этап F</p>
+      <h1 id="page-title">Какие правила выдерживают<br class="desktop-break"> усложнение структуры?</h1>
+      <p class="lede">Завершённые расчёты одной модели: политические правила, общий рынок ресурсов и несколько уровней согласования. Здесь видны и результаты, и пределы их точности.</p>
+      <div id="synthetic-warning" class="notice notice-danger" hidden><strong>Синтетическая проверка интерфейса.</strong> Показанные числа не являются результатами исследования.</div>
+      <div id="load-status" class="notice" role="status">Загружаем сохранённые результаты…</div>
+      <div id="f1-warning" class="notice notice-danger" hidden></div>
+      <div id="coverage" class="coverage-grid" aria-label="Охват завершённых расчётов"></div>
+    </section>
+
+    <section class="explorer" id="results" aria-labelledby="explorer-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Сравнение в одном сценарии</p><h2 id="explorer-title">Выберите вопрос к модели</h2></div>
+        <a class="text-link" href="data/comparisons.csv">Сравнения CSV ↗</a>
+      </div>
+      <div class="stage-tabs" id="stage-tabs" role="group" aria-label="Этап расчёта">
+        <button type="button" data-stage="f2" aria-pressed="true"><span>F2</span> Перенос правил</button>
+        <button type="button" data-stage="f3" aria-pressed="false"><span>F3</span> Повторный поиск</button>
+        <button type="button" data-stage="f4" aria-pressed="false"><span>F4</span> Структура</button>
+      </div>
+      <div class="filters">
+        <label>Мировые ресурсные доли<select id="measure"><option value="nominal">Номинальный ВВП</option><option value="ppp">ППС</option></select></label>
+        <label>Страна в фокусе<select id="focal"></select></label>
+        <label>Цель выбора правил<select id="objective"></select></label>
+        <label class="structure-filter">Структура и модельный сценарий<select id="structure"></select></label>
+      </div>
+      <p class="filter-help">Политические правила выбраны до финальной выборки. Численная точность показана отдельно и не является политическим режимом.</p>
+      <div id="case-view" aria-live="polite"></div>
+    </section>
+
+    <section class="two-col methods" aria-labelledby="reading-title">
+      <article class="card">
+        <p class="eyebrow">Значение результата</p><h2 id="reading-title">Преимущество требует двух проверок</h2>
+        <p>Парный интервал должен отличать кандидатов, а измеренная ошибка уточнения — покрывать выбранный сценарий. Стабильность маленькой игры не доказывает точность большой.</p>
+        <p>Для P5 важны и наблюдения в хвосте, и разрешение bootstrap. Нехватка любого из них сохраняет неопределённость.</p>
+        <a class="text-link" href="report.md">Прочитать выводы и оговорки ↗</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Один набор ресурсов</p><h2>Глубина не создаёт новых активов</h2>
+        <p>Во всех уровнях остаются те же акторы Forbes. Группировка — структурное предположение. Доли ресурсов и голоса — отдельные параметры; доля богатства не считается измеренной политической властью.</p>
+        <p>Непокрытая наблюдениями доля мирового ВВП отмечена отдельно. Она не распределяется незаметно между шестью странами.</p>
+        <a class="text-link" href="data/empirical.json">Посмотреть ресурсные данные ↗</a>
+      </article>
+    </section>
+
+    <section class="f1-section" aria-labelledby="f1-title">
+      <div class="section-head"><div><p class="eyebrow">F1 · независимые измерения</p><h2 id="f1-title">Численная точность и чувствительности</h2></div><a class="text-link" href="data/f1_comparisons.csv">Измерения CSV ↗</a></div>
+      <p class="section-note">Изменение покрытия или вычислительного блока проверяет представление той же игры. Изменение корреляции или структуры меняет модель. Разрешение построить описательную карту сценариев не является сертификатом сходимости или сообщением, что все проверки точности пройдены.</p>
+      <div id="f1-view"></div>
+    </section>
+
+    <section class="provenance-section" aria-labelledby="provenance-title">
+      <div class="section-head"><div><p class="eyebrow">Проверяемое происхождение</p><h2 id="provenance-title">От квитанции до графика</h2></div><a class="text-link" href="manifest.json">Манифест файлов ↗</a></div>
+      <p class="section-note">Страница читает сохранённый JSON. Модель, поиск и статистические тесты в браузере не выполняются. Графики SVG построены из тех же проверенных значений.</p>
+      <details class="card" id="provenance-details"><summary>Исходный код, исполняемый файл и входные данные</summary><dl id="provenance"></dl></details>
+      <div class="downloads"><a href="report.md">Отчёт Markdown</a><a href="data/selected_profiles.csv">Зафиксированные финалисты</a><a href="data/country_outcomes.csv">Все шесть стран</a><a href="data/course_metrics.csv">Lag80 и D4</a><a href="data/annual_trajectories.csv">Годовые ряды</a><a href="data/search_validation.csv">Поиск и validation</a><a href="data/coverage.csv">Охват сценариев</a><a href="data/raw_files.csv">Все сырые NDJSON.gz</a></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><p>AI Race / v10 / recursive · D, T и H — операционные классы этой модели. Они не измеряют гражданские права или политические свободы.</p><a href="model.md">Спецификация модели ↗</a></footer>
+  <noscript><div class="wrap notice">Для выбора сценария нужен JavaScript. <a href="report.md">Полный статический отчёт</a> и <a href="data/publication.json?v=3418553c712a64ba510d5796f456bc269017a3db">JSON</a> доступны без него.</div></noscript>
+</body>
+</html>

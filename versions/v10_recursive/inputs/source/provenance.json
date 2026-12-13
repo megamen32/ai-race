@@ -1,0 +1,637 @@
+{
+  "schema_version": "1.0",
+  "archive": {
+    "filename": "gdp_forbes_analysis_2026-12-13(1).zip",
+    "sha256": "510ca6a61548b80bac6242e5a79d5ca50efc746f83396d3c44602b5bce062aa8",
+    "bytes": 966206
+  },
+  "original_members": [
+    {
+      "name": "analyze_gdp.py",
+      "bytes": 7766,
+      "sha256": "455c8bbcdd0891046af88a875ea19788c8040364675fc8371d116460b34e6dcb",
+      "role": "inspected_methodology_reference"
+    },
+    {
+      "name": "analyze_forbes.py",
+      "bytes": 9121,
+      "sha256": "3178d5869bba0044f2770d21bf561abeeb074e6b80bb57ab78bac4d93ac75b4f",
+      "role": "inspected_methodology_reference"
+    },
+    {
+      "name": "gdp_data/world_ppp_2025.csv",
+      "bytes": 5769,
+      "sha256": "60b747a99e630bdcd2956d574cd0f976a1ec688814b3eabf72e56e1b32a49d6e",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_data/world_nominal_2025.csv",
+      "bytes": 5780,
+      "sha256": "d1ce9c2c610e75da06624b4bcd98e9f5cec86b32d2bedfad42d9dbd565d21a58",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_data/world_ppp_2023.csv",
+      "bytes": 6175,
+      "sha256": "25858225c3307d6d7f4e11ec89c31a2e4556cc23cd5ac75b4c72f5fcc3da103d",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_data/world_nominal_2023.csv",
+      "bytes": 6363,
+      "sha256": "f71e84f691d978351830c79cbcc9c51370c3627f1b9a4d1d4d2133786e53bb37",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_data/world_nominal_2024.csv",
+      "bytes": 6232,
+      "sha256": "deb00a08491719d65b87781289b21e769b54c48bfe15cdb084d5f1d26fdac803",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_data/world_ppp_2024.csv",
+      "bytes": 6114,
+      "sha256": "a1cd89f078278cd7782e90d1a6bbe4026c3a7583c7af5e19a74100fcf70a24d0",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_data/world_metadata.json",
+      "bytes": 996,
+      "sha256": "dbc37756dc0b0419e5b1a2f7e091e4a14bfa3ddfed37fc8877778481e0b26502",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "gdp_data/wb_nominal_2023_2025.json",
+      "bytes": 168677,
+      "sha256": "be4a633c094868b6685dfb3a71e6d30b3a213515f639d440b780fc8efc1d4c44",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_data/wb_ppp_2023_2025.json",
+      "bytes": 184718,
+      "sha256": "a7a9653a0e101081105ee37dea98bf992a413ce80600517cbc2fa683dd0146b1",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_data/wb_countries.json",
+      "bytes": 113954,
+      "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "forbes_data/world_2026.csv",
+      "bytes": 316635,
+      "sha256": "f6163aa5d32a61e90e68a8d5e9f5f880f9292c462990ef1814bd4cfa065374e2",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "forbes_data/world_2025.csv",
+      "bytes": 202653,
+      "sha256": "7795e4f2fd23aa1c1ad38604fb5ecd8202f741f0cf297c43d3316b2f3c059a25",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "forbes_data/forbes_metadata.json",
+      "bytes": 5143,
+      "sha256": "6c6448a11a8244890cf04df6e7a96361969fe1230c2709ecfeb731f4d8097f9b",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "forbes_data/independent_truncated_fit.csv",
+      "bytes": 2123,
+      "sha256": "c7fb94b0b26aedbaac511be973e5c129c1f3b071b0d58b36961a2ef2864d9217",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "forbes_data/independent_gp_check.csv",
+      "bytes": 1639,
+      "sha256": "bb0ffea8a19c343f6011bd439225ca258241d5cfbb216ddfa484f4ac65eb6d84",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_results/summary.json",
+      "bytes": 2892,
+      "sha256": "aae34991ce8eb45d5657cef67d0ad3c804622f3dce08d83aa3bf9963a83cd223",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "gdp_results/summary.csv",
+      "bytes": 1691,
+      "sha256": "1c5eb597979443cb64e9eeea619273dce976cdb9ea668adf0e60fcb86544fcd2",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_results/distribution_fits.csv",
+      "bytes": 2373,
+      "sha256": "13af99dbc67c20e8df1b2a15edb73efc52cb95fa416ec2c403a5667e261f6064",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "gdp_results/year_robustness.csv",
+      "bytes": 192,
+      "sha256": "9d94e546a6ff6a7302d86286fd61895cf57f213e930e2003715226b686b2b178",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "gdp_results/world_ppp_2024_ranked.csv",
+      "bytes": 14769,
+      "sha256": "3074e57638c73a45c671496b9a01aa63c2d3ded92662dfb3c4f305c2ec4283b7",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "gdp_results/world_nominal_2024_ranked.csv",
+      "bytes": 15110,
+      "sha256": "643f4c9eac8e8092e76dfe030919b0a328daf7a45ad1a509db4748f1a45e8fcf",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "forbes_results/china_ranked.csv",
+      "bytes": 69079,
+      "sha256": "7d21e1551d50ee299364f261b83c8c78ab3030566e9e5693e9ab6e8cb3a0d80a",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "forbes_results/germany_ranked.csv",
+      "bytes": 30080,
+      "sha256": "49c71ee066eddb0f663ec5887cd89e73ebe8b69e4a1dc58bc32fbf95cc0467cf",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "forbes_results/year_robustness.csv",
+      "bytes": 11838,
+      "sha256": "cc03d268096405f16016429aa588bcf84f7b59ecd44ce3adf28250e2fea92ee3",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "forbes_results/japan_ranked.csv",
+      "bytes": 5839,
+      "sha256": "d22eacac3405ff55825a68bfd022c3ee0ae22b3bae728b816471b05100cea22a",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "forbes_results/distribution_fits.csv",
+      "bytes": 10473,
+      "sha256": "26db5f1b16b10017f0a3a9d1e01d992c03b0e163134557d3efa61b4469a84dab",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "forbes_results/world_ranked.csv",
+      "bytes": 484494,
+      "sha256": "71ef078723b1df5f41e6fb5a2b63edc369190668a1e96a34effbcc81f0615604",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "forbes_results/russia_ranked.csv",
+      "bytes": 20879,
+      "sha256": "bdbbe7f35782854c749f1a10e76f7a56a7d74f8c7dd80fa62249b6c5fb2fd758",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "forbes_results/united_states_ranked.csv",
+      "bytes": 147314,
+      "sha256": "ae0084fbce0685203a89cf22ad555ed0fc6992fed0e25582a16181c42d6caa66",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "forbes_results/summary.csv",
+      "bytes": 12533,
+      "sha256": "f2b48bc22ced349e00cd9d10db34eb539267bb9eb211e0eda0ea074ff0c35381",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "forbes_results/india_ranked.csv",
+      "bytes": 30605,
+      "sha256": "14b918e3bdbe50d7b2945c36ac145c87c90948afb04aae040f9a26c2c15e5ffe",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "forbes_results/summary.json",
+      "bytes": 19489,
+      "sha256": "6157bb857f4152073058f81901ee82633d5b4635a9893151cff4975a61b74a65",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "gdp_forbes_report.md",
+      "bytes": 22575,
+      "sha256": "1fdbd193e6c8e5b03adbb469ac616c85269a1bc62fbcf7215e2fa714e61df01d",
+      "role": "inspected_methodology_reference"
+    },
+    {
+      "name": "forbes_concentration.png",
+      "bytes": 164236,
+      "sha256": "c0496f46c31bfc3fced10b929eadde01dab2ecdd42c2969accece4d910567600",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "forbes_concentration.svg",
+      "bytes": 97469,
+      "sha256": "ee22970cf11d4d5ebaf35574a139d8a827720eebbcce69af3083247ccb44178f",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "forbes_rank_curves.png",
+      "bytes": 309335,
+      "sha256": "15f1a13d5d7e33ffd9fe528eafb45d22b8c73dca57da19fb5c1592fe9e72ce46",
+      "role": "not_copied_outside_selected_scope"
+    },
+    {
+      "name": "world_denominators.json",
+      "bytes": 343,
+      "sha256": "de462477c99d7e6019dcad6e8f6ccdfb4db95daa85dc2352b2dacad9d95b7ad8",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "environment.json",
+      "bytes": 142,
+      "sha256": "4b1903580454347365bfed55981c887eec69589989124ad4dc6f0529c472274f",
+      "role": "selected_data_or_metadata"
+    },
+    {
+      "name": "requirements.txt",
+      "bytes": 30,
+      "sha256": "80a99a0c63fa6519d6eea6737550e563e0520a66120e976256264ba1ec7bc143",
+      "role": "not_copied_outside_selected_scope"
+    }
+  ],
+  "original_source_metadata": {
+    "gdp": {
+      "source": "World Bank WDI API",
+      "country_metadata_url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "nominal_source_url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?date=2023:2025&format=json&per_page=1000",
+      "ppp_source_url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.PP.CD?date=2023:2025&format=json&per_page=1000",
+      "updated": "2026-11-11",
+      "retrieved": "2026-12-13",
+      "selection": "Non-aggregate economies with positive nonmissing observation in each year; regional code NA excluded; no mixing years",
+      "notes": [
+        "Countries and separately reported economies; not a roster of sovereign states",
+        "Taiwan absent in World Bank WDI country series; some small and conflict-affected economies missing",
+        "National GDP in current USD or current international dollars; not inflation-adjusted growth",
+        "Use observed sum for ranked-sample concentration, provide WLD denominator comparison separately"
+      ]
+    },
+    "forbes": {
+      "dataset": "Forbes annual World Billionaires 2026",
+      "api_source_url": "https://www.forbes.com/forbesapi/person/billionaires/2026/position/true.json",
+      "list_url": "https://www.forbes.com/billionaires/",
+      "retrieved_date": "2026-12-13",
+      "wealth_valuation_date": "2026-03-01",
+      "publication_date": "2026-03-10",
+      "raw_json_file": "forbes_2026.json",
+      "raw_sha256": "07d7baa15664f8ee6f986b1603df6cde48d16463eb50491dee6b3d08df2f7909",
+      "world_csv_file": "world_2026.csv",
+      "rows": 3428,
+      "unit": "netWorth is millions of US dollars; divide by1000 for billions",
+      "source_value_field": "finalWorth",
+      "source_country_field": "countryOfCitizenship",
+      "grouping": "Citizenship as classified by Forbes, not country of residence. China, Hong Kong, Macao, Taiwan are separate categories in source.",
+      "countryOfResidence_note": "CSV countryOfResidence copies API country field, retained separately; grouping always uses countryOfCitizenship.",
+      "source_name_field": "personName",
+      "observation_unit": "Forbes listing. Usually an individual, sometimes person & family; do not treat each as identical unit of pure personal wealth.",
+      "threshold": "Every included observation has finalWorth>=1000 million USD; this is a left-truncated wealth sample, not all population wealth.",
+      "methodology_url": "https://www.forbes.com/sites/chasewithorn/2026/03/10/2026-worlds-billionaires-list-facts-and-figures/",
+      "press_release_url": "https://www.forbes.com/sites/pr/2026/03/10/forbes-40th-annual-worlds-billionaires-list-elon-musk-is-worlds-richest-person-ever-recorded/",
+      "china_validation_url": "https://www.forbes.com/sites/ywang/2026/03/10/the-10-richest-chinese-billionaires-2026/",
+      "web_refs": [
+        "turn458435771view0",
+        "turn458435771view1",
+        "turn458435771view2",
+        "turn970859929view0"
+      ],
+      "country_counts": {
+        "United States": 992,
+        "France": 53,
+        "Spain": 44,
+        "Mexico": 24,
+        "Canada": 81,
+        "India": 229,
+        "Italy": 90,
+        "China": 539,
+        "Germany": 212,
+        "Japan": 44,
+        "Hong Kong": 71,
+        "Chile": 6,
+        "Austria": 8,
+        "Switzerland": 44,
+        "Netherlands": 13,
+        "Russia": 149,
+        "Brazil": 70,
+        "Israel": 41,
+        "Czech Republic": 12,
+        "Indonesia": 35,
+        "Nigeria": 4,
+        "Vietnam": 8,
+        "Greece": 21,
+        "South Korea": 50,
+        "Australia": 56,
+        "Sweden": 50,
+        "Cyprus": 10,
+        "United Kingdom": 57,
+        "Saudi Arabia": 12,
+        "Thailand": 22,
+        "Norway": 18,
+        "Ireland": 13,
+        "Denmark": 8,
+        "Philippines": 15,
+        "South Africa": 8,
+        "Taiwan": 66,
+        "United Arab Emirates": 8,
+        "Colombia": 4,
+        "Singapore": 55,
+        "Malaysia": 25,
+        "Turkey": 40,
+        "Venezuela": 1,
+        "New Zealand": 4,
+        "Egypt": 6,
+        "Eswatini (Swaziland)": 1,
+        "Belgium": 18,
+        "St. Kitts and Nevis": 2,
+        "Ukraine": 7,
+        "Kazakhstan": 8,
+        "Portugal": 1,
+        "Argentina": 5,
+        "Monaco": 2,
+        "Georgia": 2,
+        "Poland": 12,
+        "Qatar": 2,
+        "Peru": 1,
+        "Hungary": 6,
+        "Romania": 5,
+        "Finland": 7,
+        "Belize": 1,
+        "Oman": 1,
+        "Lebanon": 6,
+        "Algeria": 1,
+        "Guernsey": 1,
+        "Bulgaria": 2,
+        "Slovakia": 2,
+        "Estonia": 2,
+        "Croatia": 1,
+        "Nepal": 1,
+        "Tanzania": 1,
+        "Zimbabwe": 1,
+        "Albania": 1,
+        "Morocco": 3,
+        "Afghanistan": 1,
+        "Pakistan": 1,
+        "Armenia": 1,
+        "Liechtenstein": 1,
+        "Luxembourg": 1,
+        "Iceland": 1,
+        "Barbados": 1
+      },
+      "total_wealth_usd_billion": "20050.3",
+      "china": {
+        "csv": "china_2026.csv",
+        "n": 539,
+        "total_usd_billion": "2175.3",
+        "top10_usd_billion": "414.5",
+        "validation": "Count539 and top10sum414.5 match official China article exactly."
+      },
+      "india": {
+        "csv": "india_2026.csv",
+        "n": 229,
+        "total_usd_billion": "1019.2",
+        "top10_usd_billion": "368.3",
+        "validation": "Count229 and top10sum368.3 match official India article values (headline text rounds to368)."
+      },
+      "notes": [
+        "Annual wealth observations were downloaded from the year-specific Forbes endpoint, not realtime rtb.",
+        "API full list count3428 equals official annual list count. All naturalId and uri keys unique; all finalWorth>=1000.",
+        "Descriptions and citizenship metadata can be revised after publication. Downloaded annual2026 API has992 US-citizenship entries, whereas launch press release states989. Preserve the observed API counts and disclose vintage if reporting US counts; do not silently force launch counts.",
+        "The annual API can contain later-updated biographies; those biographies were not used as valuation data.",
+        "Forbes includes stakes in public/private companies, real estate and other assets, subtracts known debt, and sometimes consolidates spouse/children wealth under founder, marked &family.",
+        "Shares computed from this list measure share of listed billionaire wealth, not national GDP, all national household wealth, or resources under political control.",
+        "No list truncation or filtering beyond citizenship was applied. All3428 world entries retained."
+      ],
+      "india_validation_url": "https://www.forbes.com/sites/naazneenkarmali/2026/03/10/the-10-richest-indian-billionaires-2026/"
+    }
+  },
+  "source_analysis_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "retrieved": "2026-12-13"
+  },
+  "selection": {
+    "gdp_year": 2024,
+    "forbes_year": 2026,
+    "gdp_all_ranked_rows": true,
+    "gdp_scenarios": [
+      "nominal",
+      "ppp"
+    ],
+    "forbes_country_crosswalk": {
+      "USA": {
+        "forbes_country": "United States",
+        "gdp_country": "United States"
+      },
+      "CHN": {
+        "forbes_country": "China",
+        "gdp_country": "China"
+      },
+      "DEU": {
+        "forbes_country": "Germany",
+        "gdp_country": "Germany"
+      },
+      "IND": {
+        "forbes_country": "India",
+        "gdp_country": "India"
+      },
+      "RUS": {
+        "forbes_country": "Russia",
+        "gdp_country": "Russian Federation"
+      },
+      "JPN": {
+        "forbes_country": "Japan",
+        "gdp_country": "Japan"
+      }
+    },
+    "forbes_fields_retained": [
+      "rank_in_country",
+      "wealth_usd_billion",
+      "share_in_country",
+      "cumulative_share"
+    ],
+    "forbes_fields_omitted": [
+      "name",
+      "netWorth",
+      "countryOfResidence",
+      "globalRank",
+      "position",
+      "uri",
+      "includesFamily",
+      "year",
+      "sourceOfWealth"
+    ],
+    "forbes_country_inherited_from_container": true,
+    "forbes_year_inherited_from_document": true,
+    "netWorth_millions_redundant_with_wealth_usd_billion": true,
+    "top_fraction_filter_applied": false,
+    "nominal_and_ppp_merged": false,
+    "fits_refitted": false,
+    "simulations_executed": false
+  },
+  "coverage_differences": {
+    "nominal_economies_missing_from_ppp": [
+      {
+        "iso3": "LIE",
+        "country_name": "Liechtenstein"
+      },
+      {
+        "iso3": "MCO",
+        "country_name": "Monaco"
+      },
+      {
+        "iso3": "NCL",
+        "country_name": "New Caledonia"
+      },
+      {
+        "iso3": "PYF",
+        "country_name": "French Polynesia"
+      },
+      {
+        "iso3": "VEN",
+        "country_name": "Venezuela, RB"
+      }
+    ],
+    "ppp_economies_missing_from_nominal": []
+  },
+  "missing_source_data": [
+    {
+      "name": "forbes_2026.json",
+      "archive_member_present": false,
+      "raw_sha256_as_supplied_in_metadata": "07d7baa15664f8ee6f986b1603df6cde48d16463eb50491dee6b3d08df2f7909",
+      "hash_independently_verified": false,
+      "available_substitute": "forbes_data/world_2026.csv and ranked country CSVs"
+    },
+    {
+      "name": "forbes_2025.json",
+      "archive_member_present": false,
+      "available_substitute": "forbes_data/world_2025.csv (not selected for this package)"
+    },
+    {
+      "name": "unobserved_GDP_economies",
+      "notes": "Taiwan and other missing economies; no invented zero or proxy rows"
+    },
+    {
+      "name": "controlled_resources_and_political_control",
+      "notes": "No corporate-control, public-budget, or investment-program measures"
+    },
+    {
+      "name": "empirical_W_and_below_Forbes_hierarchy",
+      "notes": "No empirical execution W or observed group distributions below listed billionaire wealth"
+    }
+  ],
+  "proxy_limitations": [
+    "Forbes shares cover listed billionaire wealth by citizenship, not all national wealth or controlled resources.",
+    "Source entries can represent a person and family; no splitting or deduplication beyond the source was performed.",
+    "Source annual wealth valuation and later-updated citizenship metadata have different vintages.",
+    "GDP is a flow; wealth is a stock. Cross-level multiplication is a model index, not a national-accounts identity.",
+    "Fit rankings describe a restricted model comparison; they neither calibrate politics nor establish causal laws.",
+    "Synthetic extrapolation below the Forbes cutoff and below observed levels is a model choice without supplied observations."
+  ],
+  "integrity_checks": {
+    "gdp": {
+      "world_nominal_2024": {
+        "row_count": 200,
+        "ranks_contiguous": true,
+        "source_fields_preserved": true,
+        "exact_sum_minus_archived_observed_sum": "0.0027026",
+        "final_source_cumulative_share": "1.0"
+      },
+      "world_ppp_2024": {
+        "row_count": 195,
+        "ranks_contiguous": true,
+        "source_fields_preserved": true,
+        "exact_sum_minus_archived_observed_sum": "-0.0104208",
+        "final_source_cumulative_share": "1.0000000000000004"
+      }
+    },
+    "forbes": {
+      "USA": {
+        "row_count": 992,
+        "ranks_contiguous": true,
+        "source_fields_preserved": true,
+        "personal_details_omitted": true,
+        "sum_of_source_wealth_decimal_values": "8432.4",
+        "source_summary_total_wealth_usd_billion": "8432.4",
+        "final_source_cumulative_share": "1.0000000000000002"
+      },
+      "CHN": {
+        "row_count": 539,
+        "ranks_contiguous": true,
+        "source_fields_preserved": true,
+        "personal_details_omitted": true,
+        "sum_of_source_wealth_decimal_values": "2175.3",
+        "source_summary_total_wealth_usd_billion": "2175.3",
+        "final_source_cumulative_share": "0.9999999999999993"
+      },
+      "DEU": {
+        "row_count": 212,
+        "ranks_contiguous": true,
+        "source_fields_preserved": true,
+        "personal_details_omitted": true,
+        "sum_of_source_wealth_decimal_values": "1016.2",
+        "source_summary_total_wealth_usd_billion": "1016.2",
+        "final_source_cumulative_share": "1.0000000000000007"
+      },
+      "IND": {
+        "row_count": 229,
+        "ranks_contiguous": true,
+        "source_fields_preserved": true,
+        "personal_details_omitted": true,
+        "sum_of_source_wealth_decimal_values": "1019.2",
+        "source_summary_total_wealth_usd_billion": "1019.1999999999998",
+        "final_source_cumulative_share": "1.0000000000000007"
+      },
+      "RUS": {
+        "row_count": 149,
+        "ranks_contiguous": true,
+        "source_fields_preserved": true,
+        "personal_details_omitted": true,
+        "sum_of_source_wealth_decimal_values": "652.7",
+        "source_summary_total_wealth_usd_billion": "652.7",
+        "final_source_cumulative_share": "0.9999999999999993"
+      },
+      "JPN": {
+        "row_count": 44,
+        "ranks_contiguous": true,
+        "source_fields_preserved": true,
+        "personal_details_omitted": true,
+        "sum_of_source_wealth_decimal_values": "228.9",
+        "source_summary_total_wealth_usd_billion": "228.89999999999998",
+        "final_source_cumulative_share": "1.0"
+      }
+    },
+    "gdp_fit_count": 14,
+    "forbes_fit_count": 42
+  },
+  "prepared_artifacts": [
+    {
+      "filename": "gdp_2024.json",
+      "sha256": "268b820d001da4ed0e16af9fe3bfddbf592ec3b03112963509f35e09d9765755",
+      "bytes": 187238
+    },
+    {
+      "filename": "forbes_2026.json",
+      "sha256": "59f04ddff814026cfeb87f979bda06e40c01bc0e87de9f314239645b32023fbc",
+      "bytes": 441378
+    },
+    {
+      "filename": "distribution_fits.json",
+      "sha256": "27239cb09b273456c3c0d0b7a828d510436382f6c9c6dabd17779d5eab5e9ab5",
+      "bytes": 29328
+    },
+    {
+      "filename": "README.md",
+      "sha256": "44bb2bd466841b82558951dadf974781b3c09b6f3347cf3a38b78a9c8352cc67",
+      "bytes": 7118
+    }
+  ],
+  "preparation_script": {
+    "filename": "prepare_stage_f_inputs.py",
+    "sha256": "e356919972747f0804d59e96cf1cc3f43af3f6d374e43324360a5062412a4190"
+  }
+}

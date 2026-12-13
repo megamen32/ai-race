@@ -60,9 +60,15 @@ const sourceText=await fs.readFile(path.join(root,'article.md'),'utf8');
 const options={sourceText,marked,data:fixture,base:'https://github.com/megamen32/ai-race/blob/'+'a'.repeat(40)+'/',
   revision:'a'.repeat(40),renderResourceExperiment:()=>'<section id="resource-experiment">Учебный опыт</section>'};
 const built=buildCoalitionArticle(options);
-assert.equal(built.nav.length,9);
-assert.equal((built.html.match(/<h2 id="section-/g)||[]).length,9);
+assert.equal(built.nav.length,10);
+assert.equal((built.html.match(/<h2 id="section-/g)||[]).length,10);
 assert.match(built.html,/data-article-model="v10-coalition"/);
+assert.equal(built.nav[8].short,'Этажи','recursive bridge has its own chapter navigation');
+assert.equal(built.nav[9].text,'Главный тест','closing argument remains the final chapter');
+assert.match(built.html,/<h2 id="section-9">Кто согласует согласующих<\/h2>/);
+assert.match(built.html,/href="https:\/\/github\.com\/megamen32\/ai-race\/blob\/a{40}\/docs\/v10-recursive-model.md"/);
+assert.match(built.html,/<nav class="toplinks"[^>]*>[\s\S]*?href="v10\/recursive\/"[\s\S]*?<\/nav>/,'recursive route is reachable from the header');
+assert.match(built.html,/<footer class="endnote">[\s\S]*?href="v10\/recursive\/"[\s\S]*?<\/footer>/,'recursive route is reachable from the footer');
 assert.match(built.html,/<h3>Компенсация нужна всем<\/h3>/,'internal H3 must not consume later chapters as appendix');
 assert.match(built.html,/<h3 id="sources">Источники и воспроизводимость<\/h3>/);
 assert.match(built.html,/href="https:\/\/github.com\/megamen32\/ai-race\/blob\/a{40}\/docs\/v10-coalition-model.md"/);
@@ -127,4 +133,4 @@ try{
 }finally{
   await fs.rm(temporaryOutput,{recursive:true,force:true});
 }
-console.log('Coalition article contracts passed: source isolation, objective data, uncertainty, markers, nine chapters and revision-pinned evidence.');
+console.log('Coalition article contracts passed: source isolation, objective data, uncertainty, markers, ten chapters and revision-pinned evidence.');

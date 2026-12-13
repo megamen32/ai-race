@@ -1,0 +1,60 @@
+name: Recursive coalition checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "versions/v10_recursive/**"
+      - "v10-site/recursive/**"
+      - "benchmarks/v10-recursive/**"
+      - "docs/v10-recursive*.md"
+      - ".github/workflows/recursive-f-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "versions/v10_recursive/**"
+      - "v10-site/recursive/**"
+      - "benchmarks/v10-recursive/**"
+      - "docs/v10-recursive*.md"
+      - ".github/workflows/recursive-f-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recursive-f-checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GOMAXPROCS: "2"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned statistical dependencies
+        run: python -m pip install -r requirements-v10.txt
+      - name: Verify the native model and funding contracts
+        working-directory: versions/v10_recursive/engine
+        run: go test .
+      - name: Verify exact physical acceleration against the frozen baseline
+        run: python versions/v10_recursive/tests/physics_exact/check_physics_exact.py
+      - name: Verify independent audits and sealed selection
+        run: python -m unittest discover -s versions/v10_recursive/audit -q
+      - name: Verify resource inputs and completion guards
+        run: python -m unittest discover -s versions/v10_recursive/tests -q
+      - name: Verify completed-only publication packaging
+        run: python versions/v10_recursive/scripts/render_report.py --self-test
+      - name: Check publication modules
+        run: |
+          if test -f v10-site/recursive/recursive.js; then node --check v10-site/recursive/recursive.js; fi
+          node --check versions/v10_recursive/scripts/check_recursive_site.mjs
+          python -m py_compile versions/v10_recursive/scripts/run_study.py versions/v10_recursive/scripts/f1_audit.py versions/v10_recursive/scripts/assess_f1.py versions/v10_recursive/scripts/complete_pipeline.py versions/v10_recursive/scripts/render_report.py

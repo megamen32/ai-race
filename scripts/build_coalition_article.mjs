@@ -5,7 +5,7 @@ import {articleData, summaryMarkup, countryMarkup, countryOptions, objectives,
 
 export const COALITION_MARKER = '<!-- ai-race:coalition-v10 -->';
 const markerNames = ['resources', 'coalition-summary', 'countries'];
-const chapterNames = ['Ресурсы', 'Лидер', 'Четыре системы', 'Гибрид', 'Условия', 'Сравнение', 'Поворот', 'Узкая цель', 'Главный тест'];
+const chapterNames = ['Ресурсы', 'Лидер', 'Четыре системы', 'Гибрид', 'Условия', 'Сравнение', 'Поворот', 'Узкая цель', 'Этажи', 'Главный тест'];
 
 export function buildCoalitionArticle({sourceText, marked, data: source, base, revision, renderResourceExperiment}) {
   if (!sourceText.includes(COALITION_MARKER)) throw new Error('Missing coalition article version marker.');
@@ -26,7 +26,7 @@ export function buildCoalitionArticle({sourceText, marked, data: source, base, r
     if (inAppendix) appendix.push(token);
     else (current ? current.tokens : intro).push(token);
   }
-  if (chapters.length < 7 || chapters.length > 9) throw new Error('Review coalition article structure: expected7–9chapters.');
+  if (chapters.length < 7 || chapters.length > 10) throw new Error('Review coalition article structure: expected 7–10 chapters.');
   const links = html => html.replace(/href="((?:docs|benchmarks|versions)\/[^"#]*)(#[^"]*)?"/g,
     (_, file, hash = '') => `href="${esc(base + file + hash)}"`);
   const render = tokens => links(marked.parser(tokens, {gfm: true}))
@@ -75,10 +75,10 @@ export function buildCoalitionArticle({sourceText, marked, data: source, base, r
 <meta name="description" content="Кто способен выполнить совет ИИ, когда он требует переделить власть? Лидер, коалиции и четыре политических конструкции в проверяемой модели."><title>${esc(title)}</title>
 <link rel="stylesheet" href="site.css?v=${revision}"><link rel="stylesheet" href="figures.css?v=${revision}"><link rel="stylesheet" href="experiments.css?v=${revision}"><link rel="stylesheet" href="coalition-article.css?v=${revision}">
 <script id="coalition-article-data" type="application/json">${safeData}</script><script src="site.js?v=${revision}" defer></script><script type="module" src="experiments.js?v=${revision}"></script><script type="module" src="coalition-article.js?v=${revision}"></script></head><body>
-<a href="#article" class="skip">К статье</a><header class="topbar"><div class="topbar-inner"><a class="brand" href="#"><span class="dot"></span>AI RACE<span class="brand-caption"> / ИССЛЕДОВАНИЕ</span></a><nav class="toplinks" aria-label="Ресурсы"><a href="lab/">Лаборатория</a><a href="v10/coalition/">Новая математика</a><a href="v9.html#reform-experiment">Две реформы · v9</a><a class="desktop" href="v10/">Исходная v10</a><a href="#sources">Источники</a><a href="https://github.com/megamen32/ai-race">Код ↗</a></nav></div><div class="read-progress" aria-hidden="true"></div></header>
+<a href="#article" class="skip">К статье</a><header class="topbar"><div class="topbar-inner"><a class="brand" href="#"><span class="dot"></span>AI RACE<span class="brand-caption"> / ИССЛЕДОВАНИЕ</span></a><nav class="toplinks" aria-label="Ресурсы"><a href="lab/">Лаборатория</a><a href="v10/coalition/">Новая математика</a><a href="v10/recursive/">Этажи · F</a><a href="v9.html#reform-experiment">Две реформы · v9</a><a class="desktop" href="v10/">Исходная v10</a><a href="#sources">Источники</a><a href="https://github.com/megamen32/ai-race">Код ↗</a></nav></div><div class="read-progress" aria-hidden="true"></div></header>
 <header class="hero"><div class="hero-copy"><p class="eyebrow">Интеллект · ресурсы · власть</p><h1>${esc(title)}</h1><div class="hero-meta"><span>Лидер и коалиции · v10</span><span>${number(data.catalog, 0)} правил · 60 лет</span></div><a class="hero-start" href="#section-1">Пройти путь от ИИ до власти <span aria-hidden="true">↓</span></a></div>${hero}</header>
 <nav class="toc chapter-nav" aria-label="Оглавление"><details class="toc-details" id="toc-details" open><summary class="toc-mobile-summary">Оглавление · ${nav.length} разделов</summary><ol>${nav.map((item, i) => `<li><a href="#${item.id}" title="${esc(item.text)}"><span class="nav-number">${String(i + 1).padStart(2, '0')}</span><span>${item.short}</span></a></li>`).join('')}</ol></details></nav>
 <main class="article" id="article">${data.sensitivity ? `<aside class="coalition-limit">${esc(data.sensitivity)}</aside>` : ''}<div class="coalition-intro">${render(intro)}</div><p id="article-data-status" role="status" hidden></p>${body}<div class="coalition-article-appendix">${appendixHTML}</div></main>
-<footer class="endnote"><p>AI Race. Открытое исследование политических и экономических механизмов.</p><p><a href="${esc(base + 'article.md')}">Текст статьи</a> · <a href="v10/coalition/">Результаты и параметры</a> · <a href="v9.html">Исправленная статья v9</a> · <a href="${esc(base + 'docs/archive/article-v9-447d102.md')}">Исторический архив v9</a></p></footer></body></html>`;
+<footer class="endnote"><p>AI Race. Открытое исследование политических и экономических механизмов.</p><p><a href="${esc(base + 'article.md')}">Текст статьи</a> · <a href="v10/coalition/">Результаты и параметры</a> · <a href="v10/recursive/">Рекурсивный эксперимент · F</a> · <a href="v9.html">Исправленная статья v9</a> · <a href="${esc(base + 'docs/archive/article-v9-447d102.md')}">Исторический архив v9</a></p></footer></body></html>`;
   return {html, nav, widgets: 3, scenes: 3, model: 'v10-coalition'};
 }
