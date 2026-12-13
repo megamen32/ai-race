@@ -27,3 +27,11 @@
 5. **F4 после F2–F3:** физическая глубина 1–4, смешанные классы и межветвевые сделки при неизменных конечных активах. Размер вычислительного блока не создаёт политическую глубину.
 
 Наличие внутреннего оптимума ширины — проверяемая гипотеза. При монотонности, плато или максимуме на краю сетки результат описывается именно так. Лучший проверенный n выбирается на validation; независимый final служит оценкой этого выбора.
+
+## Independent width confirmation, 13 December 2026
+
+The completed 196-case width pilot is preserved at `out/v10-width-20261213` (engine 0561a0a9). This task continues the existing width worktree and branch; no new worktree or server LLM is used. The attached revision (5) exactly matches `docs/v10-f-assignment-20261213.md` by SHA-256.
+
+The scoped perfect-incumbent extension is commit 648578e; default behavior replays the pilot bit-for-bit on the actual 60-year path. `scripts/confirm_v10_width.py` freezes 42 cases / 112 GDP policies and 472 comparisons from pilot validation, then uses a new seed and 1024 paths. Five cohorts cover baseline, no imitation, matched autonomy zero/half, and fixed incumbent share; a sixth intervention changes only the focal T incumbent trust. Selected policies also receive joint precision refinement on 128 paths. GDP is the sole primary outcome; finite refinement is not a rigorous exact-game error bound.
+
+Owner: this continuation session. Working copy remains `/home/roomhacker/worktrees/ai-race/v10-f-width-20261213`; unique results will be preserved under `versions/v10_width/results`, with raw run data at `out/v10-width-confirmation-20261213`. Submit a separate PR after full numerical execution, report validation and CI; merge remains manual by the repository owner.
