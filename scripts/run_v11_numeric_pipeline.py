@@ -8,6 +8,7 @@ Scientific search is never launched from a development accuracy report.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -31,14 +32,48 @@ def completed_stage(folder: Path, report_kind: str):
     report_path = folder / 'fits' / 'report.json'
     if not report_path.exists():
         return None
+    # report.json precedes policies-index.json in the conditional fitter.
+    # Hold a shared fit lock while verifying the complete publication, so
+    # neither that window nor a resumed fit can expose a partial model set.
+    with (folder/'fits'/'fit.lock').open('a+b') as lock:
+        try:
+            fcntl.flock(lock,fcntl.LOCK_SH|fcntl.LOCK_NB)
+        except BlockingIOError:
+            return None
+        return _completed_fit(folder,report_kind,summary,report_path)
+
+
+def _completed_fit(folder,report_kind,summary,report_path):
     report = strict_json(report_path.read_bytes())
     expected = f'ai-race-v11/{report_kind}-fit-report/1'
     if report['schema'] != expected or report['scientific_valid'] is not False:
         raise ValueError('Invalid numerical stage scope or report type')
     if report['training_manifest_sha256'] != summary['plan_sha256']:
         raise ValueError('Fitted report differs from its complete training manifest')
+    if report_kind=='conditional':
+        index_path=folder/'fits'/'policies-index.json'
+        if not index_path.exists():
+            return None
+        index=strict_json(index_path.read_bytes())
+        if (index.get('schema')!='ai-race-v11/conditional-policy-index/1'
+                or index.get('scientific_valid') is not False
+                or index.get('training_manifest_sha256')!=summary['plan_sha256']
+                or index.get('report_sha256')!=file_sha256(report_path)):
+            raise ValueError('Conditional policy index differs from its completed fit report')
+        entries=index['policies']
+    else:
+        entries=report['artifacts']
+    if len(entries)!=6 or {(r['horizon'],r['split']) for r in entries}!={(h,s) for h in (6,12,24) for s in ('fit0','fit1')}:
+        raise ValueError('Complete independent model set at every registered horizon required')
+    for item in entries:
+        name=item['path']
+        if not isinstance(name,str) or Path(name).name!=name:
+            raise ValueError('Model artifact must be a file within its fit directory')
+        artifact=folder/'fits'/name
+        if not artifact.is_file() or file_sha256(artifact)!=item['sha256']:
+            raise ValueError('Published numerical model is missing or changed')
     return dict(directory=str(folder), report_sha256=file_sha256(report_path),
-        summary_sha256=file_sha256(summary_path), planned=summary['planned'],
+        summary_sha256=file_sha256(folder/'summary.json'), planned=summary['planned'],
         finished=summary['finished'], failed=summary['failed'],
         independent_holdout_precision_passed=report['independent_holdout_precision_passed'],
         scientific_valid=False)
