@@ -31,8 +31,15 @@ from .design import (COMMON_REFERENCE_BUDGET, COMMON_REFERENCE_LOG_GROWTH,
 
 ROOT = Path(__file__).resolve().parents[2]
 NATIVE_DIR = Path(__file__).with_name('native')
-REQUEST_SCHEMA = 'ai-race-v11-native-request/1'
-RESULT_SCHEMA = 'ai-race-v11-native-result/1'
+REQUEST_SCHEMA = 'ai-race-v11-native-request/2'
+RESULT_SCHEMA = 'ai-race-v11-native-result/2'
+FISCAL_RULE_ID = 'domestic_senior_cash_arrears_v1'
+FISCAL_COUNT_FIELDS = ('country_years', 'country_paths', 'triggered_years',
+                      'triggered_paths', 'levy_years', 'unpaid_years',
+                      'arrears_state_years', 'new_arrears_years', 'levy_only_years',
+                      'carried_arrears_years', 'arrears_cleared_years')
+FISCAL_AMOUNT_FIELDS = ('total_levy', 'total_new_arrears', 'maximum_arrears')
+FISCAL_PATH_FIELDS = ('fiscal_complete_path', 'fiscal_failed_path', 'fiscal_open_path')
 MANIFEST_SCHEMA = 'ai-race-v11-run-manifest/1'
 GATE_SCHEMA = 'ai-race-v11-gate-receipt/1'
 SCIENTIFIC_STAGES = frozenset({'calibration', 'pilot', 'search', 'validation', 'final', 'audit'})
@@ -126,6 +133,13 @@ def validate_economic_input(value, years=60):
     if not isinstance(initial, dict) or not isinstance(model, dict):
         raise ValueError('Economic initial/model objects required')
     _matrix(initial.get('Stocks'), 3, 7, 'initial Stocks')
+    if 'DomesticArrears' in initial:
+        arrears = initial['DomesticArrears']
+        if not isinstance(arrears, list) or len(arrears) != 3:
+            raise ValueError('initial DomesticArrears must contain three entries')
+        for value in arrears:
+            if _finite(value, 'initial DomesticArrears') < 0:
+                raise ValueError('initial DomesticArrears cannot be negative')
     previous = initial.get('Previous')
     if not isinstance(previous, list) or len(previous) != 3:
         raise ValueError('initial Previous must have three entries')
@@ -170,17 +184,19 @@ def request_context(request):
     """No evaluation seed or outcomes enter independently prepared gate scope."""
     return {name: request[name] for name in (
         'world_id', 'params', 'policies', 'widths', 'years', 'solver',
-        'economic_input', 'normalization')}
+        'economic_input', 'normalization', 'fiscal_rule')}
 
 
 def validate_request(request):
     required = {'schema', 'case_id', 'stage', 'world_id', 'params', 'policies',
                 'widths', 'path_ids', 'seed', 'namespace', 'years', 'solver',
-                'economic_input', 'normalization', 'gate_receipts', 'trace'}
+                'economic_input', 'normalization', 'fiscal_rule', 'gate_receipts', 'trace'}
     if not isinstance(request, dict) or set(request) != required:
         raise ValueError(f'Native request keys differ: expected {sorted(required)}')
     if request['schema'] != REQUEST_SCHEMA:
         raise ValueError('Unsupported native request schema')
+    if request['fiscal_rule'] != FISCAL_RULE_ID:
+        raise ValueError('The approved common fiscal rule must be explicit')
     _identifier(request['case_id'], 'case_id')
     _identifier(request['world_id'], 'world_id')
     if request['stage'] not in SCIENTIFIC_STAGES | BENCHMARK_STAGES:
@@ -450,8 +466,89 @@ def validate_result(request, result):
             _finite(value, 'metric '+key)
     if not isinstance(result.get('diagnostics'), dict) or not isinstance(result.get('gate_status'), dict):
         raise ValueError('Native diagnostics and gate_status objects required')
+    validate_fiscal_metrics(request, result)
     encoded(result)
     return result
+
+
+def fiscal_metric_names():
+    """Fixed columns include zero-observation regimes, so resume cannot hide one."""
+    return FISCAL_PATH_FIELDS + tuple(
+        f'fiscal_{classification}_c{country}_{family}_{field}'
+        for classification in ('initial', 'current') for country in range(3)
+        for family in ('D', 'T', 'H')
+        for field in FISCAL_COUNT_FIELDS + FISCAL_AMOUNT_FIELDS)
+
+
+def validate_fiscal_metrics(request, result):
+    """Check path-level fiscal denominators independently of native completion flags.
+
+    A failed or still-open path retains its observed years. Initial assignment
+    and the actual pre-payment regime are separate classifications; no initial
+    H path may be retrospectively labelled T. These are descriptive receipts,
+    not an independence assumption or a scientific gate certificate.
+    """
+    if result['diagnostics'].get('fiscal_rule') != request['fiscal_rule']:
+        raise ValueError('Native fiscal rule differs from the frozen request')
+    needed = set(fiscal_metric_names())
+    expected_initial = [PowerRule(**p['power']).family for p in request['policies']]
+    for metric in result['metrics']:
+        if needed - set(metric):
+            raise ValueError('Missing fiscal per-path counters')
+        statuses = [metric[name] for name in FISCAL_PATH_FIELDS]
+        if any(value not in (0, 1) for value in statuses) or sum(statuses) != 1:
+            raise ValueError('Fiscal path completion/failure flags are inconsistent')
+        if (result['status'] == 'complete' and result['diagnostics'].get('engine_scope') == 'full_model'
+                and metric['fiscal_complete_path'] != 1):
+            raise ValueError('Complete full-model output hides an incomplete fiscal path')
+        for country in range(3):
+            categories = {}
+            for classification in ('initial', 'current'):
+                rows = []
+                for family in ('D', 'T', 'H'):
+                    prefix = f'fiscal_{classification}_c{country}_{family}_'
+                    row = {field: metric[prefix+field] for field in FISCAL_COUNT_FIELDS+FISCAL_AMOUNT_FIELDS}
+                    for field in FISCAL_COUNT_FIELDS:
+                        value = row[field]
+                        limit = 1 if field.endswith('_paths') else 60
+                        if value < 0 or value > limit or value != int(value):
+                            raise ValueError('Fiscal incidence counts must be nonnegative bounded integers')
+                    if any(row[field] < 0 for field in FISCAL_AMOUNT_FIELDS):
+                        raise ValueError('Fiscal money cannot be negative')
+                    years, triggered = row['country_years'], row['triggered_years']
+                    if (row['country_paths'] != int(years > 0)
+                            or row['triggered_paths'] != int(triggered > 0)
+                            or not 0 <= triggered <= years
+                            or not 0 <= row['levy_years'] <= triggered
+                            or not 0 <= row['unpaid_years'] <= triggered
+                            or not row['unpaid_years'] <= row['arrears_state_years'] <= years
+                            or not 0 <= row['new_arrears_years'] <= row['unpaid_years']
+                            or row['levy_only_years'] != triggered-row['unpaid_years']
+                            or row['levy_only_years'] > row['levy_years']
+                            or row['carried_arrears_years'] > row['unpaid_years']
+                            or row['arrears_state_years'] != row['unpaid_years']+row['arrears_cleared_years']):
+                        raise ValueError('Fiscal regime incidence and path denominators disagree')
+                    for count, amount in [('levy_years', 'total_levy'),
+                                          ('new_arrears_years', 'total_new_arrears'),
+                                          ('arrears_state_years', 'maximum_arrears')]:
+                        if (row[count] == 0) != (row[amount] == 0):
+                            raise ValueError('Fiscal amount has no corresponding observed event')
+                    if classification == 'initial' and family != expected_initial[country] and any(row.values()):
+                        raise ValueError('Fiscal initial regime was relabelled after a political transition')
+                    rows.append(row)
+                total_years = sum(row['country_years'] for row in rows)
+                if total_years > 60 or (metric['fiscal_complete_path'] == 1 and total_years != 60):
+                    raise ValueError('Fiscal country-year denominator omits or duplicates a year')
+                categories[classification] = rows
+            for field in FISCAL_COUNT_FIELDS + FISCAL_AMOUNT_FIELDS:
+                if field.endswith('_paths'):
+                    # The same path may visit more than one current regime.
+                    continue
+                aggregate = max if field == 'maximum_arrears' else sum
+                left = aggregate(row[field] for row in categories['initial'])
+                right = aggregate(row[field] for row in categories['current'])
+                if not math.isclose(left, right, rel_tol=1e-10, abs_tol=1e-12):
+                    raise ValueError('Fiscal initial/current classifications lose different observations')
 
 
 def runner_source_hashes():
@@ -615,7 +712,8 @@ def _full_benchmark_paths(request, result):
             and type(diagnostics.get('completed_paths')) is int
             and diagnostics['completed_paths'] == len(request['path_ids'])
             and type(diagnostics.get('years_per_path')) is int
-            and diagnostics['years_per_path'] == 60):
+            and diagnostics['years_per_path'] == 60
+            and all(row.get('fiscal_complete_path') == 1 for row in result['metrics'])):
         return len(request['path_ids'])
     return 0
 

@@ -25,6 +25,17 @@ if control.get('fail_path') in r['path_ids']:
  print('synthetic process failure',file=sys.stderr);sys.exit(9)
 paths=r['path_ids'][:]
 metrics=[{'gdp':float(int(p)%100)+r['policies'][0]['power']['r'], 'fixture':1.} for p in paths]
+count_fields=('country_years','country_paths','triggered_years','triggered_paths','levy_years','unpaid_years','arrears_state_years','new_arrears_years','levy_only_years','carried_arrears_years','arrears_cleared_years')
+amount_fields=('total_levy','total_new_arrears','maximum_arrears')
+for metric in metrics:
+ metric.update(fiscal_complete_path=1.,fiscal_failed_path=0.,fiscal_open_path=0.)
+ for classification in ('initial','current'):
+  for c in range(3):
+   power=r['policies'][c]['power']
+   assigned='D' if power['r']>0 and power['te']>0 and not power['purge'] else 'T' if power['r']==0 and power['te']==0 else 'H'
+   for family in ('D','T','H'):
+    for field in count_fields+amount_fields:
+     metric[f'fiscal_{classification}_c{c}_{family}_{field}']=float(60 if family==assigned and field=='country_years' else 1 if family==assigned and field=='country_paths' else 0)
 mode=control.get('mode','ok')
 if mode=='reorder':paths.reverse()
 if mode=='duplicate':paths[-1]=paths[0]
@@ -33,7 +44,17 @@ if mode=='nan':metrics[0]['gdp']=float('nan')
 if mode=='boolean':metrics[0]['gdp']=True
 if mode=='schema':metrics[-1]['other']=0.
 passed=mode!='gate_failed'
-result={'schema':'ai-race-v11-native-result/1','case_id':r['case_id'],'status':'complete' if passed else 'gate_failed','path_ids':paths,'metrics':metrics,'gate_status':dict.fromkeys(['finite','continuation','refinement'],passed),'diagnostics':{'engine_scope':'full_model','completed_paths':len(paths),'years_per_path':60,'fixture_only':True}}
+result={'schema':'ai-race-v11-native-result/2','case_id':r['case_id'],'status':'complete' if passed else 'gate_failed','path_ids':paths,'metrics':metrics,'gate_status':dict.fromkeys(['finite','continuation','refinement'],passed),'diagnostics':{'engine_scope':'full_model','completed_paths':len(paths),'years_per_path':60,'fixture_only':True,'fiscal_rule':r['fiscal_rule']}}
+if mode=='fiscal_missing':
+ for metric in metrics:metric.pop('fiscal_current_c0_D_country_years')
+if mode=='fiscal_wrong_rule':result['diagnostics']['fiscal_rule']='legacy'
+if mode=='fiscal_missing_year':metrics[0]['fiscal_current_c0_D_country_years']=59.
+if mode=='fiscal_wrong_initial':
+ metrics[0]['fiscal_initial_c0_D_country_years']=0.;metrics[0]['fiscal_initial_c0_D_country_paths']=0.
+ metrics[0]['fiscal_initial_c0_T_country_years']=60.;metrics[0]['fiscal_initial_c0_T_country_paths']=1.
+if mode=='fiscal_fractional_count':metrics[0]['fiscal_current_c0_D_triggered_years']=.5
+if mode=='fiscal_partial_complete':metrics[0]['fiscal_complete_path']=0.;metrics[0]['fiscal_open_path']=1.
+if mode=='fiscal_phantom_amount':metrics[0]['fiscal_current_c0_D_total_levy']=1.
 if mode=='no_full_engine':result['diagnostics'].pop('engine_scope')
 if mode=='lying_complete':result['gate_status']['finite']=False
 if mode=='stdout_log':print('this is not JSON')
@@ -58,7 +79,7 @@ def request_fixture(case='a', stage='native_benchmark', paths=None):
                 path_ids=paths or [str(i) for i in range(5)],seed=str(2**64-1),namespace='fixture-only-final',years=60,
                 solver=dict(horizon=6,action_cap=128,amendment_cap=80,iterations=20,planning_paths=4,fit_paths=4,audit_paths=4),
                 economic_input=physical_fixture(),normalization=dict(initial_scale=615.394,log_growth=1/35),
-                gate_receipts=[],trace=False)
+                fiscal_rule=engine.FISCAL_RULE_ID,gate_receipts=[],trace=False)
 
 
 class RunnerTransport(unittest.TestCase):
@@ -96,6 +117,23 @@ class RunnerTransport(unittest.TestCase):
             evidence_sha256=engine.file_sha256(self.inputs['gate_evidence']),
             gate_status=dict.fromkeys(engine.GATES,True))]
         return request
+
+    def test_fiscal_rule_is_required_and_bound_into_gate_context(self):
+        request = request_fixture()
+        request.pop('fiscal_rule', None)
+        with self.assertRaisesRegex(ValueError, 'fiscal|keys'):
+            engine.validate_request(request)
+        request['fiscal_rule'] = 'domestic_senior_cash_arrears_v1'
+        self.assertEqual(engine.request_context(request).get('fiscal_rule'),
+                         'domestic_senior_cash_arrears_v1')
+
+    def test_fiscal_output_cannot_omit_failed_years_or_relabel_initial_regime(self):
+        for mode in ('fiscal_missing', 'fiscal_wrong_rule', 'fiscal_missing_year',
+                     'fiscal_wrong_initial', 'fiscal_fractional_count',
+                     'fiscal_partial_complete', 'fiscal_phantom_amount'):
+            self.control.write_text(json.dumps({'mode': mode}))
+            with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, 'fiscal|Fiscal'):
+                self.native.run_batch(request_fixture())
 
     def test_explicit_uint64_addresses_survive_json_and_npz_without_float_rounding(self):
         paths=[str(2**53+1),str(2**53+2),str(2**64-1)]

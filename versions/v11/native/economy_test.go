@@ -552,7 +552,12 @@ func TestEconomyExistingDebtGrandfatheredAfterGDPDrop(t *testing.T) {
 		economyClose(t, "over-ceiling state cannot obtain new debt", step.Next.Stocks[0][k], withoutRequest.Next.Stocks[0][k], 1e-14)
 	}
 	e.Stocks[0][EconK] = .5 * initialCapital
-	if _, err = AdvanceEconomy(e, 0, acts, &m); err == nil {
-		t.Fatal("genuine negative project budget was hidden by the debt gate correction")
+	acts[0].ExternalCreditShare = 0
+	funded, err := AdvanceEconomy(e, 0, acts, &m)
+	if err != nil {
+		t.Fatal("approved current-income levy must fund this domestic shortfall", err)
+	}
+	if !funded.Funding[0].Activated || funded.Funding[0].Levy <= 0 || funded.J[0] != 0 || funded.Next.DomesticArrears[0] != 0 {
+		t.Fatal("approved funding extension did not explicitly account for the old project deficit")
 	}
 }

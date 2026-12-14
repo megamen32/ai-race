@@ -1,0 +1,174 @@
+{
+  "artifacts": {
+    "pr17-confirmation-coverage.json": {
+      "sha256": "001dd84da5c64a6226789f5fdc4bdb7bc68c6fce1ee6de2e194e116b37691d7b"
+    },
+    "pr17-final-funding-completion.json": {
+      "sha256": "d1da1ac1fbea15203c70a3e433a47e9a638f7b92f4398fd4b2648ebf465ec0c5"
+    },
+    "pr17-funding-boundary-parity-initial.json": {
+      "sha256": "cfdcbc95300ace11e157f4313579a041e219c071f4d53b6398ffb34ab0b7ccdc"
+    },
+    "pr17-funding-boundary-parity.json": {
+      "sha256": "ff9cadafe5e29f28cdffde334705ad317b402db24794510cd33165c881c79bf2"
+    },
+    "pr17-historical-traces.json.gz": {
+      "transport": "gzip of original JSON bytes; verify after decompression",
+      "uncompressed_sha256": "22116f1f532247870e10e0aceab751d4fb229bbb89cdcfa11b6de2177dbeea29"
+    },
+    "pr17-legacy-rejection-guards.json": {
+      "sha256": "e366e46210fcfe1b59e6d33ad0feea33efa3517ab3983bd8e35bfb572671cd11"
+    },
+    "pr17-legacy-replay.json": {
+      "sha256": "aae29810bb2a3dc42de9dbdefd68126fedfba0a478d2004b1e8b3f8be5dbe498"
+    },
+    "pr17-retained-attempts.json": {
+      "sha256": "cfb04fdd46e8a96bad7b833a299da94cdccd14413ddd34ec23659730215bef53"
+    }
+  },
+  "date": "2026-12-14",
+  "final_funding_recheck": {
+    "completion_sha256": "d1da1ac1fbea15203c70a3e433a47e9a638f7b92f4398fd4b2648ebf465ec0c5",
+    "country_years": 1693440,
+    "cpp_replay_repeated": false,
+    "passed": true,
+    "reason": "Bind archived same-action parity to the final formatted native source after integration",
+    "same_historical_json_bytes": true
+  },
+  "fiscal_rule_id": "domestic_senior_cash_arrears_v1",
+  "funding_boundary": {
+    "binary_sha256": "79807254c65a4a6e4013eb6ca00ce6d9c170238f2ac965b8d80d5f9b5b688657",
+    "bit_comparisons": 8467200,
+    "bit_differences": 0,
+    "compiler": "go version go1.18.1 linux/amd64",
+    "driver_sha256": "31ea0706d016f31ff4d0850ec09ec53dc93544d62122150780f929a0234a2c49",
+    "final_formatted_source": true,
+    "funding_source_sha256": "5d55b5da5b1a1cc831b3bc9c51be38bce90e5ceca898fc8492c1d3cc435a711b",
+    "outputs_per_row": 5,
+    "passed": true,
+    "rows": 1693440,
+    "script_sha256": "347e7b402cf36ef2ec3279f6dbad1f69a03d6d8dcf5113f13b4f85e1f4865a66"
+  },
+  "historical_trace_scope": {
+    "below_minus_1e_8_rows": 0,
+    "cases": 196,
+    "countries": 3,
+    "country_years": 1693440,
+    "maximum_absolute_external_debt_or_flow": 0,
+    "paths_per_profile": 16,
+    "strict_negative_rows": 0,
+    "trace_files": 588,
+    "years": 60
+  },
+  "initial_cpp_replay_stop": {
+    "before_cpp_evaluation": true,
+    "canonical_sha256": "19a1ba9735ab113efc4c7fb3ebd4295221f159d0bd9c57477bd00de6190ae4c6",
+    "expected_confirmation_sha256": "d932b3e31aeb84b0f75abf5d9cbab4f35e23272236e4aece43a985b7c94b9471",
+    "later_change": "Separate natural_adopt persistence from forced current-incumbent adoption.",
+    "later_change_commit": "6a8aa806a65a845f6b558f871a5f7991b0c99012",
+    "reason": "Canonical legacy source did not match frozen confirmation source; stopped without weakening the hash guard. Earlier history and funding receipts were retained.",
+    "source": "versions/v10_width/kernel.cpp"
+  },
+  "initial_funding_boundary": {
+    "binary_sha256": "6cbc2274d293351a4d3662ecc2cc5af6c441d893a51932e3439d2ec08f5b3453",
+    "compiler": "go version go1.18.1 linux/amd64",
+    "compiler_executable": "/usr/bin/go",
+    "driver_sha256": "31ea0706d016f31ff4d0850ec09ec53dc93544d62122150780f929a0234a2c49",
+    "environment": {
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "GOVERSION": "go1.18.1"
+    },
+    "flags": [
+      "build",
+      "-o",
+      "funding-audit",
+      "."
+    ],
+    "source_sha256": {
+      "versions/v11/native/annual_utility.go": "9ce73f3b84e15c245eed3632096863791ca3ce41a20cacf8eb9ab8fe5ddf4b6d",
+      "versions/v11/native/belief.go": "2351fe87b40c21a0b928866f30caa83ee5afe75b9701a699d1604bcfd7d958be",
+      "versions/v11/native/continuation.go": "fa578b69db4a6ff4461f7f11d90cd24da37a5c8b35aa9462fdd47ebf4cce4405",
+      "versions/v11/native/decisions.go": "503a7c0fd588d374f5dfc63d9c1a83211d996abbfc28e17175a861da58eb1672",
+      "versions/v11/native/dynamics.go": "1ec5120da0390599afabb577019156443507442eb2d41d56469d55768b5b6486",
+      "versions/v11/native/economy.go": "eb81fd8f4c042630d1ed826e5b0cf5e869464486da9535842c9dc75dfa42eaff",
+      "versions/v11/native/execution.go": "28320d16a2b874b764fc333a734e964c3efa3f251896ac57d3c24784fab56c97",
+      "versions/v11/native/funding.go": "f9a33f25b4ed5d66d1dc7c6a12754aba3374e10187967b77c472189c4a5d05bc",
+      "versions/v11/native/game.go": "07ad8c68376f01e6406148c3d0925ccf0651235950e5ca4e205f812fb2ab5c20",
+      "versions/v11/native/mechanisms.go": "3bf69c6b0de6f0fde02c4fdbf374e4e1e55764a33d9ce09c2c0d40e87a6164df",
+      "versions/v11/native/model.go": "3205f92bd1a2f5e72ca93a2c1d53886b478b54af23d9ba19fc9485db57d9a33c",
+      "versions/v11/native/planner.go": "580611f2ec8dd9ae722401932cec08ae835d558bc019c3d871180420574e8bf9",
+      "versions/v11/native/power.go": "240e108700816688e200e05cea906bfcdd2a0ed1108683bf8b1013247d2f41e3",
+      "versions/v11/native/state.go": "77422a93cb087db0cf803eb8395496a4bc3ad6356513f4edc096ccdea3eb7579",
+      "versions/v11/native/tail.go": "16f48e7ba3e93c5cfe0a2ec3de291ba4e1a6598aa880d25850b3a786741f9c95",
+      "versions/v11/native/utility.go": "29b948edd97ccd8a05db5fa934c6d966f9ce2156c03c1be80390c3ce9bafd845"
+    }
+  },
+  "limits": [
+    "Trace prefixes do not cover every earlier search/validation/final path.",
+    "Confirmation/refinement has no saved annual traces; strict annual negative counts cannot be reconstructed.",
+    "Missing or deleted attempts are outside retained-log coverage.",
+    "Current effective D/T/H class is not reconstructed from a focal-profile label.",
+    "Financial-boundary parity and original C++ replay are not full v11 political/physical-path identity.",
+    "No scientific D/T/H effect, incidence or full-solver readiness claim."
+  ],
+  "original_snapshot_rejection_guards": [
+    {
+      "line": 237,
+      "sha256": "84b3655cbeeb1367665998bff238951e5c72e63b3ff9f431443016b106da5fb7",
+      "source": "versions/v10_width/kernel.cpp",
+      "text": "if(r.B[j]<-1e-8)return 201;"
+    },
+    {
+      "line": 145,
+      "sha256": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+      "source": "solvers/project_kernel.cpp",
+      "text": "if(r.B[j]<-1e-9||r.C[j]<0||(r.next.x[j][LD]+r.next.x[j][LE])/r.Y[j]>c[DEBTCAP]+1e-8"
+    },
+    {
+      "line": 251,
+      "sha256": "9a8668ba525839f1409318a21ec32fbfb12e264d8c4f4bc2db25f39834f6d115",
+      "source": "versions/v10_width/engine.py",
+      "text": "raise ArithmeticError(f'width state/accounting invariant failed: {status}')"
+    }
+  ],
+  "recovered_cpp_replay": {
+    "binary_sha256": "53213fb050dce342f8051efe0f93d140b7ee98b9c1553ceb1c7ff3366f34984b",
+    "canonical_sources_unchanged": true,
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "declared_source_hashes_verified": 9,
+    "different_bits": 0,
+    "families": [
+      "D",
+      "T",
+      "H"
+    ],
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "-ffp-contract=off",
+      "-fopenmp"
+    ],
+    "focal_metric_values_compared": 5184,
+    "git_commit": "0561a0a90a5c73d883dcab60489ed38669dc3ecf",
+    "git_tree": "1e63a5c8cfbc57c8a3cfd86af078237ad90f3038",
+    "passed": true,
+    "paths_per_profile": 16,
+    "profiles": 9,
+    "script_sha256": "347e7b402cf36ef2ec3279f6dbad1f69a03d6d8dcf5113f13b4f85e1f4865a66",
+    "seed": "16723360273026081192",
+    "snapshot_archive_sha256": "e2d214840ee1d80f8b80bc3079d11162b33d9d0bbd549f711f1102a458d00804",
+    "trace_values_compared": 4665600,
+    "tracked_snapshot_files": 5338,
+    "widths": [
+      2,
+      4,
+      20
+    ],
+    "years": 60
+  },
+  "schema": "ai-race-v11-pr17-audit-provenance/1",
+  "scope": "Archived fiscal boundary and selected original C++ trajectory reproduction; no new v11 scientific path comparison."
+}

@@ -22,6 +22,8 @@ type SimulationState struct {
 	Year      int
 	Economy   Economy
 	Countries [3]PoliticalCountry
+	// Numerical transfer residuals are diagnostic state, never an observation.
+	LastControlTransfers [3]ControlTransferAudit
 	// PerceivedOptimal is used only in explicitly sampled subjective planning
 	// worlds. Actual execution always sets this to the current true oracle.
 	PerceivedOptimal  [3][3]float64

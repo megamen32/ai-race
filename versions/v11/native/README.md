@@ -4,7 +4,9 @@ This module contains the one-level economic ledger, persistent political state,
 bounded investment and power decisions, observation boundaries, exact small-game
 primitives, and continuation diagnostics. The current CLI supports **component
 audits**. It refuses scientific `run-batch`: production posterior filtering,
-annual solver integration and the scientific gates remain open.
+full political transition closure and the scientific gates remain open. The
+annual component adapter composes the actual ordered stages with explicit,
+detached value callbacks; a test callback cannot certify production readiness.
 
 From this directory:
 
@@ -16,15 +18,20 @@ go build -trimpath -o /tmp/v11-native .
 ```
 
 The audit prints conditional growth envelopes for the three approved discounts.
-It keeps `g_finite_passed=false`; a bound on funded paths does not define an
-unfunded transition. `TestReachableProjectEnvelopeDeficit` replays exactly the
-registered `c022/path2` support witness by default. It expects the existing
-funding error, not a completed scientific path. An optional fresh output path
-can be supplied with `V11_DEBT_RECEIPT` to retain the complete witness.
+It keeps `g_finite_passed=false`: the cash/arrears lemma does not certify every
+political transition or an accurate fitted continuation. The amended funding
+test replays exactly the registered `c022/path2` support history; the original
+pre-amendment failure remains an immutable evidence file. An optional fresh
+output path supplied with `V11_DEBT_RECEIPT` retains the amended diagnostic,
+including any later failure. This support check is not a D/T/H incidence study.
 
 The [readiness report](../../../docs/v11-native-readiness.md) distinguishes
-implemented components from unclosed gates. The [funding decision](../../../docs/v11-project-funding-decision.md)
-is a proposed common economic rule, currently **not enabled**.
+implemented components from unclosed gates. The approved [fiscal amendment](../../../docs/v11-step1-fiscal-amendment-20261214.md)
+is enabled for domestic debt, with cash-limited levies, interest-bearing arrears,
+and the unchanged arithmetic branch when neither intervention nor arrears exist.
+Actual fiscal telemetry keeps initial and payment-time D/T/H classifications,
+explicit failed/open paths, and255 fixed per-path numeric columns. The Python
+request/result schema2 binds the same fiscal contract and checks denominators.
 
 The committed economic snapshot is the authoritative server-44 freeze. Its
 receipt binds the physical source arrays and input SHA256; do not silently

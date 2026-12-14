@@ -813,6 +813,141 @@
       1.0
     ]
   },
+  "fiscal_rule": {
+    "activation_logging": {
+      "additional_recorded_values": [
+        "S-(B0+N)",
+        "interest_rate",
+        "project_zero_flag",
+        "current_pre_power_owner_shares",
+        "source_action_seed_provenance"
+      ],
+      "amounts": [
+        "S",
+        "P",
+        "S-P",
+        "Q",
+        "L",
+        "L_next",
+        "A",
+        "A_next",
+        "room",
+        "N"
+      ],
+      "class_attribution": [
+        "initial_class",
+        "current_pre_power_class"
+      ],
+      "classes": [
+        "D",
+        "T",
+        "H"
+      ],
+      "denominators": [
+        "observed_country_years_with_completion_status",
+        "paths_with_any_event_and_complete_path_denominator"
+      ],
+      "diagnostic_probe_is_not_incidence_estimate": true,
+      "events": [
+        "S>F",
+        "A>0",
+        "A_next>0"
+      ],
+      "identity": [
+        "world",
+        "path_id",
+        "global_year",
+        "country",
+        "current_rule_id",
+        "owner_ids"
+      ],
+      "incomplete_paths_flagged": true,
+      "per_country": true,
+      "retain_failed_or_open_observed_country_years": true,
+      "separate_event_types": [
+        "topup_only",
+        "arrears_created",
+        "arrears_carried",
+        "arrears_cleared"
+      ],
+      "separate_scopes": [
+        "realized_trajectory",
+        "counterfactual_continuation"
+      ]
+    },
+    "amendment_document": "docs/v11-step1-fiscal-amendment-20261214.md",
+    "changes_decision_consequences": true,
+    "common_across": [
+      "countries",
+      "initial_and_current_regimes",
+      "worlds",
+      "mechanism_masks",
+      "discount_cells"
+    ],
+    "constraints": {
+      "arrears_included_in_credit_cap": true,
+      "arrears_rate": "All outstanding arrears fall due next year with the inherited r once.",
+      "future_income_not_spendable": true,
+      "if_due_exceeds_project_fund": "If S>F, project spending J, overhead O and legacy project compensation T all equal zero.",
+      "levy_capacity_excludes_creditor_receipts": true,
+      "nonnegative_resource_base": "R>=0 and H>=0",
+      "only_actual_paid_service_is_income": true,
+      "unpaid_service": "Carry A_next explicitly; it is neither forgiven debt nor cash received."
+    },
+    "economic_scope": "Domestic credit only for the new deficit/arrears branch. Legacy admissible external-credit states without deficit retain their original arithmetic; external-credit deficits remain explicitly unsupported.",
+    "equations": {
+      "actual_paid": "P=min(S,R)",
+      "additional_levy": "Q=min(max(S-F,0),H)",
+      "before_creditor_receipt_income": "H=R-F",
+      "closing_arrears": "A_next=S-P",
+      "credit_room": "room=max(debt_cap*Y-((L-p)+A_next),0)",
+      "current_resources": "R=Y-ordinary",
+      "new_credit": "N=unchanged requested/share-capped domestic borrowing within room",
+      "next_regular_principal": "L_next=L-p+N",
+      "payment_identity": "P=min(S,F)+Q",
+      "project_fund": "F=B0+N",
+      "scheduled_regular_principal": "p=a*L",
+      "total_debt_identity": "L_next+A_next=(1+r)*(L+A)+N-P",
+      "total_due": "S=p+r*L+(1+r)*A"
+    },
+    "id": "domestic_senior_cash_arrears_v1",
+    "interpretation": "This changes funded transitions and individual continuation values; it is an economic model amendment, not a numerical precision fix or a measured D/T/H effect.",
+    "no_deficit_compatibility": {
+      "archived_outputs_immutable": true,
+      "condition": "A=0 and the legacy project budget is nonnegative",
+      "historical_deficit_audit_required": true,
+      "requirement": "Retain literal legacy arithmetic and operation order, then verify bitwise on archived inputs and the same actions.",
+      "scope": "Compare physical/fiscal transitions only; v10 and v11 political models are not interchangeable."
+    },
+    "owner_ledger": {
+      "before_receipt_cash": "c_i*H",
+      "creditor_paid_cash": "c_i*P",
+      "deficit_final_cash": "c_i*H-c_i*Q+c_i*P",
+      "extra_levy": "c_i*Q",
+      "no_duplicate_entries": "Never credit S instead of P; never subtract Q twice; subsequent power changes do not reassign earlier payments.",
+      "weights": "One c_i vector fixed before the power phase for every payer and domestic creditor in the annual ledger."
+    },
+    "payment_attribution_priority": [
+      "old_arrears_including_their_current_interest",
+      "current_regular_interest",
+      "scheduled_regular_principal"
+    ],
+    "provenance": {
+      "explicit_fiscal_rule_id_required_in_requests_results_and_manifests": true,
+      "frozen_worlds_catalog_panels_seeds_and_existing_numerical_budgets_unchanged": true,
+      "old_manifests_are_not_amended_model_runs": true
+    },
+    "rates": "Use the inherited domestic rate r, regular amortization fraction a and debt cap; no new rate or extra charge.",
+    "scientific_scope": "Approval and component tests do not close full transition-domain, posterior, annual integration, numerical, benchmark or power-pilot gates.",
+    "state": {
+      "domestic_arrears": "A as a separate state vector, never an overwritten physical stock",
+      "initial_arrears": 0.0,
+      "regular_domestic_principal": "L in the unchanged legacy stock field"
+    },
+    "status": "approved_explicit_step1_fiscal_amendment",
+    "units": "Inherited real-money units; common utility normalization applies separately to actual funded cash.",
+    "version": 1
+  },
   "implementation_input_gate": {
     "before_first_v11_evaluation": true,
     "required_resolved_sha256": [

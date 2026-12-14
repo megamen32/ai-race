@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"math"
+	"math/big"
 )
 
 func sumDirection(x [3]float64) float64 { return x[0] + x[1] + x[2] }
@@ -169,44 +170,136 @@ func PrepareSimulationYear(s SimulationState, m *SimulationModel, address Random
 	return out, nil
 }
 
-// ApplyControlReceipt transfers existing ownership and usage in the same
-// proportions. It does not create physical stock, destroy GDP or mint voters.
-func ApplyControlReceipt(p PoliticalCountry, r ControlSelectionReceipt) (PoliticalCountry, error) {
+// ControlTransferAudit is numerical bookkeeping, not a new player signal.
+// It contains no hidden type, target, payoff, or future random draw.
+type ControlTransferAudit struct {
+	AnchorOwner                                               uint64
+	TargetMassResidual, AnchorRoundingResidual, RoundoffBound float64
+	DonorMass, RecipientMass                                  float64
+	AllocationResidual                                        [3]float64
+	AssetResidual                                             [3][3]float64
+}
+
+// The largest old owner absorbs only the rounding discrepancy of an otherwise
+// mass-preserving target vector. Non-anchor targets are never floored, clipped,
+// or rescaled. The anchor's transfer is represented separately from its rounded
+// stored control; subtracting two nearly equal order-one controls would erase
+// real microscopic transfers or invent a one-ulp transfer pool.
+func ApplyControlReceiptAudited(p PoliticalCountry, r ControlSelectionReceipt) (PoliticalCountry, ControlTransferAudit, error) {
 	out := p.Clone()
-	var pool [3]float64
-	var assets [3][3]float64
-	gainTotal := 0.
+	audit := ControlTransferAudit{}
+	if len(p.Holders) == 0 || len(r.Old) != len(p.Holders) || len(r.New) != len(p.Holders) {
+		return out, audit, fmt.Errorf("control receipt owner set does not match ledger")
+	}
+	anchor := 0
+	oldMass, newMass := new(big.Rat), new(big.Rat)
 	for i, h := range p.Holders {
 		old, ok := r.Old[h.ID]
 		next, ok2 := r.New[h.ID]
-		if !ok || !ok2 || math.Abs(old-h.Control) > 1e-12 || !mechFraction(next) {
-			return out, fmt.Errorf("control receipt does not match owner ledger")
+		if !ok || !ok2 || old != h.Control || !mechFraction(next) {
+			return out, audit, fmt.Errorf("control receipt does not match owner ledger")
 		}
-		delta := next - old
-		if delta < 0 {
-			fraction := -delta / old
-			for d := 0; d < 3; d++ {
-				moved := h.Allocation[d] * fraction
-				pool[d] += moved
-				out.Holders[i].Allocation[d] -= moved
-				for k := 0; k < 3; k++ {
-					moved := h.Assets[d][k] * fraction
-					assets[d][k] += moved
-					out.Holders[i].Assets[d][k] -= moved
+		if !mechFinite(old) || old < 0 {
+			return out, audit, fmt.Errorf("invalid source ownership")
+		}
+		if old > p.Holders[anchor].Control || (old == p.Holders[anchor].Control && h.ID < p.Holders[anchor].ID) {
+			anchor = i
+		}
+		oldMass.Add(oldMass, new(big.Rat).SetFloat64(old))
+		newMass.Add(newMass, new(big.Rat).SetFloat64(next))
+		row := sumDirection(h.Allocation)
+		if old == 0 {
+			if row != 0 {
+				return out, audit, fmt.Errorf("zero-control owner has a positive usage row")
+			}
+		} else if !mechFinite(row/old) || math.Abs(row/old-1) > 1e-12 {
+			return out, audit, fmt.Errorf("source usage row does not match its own control relatively")
+		}
+	}
+	total, _ := oldMass.Float64()
+	if !mechFinite(total) || total <= 0 {
+		return out, audit, fmt.Errorf("invalid source control mass")
+	}
+	// This is a conservative operation-count bound in binary64 roundoff,
+	// not an economic minimum share or permission to change substantive mass.
+	audit.RoundoffBound = (8*float64(len(p.Holders)) + 8) * math.Ldexp(1, -52) * total
+	audit.TargetMassResidual, _ = new(big.Rat).Sub(newMass, oldMass).Float64()
+	if math.Abs(audit.TargetMassResidual) > audit.RoundoffBound {
+		return out, audit, fmt.Errorf("control target changes substantive mass: residual %.17g exceeds roundoff %.17g", audit.TargetMassResidual, audit.RoundoffBound)
+	}
+	audit.AnchorOwner = p.Holders[anchor].ID
+	flows := make([]float64, len(p.Holders))
+	nonAnchorSum := new(big.Rat)
+	for i, h := range p.Holders {
+		if i == anchor {
+			continue
+		}
+		flows[i] = r.New[h.ID] - h.Control
+		nonAnchorSum.Add(nonAnchorSum, new(big.Rat).SetFloat64(flows[i]))
+	}
+	flows[anchor], _ = new(big.Rat).Neg(nonAnchorSum).Float64()
+	anchorOld := p.Holders[anchor].Control
+	audit.AnchorRoundingResidual = (r.New[audit.AnchorOwner] - anchorOld) - flows[anchor]
+	if !mechFinite(flows[anchor]) || math.Abs(audit.AnchorRoundingResidual) > audit.RoundoffBound || flows[anchor] < -anchorOld-audit.RoundoffBound {
+		return out, audit, fmt.Errorf("anchor transfer cannot reconcile selection within machine roundoff")
+	}
+	donorMass, recipientMass := new(big.Rat), new(big.Rat)
+	for _, flow := range flows {
+		if flow < 0 {
+			donorMass.Add(donorMass, new(big.Rat).SetFloat64(-flow))
+		} else {
+			recipientMass.Add(recipientMass, new(big.Rat).SetFloat64(flow))
+		}
+	}
+	audit.DonorMass, _ = donorMass.Float64()
+	audit.RecipientMass, _ = recipientMass.Float64()
+	if (audit.DonorMass == 0) != (audit.RecipientMass == 0) {
+		return out, audit, fmt.Errorf("unrepresentable balanced ownership flow")
+	}
+	flowResidual, _ := new(big.Rat).Sub(recipientMass, donorMass).Float64()
+	if math.Abs(flowResidual) > (float64(len(p.Holders))+2)*math.Ldexp(1, -52)*math.Max(audit.DonorMass, audit.RecipientMass) {
+		return out, audit, fmt.Errorf("unbalanced ownership transfer beyond machine roundoff")
+	}
+	var pool [3]float64
+	var assets [3][3]float64
+	for i, h := range p.Holders {
+		next := r.New[h.ID]
+		out.Holders[i].Control = next
+		if flows[i] >= 0 {
+			continue
+		}
+		lostFraction := -flows[i] / h.Control
+		if lostFraction > 1 {
+			// No silent clamp: an overdraw, even if a rounded control target
+			// passed its mass check, needs a better numerical representation.
+			return out, audit, fmt.Errorf("balanced ownership donor is overdrawn")
+		}
+		retainedFraction := next / h.Control
+		for d := 0; d < 3; d++ {
+			moved := h.Allocation[d] * lostFraction
+			pool[d] += moved
+			if i == anchor && lostFraction <= .5 {
+				out.Holders[i].Allocation[d] = h.Allocation[d] - moved
+			} else {
+				out.Holders[i].Allocation[d] = h.Allocation[d] * retainedFraction
+			}
+			for k := 0; k < 3; k++ {
+				movedAsset := h.Assets[d][k] * lostFraction
+				assets[d][k] += movedAsset
+				if i == anchor && lostFraction <= .5 {
+					out.Holders[i].Assets[d][k] = h.Assets[d][k] - movedAsset
+				} else {
+					out.Holders[i].Assets[d][k] = h.Assets[d][k] * retainedFraction
 				}
 			}
-		} else {
-			gainTotal += delta
 		}
-		out.Holders[i].Control = next
 	}
-	if gainTotal > 0 {
-		for i, h := range p.Holders {
-			delta := r.New[h.ID] - h.Control
-			if delta <= 0 {
+	if audit.RecipientMass > 0 {
+		for i := range p.Holders {
+			if flows[i] <= 0 {
 				continue
 			}
-			fraction := delta / gainTotal
+			fraction := flows[i] / audit.RecipientMass
 			for d := 0; d < 3; d++ {
 				out.Holders[i].Allocation[d] += fraction * pool[d]
 				for k := 0; k < 3; k++ {
@@ -215,16 +308,45 @@ func ApplyControlReceipt(p PoliticalCountry, r ControlSelectionReceipt) (Politic
 			}
 		}
 	}
-	if err := out.Validate(); err != nil {
-		return out, err
+	// Retain every residual in the receipt. In particular, never allocate
+	// a large owner's one-ulp rounding remainder to a microscopic recipient.
+	for i, h := range p.Holders {
+		row := sumDirection(out.Holders[i].Allocation)
+		next := out.Holders[i].Control
+		if next == 0 {
+			if row != 0 {
+				return out, audit, fmt.Errorf("zero target control retained a usage row")
+			}
+		} else if !mechFinite(row/next) || math.Abs(row/next-1) > 1e-12 {
+			return out, audit, fmt.Errorf("resulting usage row does not match its own control relatively")
+		}
+		for d := 0; d < 3; d++ {
+			audit.AllocationResidual[d] += out.Holders[i].Allocation[d] - h.Allocation[d]
+			for k := 0; k < 3; k++ {
+				audit.AssetResidual[d][k] += out.Holders[i].Assets[d][k] - h.Assets[d][k]
+			}
+		}
 	}
-	return out, nil
+	if err := out.Validate(); err != nil {
+		return out, audit, err
+	}
+	return out, audit, nil
+}
+
+// ApplyControlReceipt preserves the original two-result call interface. Annual
+// dynamics uses the audited form and persists its diagnostic receipt.
+func ApplyControlReceipt(p PoliticalCountry, r ControlSelectionReceipt) (PoliticalCountry, error) {
+	out, _, err := ApplyControlReceiptAudited(p, r)
+	return out, err
 }
 
 // FinalizeSimulationMemories is stage8. Power/execution has already occurred;
 // all observational learning uses actually funded autonomous experiments.
 func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentResult, m *SimulationModel, address RandomAddress, purges [3]int) (SimulationState, error) {
 	out := after.Clone()
+	// This receipt describes this finalization only. A disabled mechanism
+	// must not inherit a previous year's numerical transfer diagnostics.
+	out.LastControlTransfers = [3]ControlTransferAudit{}
 	address.World = m.WorldID
 	address.Year = before.Year
 	for c := 0; c < 3; c++ {
@@ -317,7 +439,8 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 			if err != nil {
 				return out, err
 			}
-			selected, err := ApplyControlReceipt(*p, receipt)
+			selected, transferAudit, err := ApplyControlReceiptAudited(*p, receipt)
+			out.LastControlTransfers[c] = transferAudit
 			if err != nil {
 				return out, err
 			}

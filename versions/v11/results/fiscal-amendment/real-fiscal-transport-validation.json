@@ -1,0 +1,27 @@
+{
+  "schema": "ai-race-v11-real-fiscal-transport-validation/1",
+  "scope": "Actual Go exported fiscal metrics consumed by the Python fiscal validator; not a full native run-batch or scientific gate",
+  "fiscal_rule": "domestic_senior_cash_arrears_v1",
+  "engine_source_sha256": "405fc4cf4f52bdc439b5b242a58baa8897d076709d4b5de777cff1c28dbd28e0",
+  "checks": [
+    {
+      "name": "complete",
+      "source_sha256": "a5befe8c2dad864c852f31a212b51fc90976ccd8761c39ea2ad721c76136b025",
+      "path_status": "complete",
+      "executed_country_years": 180,
+      "columns": 255,
+      "initial_country_years": 180,
+      "passed": true
+    },
+    {
+      "name": "failed",
+      "source_sha256": "f511300c997028d66e460b34a1a3627c2cfbed9abcf767dcd8df6f0349ce54d0",
+      "path_status": "failed",
+      "executed_country_years": 171,
+      "columns": 255,
+      "initial_country_years": 171,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

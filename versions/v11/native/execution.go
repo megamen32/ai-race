@@ -20,6 +20,7 @@ type InvestmentLedgerReceipt struct {
 	Stage1SafeConsumption, OldSeniorCommitments, CompensationCap, CentralExecution float64
 	DirectionConversion                                                            [3]float64
 	BaseCash, CompensationLevy, CompensationReceived                               []float64
+	DebtLevyBaseCash, DebtLevy, DebtReceived, ProjectCashReturned                  []float64
 	ProgramLevy, ProgramReceived, ProgramRequested, ProgramShortfall               []float64
 	RentLevy, RentReceived, RentRequested, RentShortfall                           []float64
 	RetiredAssets                                                                  [][3]float64
@@ -491,6 +492,10 @@ func ExecuteInvestments(s SimulationState, actions [3]InvestmentAction, m *Simul
 		r := &result.Countries[c]
 		receipt := &r.Ledger
 		n := len(p.Holders)
+		receipt.DebtLevyBaseCash = make([]float64, n)
+		receipt.DebtLevy = make([]float64, n)
+		receipt.DebtReceived = make([]float64, n)
+		receipt.ProjectCashReturned = make([]float64, n)
 		r.Cash = make([]float64, n)
 		r.AttachmentCost = make([]float64, n)
 		r.Returns = make([]float64, n)
@@ -665,6 +670,19 @@ func ExecuteInvestments(s SimulationState, actions [3]InvestmentAction, m *Simul
 		control := 0.
 		for i, h := range p.Holders {
 			receipt.BaseCash[i] = h.Control * physical.C[c]
+			// These are a decomposition of BaseCash, not a second payment.
+			// The same immutable owners/control at execution fund both levies
+			// and receive only the actually paid domestic creditor cash.
+			fiscal := physical.Funding[c]
+			receipt.DebtLevyBaseCash[i] = h.Control * fiscal.PreDebtCash
+			receipt.DebtLevy[i] = h.Control * fiscal.Levy
+			receipt.DebtReceived[i] = h.Control * fiscal.ServicePaid
+			refund := physical.B[c] - physical.O[c] - physical.T[c] - physical.J[c]
+			receipt.ProjectCashReturned[i] = h.Control * (physical.T[c] + refund)
+			decomposed := receipt.DebtLevyBaseCash[i] - receipt.DebtLevy[i] + receipt.DebtReceived[i] + receipt.ProjectCashReturned[i]
+			if !econFinite(decomposed) || math.Abs(decomposed-receipt.BaseCash[i]) > 1e-10*math.Max(1, physical.Y[c]) {
+				return InvestmentResult{}, fmt.Errorf("owner debt cash decomposition failed")
+			}
 			receipt.CompensationLevy[i] = h.Control * r.CompensationTotal
 			receipt.ProgramLevy[i] = h.Control * r.ProgramTotal
 			receipt.RentLevy[i] = h.Control * r.RentTotal

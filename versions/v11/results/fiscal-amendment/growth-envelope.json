@@ -1,0 +1,203 @@
+{
+  "schema": "ai-race-v11-growth-envelope-audit/1",
+  "scope": "conditional summable utility-growth envelope including cash-funded domestic debt and arrears; neither a complete political transition-domain certificate nor a fitted-continuation accuracy claim",
+  "g_finite_passed": false,
+  "continuation_passed": false,
+  "refinement_passed": false,
+  "transition_domain_status": "approved domestic cash/arrears rule implemented; full political transition closure and calibrated decision integration remain required",
+  "fiscal_rule": "domestic_senior_cash_arrears_v1",
+  "discounts": [
+    {
+      "discount": 0.9,
+      "certificate": {
+        "InputSHA256": "a6957b575f4ee7fc6845a0ad4edf05ed3e2df384f7a18ae4ddc20cffc4c63752",
+        "FundingContract": "domestic_senior_cash_arrears_v1",
+        "Countries": [
+          {
+            "HBar": 32.99666713865631,
+            "DBar": 200.10415956718202,
+            "FBar": 2.953733469243082,
+            "KBar": 1514677.105509597,
+            "GDPPolynomialCoefficient": 401875.9183017823
+          },
+          {
+            "HBar": 32.99666713865631,
+            "DBar": 200.10415956718202,
+            "FBar": 2.953733469243082,
+            "KBar": 959815.4634707965,
+            "GDPPolynomialCoefficient": 254659.37220514292
+          },
+          {
+            "HBar": 32.99666713865631,
+            "DBar": 200.10415956718202,
+            "FBar": 2.953733469243082,
+            "KBar": 126083.70814820775,
+            "GDPPolynomialCoefficient": 33452.67833694991
+          }
+        ],
+        "Assumptions": {
+          "SupplyLogGrowth": 0.06,
+          "ExogenousLogGrowth": 0.01,
+          "ReferenceBudget": 615.394,
+          "ReferenceLogGrowth": 0.02857142857142857,
+          "MaxCompetence": 1.5
+        },
+        "GrowthRate": 0.028571428571428574,
+        "PolynomialExponent": 2.857142857142857,
+        "MaxAdoptionGain": 0.24709468288309194,
+        "InvestmentFraction": 0.06,
+        "SupplyEnvelope0": 6.000000000000018,
+        "GrowthEnvelope0": 1,
+        "Conditions": [
+          "The inherited physical economy.go equations and the named domestic funding contract remain in force; no additional positive stock or output shocks are introduced.",
+          "For every future t, supply <= SupplyEnvelope0*exp(SupplyLogGrowth*t) and exogenous growth <= GrowthEnvelope0*exp(ExogenousLogGrowth*t).",
+          "Every realized action has ExecuteShare and Quality in [0,1], Competence in [0,MaxCompetence], the inherited request cap of 2 base budgets, and ExternalCreditShare exactly zero; validate actions at runtime.",
+          "External debt remains exactly zero. The initial domestic loan and arrears stocks are finite and nonnegative; all claims due are either actually funded or carried once as arrears at the same domestic rate.",
+          "Old debt service precedes project spending. Levies use current owner cash before debt receipts, with fixed pre-power control shares; only funded payments enter creditor income. Deficit years have zero project spending, overhead and legacy project transfers.",
+          "Scheduled principal transferred to arrears is removed from regular principal. Both liabilities count in the credit ceiling; involuntary arrears never produce cash, release credit room or permit debt forgiveness.",
+          "New credit, nonnegative fees and actually paid debt service, the shared chip ceiling and project cash conservation are enforced; stock retirement may only reduce old stocks.",
+          "Private transfers are prefunded and conserved; private utility coefficients and nonmonetary components satisfy any explicit utility envelope passed by the caller.",
+          "Book debt and unpaid arrears are not cash utility, an extra private asset payoff or terminal salvage. Their stock need not obey the GDP envelope; this certificate bounds actual cash flows and specified private utility.",
+          "Finiteness and an upper-growth envelope do not establish fitted-tail accuracy, stationarity, best responses or equilibrium."
+        ]
+      },
+      "utility_coefficient": 1646.7308066033731,
+      "tail": {
+        "Start": 60,
+        "Discount": 0.9,
+        "EffectiveRootLimit": 0.9,
+        "LogUpperBound": 15.800009236031613,
+        "UpperBound": 7275399.1538958615,
+        "ProvenFinite": true
+      }
+    },
+    {
+      "discount": 0.97,
+      "certificate": {
+        "InputSHA256": "16c4dc5edcde872ca18af1c0cbb789a6ba79121a80d581f92f8b584ad4762410",
+        "FundingContract": "domestic_senior_cash_arrears_v1",
+        "Countries": [
+          {
+            "HBar": 32.99666713865631,
+            "DBar": 200.10415956718202,
+            "FBar": 2.953733469243082,
+            "KBar": 1514677.105509597,
+            "GDPPolynomialCoefficient": 401875.9183017823
+          },
+          {
+            "HBar": 32.99666713865631,
+            "DBar": 200.10415956718202,
+            "FBar": 2.953733469243082,
+            "KBar": 959815.4634707965,
+            "GDPPolynomialCoefficient": 254659.37220514292
+          },
+          {
+            "HBar": 32.99666713865631,
+            "DBar": 200.10415956718202,
+            "FBar": 2.953733469243082,
+            "KBar": 126083.70814820775,
+            "GDPPolynomialCoefficient": 33452.67833694991
+          }
+        ],
+        "Assumptions": {
+          "SupplyLogGrowth": 0.06,
+          "ExogenousLogGrowth": 0.01,
+          "ReferenceBudget": 615.394,
+          "ReferenceLogGrowth": 0.02857142857142857,
+          "MaxCompetence": 1.5
+        },
+        "GrowthRate": 0.028571428571428574,
+        "PolynomialExponent": 2.857142857142857,
+        "MaxAdoptionGain": 0.24709468288309194,
+        "InvestmentFraction": 0.06,
+        "SupplyEnvelope0": 6.000000000000018,
+        "GrowthEnvelope0": 1,
+        "Conditions": [
+          "The inherited physical economy.go equations and the named domestic funding contract remain in force; no additional positive stock or output shocks are introduced.",
+          "For every future t, supply <= SupplyEnvelope0*exp(SupplyLogGrowth*t) and exogenous growth <= GrowthEnvelope0*exp(ExogenousLogGrowth*t).",
+          "Every realized action has ExecuteShare and Quality in [0,1], Competence in [0,MaxCompetence], the inherited request cap of 2 base budgets, and ExternalCreditShare exactly zero; validate actions at runtime.",
+          "External debt remains exactly zero. The initial domestic loan and arrears stocks are finite and nonnegative; all claims due are either actually funded or carried once as arrears at the same domestic rate.",
+          "Old debt service precedes project spending. Levies use current owner cash before debt receipts, with fixed pre-power control shares; only funded payments enter creditor income. Deficit years have zero project spending, overhead and legacy project transfers.",
+          "Scheduled principal transferred to arrears is removed from regular principal. Both liabilities count in the credit ceiling; involuntary arrears never produce cash, release credit room or permit debt forgiveness.",
+          "New credit, nonnegative fees and actually paid debt service, the shared chip ceiling and project cash conservation are enforced; stock retirement may only reduce old stocks.",
+          "Private transfers are prefunded and conserved; private utility coefficients and nonmonetary components satisfy any explicit utility envelope passed by the caller.",
+          "Book debt and unpaid arrears are not cash utility, an extra private asset payoff or terminal salvage. Their stock need not obey the GDP envelope; this certificate bounds actual cash flows and specified private utility.",
+          "Finiteness and an upper-growth envelope do not establish fitted-tail accuracy, stationarity, best responses or equilibrium."
+        ]
+      },
+      "utility_coefficient": 1646.7308066033731,
+      "tail": {
+        "Start": 60,
+        "Discount": 0.97,
+        "EffectiveRootLimit": 0.97,
+        "LogUpperBound": 22.798223505788762,
+        "UpperBound": 7964209317.6988535,
+        "ProvenFinite": true
+      }
+    },
+    {
+      "discount": 0.995,
+      "certificate": {
+        "InputSHA256": "5a1c3e52a9a5fe52acc196bcb14f9733485ed3bdbb467fd50628b1b55254541b",
+        "FundingContract": "domestic_senior_cash_arrears_v1",
+        "Countries": [
+          {
+            "HBar": 32.99666713865631,
+            "DBar": 200.10415956718202,
+            "FBar": 2.953733469243082,
+            "KBar": 1514677.105509597,
+            "GDPPolynomialCoefficient": 401875.9183017823
+          },
+          {
+            "HBar": 32.99666713865631,
+            "DBar": 200.10415956718202,
+            "FBar": 2.953733469243082,
+            "KBar": 959815.4634707965,
+            "GDPPolynomialCoefficient": 254659.37220514292
+          },
+          {
+            "HBar": 32.99666713865631,
+            "DBar": 200.10415956718202,
+            "FBar": 2.953733469243082,
+            "KBar": 126083.70814820775,
+            "GDPPolynomialCoefficient": 33452.67833694991
+          }
+        ],
+        "Assumptions": {
+          "SupplyLogGrowth": 0.06,
+          "ExogenousLogGrowth": 0.01,
+          "ReferenceBudget": 615.394,
+          "ReferenceLogGrowth": 0.02857142857142857,
+          "MaxCompetence": 1.5
+        },
+        "GrowthRate": 0.028571428571428574,
+        "PolynomialExponent": 2.857142857142857,
+        "MaxAdoptionGain": 0.24709468288309194,
+        "InvestmentFraction": 0.06,
+        "SupplyEnvelope0": 6.000000000000018,
+        "GrowthEnvelope0": 1,
+        "Conditions": [
+          "The inherited physical economy.go equations and the named domestic funding contract remain in force; no additional positive stock or output shocks are introduced.",
+          "For every future t, supply <= SupplyEnvelope0*exp(SupplyLogGrowth*t) and exogenous growth <= GrowthEnvelope0*exp(ExogenousLogGrowth*t).",
+          "Every realized action has ExecuteShare and Quality in [0,1], Competence in [0,MaxCompetence], the inherited request cap of 2 base budgets, and ExternalCreditShare exactly zero; validate actions at runtime.",
+          "External debt remains exactly zero. The initial domestic loan and arrears stocks are finite and nonnegative; all claims due are either actually funded or carried once as arrears at the same domestic rate.",
+          "Old debt service precedes project spending. Levies use current owner cash before debt receipts, with fixed pre-power control shares; only funded payments enter creditor income. Deficit years have zero project spending, overhead and legacy project transfers.",
+          "Scheduled principal transferred to arrears is removed from regular principal. Both liabilities count in the credit ceiling; involuntary arrears never produce cash, release credit room or permit debt forgiveness.",
+          "New credit, nonnegative fees and actually paid debt service, the shared chip ceiling and project cash conservation are enforced; stock retirement may only reduce old stocks.",
+          "Private transfers are prefunded and conserved; private utility coefficients and nonmonetary components satisfy any explicit utility envelope passed by the caller.",
+          "Book debt and unpaid arrears are not cash utility, an extra private asset payoff or terminal salvage. Their stock need not obey the GDP envelope; this certificate bounds actual cash flows and specified private utility.",
+          "Finiteness and an upper-growth envelope do not establish fitted-tail accuracy, stationarity, best responses or equilibrium."
+        ]
+      },
+      "utility_coefficient": 1646.7308066033731,
+      "tail": {
+        "Start": 60,
+        "Discount": 0.995,
+        "EffectiveRootLimit": 0.995,
+        "LogUpperBound": 30.50255076400484,
+        "UpperBound": 17664017275075.57,
+        "ProvenFinite": true
+      }
+    }
+  ]
+}

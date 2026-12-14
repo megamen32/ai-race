@@ -24,11 +24,12 @@ type GrowthEnvelopeAudit struct {
 	ContinuationPassed     bool                    `json:"continuation_passed"`
 	RefinementPassed       bool                    `json:"refinement_passed"`
 	TransitionDomainStatus string                  `json:"transition_domain_status"`
+	FiscalRule             string                  `json:"fiscal_rule"`
 	Discounts              []DiscountEnvelopeAudit `json:"discounts"`
 }
 
 func AuditFrozenEconomicInput(input FrozenEconomicInput) (GrowthEnvelopeAudit, error) {
-	out := GrowthEnvelopeAudit{Schema: "ai-race-v11-growth-envelope-audit/1", Scope: "conditional summable utility-growth envelope; neither a complete transition-domain certificate nor a fitted-continuation accuracy claim", TransitionDomainStatus: "requires a complete funded transition for all evaluated admissible actions"}
+	out := GrowthEnvelopeAudit{Schema: "ai-race-v11-growth-envelope-audit/1", Scope: "conditional summable utility-growth envelope including cash-funded domestic debt and arrears; neither a complete political transition-domain certificate nor a fitted-continuation accuracy claim", TransitionDomainStatus: "approved domestic cash/arrears rule implemented; full political transition closure and calibrated decision integration remain required", FiscalRule: DomesticFundingContract}
 	for _, beta := range []float64{.9, .97, .995} {
 		model := input.Model
 		model.Discount = beta
@@ -58,14 +59,14 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 	}
 	switch args[0] {
 	case "capabilities":
-		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false}
+		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
 		if err := json.NewEncoder(out).Encode(value); err != nil {
 			fmt.Fprintln(errors, err)
 			return 1
 		}
 		return 0
 	case "run-batch":
-		fmt.Fprintln(errors, "scientific or full-solver batch refused: the full information-constrained annual adapter, transition-domain audit and numerical continuation/refinement gates are not complete; component tests are not a substitute")
+		fmt.Fprintln(errors, "scientific or full-solver batch refused: calibrated production posterior/history filtering, full political transition-domain closure and numerical continuation/refinement gates are not complete; the annual component adapter and fiscal tests are not a substitute")
 		return 2
 	case "audit-economy":
 		var input FrozenEconomicInput

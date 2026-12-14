@@ -1,0 +1,165 @@
+{
+  "schema": "ai-race-v11-fiscal-component-verification/1",
+  "scope": "Approved fiscal amendment and component annual adapter; no scientific benchmark, posterior calibration or regime comparison",
+  "source_commit_before_changes": "6b6ef4cd6cdf72985435f7727ff53a821f097bb3",
+  "compiler": "go version go1.18.1 linux/amd64",
+  "source_sha256": {
+    "versions/v11/native/annual.go": "3e9de8ec1c6c35c15daf1964793e2ab2ce9b6c469e65edb3f9d05cea00c964a1",
+    "versions/v11/native/annual_test.go": "4a2ec1b56b227ba2f970618e2a1aab81e45f92fc3365921d6262e6631323eac0",
+    "versions/v11/native/annual_utility.go": "9ce73f3b84e15c245eed3632096863791ca3ce41a20cacf8eb9ab8fe5ddf4b6d",
+    "versions/v11/native/annual_utility_test.go": "d9759794422479c795730172472a355fb3c439a7c82d36c75430d4b52ad222f7",
+    "versions/v11/native/belief.go": "2351fe87b40c21a0b928866f30caa83ee5afe75b9701a699d1604bcfd7d958be",
+    "versions/v11/native/belief_test.go": "a60e8f4987c273b302b2f0bf6e4c2702d54deac2bc04beb5c85c04e0b9155fe3",
+    "versions/v11/native/continuation.go": "fa578b69db4a6ff4461f7f11d90cd24da37a5c8b35aa9462fdd47ebf4cce4405",
+    "versions/v11/native/continuation_test.go": "dd719bf3a02b31c78932fa1efd0fbcc371d1cdafe0526231f935a083212999e3",
+    "versions/v11/native/decisions.go": "503a7c0fd588d374f5dfc63d9c1a83211d996abbfc28e17175a861da58eb1672",
+    "versions/v11/native/decisions_test.go": "72dde929231f9e4db9174d3ebce69e13a41632879f7cef696c73cbac1008367a",
+    "versions/v11/native/dynamics.go": "a8b8364789a4906a6a05a7de8cb4ef7c3c4e1386dccc6a3c5862cf35b1255733",
+    "versions/v11/native/dynamics_test.go": "1f5022f7e17a3fd1a984340887d7424454284323833762c6931fbd459522077b",
+    "versions/v11/native/economy.go": "037a0e3c3a5438a5611c8e75bd4b99c49c09ad8e9435f78bbedb985355c40483",
+    "versions/v11/native/economy_test.go": "de6a4dd6579046bf8be14c30279778af7f51f844700fc000992019cf0fc771e6",
+    "versions/v11/native/execution.go": "344f83c8fa188edb0a2998dbf50a788f1ec3507bbc480adf35d443e0cdb32254",
+    "versions/v11/native/execution_test.go": "bc24c0a412886ecef67af789a047ff92dbb22b9150305df8eb9850c5e3531791",
+    "versions/v11/native/fiscal_execution.go": "c550f6c790ffc7720e63f87d627f93e9cebd2fe81ef2ec72d0131034070a8c8d",
+    "versions/v11/native/fiscal_execution_test.go": "343b0b8f77f72f6abee1c44d8d4051985d0a0def64ec66f37b6e0cb702b3dd30",
+    "versions/v11/native/fiscal_telemetry.go": "f4c159c4c12d5f9125ce600a706fd9080b49368c8fe803897a90c788a57d2fc6",
+    "versions/v11/native/fiscal_telemetry_test.go": "8b5c431dd40705d5f96f554ae3693af6613ef889f44ff09527dc50f112899690",
+    "versions/v11/native/funding.go": "5d55b5da5b1a1cc831b3bc9c51be38bce90e5ceca898fc8492c1d3cc435a711b",
+    "versions/v11/native/funding_domain_test.go": "761c693c5d1b6e5811a33693a32f7a4de2fef1ee3c3f47caa57d951b7334fc8c",
+    "versions/v11/native/funding_test.go": "48ea605bb01e1c1c70b54afb984c682621dfbb1b6a9178420a6251a3052fca29",
+    "versions/v11/native/game.go": "07ad8c68376f01e6406148c3d0925ccf0651235950e5ca4e205f812fb2ab5c20",
+    "versions/v11/native/game_test.go": "61e6d7a5de4103d119407a08b075c5d86b2cbb5970171903c18bb3b012263621",
+    "versions/v11/native/main.go": "53a9ff0b67ec5b086957b6cfb0c7294d714f5bbc4a19e8ac58417d629f72dbd5",
+    "versions/v11/native/main_test.go": "4ad50a9c21bd52ed59ca2ee4b9729bf8edc32a7448accbef6f2a4d2fafbaaf0a",
+    "versions/v11/native/mechanisms.go": "3bf69c6b0de6f0fde02c4fdbf374e4e1e55764a33d9ce09c2c0d40e87a6164df",
+    "versions/v11/native/mechanisms_test.go": "3fbc1bf0a0e27ae35dc75c35fdf76dcc865928dab4487270af1adc5b510123b4",
+    "versions/v11/native/model.go": "4b8d39915b28e74accb0d279120d09ba55aa7ceea96181bc9bec67b55bf70ba8",
+    "versions/v11/native/planner.go": "580611f2ec8dd9ae722401932cec08ae835d558bc019c3d871180420574e8bf9",
+    "versions/v11/native/planner_test.go": "ba97659160d63ae72703535fb64aa53564f2ce2427340f79aa22fe2ded9f6ff6",
+    "versions/v11/native/power.go": "240e108700816688e200e05cea906bfcdd2a0ed1108683bf8b1013247d2f41e3",
+    "versions/v11/native/power_test.go": "4a3d471923f9044ff7ba8c21ead60025433dd8c81ad5aa7945bb15b631f7ba26",
+    "versions/v11/native/state.go": "77422a93cb087db0cf803eb8395496a4bc3ad6356513f4edc096ccdea3eb7579",
+    "versions/v11/native/state_test.go": "992bb8b79069b13e1045a7cfd3ea12296c9f9b71adc8c808dddc1d4c235730c2",
+    "versions/v11/native/tail.go": "84516e551dbe1544331b079dab6566c622b9cd39a9b3e8b0aed03ef368197a79",
+    "versions/v11/native/tail_test.go": "e9420dd3a1b6ea66a08bf48971d6f78fdf91bec1d6243ebef6155d6112730c0d",
+    "versions/v11/native/utility.go": "29b948edd97ccd8a05db5fa934c6d966f9ce2156c03c1be80390c3ce9bafd845",
+    "versions/v11/native/utility_test.go": "b61bd38026369ac5bdf5bb4784290c1512db1cd9311f860d137671e4d9db9d64"
+  },
+  "frozen_inputs": {
+    "versions/v11/worlds.json": "2b1880883cb523e4a42746471d221cb495c7364722848bbd2269bf4043a017d3",
+    "versions/v11/inputs/economic-input.json": "3b8fa10a033454716d9c467972e05df0f05293efde67503a9835010d08d24dbe"
+  },
+  "checks": [
+    {
+      "name": "native-tests",
+      "argv": [
+        "/usr/bin/go",
+        "test",
+        "-json",
+        ".",
+        "-count=1"
+      ],
+      "exit_code": 0,
+      "seconds": 26.668015956413,
+      "stdout_sha256": "960d75b5f68e1c428a93644f5401d369e11f596f681fb222a69bba1ae83bcf24",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-build",
+      "argv": [
+        "/usr/bin/go",
+        "build",
+        "-trimpath",
+        "-o",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-fiscal/final-20261214-v2/v11-native",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 5.131786641199142,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "c022-replay",
+      "argv": [
+        "/usr/bin/go",
+        "test",
+        "-v",
+        ".",
+        "-run",
+        "^TestFundingAuthorizedC022HistoryCompletes60Years$",
+        "-count=1"
+      ],
+      "exit_code": 0,
+      "seconds": 2.748589785769582,
+      "stdout_sha256": "c40f8bed47953620aede9447288809199ba75d2604e2cb8d674e94da2cddfbd4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "python-tests",
+      "argv": [
+        "out/venv-v10-width/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_v11*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 14.552254393696785,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "37c203c1bc00db3a091270a6b8268d691660f05e153945e8695236e373af0f2f"
+    },
+    {
+      "name": "capabilities",
+      "argv": [
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-fiscal/final-20261214-v2/v11-native",
+        "capabilities"
+      ],
+      "exit_code": 0,
+      "seconds": 0.004360824823379517,
+      "stdout_sha256": "5b37a4d73324236c598286f564c59198d1603a33106db27abdd791b47dbb0073",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "growth-envelope",
+      "argv": [
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-fiscal/final-20261214-v2/v11-native",
+        "audit-economy"
+      ],
+      "exit_code": 0,
+      "seconds": 0.038970922119915485,
+      "stdout_sha256": "5142aa116a1c3543d46513600ca09092ebdc585c47cd565efc756ffd48a3fdd4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "native_tests": {
+    "top_level_passed": 203,
+    "including_subtests_passed": 249,
+    "skipped": []
+  },
+  "native_binary_sha256": "5aa1aeb0b38e08e60254ac723f3411400bb5eec223c0e3c819bfd43a3a5a0a50",
+  "passed": true,
+  "python_tests": {
+    "passed": 86
+  },
+  "orchestration_source_sha256": {
+    "versions/v11/engine.py": "405fc4cf4f52bdc439b5b242a58baa8897d076709d4b5de777cff1c28dbd28e0",
+    "versions/v11/protocol.json": "4f1ae2d845c5db5eef9dad045ab3f4ceef23201b2b113eb8e3fdf97993cb3a4c",
+    "tests/test_v11_runner.py": "edb6a97ab2ee7628b47040b7c16fc4563a8fcad267bc512f94794b271d04cb67",
+    "tests/test_v11_pr17_fiscal_audit.py": "ad6653d9024560aef22fb4ba9b3fd2e74a6465c10241900d8cc0fed5886ec6cb",
+    "scripts/audit_v11_pr17_fiscal.py": "347e7b402cf36ef2ec3279f6dbad1f69a03d6d8dcf5113f13b4f85e1f4865a66"
+  },
+  "real_fiscal_transport_validation_sha256": "28c3a891cfec48371d1244bd838953788a9774500e5396cc5bbf2bb8fa0038cd",
+  "artifacts_sha256": {
+    "authorized-funding-replay.json.gz": "f80d9fbbad58711a25bf350d36c1a68a73718b2d8738627674d1fed0e4dac8ac",
+    "native-tests.jsonl.gz": "ffba41c61e8d11126a8ec5215b3a818a7cf5023b4d24d46319a2c05900b96502",
+    "python-tests.log.gz": "ce8ac7d03ea6b597af61eb526019f31d28a1dcc7195a71368e1c4f4553fddc62",
+    "growth-envelope.json": "a697827079c90f996da573a4ecd17b9e8d2a3c852f030addf79f3480637a02ec",
+    "capabilities.json": "f639cb9f816d3b0126b49f8a9abce1a263aa09e186849c8e7a2466e87f3dbead",
+    "c022-replay.log": "c40f8bed47953620aede9447288809199ba75d2604e2cb8d674e94da2cddfbd4"
+  }
+}

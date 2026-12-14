@@ -18,6 +18,7 @@ type TailCountryEnvelope struct {
 }
 type TailCertificate struct {
 	InputSHA256                                                         string
+	FundingContract                                                     string
 	Countries                                                           []TailCountryEnvelope
 	Assumptions                                                         TailAssumptions
 	GrowthRate, PolynomialExponent, MaxAdoptionGain, InvestmentFraction float64
@@ -50,6 +51,20 @@ func CertifyEconomyTail(initial Economy, m *EconomyModel, a TailAssumptions) (Ta
 	if err := econValidate(initial, 0, [3]EconomicAction{}, m); err != nil {
 		return c, err
 	}
+	// This is the approved domestic-only transition domain. Foreign claims
+	// cannot be cleared with domestic creditor receipts. For every legal
+	// domestic request, N<=fY, hence (1-ordinary-2f)Y is a lower bound on
+	// owner cash BEFORE any current debt-service receipt. Arrears never
+	// increase that cash base or release new borrowing room.
+	for j := 0; j < m.N; j++ {
+		if initial.Stocks[j][EconLE] != 0 {
+			return c, fmt.Errorf("country %d has external debt outside the domestic funding certificate", j)
+		}
+		if m.Country[j][EconOrdinary]+2*m.Constants[EconFund] > 1 {
+			return c, fmt.Errorf("country %d cannot fund the baseline and maximum domestic credit from current owner income", j)
+		}
+	}
+	c.FundingContract = DomesticFundingContract
 	for _, v := range []float64{a.SupplyLogGrowth, a.ExogenousLogGrowth, a.ReferenceBudget} {
 		if !econFinite(v) || v <= 0 {
 			return c, fmt.Errorf("tail certificate requires positive growth-envelope rates and a common reference budget")
@@ -121,30 +136,38 @@ func CertifyEconomyTail(initial Economy, m *EconomyModel, a TailAssumptions) (Ta
 		}
 	}
 	c.Conditions = []string{
-		"The inherited economy.go equations remain in force; no additional positive stock or output shocks are introduced.",
+		"The inherited physical economy.go equations and the named domestic funding contract remain in force; no additional positive stock or output shocks are introduced.",
 		"For every future t, supply <= SupplyEnvelope0*exp(SupplyLogGrowth*t) and exogenous growth <= GrowthEnvelope0*exp(ExogenousLogGrowth*t).",
-		"Every realized action has ExecuteShare and Quality in [0,1], Competence in [0,MaxCompetence], and the inherited request cap of 2 base budgets; validate actions at runtime.",
-		"New credit, nonnegative fees and debt service, the shared chip ceiling and project cash conservation are enforced; stock retirement may only reduce old stocks.",
+		"Every realized action has ExecuteShare and Quality in [0,1], Competence in [0,MaxCompetence], the inherited request cap of 2 base budgets, and ExternalCreditShare exactly zero; validate actions at runtime.",
+		"External debt remains exactly zero. The initial domestic loan and arrears stocks are finite and nonnegative; all claims due are either actually funded or carried once as arrears at the same domestic rate.",
+		"Old debt service precedes project spending. Levies use current owner cash before debt receipts, with fixed pre-power control shares; only funded payments enter creditor income. Deficit years have zero project spending, overhead and legacy project transfers.",
+		"Scheduled principal transferred to arrears is removed from regular principal. Both liabilities count in the credit ceiling; involuntary arrears never produce cash, release credit room or permit debt forgiveness.",
+		"New credit, nonnegative fees and actually paid debt service, the shared chip ceiling and project cash conservation are enforced; stock retirement may only reduce old stocks.",
 		"Private transfers are prefunded and conserved; private utility coefficients and nonmonetary components satisfy any explicit utility envelope passed by the caller.",
+		"Book debt and unpaid arrears are not cash utility, an extra private asset payoff or terminal salvage. Their stock need not obey the GDP envelope; this certificate bounds actual cash flows and specified private utility.",
 		"Finiteness and an upper-growth envelope do not establish fitted-tail accuracy, stationarity, best responses or equilibrium.",
 	}
 	if _, err := c.DiscountedTailBound(0, m.Discount, 1); err != nil {
 		return TailCertificate{}, err
 	}
 	encoded, err := json.Marshal(struct {
-		Initial     Economy
-		Model       *EconomyModel
-		Assumptions TailAssumptions
-	}{initial, m, a})
+		FundingContract string
+		Initial         Economy
+		Model           *EconomyModel
+		Assumptions     TailAssumptions
+	}{c.FundingContract, initial, m, a})
 	if err != nil {
 		return TailCertificate{}, err
 	}
-	digest := sha256.Sum256(append([]byte("ai-race-v11-finite-tail/1\x00"), encoded...))
+	digest := sha256.Sum256(append([]byte("ai-race-v11-finite-tail/2\x00"), encoded...))
 	c.InputSHA256 = hex.EncodeToString(digest[:])
 	return c, nil
 }
 
 func (c TailCertificate) validate() error {
+	if c.FundingContract != DomesticFundingContract {
+		return fmt.Errorf("tail certificate does not bind the approved domestic funding contract")
+	}
 	if len(c.Countries) < 1 || len(c.Countries) > 3 || !econFinite(c.GrowthRate) || c.GrowthRate <= 0 || !econFinite(c.PolynomialExponent) || c.PolynomialExponent <= 0 || !econFinite(c.Assumptions.ReferenceBudget) || c.Assumptions.ReferenceBudget <= 0 || !econFinite(c.Assumptions.ReferenceLogGrowth) || c.Assumptions.ReferenceLogGrowth < 0 || !econFinite(c.Assumptions.MaxCompetence) || c.Assumptions.MaxCompetence < 0 {
 		return fmt.Errorf("invalid generated tail certificate")
 	}
@@ -167,7 +190,7 @@ func (c TailCertificate) ValidateActions(acts [3]EconomicAction) error {
 				return fmt.Errorf("nonfinite certified action")
 			}
 		}
-		if a.Mode < 0 || a.Mode > 3 || a.ExecuteShare < 0 || a.ExecuteShare > 1 || a.Quality < 0 || a.Quality > 1 || a.Competence < 0 || a.Competence > c.Assumptions.MaxCompetence || a.FeeRate < 0 || a.ExternalCreditShare < 0 || a.ExternalCreditShare > 1 {
+		if a.Mode < 0 || a.Mode > 3 || a.ExecuteShare < 0 || a.ExecuteShare > 1 || a.Quality < 0 || a.Quality > 1 || a.Competence < 0 || a.Competence > c.Assumptions.MaxCompetence || a.FeeRate < 0 || a.ExternalCreditShare != 0 {
 			return fmt.Errorf("country %d action exceeds the certified physical bounds", j)
 		}
 	}
@@ -233,8 +256,9 @@ func (c TailCertificate) UtilityCoefficient(a TailUtilityAssumptions) (float64, 
 	for _, f := range c.Countries {
 		y += f.GDPPolynomialCoefficient / c.Assumptions.ReferenceBudget
 	}
-	// C <= Y + new external credit <= (1+2*fund)*Y. Pooling all
-	// countries also covers any funded redistribution across holders.
+	// Domestic funded clearing gives C<=Y even if the unpaid book-debt stock
+	// grows faster than GDP. Keep the former, looser (1+2*fund)*Y prefactor;
+	// pooling all countries covers any funded redistribution across holders.
 	cash := (1 + 2*c.InvestmentFraction/3) * y
 	historical := c.InvestmentFraction * y / (-math.Expm1(-c.GrowthRate))
 	out := a.AbsoluteCashWeight*cash + a.AttachmentPerHistoricalInvestment*historical + a.OtherBoundedUtility

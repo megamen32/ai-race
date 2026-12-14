@@ -28,7 +28,7 @@ func tailFixture() (Economy, EconomyModel, TailAssumptions, [3]EconomicAction) {
 		}
 		m.Country[j] = [10]float64{gdp[j], 1, 5 * gdp[j], hardware[j], energy, 5, access, external, .2, power[j]}
 		e.Stocks[j] = [7]float64{5 * gdp[j], hardware[j], energy, 0, 1, 0, 0}
-		actions[j] = EconomicAction{ExecuteShare: 1, Quality: 1, Competence: 1.5, LoanRequest: 2, ExternalCreditShare: .5}
+		actions[j] = EconomicAction{ExecuteShare: 1, Quality: 1, Competence: 1.5, LoanRequest: 2, ExternalCreditShare: 0}
 	}
 	for year := 0; year <= 500; year++ {
 		m.Growth = append(m.Growth, math.Exp(.01*float64(year)))
@@ -202,15 +202,24 @@ func TestTailRejectsOutsideCertifiedContracts(t *testing.T) {
 
 func TestTailCommonCurrencyUnitRescaling(t *testing.T) {
 	e, m, a, _ := tailFixture()
+	withoutArrears, err := CertifyEconomyTail(e, &m, a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.DomesticArrears = [3]float64{100, 50, 5}
 	original, err := CertifyEconomyTail(e, &m, a)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if original.InputSHA256 == withoutArrears.InputSHA256 {
+		t.Fatal("certificate provenance omitted the initial arrears state")
 	}
 	const scale = 1000.
 	for j := 0; j < m.N; j++ {
 		e.Stocks[j][EconK] *= scale
 		e.Stocks[j][EconLD] *= scale
 		e.Stocks[j][EconLE] *= scale
+		e.DomesticArrears[j] *= scale
 		m.Country[j][EconGDP] *= scale
 		m.Country[j][EconK0] *= scale
 		m.Country[j][EconEC] *= scale
@@ -253,5 +262,107 @@ func TestTailUtilityNeedsExplicitBoundedWeights(t *testing.T) {
 	}
 	if _, err = c.UtilityCoefficient(TailUtilityAssumptions{AbsoluteCashWeight: -1}); err == nil {
 		t.Fatal("negative absolute utility bound accepted")
+	}
+}
+
+func TestTailDomesticFundingContract(t *testing.T) {
+	for _, which := range []string{"external_debt", "unfundable_owner_base"} {
+		t.Run(which, func(t *testing.T) {
+			e, m, a, _ := tailFixture()
+			if which == "external_debt" {
+				e.Stocks[1][EconLE] = math.SmallestNonzeroFloat64
+			} else {
+				m.Country[1][EconOrdinary] = .97
+			}
+			if _, err := CertifyEconomyTail(e, &m, a); err == nil {
+				t.Fatalf("certified an unresolved domestic-funding boundary: %s", which)
+			}
+		})
+	}
+	e, m, a, actions := tailFixture()
+	c, err := CertifyEconomyTail(e, &m, a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, share := range []float64{math.SmallestNonzeroFloat64, .5, 1} {
+		actions[1].ExternalCreditShare = share
+		if err = c.ValidateActions(actions); err == nil {
+			t.Fatal("domestic certificate admitted an external-credit action")
+		}
+	}
+	actions[1].ExternalCreditShare = 0
+	if err = c.ValidateActions(actions); err != nil {
+		t.Fatal("maximum legal domestic request was excluded", err)
+	}
+	// This is an exact cash-capacity boundary, not a strict-positive-margin
+	// requirement: old service may use the whole existing owner cash base.
+	m.Country[1][EconOrdinary] = 1 - 2*m.Constants[EconFund]
+	if _, err = CertifyEconomyTail(e, &m, a); err != nil {
+		t.Fatal("nonnegative boundary owner cash was rejected", err)
+	}
+}
+
+func TestTailCashEnvelopeSurvivesGrowingDomesticArrears(t *testing.T) {
+	e, m, a, actions := tailFixture()
+	for j := 0; j < m.N; j++ {
+		y := EconomicOutput(e, j, 0, &m)
+		e.Stocks[j][EconLD] = 2 * y
+		e.DomesticArrears[j] = 100 * y
+	}
+	c, err := CertifyEconomyTail(e, &m, a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.FundingContract != DomesticFundingContract {
+		t.Fatal("certificate does not identify its fiscal transition")
+	}
+	// This finite, deliberately severe liability state is an accounting and
+	// envelope fixture. It is not a claim that a frozen study path reaches it.
+	for year := 0; year < 2; year++ {
+		if err = c.ValidateActions(actions); err != nil {
+			t.Fatal(err)
+		}
+		step, err := AdvanceEconomy(e, year, actions, &m)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for j := 0; j < m.N; j++ {
+			if step.J[j] != 0 || step.O[j] != 0 || step.T[j] != 0 {
+				t.Fatal("arrears created a spendable project resource")
+			}
+			want := step.Y[j] * (1 - m.Country[j][EconOrdinary])
+			if step.C[j] < 0 || math.Abs(step.C[j]-want) > 1e-12*math.Max(1, want) {
+				t.Fatalf("unpaid claims leaked into actual cash: country %d year %d C=%g want=%g", j, year, step.C[j], want)
+			}
+			if step.Next.DomesticArrears[j] <= e.DomesticArrears[j] {
+				t.Fatal("stress fixture lost the growing book-arrears case")
+			}
+			if step.Next.Stocks[j][EconLD]+step.Next.DomesticArrears[j] <= m.Constants[EconDebtCap]*step.Y[j] {
+				t.Fatal("involuntary liabilities were silently clipped to the new-credit ceiling")
+			}
+			bound, err := c.NormalizedGDPBound(j, year)
+			if err != nil {
+				t.Fatal(err)
+			}
+			normalizedCash := step.C[j] / a.ReferenceBudget * math.Exp(-a.ReferenceLogGrowth*float64(year))
+			if normalizedCash > bound*(1+1e-12) {
+				t.Fatal("paid-cash envelope failed while arrears grew")
+			}
+		}
+		e = step.Next
+	}
+	// The stock-growth diagnostic is deliberately above one. The finite
+	// utility result must use paid cash, never an assumed bound on that stock.
+	debtRoot := m.Discount * (1 + m.Constants[EconRD]) * math.Exp(-a.ReferenceLogGrowth)
+	if debtRoot <= 1 {
+		t.Fatal("fixture no longer exercises the debt-stock/utility distinction")
+	}
+	coefficient, err := c.UtilityCoefficient(TailUtilityAssumptions{AbsoluteCashWeight: 1, AttachmentPerHistoricalInvestment: .2, OtherBoundedUtility: 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	bound, err := c.DiscountedTailBound(60, m.Discount, coefficient)
+	if err != nil || !bound.ProvenFinite {
+		t.Fatal("actual-cash utility did not retain its finite majorant", err)
 	}
 }

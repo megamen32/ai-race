@@ -53,6 +53,9 @@ const (
 type Economy struct {
 	Stocks   [3][7]float64
 	Previous [3]int
+	// All due next year at the inherited domestic rate. These liabilities are
+	// separate from regular scheduled principal in Stocks[EconLD].
+	DomesticArrears [3]float64
 }
 
 type EconomyModel struct {
@@ -82,6 +85,7 @@ type EconomicStep struct {
 	FiscalError, MarketExcess float64
 	// Project-created K/H/E/D/F only. Ordinary K investment is excluded.
 	NewProductive [3][5]float64
+	Funding       [3]FundingReceipt
 }
 
 func econFinite(value float64) bool {
@@ -148,6 +152,9 @@ func econValidate(e Economy, year int, acts [3]EconomicAction, m *EconomyModel) 
 		v := &m.Country[j]
 		if v[EconGDP] <= 0 || v[EconPPP] <= 0 || v[EconK0] <= 0 || v[EconEC] <= 0 || v[EconAccess] < 0 || v[EconExternalAccess] < 0 || v[EconOrdinary] < 0 || v[EconOrdinary] > 1 {
 			return fmt.Errorf("invalid country economic input %d", j)
+		}
+		if !econFinite(e.DomesticArrears[j]) || e.DomesticArrears[j] < 0 {
+			return fmt.Errorf("invalid domestic arrears in country %d", j)
 		}
 		if !econFinite(m.GridCap[year][j]) || m.GridCap[year][j] < 0 || e.Previous[j] < 0 || e.Previous[j] > 2 {
 			return fmt.Errorf("invalid grid or previous financing mode %d", j)
@@ -243,6 +250,18 @@ func AdvanceEconomy(e Economy, year int, acts [3]EconomicAction, m *EconomyModel
 		loan := math.Min(request, room)
 		newDomestic[j] = share[j] * math.Min(loan*(1-a.ExternalCreditShare), result.B0[j])
 		newExternal[j] = share[j] * math.Min(loan*a.ExternalCreditShare, result.B0[j]*v[EconExternalAccess])
+		if old[EconLE] == 0 && a.ExternalCreditShare == 0 {
+			funding, err := CalculateDomesticFunding(DomesticFundingInput{GDP: result.Y[j], OrdinaryInvestment: ordinary[j], BaseProjectBudget: result.B0[j], Principal: old[EconLD], Arrears: e.DomesticArrears[j], InterestRate: c[EconRD], AmortizationRate: c[EconAmort], DebtCapRatio: c[EconDebtCap], LoanRequest: a.LoanRequest, ExecuteShare: share[j]})
+			if err != nil {
+				return EconomicStep{}, fmt.Errorf("domestic funding country %d: %w", j, err)
+			}
+			result.Funding[j] = funding
+			if funding.Activated {
+				newDomestic[j] = funding.NewBorrowing
+			}
+		} else if e.DomesticArrears[j] != 0 {
+			return EconomicStep{}, fmt.Errorf("domestic arrears extension excludes external debt/credit in country %d", j)
+		}
 		pool += result.B0[j]
 		externalTotal += newExternal[j]
 		costs[j] = v[EconEC]
@@ -256,8 +275,18 @@ func AdvanceEconomy(e Economy, year int, acts [3]EconomicAction, m *EconomyModel
 		a, old, v := acts[j], &e.Stocks[j], &m.Country[j]
 		newExternal[j] *= externalRatio
 		result.B[j] = result.B0[j] + newDomestic[j] + newExternal[j] - serviceDomestic[j] - serviceExternal[j]
+		funding := result.Funding[j]
+		if funding.Activated {
+			serviceDomestic[j] = funding.ServiceDue
+			result.B[j] = funding.ProjectBudget
+		}
 		if !econFinite(result.B[j]) || result.B[j] < -1e-9 {
-			return EconomicStep{}, fmt.Errorf("negative/nonfinite net budget in country %d", j)
+			return EconomicStep{}, fmt.Errorf("negative/nonfinite net budget outside the approved domestic funding domain in country %d", j)
+		}
+		if !funding.DomesticOnly {
+			// Foreign-financing compatibility retains the original arithmetic;
+			// its receipt does not claim coverage by the domestic-only amendment.
+			result.Funding[j] = FundingReceipt{Contract: DomesticFundingContract, LegacyBranch: true, GDP: result.Y[j], OrdinaryInvestment: ordinary[j], IncomeAfterOrdinary: result.Y[j] - ordinary[j], BaseProjectBudget: result.B0[j], PreDebtCash: result.Y[j] - ordinary[j] - result.B0[j] - newDomestic[j], PrincipalBefore: old[EconLD], ScheduledPrincipal: amortDomestic[j], RegularInterest: c[EconRD] * old[EconLD], ServiceDue: serviceDomestic[j], ServicePaid: serviceDomestic[j], NewBorrowing: newDomestic[j], ProjectBudgetBeforeLevy: result.B[j], ProjectBudget: result.B[j], PrincipalAfter: old[EconLD] + (newDomestic[j] - amortDomestic[j])}
 		}
 		unborrowed := math.Max(result.B0[j]-serviceDomestic[j]-serviceExternal[j], 0)
 		debtGap := math.Max(serviceDomestic[j]+serviceExternal[j]-result.B0[j], 0)
@@ -265,6 +294,11 @@ func AdvanceEconomy(e Economy, year int, acts [3]EconomicAction, m *EconomyModel
 		spendableCredit := math.Max(credit-debtGap, 0)
 		executedBudget := share[j]*unborrowed + spendableCredit
 		unexecutedBudget := (1 - share[j]) * unborrowed
+		if funding.Activated && funding.ProjectBudgetBeforeLevy < 0 {
+			// Senior service consumes the year: no project, overhead or legacy
+			// COMP tranche may survive through floating cancellation of F-S.
+			executedBudget, unexecutedBudget = 0, 0
+		}
 		fee := math.Min(unborrowed, a.FeeRate*result.B0[j])
 		overhead := 0.
 		if a.Mode != 3 {
@@ -282,7 +316,15 @@ func AdvanceEconomy(e Economy, year int, acts [3]EconomicAction, m *EconomyModel
 		}
 		result.J[j] = math.Max(executedBudget-executedOverhead-result.T[j], 0)
 		refund := result.B[j] - result.O[j] - result.T[j] - result.J[j]
-		result.C[j] = result.Y[j] - ordinary[j] - result.B0[j] - newDomestic[j] + serviceDomestic[j] + result.T[j] + refund
+		if funding.Activated {
+			// B already includes the explicit levy source. Debit that levy once
+			// here and credit only actual funded service, never the gross claim.
+			result.C[j] = result.Y[j] - ordinary[j] - result.B0[j] - newDomestic[j] + funding.ServicePaid - funding.Levy + result.T[j] + refund
+			result.Next.DomesticArrears[j] = funding.ArrearsAfter
+		} else {
+			// Exact pre-amendment arithmetic/order, covered by immutable bit fixtures.
+			result.C[j] = result.Y[j] - ordinary[j] - result.B0[j] - newDomestic[j] + serviceDomestic[j] + result.T[j] + refund
+		}
 		result.Next.Stocks[j][EconLD] = old[EconLD] + (newDomestic[j] - amortDomestic[j])
 		result.Next.Stocks[j][EconLE] = old[EconLE] + (newExternal[j] - amortExternal[j])
 		residual := result.Y[j] + newExternal[j] - serviceExternal[j] - result.C[j] - ordinary[j] - result.O[j] - result.J[j]
@@ -290,11 +332,16 @@ func AdvanceEconomy(e Economy, year int, acts [3]EconomicAction, m *EconomyModel
 		result.FiscalError = math.Max(result.FiscalError, fraction)
 		// A fall in GDP cannot retroactively erase outstanding principal.
 		// The room calculation already forbids new credit above the current
-		// GDP ceiling. Existing post-amortization debt is grandfathered;
-		// negative cash budgets remain explicit funding failures above.
+		// GDP ceiling. Existing principal and involuntary arrears may exceed
+		// it, but new borrowing cannot exceed the remaining room.
 		postAmortizationDebt := old[EconLD] - amortDomestic[j] + old[EconLE] - amortExternal[j]
 		allowedOutstanding := math.Max(c[EconDebtCap], postAmortizationDebt/result.Y[j])
-		if !econFinite(result.C[j]) || result.C[j] < -1e-8 || !econFinite(fraction) || fraction > 1e-7 || (result.Next.Stocks[j][EconLD]+result.Next.Stocks[j][EconLE])/result.Y[j] > allowedOutstanding+1e-8 {
+		debtInvalid := (result.Next.Stocks[j][EconLD]+result.Next.Stocks[j][EconLE])/result.Y[j] > allowedOutstanding+1e-8
+		if funding.Activated {
+			allowed := math.Max(c[EconDebtCap]*result.Y[j], funding.DebtForCreditRoom)
+			debtInvalid = result.Next.Stocks[j][EconLD]+result.Next.DomesticArrears[j] > allowed+1e-8*math.Max(1, result.Y[j])
+		}
+		if !econFinite(result.C[j]) || result.C[j] < -1e-8 || !econFinite(fraction) || fraction > 1e-7 || debtInvalid {
 			return EconomicStep{}, fmt.Errorf("fiscal/debt invariant failed in country %d", j)
 		}
 		weights[j], h0[j], e0[j] = .40*result.J[j], .88*old[EconH], .95*old[EconE]
