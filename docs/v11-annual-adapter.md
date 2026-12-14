@@ -68,6 +68,26 @@ The audit fields required by [the fiscal amendment, section5](v11-step1-fiscal-a
 
 `RecordInvestmentFiscalYear` validates all three actual country receipts before adding any of them to the incidence denominator. It rejects a subjective planning state and checks the debt states and owner ordering. Keeping only the numeric summaries would therefore retain incidence evidence but would not, by itself, reproduce the detailed audit required in section5. The adapter exposes the detailed evidence for the caller to retain under the same provenance; this document does not assert that every production path has already been persisted.
 
+### Effective width at actual annual endpoints
+
+`ControlBefore` records the public ownership state at `t`; `ControlAfter`
+records the state at `t+1` only after all political phases and memories have
+finished. `ControlBeforeReady` and `ControlAfterReady` distinguish real
+observations from a failed or out-of-report stage. These detached receipts are
+passive: no share, action, utility or random draw changes when they are computed.
+
+The declared report contains `t=0..60`. An actual transition starting at60
+therefore has an observed `ControlBefore` but no report endpoint61; transitions
+after60 remain possible with adequate model schedules. The report window is not
+a terminal value or a restriction on the continuation game. First passage below2
+uses exact rational arithmetic on recorded shares, never rounded display values.
+
+The path recorder keeps all three countries' initial and finalized snapshots,
+raw owner identities, initial nominal width and initial/current power families.
+A failed finalization cannot contribute a manufactured endpoint. Mandatory
+request/result schema3 checks this evidence even when verbose traces are disabled.
+See [effective-width definitions and results](v11-control-width-audit-20261214.md).
+
 ## Tested scope and scientific launch boundary
 
 The real Go1.18 run recorded in `annual-first-green.log` passed all **10 new annual tests**, including two late-failure subcases, plus the **5 existing annual-utility tests**. The reported duration was `11.951s`. This is a correctness test runtime with explicit component value providers, not a forecast of the production solver's cost.

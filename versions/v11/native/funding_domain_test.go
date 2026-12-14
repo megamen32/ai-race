@@ -58,6 +58,8 @@ type debtProbeReceipt struct {
 	FiscalPath                                                                       FiscalPathTelemetry
 	FiscalFrequencies                                                                FiscalFrequencyReport
 	FiscalMetrics                                                                    map[string]float64
+	ControlPath                                                                      ControlPathTelemetry
+	ControlWidth                                                                     ControlWidthReport
 	SourceHashes                                                                     map[string]string
 	World                                                                            debtProbeWorld
 	Address                                                                          RandomAddress
@@ -255,21 +257,30 @@ func TestFundingAuthorizedC022HistoryCompletes60Years(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	control, err := NewControlTelemetry("funding-domain-c022", world.ID, address.Namespace, "2", s)
+	if err != nil {
+		t.Fatal(err)
+	}
 	hashes := map[string]string{}
-	for _, name := range []string{"economy.go", "funding.go", "funding_domain_test.go", "execution.go", "mechanisms.go", "model.go", "state.go", "utility.go", "dynamics.go", "power.go", "fiscal_telemetry.go", "fiscal_execution.go"} {
+	for _, name := range []string{"economy.go", "funding.go", "funding_domain_test.go", "execution.go", "mechanisms.go", "model.go", "state.go", "utility.go", "dynamics.go", "power.go", "fiscal_telemetry.go", "fiscal_execution.go", "control_telemetry.go"} {
 		raw, e := os.ReadFile(name)
 		if e != nil {
 			t.Fatal(e)
 		}
 		hashes[name] = debtProbeSHA(raw)
 	}
-	receipt := debtProbeReceipt{Schema: "v11-authorized-funding-replay/2", Interpretation: "Exact previously admissible stress-action history continued under the approved domestic current-income/arrears rule; no probability, optimality or global-domain certificate claim. ExecutedYears retains paid country-years even when later stage8 fails; CompletedYears requires successful finalization.", EconomicSHA: debtProbeSHA(economicRaw), WorldsSHA: debtProbeSHA(worldsRaw), SourceHashes: hashes, World: world, Address: address, Rules: rules, Initial: s.Clone(), RetainedYears: 8, SearchedAddressesPerWorld: 1, ExactReplay: true, Status: "running", FailureYear: -1}
+	receipt := debtProbeReceipt{Schema: "v11-authorized-funding-replay/3", Interpretation: "Exact previously admissible stress-action history continued under the approved domestic current-income/arrears rule; no probability, optimality or global-domain certificate claim. ExecutedYears retains paid country-years even when later stage8 fails; CompletedYears requires successful finalization. ControlPath adds passive initial and fully finalized control endpoints; it does not introduce a floor or change dynamics.", EconomicSHA: debtProbeSHA(economicRaw), WorldsSHA: debtProbeSHA(worldsRaw), SourceHashes: hashes, World: world, Address: address, Rules: rules, Initial: s.Clone(), RetainedYears: 8, SearchedAddressesPerWorld: 1, ExactReplay: true, Status: "running", FailureYear: -1}
 	for c := 0; c < 3; c++ {
 		receipt.TriggerYears[c] = []int{}
 	}
 	save := func() {
 		receipt.FiscalPath = fiscal.Snapshot()
+		receipt.ControlPath = control.Snapshot()
 		var e error
+		receipt.ControlWidth, e = AggregateControlTelemetry([]ControlPathTelemetry{receipt.ControlPath})
+		if e != nil {
+			t.Fatal(e)
+		}
 		receipt.FiscalFrequencies, e = AggregateFiscalTelemetry([]FiscalPathTelemetry{receipt.FiscalPath})
 		if e != nil {
 			t.Fatal(e)
@@ -307,6 +318,11 @@ func TestFundingAuthorizedC022HistoryCompletes60Years(t *testing.T) {
 		}
 		if fiscal.Snapshot().Status == "open" {
 			if e := fiscal.Finish(fmt.Sprintf("year%d/%s: %v", year, stage, cause)); e != nil {
+				t.Fatal(e)
+			}
+		}
+		if control.Snapshot().Status == "open" {
+			if e := control.Finish(fmt.Sprintf("year%d/%s: %v", year, stage, cause)); e != nil {
 				t.Fatal(e)
 			}
 		}
@@ -394,6 +410,9 @@ func TestFundingAuthorizedC022HistoryCompletes60Years(t *testing.T) {
 			row.ControlDiagnostics = debtProbeSelectionDiagnostics(inv.Next, inv, &model)
 			fail(&row, year, "finalize", e, &s)
 		}
+		if e = control.RecordState(s); e != nil {
+			fail(&row, year, "control_telemetry", e, &s)
+		}
 		receipt.Years = append(receipt.Years, row)
 		receipt.CompletedYears++
 	}
@@ -408,10 +427,16 @@ func TestFundingAuthorizedC022HistoryCompletes60Years(t *testing.T) {
 	if err = fiscal.Finish(""); err != nil {
 		fail(nil, 60, "fiscal_completion", err, &s)
 	}
+	if err = control.Finish(""); err != nil {
+		fail(nil, 60, "control_completion", err, &s)
+	}
 	receipt.Status = "completed_60_years"
 	save()
 	if !receipt.FiscalFrequencies.AllPathsComplete || len(receipt.FiscalPath.Records) != 180 || len(receipt.FiscalMetrics) != 255 {
 		t.Fatal("completed diagnostic dropped a country-year or a declared numeric field")
+	}
+	if !receipt.ControlWidth.AllPathsComplete || len(receipt.ControlPath.Records) != 183 {
+		t.Fatal("completed diagnostic dropped an initial or finalized control endpoint")
 	}
 	t.Logf("Authorized c022/path2 completed60 years; trigger years=%v; intervention country-years=%d, arrears country-years=%d, max fiscal/liability/owner residuals=%.5g/%.5g/%.5g; receipt=%s", receipt.TriggerYears, receipt.ActivationCount, receipt.ArrearsCount, receipt.MaximumFiscalResidual, receipt.MaximumLiabilityResidual, receipt.MaximumOwnerCashResidual, output)
 }

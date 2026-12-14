@@ -93,6 +93,68 @@ func TestAnnualStagesUseCurrentYearAndOneSharedPhysicalTransition(t *testing.T) 
 	}
 }
 
+func TestAnnualReceiptContainsBothControlEndpointsWithoutChangingTheState(t *testing.T) {
+	s, m, o := annualFixture(t)
+	before := s.Clone()
+	r, err := AdvanceSimulationYear(s, m, o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := json.Marshal(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var receipt map[string]json.RawMessage
+	if err = json.Unmarshal(raw, &receipt); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"ControlBefore", "ControlAfter"} {
+		var records []struct {
+			Year    int `json:"year"`
+			Country int `json:"country"`
+		}
+		if err = json.Unmarshal(receipt[name], &records); err != nil || len(records) != 3 {
+			t.Fatalf("annual receipt dropped mandatory control endpoint %s: %v", name, err)
+		}
+		wantYear := s.Year
+		if name == "ControlAfter" {
+			wantYear++
+		}
+		for c, record := range records {
+			if record.Year != wantYear || record.Country != c {
+				t.Fatalf("control snapshot has the wrong endpoint: %s %+v", name, record)
+			}
+		}
+	}
+	if !reflect.DeepEqual(s, before) {
+		t.Fatal("passive control observations changed the caller state")
+	}
+}
+
+func TestAnnualControlObservationDoesNotTurnTheReportingHorizonIntoATerminalYear(t *testing.T) {
+	for _, year := range []int{60, 61} {
+		s, m, o := annualFixture(t)
+		s.Year = year
+		for len(m.Economy.Growth) <= year+1 {
+			m.Economy.Growth = append(m.Economy.Growth, m.Economy.Growth[len(m.Economy.Growth)-1])
+		}
+		for len(m.Economy.Supply) <= year {
+			m.Economy.Supply = append(m.Economy.Supply, m.Economy.Supply[len(m.Economy.Supply)-1])
+			m.Economy.GridCap = append(m.Economy.GridCap, m.Economy.GridCap[len(m.Economy.GridCap)-1])
+		}
+		r, err := AdvanceSimulationYear(s, m, o)
+		if err != nil {
+			t.Fatalf("passive reporting incorrectly terminated actual year%d: %v", year, err)
+		}
+		if !r.NextReady || r.Next.Year != year+1 {
+			t.Fatal("post-report continuation lost its actual transition")
+		}
+		if r.ControlBeforeReady != (year == 60) || r.ControlAfterReady {
+			t.Fatal("an out-of-report endpoint was falsely labelled as a declared observation")
+		}
+	}
+}
+
 func TestAnnualCountriesChooseAgainstCommonSnapshotsRegardlessOfOrder(t *testing.T) {
 	s, m, o := annualFixture(t)
 	for c := 0; c < 3; c++ {

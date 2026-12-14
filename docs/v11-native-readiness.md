@@ -12,7 +12,8 @@ The focused prerun amendments are recorded in [PR 19](https://github.com/megamen
 | Investment and power decisions | Bounded candidate search, individual participation, current legal authority, explicit funding, stable identities and information restrictions. Ordinary investment grids and nested half-step audit grids are implemented. The receipts disclose search caps and found deviations; they do not establish a global equilibrium. |
 | Annual integration | The [annual component adapter](v11-annual-adapter.md) executes ordered stages against shared country snapshots, attributes current-year cash to current-year recipients, and preserves actual fiscal observations on later failure. Explicit test value providers do not unlock production. |
 | Continuation components | Finite-game primitives, conditional growth envelopes including domestic arrears, and approximate continuation-fit/audit machinery. A calibrated production posterior/history filter and numerical continuation evidence are still required. See [tail certificate assumptions](v11-tail-certificate.md) and [original monetary-tail audit](v11-terminal-value-audit.md). |
-| Fiscal incidence | Actual payment receipts retain initial and pre-power D/T/H classifications, separate levy-only/new/carried/cleared arrears counters, observed denominators and failed/open path status. The 255 numeric per-path columns are checked by Python request/result schema2 and bound to the fiscal-rule ID. Detailed funding and owner flows remain in execution receipts. |
+| Fiscal incidence | Actual payment receipts retain initial and pre-power D/T/H classifications, separate levy-only/new/carried/cleared arrears counters, observed denominators and failed/open path status. The 255 numeric per-path columns are checked by Python request/result schema3 and bound to the fiscal-rule ID. Detailed funding and owner flows remain in execution receipts. |
+| Effective control width | Mandatory passive endpoint observations preserve raw owner shares, political-holder HHI and effective width, and an explicitly labelled all-record companion. Initial nominal width, initial effective width and actual yearly width are distinct. Initial/current D/T/H, strict first passage below2, failed/open prefixes and observation denominators remain visible. Request/result schema3 binds the observation contract even when optional traces are disabled. The [floor provenance](v11-control-floor-provenance-20261214.md) confirms the PR17 width baseline was already zero; no positive floor or economic intervention was added. |
 | Execution interface | The Python wrapper has immutable manifests, paired path identifiers, checksums and verified resume. The actual [native CLI](../versions/v11/native/main.go) currently exposes `capabilities` and `audit-economy`, and explicitly refuses `run-batch`. Wrapper I/O tests do not establish native scientific execution. |
 
 ## Pre-results implementation assumptions
@@ -28,6 +29,24 @@ These are explicit implementation definitions requiring consistency review befor
 The original `6b6ef4c` checkpoint passed **161 native top-level tests, 186 tests including subtests, and the native build**, plus **70 Python v11 tests**. Those historical verification files remain unchanged. The fiscal amendment and annual adapter have additional checks, recorded separately in the [fiscal audit](v11-pr17-fiscal-audit-20261214.md) and [annual adapter report](v11-annual-adapter.md). Component and wrapper checks do not close the scientific gates below.
 
 Canonical verification of the amended, formatted source passed **203 native top-level tests, 249 including subtests, with no skips**, the native build, and **86 Python tests**. The exact support replay completes all 60 annual transitions and retains all 180 fiscal country-years. Evidence: [verification receipt](../versions/v11/results/fiscal-amendment/component-verification.json), [replay summary](../versions/v11/results/fiscal-amendment/funding-replay-summary.json), and [compressed full replay](../versions/v11/results/fiscal-amendment/authorized-funding-replay.json.gz).
+
+That fiscal verification remains an immutable historical checkpoint. The
+subsequent [control-width audit](v11-control-width-audit-20261214.md) adds
+endpoint observations and independent Python validation; its own replay
+comparison discloses whether the economic/political path changed. The 60-year
+observation window does not truncate the game's continuation: actual annual
+transitions beyond year60 remain available when their required schedules exist,
+and are simply outside this report's declared endpoint series.
+
+The control-width checkpoint passed **214 native top-level tests, 260 including
+subtests, with no skips**, the native build and **109 Python tests**. The complete
+61-endpoint control receipt also passed the real Go-to-Python validation boundary.
+All **77,976 compared retained fields** of the accepted c022 replay match, including
+bitwise checks on numeric values. Its 60-year economics and retained political
+states did not move. See the [verification receipt](../versions/v11/results/control-width-amendment/verification.json)
+and [annual data/report](../versions/v11/results/control-width-amendment/README.md).
+This remains one prescribed T support history; D/H outcome panels and the
+scientific width/power pilot have not run.
 
 The longer replay also exposed and led to repair of a distinct numerical ownership-transfer defect. Its source, regressions, residuals and explicitly changed pre-intervention GDP are documented in the [numerics note](v11-control-transfer-numerics.md). Corrected v11 political dynamics are not labelled bitwise identical to that known-bug trajectory; the 17 fixed-action macro fixtures and archived PR17 financial checks retain their original equality requirements.
 

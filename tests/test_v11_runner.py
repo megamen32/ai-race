@@ -44,7 +44,31 @@ if mode=='nan':metrics[0]['gdp']=float('nan')
 if mode=='boolean':metrics[0]['gdp']=True
 if mode=='schema':metrics[-1]['other']=0.
 passed=mode!='gate_failed'
-result={'schema':'ai-race-v11-native-result/2','case_id':r['case_id'],'status':'complete' if passed else 'gate_failed','path_ids':paths,'metrics':metrics,'gate_status':dict.fromkeys(['finite','continuation','refinement'],passed),'diagnostics':{'engine_scope':'full_model','completed_paths':len(paths),'years_per_path':60,'fixture_only':True,'fiscal_rule':r['fiscal_rule']}}
+result={'schema':'ai-race-v11-native-result/3','case_id':r['case_id'],'status':'complete' if passed else 'gate_failed','path_ids':paths,'metrics':metrics,'gate_status':dict.fromkeys(['finite','continuation','refinement'],passed),'diagnostics':{'engine_scope':'full_model','completed_paths':len(paths),'years_per_path':60,'fixture_only':True,'fiscal_rule':r['fiscal_rule'],'control_width_contract':r['control_width_contract']}}
+# Fixed equal-share transport fixture. It is not a model trajectory or a
+# second implementation of concentration arithmetic.
+from copy import deepcopy
+assert r['widths']==[4,4,4]
+families=[]
+for policy in r['policies']:
+ p=policy['power'];families.append('D' if p['r']>0 and p['te']>0 and not p['purge'] else 'T' if p['r']==0 and p['te']==0 else 'H')
+owners=[dict(owner_id=str(i+1),person_id=str(i+1),political=True,control=.25) for i in range(4)]
+owners.append(dict(owner_id='18446744073709551615',person_id='18446744073709551615',political=False,control=0.))
+political=dict(population='political_holders',holder_count=4,positive_holders=4,total_control=1.,hhi=.25,effective_width=4.,below_two=False,minimum_share=.25,maximum_share=.25)
+all_records=dict(political,population='all_owner_records',holder_count=5,minimum_share=0.)
+result['control_paths']=[]
+for path_id in r['path_ids']:
+ records=[dict(year=t,country=c,current_family=families[c],nominal_width=4,leader_owner_id='1',leader_control=.25,owners=deepcopy(owners),political=deepcopy(political),all_records=deepcopy(all_records)) for t in range(61) for c in range(3)]
+ result['control_paths'].append(dict(schema='ai-race-v11-control-path/1',contract=r['control_width_contract'],case_id=r['case_id'],world_id=r['world_id'],namespace=r['namespace'],path_id=path_id,initial_families=families[:],initial_nominal_widths=r['widths'][:],status='complete',records=records))
+if mode=='control_missing':result.pop('control_paths')
+if mode=='control_wrong_contract':result['diagnostics']['control_width_contract']='legacy'
+if mode=='control_wrong_id':result['control_paths'][0]['path_id']='18446744073709551615'
+if mode=='control_wrong_width':result['control_paths'][0]['initial_nominal_widths'][0]=3
+if mode=='control_wrong_family':result['control_paths'][0]['initial_families'][0]='T'
+if mode=='control_missing_endpoint':result['control_paths'][0]['records'].pop()
+if mode=='control_duplicate_endpoint':result['control_paths'][0]['records'][-1]=result['control_paths'][0]['records'][-2]
+if mode=='control_wrong_hhi':result['control_paths'][0]['records'][0]['political']['hhi']=.5
+if mode=='control_hidden_failure':result['control_paths'][0].update(status='failed',failure='synthetic failure')
 if mode=='fiscal_missing':
  for metric in metrics:metric.pop('fiscal_current_c0_D_country_years')
 if mode=='fiscal_wrong_rule':result['diagnostics']['fiscal_rule']='legacy'
@@ -79,7 +103,9 @@ def request_fixture(case='a', stage='native_benchmark', paths=None):
                 path_ids=paths or [str(i) for i in range(5)],seed=str(2**64-1),namespace='fixture-only-final',years=60,
                 solver=dict(horizon=6,action_cap=128,amendment_cap=80,iterations=20,planning_paths=4,fit_paths=4,audit_paths=4),
                 economic_input=physical_fixture(),normalization=dict(initial_scale=615.394,log_growth=1/35),
-                fiscal_rule=engine.FISCAL_RULE_ID,gate_receipts=[],trace=False)
+                fiscal_rule=engine.FISCAL_RULE_ID,
+                control_width_contract=engine.CONTROL_WIDTH_CONTRACT,
+                gate_receipts=[],trace=False)
 
 
 class RunnerTransport(unittest.TestCase):
@@ -126,6 +152,30 @@ class RunnerTransport(unittest.TestCase):
         request['fiscal_rule'] = 'domestic_senior_cash_arrears_v1'
         self.assertEqual(engine.request_context(request).get('fiscal_rule'),
                          'domestic_senior_cash_arrears_v1')
+
+    def test_control_width_contract_is_required_and_bound_into_gate_context(self):
+        request = request_fixture()
+        request.pop('control_width_contract', None)
+        with self.assertRaisesRegex(ValueError, 'control|width|keys'):
+            engine.validate_request(request)
+        request['control_width_contract'] = 'ai-race-v11-control-width/1'
+        self.assertEqual(engine.request_context(request).get('control_width_contract'),
+                         'ai-race-v11-control-width/1')
+
+    def test_control_width_cannot_be_omitted_when_trace_is_disabled(self):
+        request = request_fixture()
+        self.assertFalse(request['trace'])
+        self.control.write_text(json.dumps({'mode': 'control_missing'}))
+        with self.assertRaisesRegex(ValueError, 'control|width|Control'):
+            self.native.run_batch(request)
+
+    def test_control_width_rejects_relabelled_incomplete_or_forged_receipts(self):
+        for mode in ('control_wrong_contract', 'control_wrong_id', 'control_wrong_width',
+                     'control_wrong_family', 'control_missing_endpoint',
+                     'control_duplicate_endpoint', 'control_wrong_hhi', 'control_hidden_failure'):
+            self.control.write_text(json.dumps({'mode': mode}))
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                self.native.run_batch(request_fixture())
 
     def test_fiscal_output_cannot_omit_failed_years_or_relabel_initial_regime(self):
         for mode in ('fiscal_missing', 'fiscal_wrong_rule', 'fiscal_missing_year',

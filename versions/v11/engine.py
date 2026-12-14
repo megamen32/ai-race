@@ -28,11 +28,12 @@ import numpy as np
 
 from .design import (COMMON_REFERENCE_BUDGET, COMMON_REFERENCE_LOG_GROWTH,
                      COMPENSATION_CAP_SENSITIVITY, PowerRule, RightsRule)
+from .control_width import CONTROL_WIDTH_CONTRACT, validate_control_path
 
 ROOT = Path(__file__).resolve().parents[2]
 NATIVE_DIR = Path(__file__).with_name('native')
-REQUEST_SCHEMA = 'ai-race-v11-native-request/2'
-RESULT_SCHEMA = 'ai-race-v11-native-result/2'
+REQUEST_SCHEMA = 'ai-race-v11-native-request/3'
+RESULT_SCHEMA = 'ai-race-v11-native-result/3'
 FISCAL_RULE_ID = 'domestic_senior_cash_arrears_v1'
 FISCAL_COUNT_FIELDS = ('country_years', 'country_paths', 'triggered_years',
                       'triggered_paths', 'levy_years', 'unpaid_years',
@@ -48,7 +49,8 @@ GATES = ('finite', 'continuation', 'refinement')
 UINT64_MAX = 2**64 - 1
 IDENTIFIER = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,159}\Z')
 HEX256 = re.compile(r'[0-9a-f]{64}\Z')
-RUNNER_FILES = ('versions/v11/engine.py', 'versions/v11/design.py', 'scripts/run_v11_study.py')
+RUNNER_FILES = ('versions/v11/engine.py', 'versions/v11/design.py',
+                'versions/v11/control_width.py', 'scripts/run_v11_study.py')
 
 
 def encoded(value):
@@ -184,19 +186,22 @@ def request_context(request):
     """No evaluation seed or outcomes enter independently prepared gate scope."""
     return {name: request[name] for name in (
         'world_id', 'params', 'policies', 'widths', 'years', 'solver',
-        'economic_input', 'normalization', 'fiscal_rule')}
+        'economic_input', 'normalization', 'fiscal_rule', 'control_width_contract')}
 
 
 def validate_request(request):
     required = {'schema', 'case_id', 'stage', 'world_id', 'params', 'policies',
                 'widths', 'path_ids', 'seed', 'namespace', 'years', 'solver',
-                'economic_input', 'normalization', 'fiscal_rule', 'gate_receipts', 'trace'}
+                'economic_input', 'normalization', 'fiscal_rule', 'control_width_contract',
+                'gate_receipts', 'trace'}
     if not isinstance(request, dict) or set(request) != required:
         raise ValueError(f'Native request keys differ: expected {sorted(required)}')
     if request['schema'] != REQUEST_SCHEMA:
         raise ValueError('Unsupported native request schema')
     if request['fiscal_rule'] != FISCAL_RULE_ID:
         raise ValueError('The approved common fiscal rule must be explicit')
+    if request['control_width_contract'] != CONTROL_WIDTH_CONTRACT:
+        raise ValueError('The mandatory annual control-width observation contract must be explicit')
     _identifier(request['case_id'], 'case_id')
     _identifier(request['world_id'], 'world_id')
     if request['stage'] not in SCIENTIFIC_STAGES | BENCHMARK_STAGES:
@@ -467,6 +472,7 @@ def validate_result(request, result):
     if not isinstance(result.get('diagnostics'), dict) or not isinstance(result.get('gate_status'), dict):
         raise ValueError('Native diagnostics and gate_status objects required')
     validate_fiscal_metrics(request, result)
+    validate_control_paths(request, result)
     encoded(result)
     return result
 
@@ -478,6 +484,38 @@ def fiscal_metric_names():
         for classification in ('initial', 'current') for country in range(3)
         for family in ('D', 'T', 'H')
         for field in FISCAL_COUNT_FIELDS + FISCAL_AMOUNT_FIELDS)
+
+
+def validate_control_paths(request, result):
+    """Mandatory actual endpoint evidence, independent of optional verbose traces.
+
+    Initial assignment/width stay bound to the request. Failed paths retain
+    their observed prefix and cannot be promoted by a complete output flag.
+    The independent validator recomputes concentration from raw owner shares.
+    """
+    if result['diagnostics'].get('control_width_contract') != request['control_width_contract']:
+        raise ValueError('Native control-width contract differs from the frozen request')
+    paths = result.get('control_paths')
+    if not isinstance(paths, list) or len(paths) != len(request['path_ids']):
+        raise ValueError('Mandatory control-width paths are missing or duplicated')
+    initial = [PowerRule(**policy['power']).family for policy in request['policies']]
+    for path_id, path, metric in zip(request['path_ids'], paths, result['metrics']):
+        checked = validate_control_path(path)
+        for field in ('case_id', 'world_id', 'namespace'):
+            if checked[field] != request[field]:
+                raise ValueError('Control-width path identity differs from the frozen request')
+        if checked['path_id'] != path_id:
+            raise ValueError('Control-width path identity/order differs from the requested path')
+        if checked['initial_families'] != initial:
+            raise ValueError('Control-width initial regime was relabelled after a transition')
+        if checked['initial_nominal_widths'] != request['widths']:
+            raise ValueError('Control-width initial nominal n differs from the assigned intervention')
+        status = checked['status']
+        if metric[f'fiscal_{status}_path'] != 1:
+            raise ValueError('Control-width and fiscal path completion/failure disagree')
+        if (result['status'] == 'complete' and result['diagnostics'].get('engine_scope') == 'full_model'
+                and status != 'complete'):
+            raise ValueError('Complete full-model output hides an incomplete control-width path')
 
 
 def validate_fiscal_metrics(request, result):

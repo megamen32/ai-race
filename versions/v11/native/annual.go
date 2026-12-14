@@ -84,8 +84,12 @@ type AnnualStep struct {
 	RawUtility, Utility                                 [3][]float64
 	UtilityOwnerIDs, UtilityPersons                     [3][]uint64
 	UtilityCompleted                                    bool
-	Next                                                SimulationState
-	NextReady                                           bool
+	// Passive endpoint observations. These never feed a decision callback or
+	// change shares. Flags distinguish an observed endpoint from a failed phase.
+	ControlBefore, ControlAfter           [3]ControlSnapshot
+	ControlBeforeReady, ControlAfterReady bool
+	Next                                  SimulationState
+	NextReady                             bool
 }
 
 func annualOrder(order []int) ([]int, error) {
@@ -286,6 +290,15 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 	if err := annualValidate(s, m, o); err != nil {
 		return fail("validation", -1, err)
 	}
+	// The report ends at60; the game and its continuation do not. Observation
+	// limits must never become a new terminal payoff or truncate a transition.
+	if s.Year <= 60 {
+		controlBefore, err := ControlSnapshotFromState(s)
+		if err != nil {
+			return fail("control_observation_before", -1, err)
+		}
+		result.ControlBefore, result.ControlBeforeReady = controlBefore, true
+	}
 	order, _ := annualOrder(o.CountryOrder)
 	result.CalculationOrder = simulationCopySlice(order)
 	address := o.Address
@@ -398,6 +411,13 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 	}
 	if next.Year != prepared.Year+1 {
 		return fail("memories", -1, fmt.Errorf("annual finalization changed the global year twice"))
+	}
+	if next.Year <= 60 {
+		controlAfter, err := ControlSnapshotFromState(next)
+		if err != nil {
+			return fail("control_observation_after", -1, err)
+		}
+		result.ControlAfter, result.ControlAfterReady = controlAfter, true
 	}
 	result.Next = next
 	result.NextReady = true

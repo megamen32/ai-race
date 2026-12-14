@@ -59,7 +59,7 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 	}
 	switch args[0] {
 	case "capabilities":
-		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
+		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
 		if err := json.NewEncoder(out).Encode(value); err != nil {
 			fmt.Fprintln(errors, err)
 			return 1

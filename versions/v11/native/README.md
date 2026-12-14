@@ -31,7 +31,17 @@ is enabled for domestic debt, with cash-limited levies, interest-bearing arrears
 and the unchanged arithmetic branch when neither intervention nor arrears exist.
 Actual fiscal telemetry keeps initial and payment-time D/T/H classifications,
 explicit failed/open paths, and255 fixed per-path numeric columns. The Python
-request/result schema2 binds the same fiscal contract and checks denominators.
+request/result schema3 binds the same fiscal contract and checks denominators.
+
+The same schema makes control-width evidence mandatory even with `trace=false`.
+`control_telemetry.go` records the initial state and finalized endpoints0..60,
+raw owner shares, political-holder and all-record HHI/effective width, starting
+nominal width, initial/current D/T/H, and strict first passage below2. It retains
+failed/open prefixes. This is passive observation: the PR17 width baseline's
+zero control floor remains zero, no share is repaired or clipped, and a report
+ending at60 does not make the game or its continuation end there. See the
+[control-width report](../../../docs/v11-control-width-audit-20261214.md) and
+[floor provenance](../../../docs/v11-control-floor-provenance-20261214.md).
 
 The committed economic snapshot is the authoritative server-44 freeze. Its
 receipt binds the physical source arrays and input SHA256; do not silently

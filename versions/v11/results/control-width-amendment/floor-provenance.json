@@ -1,0 +1,3513 @@
+{
+  "approval_evidence": {
+    "explanation": "No such removal is needed to reproduce the actual PR17 baseline: it was already zero. The v11 assignment/protocol do not list c_min or separately approve a switch from a positive floor to zero. Do not infer this approval merely from PR acceptance. Source configuration and archived protocols establish historical behavior, not an unrecorded user choice.",
+    "limitation": "Public repository and PR records plus current conversation; this does not assert that every external conversation or artifact was searched.",
+    "matching_floor_discussion_entries": 0,
+    "pr_api_scan": [
+      {
+        "issue_comments": 1,
+        "pr": 17,
+        "review_comments": 7,
+        "reviews": 1
+      },
+      {
+        "issue_comments": 1,
+        "pr": 18,
+        "review_comments": 16,
+        "reviews": 1
+      },
+      {
+        "issue_comments": 1,
+        "pr": 19,
+        "review_comments": 0,
+        "reviews": 0
+      },
+      {
+        "issue_comments": 1,
+        "pr": 20,
+        "review_comments": 0,
+        "reviews": 0
+      }
+    ],
+    "repo_review_scope": [
+      "docs/v10-f-assignment-20261213.md",
+      "docs/v10-width-protocol.md",
+      "docs/v10-coalition-model.md",
+      "docs/v11-assignment-20261213.md",
+      "docs/v11-computation-protocol.md",
+      "versions/v11/protocol.json",
+      "git history of width engine/kernel and v11 assignment"
+    ],
+    "scan_terms": [
+      "control_floor",
+      "spec.floor",
+      "c_min",
+      "floor",
+      "control-floor Russian word patterns"
+    ],
+    "separate_owner_approval_of_v11_positive_floor_removal_found": false,
+    "v11_assignment_commit": "6a8aa806a65a845f6b558f871a5f7991b0c99012"
+  },
+  "archive_audit": {
+    "groups": [
+      {
+        "control_floor_occurrences": 196,
+        "files_missing_control_floor": 0,
+        "inventory_hash_encoding": "JSON UTF-8 sort_keys=True separators=(comma,colon) ensure_ascii=False of records",
+        "inventory_sha256": "7ebbca3553bb436e70b981a73237d91515b3629f7567689d9f3724619e66f7ae",
+        "protocol_files": 196,
+        "records": [
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-all-trust/protocol.json",
+            "sha256": "e285a3ce2c0b126aafb91fa3ccc0d15a697236cfe9416bd8dc557a405fff712e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-common-signal/protocol.json",
+            "sha256": "c64731ad2d3c30aec3a09d07a712c9ce68d55e6b5f62222d61df16810755764a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-equal-plan-quality/protocol.json",
+            "sha256": "d745d5aa48cfdf6fccbfe4f989a89f734dbfb205ce69875cdce1fc5bcc4c5290"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-fixed-leader-share/protocol.json",
+            "sha256": "04c2d98326e27746d09bd161381a5a603f9d73b4c72628aa87d7ffdbfb958128"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-matched-half/protocol.json",
+            "sha256": "b8ded68280b87dee58c554b5fe7c922a5293aba2cba3953987984fd167ed230e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-matched-zero/protocol.json",
+            "sha256": "8a1d35e29035c92f8976bec6b5a97fa746431ceb94b728571a4d9f034db913f9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-no-control-selection/protocol.json",
+            "sha256": "b28ba3db35092c21f998cd0f4dd00ba426dca4cd663e3e95cd2a49687ffa064b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-no-trust/protocol.json",
+            "sha256": "9b67eb9307d06379bfd8a84ff1074c3f30ac2b8d7f1641def14fb9bb88f53753"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.2-k2-eta0-institutional/protocol.json",
+            "sha256": "50a32c5696c93baabe6444045f374f0fad8d4a173d96abb318db74c4dbdb0dcb"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.2-k2-eta0.1-institutional/protocol.json",
+            "sha256": "def3a4bbd7449d38d53bc6ec5062e8c3440ba37888e5261cfc9e55bf5f891103"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.2-k2-eta0.3-institutional/protocol.json",
+            "sha256": "9892402702050eb0dda62399fdc958b02945066b3fcbd21324c752e47e795e72"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.2-k20-eta0-institutional/protocol.json",
+            "sha256": "9b1ee2964c318a86936347516c641cf4fdf6c7f05a51b176f5606e42c2974939"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.2-k20-eta0.1-institutional/protocol.json",
+            "sha256": "649db218296ae00e17398bc2d59ca2f57d246c687ee8f439918f0e53f99193ca"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.2-k20-eta0.3-institutional/protocol.json",
+            "sha256": "0e5660c7d8cbc2794d5370c2f67fb04b912f588238480f4eb40d3404c826d3a9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "95df82cb7ecc9d36c6cd6f3af0ab2deeac8607595a3ca940314b4ada5fb5a187"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "e4c8ddab98559e509909bc032854784e13a9339ae976520c4637901f23760b92"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.5-k2-eta0.3-institutional/protocol.json",
+            "sha256": "a6918765246eb9fefb5be6d7e7fc5c7ca313f42279a40fa92be7da5d6806cb14"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.5-k20-eta0-institutional/protocol.json",
+            "sha256": "2e899246feab521753298b5ee7636b33137b979aa2b831bbffbb8d2d4a06aa45"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.5-k20-eta0.1-institutional/protocol.json",
+            "sha256": "a369d024c2cf3f894a85c2431dc6f4c9758e5e3b92b5325c579e6aba8f777165"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.5-k20-eta0.3-institutional/protocol.json",
+            "sha256": "028a332c1967d5b4f9133b17182025ed56fef4016f6e1fd6d18385fe679496e2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.8-k2-eta0-institutional/protocol.json",
+            "sha256": "78071b3a12160762ddef8bc4f8c07901f127618fff74b2cfa5b1a4d83b5b67a0"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.8-k2-eta0.1-institutional/protocol.json",
+            "sha256": "c3289bc0554113eca93238e66cb3855b8e1287948d5e437ee5c87ca40f30ecdb"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.8-k2-eta0.3-institutional/protocol.json",
+            "sha256": "509f225092f9a6f0aa8b0d3cc3b7395c773093bcbe8dc8c2ad0d122a0d97f810"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.8-k20-eta0-institutional/protocol.json",
+            "sha256": "00b534dccfcc929221194379d36fef04c30e1e1fbb1bbfee430a1deaea8b0538"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.8-k20-eta0.1-institutional/protocol.json",
+            "sha256": "9fa3887af65fa7f849ada826b07f0e85679474d5d51beef279a903bb3192f81d"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-p0.8-k20-eta0.3-institutional/protocol.json",
+            "sha256": "4c0d82d24efb92c858e72edc6bd641444e169caaaa874bc411709511be1ecfc6"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-perfect-leader/protocol.json",
+            "sha256": "86b2c5c302293fe22ac52939727b7e7575c564cf90cbdff2537df46077d1f511"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n12-persistent-adoption/protocol.json",
+            "sha256": "7fade6a167eb95897f5c1c9fda1530b91b4bc76ce4181e35de42c2eed2ab1f9c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-all-trust/protocol.json",
+            "sha256": "60b378dfb5dcbd3027f29412635c4b00fe6e1bc0636692e8521aba41dddeb15e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-common-signal/protocol.json",
+            "sha256": "8df3483590cb3c8c5458cd0593e1b74c875f7dd3841023402f521944f2ab575a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-equal-plan-quality/protocol.json",
+            "sha256": "3a2cdc09e7b000e4da42410c618a10de74b0485467b05a45cd1f75e3751fb1fc"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-fixed-leader-share/protocol.json",
+            "sha256": "333994823e6c7b586a0d400e760c6858f18986d950735ad0099088fee61b12db"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-matched-half/protocol.json",
+            "sha256": "67141f41df7dd4735126f6fdfbb32bfb146a7047a9e3b0c24dc36cbe77aa092e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-matched-zero/protocol.json",
+            "sha256": "0832e9fd83c6a60f18a877d6d92eac6444ace9de3a5fe5bb54397a2bb9a4ac5b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-no-control-selection/protocol.json",
+            "sha256": "f379db0860d538929b35cd87702bad0b112658987d7a777a213a55ebafb27c5b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-no-trust/protocol.json",
+            "sha256": "73108ae841309f9540a1810c618b1219b9a4f632da4eb970d6e6e46900fb15d5"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.2-k2-eta0-institutional/protocol.json",
+            "sha256": "f13d2df34a538ec4476aa2ffc3d45b224de7a64ce2397fb1ee7973e93872b083"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.2-k2-eta0.1-institutional/protocol.json",
+            "sha256": "9d650d0235975de84fb9f1ee166032241442ec9d34786cf5de3225a173fe8c8c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.2-k2-eta0.3-institutional/protocol.json",
+            "sha256": "64656bfc241c9c2bde52c35753fa54fac535db887fd9b14487e9f06e73093aa3"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.2-k20-eta0-institutional/protocol.json",
+            "sha256": "012d678c72a3dba3cd1f8f7a7f8d279c6909e58427a09fdedad4bbe1ed9bd5c5"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.2-k20-eta0.1-institutional/protocol.json",
+            "sha256": "2499ddf7a1887ce2ad9cc50e0512ced295dea4b16ee34a2a3b8374398db4501d"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.2-k20-eta0.3-institutional/protocol.json",
+            "sha256": "7383b2d2956b04d23a1181a01d292aa06b0d74b644c24e11c46d2a926a91d4b5"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "44d9e390445953be70f71761200c748870e9a139f4b16afe9f3d9bf233654e6f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "f2cf7dd8f6f83f451e5e1701a9b701898621b10cbf25909ea75d160fb7c14802"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.5-k2-eta0.3-institutional/protocol.json",
+            "sha256": "7fa1671148a6f195cd6afcee154e663125ffd251a1ab21894fbd004e40cbe996"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.5-k20-eta0-institutional/protocol.json",
+            "sha256": "1702c591e6e2239f34edea34644fac73b9f31b8425abf6cd2cb0a7dd089883d0"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.5-k20-eta0.1-institutional/protocol.json",
+            "sha256": "4852b03b8610fc5271d62a93e29a93c5eaf386027a1cbccd295bbcbccf8224c9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.5-k20-eta0.3-institutional/protocol.json",
+            "sha256": "86d8fec87bdef8fe3f9cdd18de83dd6e7a1f99740304acc805702ca5c00d48ae"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.8-k2-eta0-institutional/protocol.json",
+            "sha256": "8de0e1eddc81abaf6b7cd4897254040c312c60c3aee4169a54f81f75380ffcda"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.8-k2-eta0.1-institutional/protocol.json",
+            "sha256": "860a044a59c616796e721726cc7d5525e7d0af0e6a951af202812b2e89be2c91"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.8-k2-eta0.3-institutional/protocol.json",
+            "sha256": "6687ee4f3553a2dff9fb0c87019b0d138286336b6d421339629f15257e2c4f01"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.8-k20-eta0-institutional/protocol.json",
+            "sha256": "c92363cb2efd7d706373ce3085a70372d53e1aa73438745f2f7090e673f751d6"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.8-k20-eta0.1-institutional/protocol.json",
+            "sha256": "8471b2f648873366eefdd61bda21eb00c0b27573d8cfc5d48c3c4b7629f623a2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-p0.8-k20-eta0.3-institutional/protocol.json",
+            "sha256": "c3225e40439f3dc2d73a05526a548edd1500f514f69386934bdcdd54ee8cf95f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-perfect-leader/protocol.json",
+            "sha256": "e4b298c1585ef758ce9d498ab5f7ee3e4784da667a77898d27283729d7d303d3"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n2-persistent-adoption/protocol.json",
+            "sha256": "153dc68a36f5377301d3f5ebfe27084a7216a712b43f9a9a7fbc4705ef63c2cd"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-all-trust/protocol.json",
+            "sha256": "b6b40aaddc1dc3f180c2b5b0929d85e536ba56008ba2a62a5c4b4957594065df"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-common-signal/protocol.json",
+            "sha256": "63f8d0d7785d296dda0dca438332059e7d3dfc8c8ce79f61c59eb0c33c959a89"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-equal-plan-quality/protocol.json",
+            "sha256": "85add697a59ace33e575fdf2f5dcdaa342969b1e28f69e00cfc5087eed140406"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-fixed-leader-share/protocol.json",
+            "sha256": "003737d4dfe11097f916c80a9578b12cffd7167af66c60767a96d088a43052a7"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-matched-half/protocol.json",
+            "sha256": "977a02b53c0fbe61bc1dc67b03ef891d213d00308e981ef6f2c571272576c96b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-matched-zero/protocol.json",
+            "sha256": "34a02274801886f98242419d032f2ad2a6ce541fe8683f6384ea7455acc0b938"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-no-control-selection/protocol.json",
+            "sha256": "6d73212c0ebf8fb98d4059813b13803c4ea0b731c87bce4af9ad617cd23145a3"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-no-trust/protocol.json",
+            "sha256": "26ef8581562919ec4f5da86e4278fb7592396baf3ee46a37d7c4b9e00ef4152e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.2-k2-eta0-institutional/protocol.json",
+            "sha256": "377025db621999b387767399032fe8bd90f20eeffa1ea24e0bc8d03326447709"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.2-k2-eta0.1-institutional/protocol.json",
+            "sha256": "262da5c3d5ae41603ea2ebb69668ee993190a99541ed93c412a80bebc5ecdaa3"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.2-k2-eta0.3-institutional/protocol.json",
+            "sha256": "ec288d997e74d127723a555cbe27e22dca96de2dce85a25f43545cbfdc737701"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.2-k20-eta0-institutional/protocol.json",
+            "sha256": "13b879f1f0a5c67d2f290564a2d251fba66e590136834133e4515b99584e3230"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.2-k20-eta0.1-institutional/protocol.json",
+            "sha256": "a67e708cfaf12b8ca2fd3f4979ea35b2a70d588a0fa78c2dda03bb65b49112a2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.2-k20-eta0.3-institutional/protocol.json",
+            "sha256": "e1c03420835a50eee8ff2e559a9e206e1e01e91cdbb641bdb01d691e172ddb54"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "606a4a44f14e9b5d7b067848ebbc628d7df264cb76d7e625e2a8bc0e8c76262d"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "cfc2e79565730c7fd9bb202bf9670dfe38950c6ab5c35ec9030f30c7e0630a34"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.5-k2-eta0.3-institutional/protocol.json",
+            "sha256": "ad7c60280c86e01a3ed7d0a81e339e8e91257509f6afc0b0fa74a2d58f766fd0"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.5-k20-eta0-institutional/protocol.json",
+            "sha256": "d80eb1a630516738e491ad5e206b3796f1ae687fd4937a2cacca5490a5fa24d5"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.5-k20-eta0.1-institutional/protocol.json",
+            "sha256": "22abad35fcb1b116062329c17659c3a0358f6fe6855cb170c768101db6396278"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.5-k20-eta0.3-institutional/protocol.json",
+            "sha256": "ba54d28d571cb3af82380d41bef6d5e70e27adae63dd1172e2156878066aeeef"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.8-k2-eta0-institutional/protocol.json",
+            "sha256": "9aba295cfd564baff0d0660c1bc37606c3021ac3bd3ce48a7eea4b160343851c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.8-k2-eta0.1-institutional/protocol.json",
+            "sha256": "f145eeb49d4416f777577913290e507744b1e3e1b267227c61dcb7837e391ec8"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.8-k2-eta0.3-institutional/protocol.json",
+            "sha256": "4b7961715199eaeed4f4fd5248e89da1dc5408666ee8629107589d9a0f37167e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.8-k20-eta0-institutional/protocol.json",
+            "sha256": "8804bc5839b41b082b560c4e18c4fa541f7bd0ec645e616661a834a3808e86b4"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.8-k20-eta0.1-institutional/protocol.json",
+            "sha256": "7feb76b92a5dce9cd9d446601df154123b14b7e56df8f618c6510817179c16db"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-p0.8-k20-eta0.3-institutional/protocol.json",
+            "sha256": "b744ca63887c20bf759739e0f51bd18a8abea68f754384a0f3b43ad0da2841d4"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-perfect-leader/protocol.json",
+            "sha256": "41fcef6e3803ae3e9c4f11787f0a19bfb14e6e4058bcc140520f73e7cacdbd8f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n20-persistent-adoption/protocol.json",
+            "sha256": "6f40602bb4c80f34e174988a34b17889333ad1e399a6a3a7cb15a6177f53d9f7"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-all-trust/protocol.json",
+            "sha256": "1b48ceff463dbd0a70d2f96404fcbf76be9506f877bd0cb6456b2b26851333ae"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-common-signal/protocol.json",
+            "sha256": "bd43dc468533b2833f7b6047c6b0c6ffcaeac0a03236d8608b310744c5839583"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-equal-plan-quality/protocol.json",
+            "sha256": "29148054c75bd12dceed2bc836801c513d15ae3fc0f3da0b6d7b893f6fd757a3"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-fixed-leader-share/protocol.json",
+            "sha256": "8674617507b18fa56254e963a203cea6704cfe8876e15da6f51a29cc93b1769e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-matched-half/protocol.json",
+            "sha256": "b5df981411ed10da13c34e86151d4177bf4c2bb2c19174283b820fdfee2dce8e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-matched-zero/protocol.json",
+            "sha256": "5c99487a89dc78bca169ee31e639568495cb0c2588f66c61e0f2b2c4a475b17f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-no-control-selection/protocol.json",
+            "sha256": "1b3640732c27eaa2605b6296970b8b7705d887ae07f6e7228d2e09519e90cbf4"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-no-trust/protocol.json",
+            "sha256": "037cd8d6cf1fa0a70362e03c5e7a8ff4a770d2048dedcd6ae18661fd99e6ad1b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.2-k2-eta0-institutional/protocol.json",
+            "sha256": "b8166e6c97fce9cba790275a06b75e253abf8a4eff764a925c4d3fe75954f4d2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.2-k2-eta0.1-institutional/protocol.json",
+            "sha256": "e9a85df3c60855b0b5ea2488916ea643b7244210b405ae0317007a991280a72c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.2-k2-eta0.3-institutional/protocol.json",
+            "sha256": "97feb44ff88c2a83c2b188a0880732a19f5e0e72030a9014961635452e182b48"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.2-k20-eta0-institutional/protocol.json",
+            "sha256": "6c1823c84cdf8da4d4c561b3166f853203d678b15bd5b796fe8656f688149303"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.2-k20-eta0.1-institutional/protocol.json",
+            "sha256": "3596fa21f0f1dd1fb4dd551419739ccb8b0caf1a5b7213c3b0f1201db06ed5b4"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.2-k20-eta0.3-institutional/protocol.json",
+            "sha256": "2a6512bea7ddcf7e72295100a0e690566fbb159d3fc1049fedbfad9f395caef9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "f8661f1ab13820a6893c483bb3c61c4fb13c1b854b04e61e5a1df83c67c0c37a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "44ebd02c4332809738f4d24d18a0d34e0d039be6e72343e24d62188268e9ca4b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.5-k2-eta0.3-institutional/protocol.json",
+            "sha256": "d9d7037913152152e9951570b88be5cf2f9b87662ec55547aed6d893c1510955"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.5-k20-eta0-institutional/protocol.json",
+            "sha256": "c9bd41215c9f739744e434193172d4f16dc75278716a917bfdc377cc7acff9a7"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.5-k20-eta0.1-institutional/protocol.json",
+            "sha256": "01da26212ef887337ee2b6307201d9febf8fb266c4f4514df1b2c5be6ab986d2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.5-k20-eta0.3-institutional/protocol.json",
+            "sha256": "6e26f018a70387f04c8b5112122a99de9e980a490827ff8f5709686b5ce34e90"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.8-k2-eta0-institutional/protocol.json",
+            "sha256": "7021abf2754651a2553f536085f3d62e1b3a9b8d70cd9f22c0f93ba9bd4fdf19"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.8-k2-eta0.1-institutional/protocol.json",
+            "sha256": "b5bf8d65f6332a63cefd2f8b371fdb1d141917d82cccbd821dc98cd51f43fdd8"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.8-k2-eta0.3-institutional/protocol.json",
+            "sha256": "08562e899144cf58dd4a3a845eba08809475fe8f3be1c957575011a14cd9fba3"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.8-k20-eta0-institutional/protocol.json",
+            "sha256": "9300e86b777af4c66d4e7e55cfcda842a3e651e3c89222274a561666fd6922c3"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.8-k20-eta0.1-institutional/protocol.json",
+            "sha256": "18122f22c285f73fd55557081a72273c5a52c6121eae2aaa63b8b67ef519a317"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-p0.8-k20-eta0.3-institutional/protocol.json",
+            "sha256": "a899b23a9aa9cbd06290eb8a3940e7a8ee103ba78ed6f4e5ab70482858640438"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-perfect-leader/protocol.json",
+            "sha256": "be50743296dc5a665464f7f0b1b5b29f5ac05f5bd9f630fa7e2375c749cd184c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n3-persistent-adoption/protocol.json",
+            "sha256": "cb2fe524b40da36c8573ed0f0d9500a68a614a1b37fb2c960db6fd452788ef5b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-all-trust/protocol.json",
+            "sha256": "d028ec984d2514e10464946676207207e47632e007b3cf28ca69ec65a6960cb7"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-common-signal/protocol.json",
+            "sha256": "7605527c84b4402fdee8a1bb9594c88ff458d6071010a054e4412db014cb1dd1"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-equal-plan-quality/protocol.json",
+            "sha256": "485c086ff3cf1baedbaa1114d2dfa61d0408552292220e8a40ead1b6638564cf"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-fixed-leader-share/protocol.json",
+            "sha256": "d7984849bf0025eb59c3cf3c2afed2d92025c980df7bb866915051bfa4c7f4c8"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-matched-half/protocol.json",
+            "sha256": "cb2840374748ad58228c355ab270178ba2e3515ad07a8baff7d7a9067093f33a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-matched-zero/protocol.json",
+            "sha256": "bbdf38e87c976ccf2834ea6e950032569d0a3add72332e55b7cd13e70e138e1b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-no-control-selection/protocol.json",
+            "sha256": "3b246e9d48a96487e80b0de0b2c11181bf888223488e2684aa0655f8d40dcee2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-no-trust/protocol.json",
+            "sha256": "53efd8dd6753b2012a91a5c6d4878f404b6bbd6b7fb5680303e956a0a24dc4b7"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.2-k2-eta0-institutional/protocol.json",
+            "sha256": "e7762c9fe9f16cd7c1e14c49c46ceda8ca39f94c62a1d5e9bd52bda80d397daa"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.2-k2-eta0.1-institutional/protocol.json",
+            "sha256": "c19468b105fe05939ede557067dc1fc16c5d5676f3a20028d90ec54268cc67b2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.2-k2-eta0.3-institutional/protocol.json",
+            "sha256": "9873440ec65a693160d722a53e14b3d2c1f710970a5bcad75bf58b899bd1d836"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.2-k20-eta0-institutional/protocol.json",
+            "sha256": "fee7b482a8c72ea6cbda59810391f61e69d6445145c1564b2a9ac9b1e7f4fdb5"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.2-k20-eta0.1-institutional/protocol.json",
+            "sha256": "624a6be2e8fbb2807fd7164b0a5603c2b7824e53dcc9e7860e77539443b43f7b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.2-k20-eta0.3-institutional/protocol.json",
+            "sha256": "7323b70b47c8f5e41019b3a08dd039eb40dd30b666f59fd679b73b03ec930119"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "f7da2874e41197aa7ce53999faecf088ccbf94b6c93f97cdc870e71b5aedbc9f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "9e8fb461f12dffa45fc2f4149449681b105dbdcb17230d13e25727fc073ff87f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.5-k2-eta0.3-institutional/protocol.json",
+            "sha256": "7c4fc185bbd5f9875e99373e1ed4dcc62015dd754ecd93f2876437d8cacfbd8a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.5-k20-eta0-institutional/protocol.json",
+            "sha256": "5b990ee6917c9fd320c1fb924860ee7d818ca7db10b7ecd5e16f946df7ded594"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.5-k20-eta0.1-institutional/protocol.json",
+            "sha256": "a5a2bdbd6c3b5ab575c52f18647529b53378c51c63cb85950c4595e3598641bc"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.5-k20-eta0.3-institutional/protocol.json",
+            "sha256": "6ba6fb775288fe149b65b3da1a9e49f1b634d9dbf256d390588aa2604ac1124c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.8-k2-eta0-institutional/protocol.json",
+            "sha256": "972d0715fee74abd310f78488d8cf031240b067326c4547c5526ec125aa75049"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.8-k2-eta0.1-institutional/protocol.json",
+            "sha256": "bade0dc27a72131f65eaaaf50d230caf3e95675189c5eb41d42c0a65420ff6ee"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.8-k2-eta0.3-institutional/protocol.json",
+            "sha256": "5ef109168ebf2e93ee410247c2f6f07840b641a2ed7160e3f1625860890ff220"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.8-k20-eta0-institutional/protocol.json",
+            "sha256": "4bd805de197c0d27410a5df47abcc959996cbab3819057d4b6f2009fa694d764"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.8-k20-eta0.1-institutional/protocol.json",
+            "sha256": "2cbd181c36098aaf19a71827eca98c8f2ddbceac66d321debfd988e38fa2cde5"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-p0.8-k20-eta0.3-institutional/protocol.json",
+            "sha256": "70b271baba27c746deac7ba29c27bf20e3cfb0807d6f15c6eb0fb094f84f7348"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-perfect-leader/protocol.json",
+            "sha256": "c6fb46e203b18f05a4e0b46a95cc8869fe22e237eea2242a0ee77746e124d0bf"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n4-persistent-adoption/protocol.json",
+            "sha256": "86d55ad3c1dcfcf6e1346c506fc827adb5c1c205dcf79e7806648f18e9fd8cea"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-all-trust/protocol.json",
+            "sha256": "e33597281bfb57b7bdd1e3ae9aa563dea67fcc0189f40f8b6448eb3d8d9685ae"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-common-signal/protocol.json",
+            "sha256": "01e3618790416548c1b253040b44b790d67b256d19e88db6f928010fc4ef3ccf"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-equal-plan-quality/protocol.json",
+            "sha256": "ebed9d59d12ab55952b15726e556502219b0baf2342a08c24410cf3582643bb4"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-fixed-leader-share/protocol.json",
+            "sha256": "b3b28dab7f74ec21be868649fb173bc8b931b4ba4633384b69d9501cf32b056b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-matched-half/protocol.json",
+            "sha256": "6f9242230e67d763d3a6fffe94a50c8e2e9502ce0e8956850cca0a96e15f6777"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-matched-zero/protocol.json",
+            "sha256": "8e061b8947f1cd86fb4a00f8274895d3aa47df21ea4fe9065418cb9a10fa2e2c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-no-control-selection/protocol.json",
+            "sha256": "c157b3024a69f36b5d0f11f6ca3f69329e3071548e2b3e00e095cc7f89b08a37"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-no-trust/protocol.json",
+            "sha256": "6c1a286d37785567f8c958c131e69b3620f7113e13967cdb62265d35643f4f07"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.2-k2-eta0-institutional/protocol.json",
+            "sha256": "74e0c92719f40f4d62520a95776ba88e233ecc4606b6b0ba43f5d809e696aca4"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.2-k2-eta0.1-institutional/protocol.json",
+            "sha256": "bcdf5157ea6dd33f1a22b65db29b4bf471af9a3146edc17810c502dcfd9ecb01"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.2-k2-eta0.3-institutional/protocol.json",
+            "sha256": "46a78beefa5a3dfd14a43e3661f6e042a14b8b75974db3d59ebd67347af7bdb9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.2-k20-eta0-institutional/protocol.json",
+            "sha256": "e4c65975bc4f286f47fe871eec2049f07f9d27d680003fcaa38524a8fe135e5d"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.2-k20-eta0.1-institutional/protocol.json",
+            "sha256": "48a44595e2db7f17d2fd5c20316a002b4ea71baabac8be0ee30579e804bbed80"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.2-k20-eta0.3-institutional/protocol.json",
+            "sha256": "4f77ee3faef579afd0ea8bd5d120e41c53148e9baf2b166d925261906e8ec710"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "e9c42258388114b134a8a7e445f2e69ed44d3cd35c43a6df481737b27129f2f8"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "2745bc822bfb62837c9d3a0b90e0bec9e8c81d04f044d6a5be00408bf7656e9f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.5-k2-eta0.3-institutional/protocol.json",
+            "sha256": "e2565d73636ae8f8d4022a12c47038c92ae93db70f78a0ef8c115bae0b86597b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.5-k20-eta0-institutional/protocol.json",
+            "sha256": "dfa04f3f0a8ac523a88b66656c1efa86b098d5f78e3c007e1a56ce03e3aa05aa"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.5-k20-eta0.1-institutional/protocol.json",
+            "sha256": "977641e82ff57102509e564f5456d204676fb0eeb74e0694ff8c5cb371486133"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.5-k20-eta0.3-institutional/protocol.json",
+            "sha256": "c8f51b38037b644068a3b465665500167e29cc9bcb25dafa69b656395e374ccf"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.8-k2-eta0-institutional/protocol.json",
+            "sha256": "d9b34a5abacea287bc3c030450441ab0a9bb1c75377204ef26434f087b230182"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.8-k2-eta0.1-institutional/protocol.json",
+            "sha256": "6ca5521b413cb92de0934dc4f3da1863eddd4ea9aa6beb526c448d0ab5ae2cd9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.8-k2-eta0.3-institutional/protocol.json",
+            "sha256": "bf104b491700fc1da8d94aa0c371a13606efd594fc8a0689bd552b28674f6575"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.8-k20-eta0-institutional/protocol.json",
+            "sha256": "af95648e5f4bee4a759ec5afb04a99f4d1545a4f8d42ac0398763e3c93f45124"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.8-k20-eta0.1-institutional/protocol.json",
+            "sha256": "fc09ad9ea9f987687e4fdc6492c2f4da0e9ea0e53372ea66850b575ee15cbd72"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-p0.8-k20-eta0.3-institutional/protocol.json",
+            "sha256": "4cc961191eb3d32d850c7e4ff678c926567c08e393111dae6c4a25adb2f938b0"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-perfect-leader/protocol.json",
+            "sha256": "d44a1080d34597666e3ed994355ba2150a4829d8325f5a46ff0bb643a5cac33c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n6-persistent-adoption/protocol.json",
+            "sha256": "22f93e6bb0b03e06b895745ff2c46af342db628c72c74a94a3f8ad4f80435948"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-all-trust/protocol.json",
+            "sha256": "cf96d1f325171f951f2d2ea895d2de6624c8dbf5cb85eddd78fcdeb3bbc050d2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-common-signal/protocol.json",
+            "sha256": "5097b06290666420cfd819f5f07065a9fa16dc380a0b2b21f7d5762fdd1aa5d2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-equal-plan-quality/protocol.json",
+            "sha256": "2785f5da044d050f9d5aa4e6335023a2846eb3731ca4872eec3bcadfbfe4066f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-fixed-leader-share/protocol.json",
+            "sha256": "1c3d61dfcd2ecbb2997dccf9f2efa8b451f7f21bdeb5b6e4820453e27ac4d208"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-matched-half/protocol.json",
+            "sha256": "dea3e3c4f778c0c66fee4e4dba2f53d64aa509014d3afb8ebd9c3617fa7e29dc"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-matched-zero/protocol.json",
+            "sha256": "633aac3724c82ba52cad2c5895a17496bab776bf90b20619e7c41fa4bb89ea82"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-no-control-selection/protocol.json",
+            "sha256": "741b2c8caf40141b24e71ab57e24026f1ba4fc4ab93925a6404971bc02a82bc2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-no-trust/protocol.json",
+            "sha256": "24ed7eb0c0582abb53072f2dc0612b5a0e65a03fec591ec06cbf819e0a953659"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.2-k2-eta0-institutional/protocol.json",
+            "sha256": "78ccd772ad5ed4dc9b402a807ecd362f1c4d34839f89b9aff2c0a54f3ebe9564"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.2-k2-eta0.1-institutional/protocol.json",
+            "sha256": "b52c6b621193a8eb5527cb0aa4d6737bcd000949f51249bbe26bb9b01357dda0"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.2-k2-eta0.3-institutional/protocol.json",
+            "sha256": "b1a948c173232e9be3e14befd465b642dfe3c5e9dde3ad4a89f7e14e7faeeb0f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.2-k20-eta0-institutional/protocol.json",
+            "sha256": "693f1933271d11b98f3def2d71a584414557a65cc97c2bf52b6c7b6f2fc22c7b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.2-k20-eta0.1-institutional/protocol.json",
+            "sha256": "7e61aba7570833f4f59159caa9e3cc987d6b133b3ad4d532c1cd193bf49ea581"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.2-k20-eta0.3-institutional/protocol.json",
+            "sha256": "7526f3c038c5dbae1f497e9750ad0e89e4c1973f7e33713a8380daf824d8859a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "21eb1759a5de58595e826c56314ac4180392edf49d7ea2f9aded759480eb720e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "f1746fb9021bfa9d97f2b45520f6371fa089b63cd91211d14e190bb4f99c3f39"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.5-k2-eta0.3-institutional/protocol.json",
+            "sha256": "47911165294f62ed0faa577de9dff8819c1e131551794fd683fa6e923c4b1b80"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.5-k20-eta0-institutional/protocol.json",
+            "sha256": "ab7278abf4c0de710c9f583bfce19bfc29cec7cf03e280907b84791735ec13d4"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.5-k20-eta0.1-institutional/protocol.json",
+            "sha256": "cd0a7ebb8db16350a2d3e0345f8dfeb0bf1e49cf0c6e4f3e7f533a26a3e120b0"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.5-k20-eta0.3-institutional/protocol.json",
+            "sha256": "3c0a952a917010ea5cb2d6104592fc6190b7b6ae554d11b1e9b1fbede4956bac"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.8-k2-eta0-institutional/protocol.json",
+            "sha256": "e67b4ae5539f2024a0c91d547765b00446bfc0eeefad3d6c6935253740988e59"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.8-k2-eta0.1-institutional/protocol.json",
+            "sha256": "f59669dbbb37b3e5a64259d73d98031e4a51910c49024344d85d978ddee2f204"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.8-k2-eta0.3-institutional/protocol.json",
+            "sha256": "4e8039f94a69bf28c954e3ea3ccd2e653e6cc232e23e71730dc704caeafdcea1"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.8-k20-eta0-institutional/protocol.json",
+            "sha256": "854142fed301e7e8fa9f59845b5743a521a2b2f61a2584c558c0ae6a7f90b58a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.8-k20-eta0.1-institutional/protocol.json",
+            "sha256": "06a67ab80e13ec4e0d98d8fd192f1860e033af99881f6991631f7973496f0dae"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-p0.8-k20-eta0.3-institutional/protocol.json",
+            "sha256": "75f765f73546b62f32e25be7a3323e1587bc687d4ab55222aa28e154e8823ab4"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-perfect-leader/protocol.json",
+            "sha256": "03e5a539aea597d099a685c3d356a4ebe97c6a00f63d440e8f00e78ba3a2a901"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "out/v10-width-20261213/cases/n8-persistent-adoption/protocol.json",
+            "sha256": "56f068fd0d2997bbc6693742e1dc513b86e6cc532626688b62e33e1d7d74d3a3"
+          }
+        ],
+        "root": "out/v10-width-20261213",
+        "value_counts": {
+          "0.0": 196
+        }
+      },
+      {
+        "control_floor_occurrences": 155,
+        "files_missing_control_floor": 0,
+        "inventory_hash_encoding": "JSON UTF-8 sort_keys=True separators=(comma,colon) ensure_ascii=False of records",
+        "inventory_sha256": "4755dcdf5340502faf4ac38ee6fac8a69c53e9b78460271b2abb87787265e101",
+        "protocol_files": 95,
+        "records": [
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/baseline-n12/protocol.json",
+            "sha256": "8c6dd8e68018011882f7445d6ee1943f0aadd46cdb041988da6abb67c44288bf"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/baseline-n20/protocol.json",
+            "sha256": "85cf3ce8e9c7deee573f19c4eae92c26d98a3c6deb6a95cd5920472f00ebf5a0"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/baseline-n8/protocol.json",
+            "sha256": "64e35236dd768c0be72967aac5c6605df1581e7bb48704c78d0ecd2a86ad771f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/fixed_leader_share-n12/protocol.json",
+            "sha256": "7cedf1cd842ab550f6a8e2514eba95b57c253dd9a610607c760e16685e2ad05c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/fixed_leader_share-n20/protocol.json",
+            "sha256": "c99738b1ff6ad653ac6ee9f3eda99d20618ec497653048a4aa45e730f50ccf05"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/fixed_leader_share-n8/protocol.json",
+            "sha256": "4eb90f94eb5bc098033f5bdd19b2f86b663815ba12910ed6b42d23384088d73d"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/matched_half-n12/protocol.json",
+            "sha256": "1d8510cba44cab06a44fb9dce5099952e7e94b12a99f48eafa0bd20cb40dab03"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/matched_half-n20/protocol.json",
+            "sha256": "32b58391a448603adcbcf9386b5448d7e9f7fde97b336260ecd0a9b4ec993dcd"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/matched_half-n8/protocol.json",
+            "sha256": "123c3611614d38b9f121b31c3091a1406b7638afbab9a37f3267a23bde507bbc"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/matched_zero-n12/protocol.json",
+            "sha256": "3bbeb649c73876d79b5e3e7b54f233bf11ae43f1b381d04feb73b00aecf377fb"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/matched_zero-n20/protocol.json",
+            "sha256": "0800008e7df674d63da5e967cf9301cb67349da43d2ee522647ed3244a9896cf"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/matched_zero-n8/protocol.json",
+            "sha256": "e1b0d9cde3fe6842643d48384f18b1b68f2fdb649cc4d7603c2743ef3f850fdb"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/no_imitation-n12/protocol.json",
+            "sha256": "3b4a02989d7a73e4856d0ce1bec24d18a76c88f8274968311aaf9f80939fbf6b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/no_imitation-n20/protocol.json",
+            "sha256": "4a1ea12c7f3f7cbef670b649b66d1f2da18ff34aa68e2cfc03179c063266e599"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/no_imitation-n8/protocol.json",
+            "sha256": "0413100d1274fdab8c1590cd7798ae8df9ecb40f9bd602d516f03248f24eab6a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/perfect_leader_T-n12/protocol.json",
+            "sha256": "0d91e9395305d88b315ff53de9cf4fefaf9e19aa1989e7700405d5b32572bae9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/perfect_leader_T-n20/protocol.json",
+            "sha256": "00e65dbc86c5b399232a5b69d02c43f7392bb5089cc56d8326124080c9fbf040"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/audit/perfect_leader_T-n8/protocol.json",
+            "sha256": "1a0fe4b9df0d989bd8857a3f161d5120df2c49f2366a500bf621632652330ce4"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/baseline-n12/protocol.json",
+            "sha256": "9999cef9acb48a3f9957a4635e1075c3f8a91c07cc134a6302b16526f41e2db2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/baseline-n2/protocol.json",
+            "sha256": "5bd38407b3311d6498998db5df8c0fc873d964c5fab2a8e5dbecd85c84c6ed9e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/baseline-n20/protocol.json",
+            "sha256": "aa95a1182d0588e886cee728c8f61678d640f569ffec07052f173f67d36990d7"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/baseline-n3/protocol.json",
+            "sha256": "a4b11fc1a69e97fcfb93be4f8b0d71f3896e57909202daed72bebf4b5d517296"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/baseline-n4/protocol.json",
+            "sha256": "95a2b931a4b4b1f8736e7eb3aaedd8d85180a87f5d7427f7d76de150668baf0f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/baseline-n6/protocol.json",
+            "sha256": "2e94098e308a8ee307a2e3955acfba74585a22ab2d976b2d78b2f0fc38c4d8be"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/baseline-n8/protocol.json",
+            "sha256": "ccdd8643d47e0b5b87d7ca7e3e2d3d3105b19005985c853c273bc1cc40101b0b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/fixed_leader_share-n12/protocol.json",
+            "sha256": "206cda317a2a6dc4a6530f6671b090a5db514dcb482fe8d47f63b54c68990220"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/fixed_leader_share-n2/protocol.json",
+            "sha256": "a6d7c7758be5c829509df2daa83eb40ad0d57417b6e5c982a0794a9e99c22fa5"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/fixed_leader_share-n20/protocol.json",
+            "sha256": "f930f5d261f90a6abf1ea84e4056ede92c0b01548526ff3a0344515299d78409"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/fixed_leader_share-n3/protocol.json",
+            "sha256": "49eca055fe44e3e3718b216d089e50a400eb4641a265063e8ff9ce86881fca47"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/fixed_leader_share-n4/protocol.json",
+            "sha256": "b25a0b833f598275a2b96157006cd055d8c5082c3cfea9a5131b78701d75f86b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/fixed_leader_share-n6/protocol.json",
+            "sha256": "81be018a6a008e4f6c5518781db967edf6a27c9cc2cac7f83bca3914c5935e5b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/fixed_leader_share-n8/protocol.json",
+            "sha256": "63da915857819bc8060475b80ec57aea69f3d79deca50e4da88f4a5cd3bf7932"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_half-n12/protocol.json",
+            "sha256": "9ff39e4584b1dd2b57551e53bb914b5ddf5a9df7b88ba5005352c7e47b55fd0b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_half-n2/protocol.json",
+            "sha256": "4540f915fc75b5b3875d8aad2a1941e3e8f6f6dc221779b180d331dea36460d2"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_half-n20/protocol.json",
+            "sha256": "212a53b622448ed6a0b4180656b04dae5dfede88895df3d9729f32c94258c4f9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_half-n3/protocol.json",
+            "sha256": "1acb4cf47e4ef960738f800bbdc9363b08eb0d3df6bc259e492a3f4781b160d8"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_half-n4/protocol.json",
+            "sha256": "4cd6be5ab4ed6d6d5b39659569b486095477b22a47c25ab15ea82ec032bb93a9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_half-n6/protocol.json",
+            "sha256": "2f42e0ddfa1d94c21bd7fc35e0d8598eb26b95f874697dbb4b7fe56d861abd0b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_half-n8/protocol.json",
+            "sha256": "c78e4cb0ce3855801b7c7f84883cf62f7536086fe4849ade85628248495911e9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_zero-n12/protocol.json",
+            "sha256": "5f80ce749207b10c36cd806944f1020d69458f57d20ddf01a02aec4dd7d21790"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_zero-n2/protocol.json",
+            "sha256": "331f2c319e9eec51a3fab7693db53d11f32558cbcc1347eaa8c97ef5c9cf11e7"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_zero-n20/protocol.json",
+            "sha256": "e542fed4f9941dce259a4481f809bd6bbca908d561fb4bedf9cf354084ee2857"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_zero-n3/protocol.json",
+            "sha256": "c09e2c80b1c9b2728f6d2c7a463f0f76e38528783813cd9f14066fbef4228b18"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_zero-n4/protocol.json",
+            "sha256": "41adfc6c0199022a7b35684f55827b5d63e5aee8bf4abcd8a09764749f4dd4bf"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_zero-n6/protocol.json",
+            "sha256": "cb12a70e96eb5b3eae3dc8d8aac0d22fc03add4e4a1769819cae74e3b65a4374"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/matched_zero-n8/protocol.json",
+            "sha256": "f35cb02a900513ead34f02df1e7089a7509402d1abcb47f5b0b581a83ab4c6a3"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/no_imitation-n12/protocol.json",
+            "sha256": "f64274cd589a3a1f59d72c83022d3c4b31a56e36648ccb2cb10291785ec644d6"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/no_imitation-n2/protocol.json",
+            "sha256": "f599d99461ad6c7b584f02098bfa2efd859391417540134fb3d8a7d63054e675"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/no_imitation-n20/protocol.json",
+            "sha256": "6ab51e77c94776945e03b192b174ad93d68894152e3d7a7fe99953c1b0300083"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/no_imitation-n3/protocol.json",
+            "sha256": "2056bf397226c2c164e155d6ffcc1b10ea20c35a6dd1e7a63c4b5d74d9f48044"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/no_imitation-n4/protocol.json",
+            "sha256": "168be827a529938027be0d108f2b3fd90f477b85fe8c052160024f9f91eec14b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/no_imitation-n6/protocol.json",
+            "sha256": "b85e72ff091197f038d38d4efaf1683e1d730c7eee0f3d1ecb772e190007cd5e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/no_imitation-n8/protocol.json",
+            "sha256": "303b23a44e5f4e2379cee5f5517175db708029e7d92a2cd069ceb3ca66919a4e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/perfect_leader_T-n12/protocol.json",
+            "sha256": "17c84ec7945ad2fa7debb4fe23241b067b5b2bb7f5c805cddcbf7270669662ea"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/perfect_leader_T-n2/protocol.json",
+            "sha256": "4b67777616f0213e7f5844f31512f7e70e1ca149512f157a6ddb317a2313ed9a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/perfect_leader_T-n20/protocol.json",
+            "sha256": "5d9495e69edbe6bda7833c544b92646a3bf59a3f8f751f84e894410126305202"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/perfect_leader_T-n3/protocol.json",
+            "sha256": "680ae27718b6544b1ef9f50d69dff1d267dd40582b4e4df1303fd7bb2f2421a8"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/perfect_leader_T-n4/protocol.json",
+            "sha256": "7e16122cdf80159b610ba5753e1013ebae2011dc224758ae727f225902311638"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/perfect_leader_T-n6/protocol.json",
+            "sha256": "3a7a46e04c646460638b9c15c44a2b903d1c6df2146d97b4122489b517c16876"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.case.config.control_floor",
+                "value": 0.0
+              },
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/confirmation-run/cases/perfect_leader_T-n8/protocol.json",
+            "sha256": "4815f37890c01725abcc8394a050b0c3c489ce8053c74cde886222f5f5e1020d"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n12-fixed-leader-share/protocol.json",
+            "sha256": "04c2d98326e27746d09bd161381a5a603f9d73b4c72628aa87d7ffdbfb958128"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n12-matched-half/protocol.json",
+            "sha256": "b8ded68280b87dee58c554b5fe7c922a5293aba2cba3953987984fd167ed230e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n12-matched-zero/protocol.json",
+            "sha256": "8a1d35e29035c92f8976bec6b5a97fa746431ceb94b728571a4d9f034db913f9"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n12-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "95df82cb7ecc9d36c6cd6f3af0ab2deeac8607595a3ca940314b4ada5fb5a187"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n12-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "e4c8ddab98559e509909bc032854784e13a9339ae976520c4637901f23760b92"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n2-fixed-leader-share/protocol.json",
+            "sha256": "333994823e6c7b586a0d400e760c6858f18986d950735ad0099088fee61b12db"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n2-matched-half/protocol.json",
+            "sha256": "67141f41df7dd4735126f6fdfbb32bfb146a7047a9e3b0c24dc36cbe77aa092e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n2-matched-zero/protocol.json",
+            "sha256": "0832e9fd83c6a60f18a877d6d92eac6444ace9de3a5fe5bb54397a2bb9a4ac5b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n2-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "44d9e390445953be70f71761200c748870e9a139f4b16afe9f3d9bf233654e6f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n2-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "f2cf7dd8f6f83f451e5e1701a9b701898621b10cbf25909ea75d160fb7c14802"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n20-fixed-leader-share/protocol.json",
+            "sha256": "003737d4dfe11097f916c80a9578b12cffd7167af66c60767a96d088a43052a7"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n20-matched-half/protocol.json",
+            "sha256": "977a02b53c0fbe61bc1dc67b03ef891d213d00308e981ef6f2c571272576c96b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n20-matched-zero/protocol.json",
+            "sha256": "34a02274801886f98242419d032f2ad2a6ce541fe8683f6384ea7455acc0b938"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n20-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "606a4a44f14e9b5d7b067848ebbc628d7df264cb76d7e625e2a8bc0e8c76262d"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n20-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "cfc2e79565730c7fd9bb202bf9670dfe38950c6ab5c35ec9030f30c7e0630a34"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n3-fixed-leader-share/protocol.json",
+            "sha256": "8674617507b18fa56254e963a203cea6704cfe8876e15da6f51a29cc93b1769e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n3-matched-half/protocol.json",
+            "sha256": "b5df981411ed10da13c34e86151d4177bf4c2bb2c19174283b820fdfee2dce8e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n3-matched-zero/protocol.json",
+            "sha256": "5c99487a89dc78bca169ee31e639568495cb0c2588f66c61e0f2b2c4a475b17f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n3-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "f8661f1ab13820a6893c483bb3c61c4fb13c1b854b04e61e5a1df83c67c0c37a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n3-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "44ebd02c4332809738f4d24d18a0d34e0d039be6e72343e24d62188268e9ca4b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n4-fixed-leader-share/protocol.json",
+            "sha256": "d7984849bf0025eb59c3cf3c2afed2d92025c980df7bb866915051bfa4c7f4c8"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n4-matched-half/protocol.json",
+            "sha256": "cb2840374748ad58228c355ab270178ba2e3515ad07a8baff7d7a9067093f33a"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n4-matched-zero/protocol.json",
+            "sha256": "bbdf38e87c976ccf2834ea6e950032569d0a3add72332e55b7cd13e70e138e1b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n4-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "f7da2874e41197aa7ce53999faecf088ccbf94b6c93f97cdc870e71b5aedbc9f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n4-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "9e8fb461f12dffa45fc2f4149449681b105dbdcb17230d13e25727fc073ff87f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n6-fixed-leader-share/protocol.json",
+            "sha256": "b3b28dab7f74ec21be868649fb173bc8b931b4ba4633384b69d9501cf32b056b"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n6-matched-half/protocol.json",
+            "sha256": "6f9242230e67d763d3a6fffe94a50c8e2e9502ce0e8956850cca0a96e15f6777"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n6-matched-zero/protocol.json",
+            "sha256": "8e061b8947f1cd86fb4a00f8274895d3aa47df21ea4fe9065418cb9a10fa2e2c"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n6-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "e9c42258388114b134a8a7e445f2e69ed44d3cd35c43a6df481737b27129f2f8"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n6-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "2745bc822bfb62837c9d3a0b90e0bec9e8c81d04f044d6a5be00408bf7656e9f"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n8-fixed-leader-share/protocol.json",
+            "sha256": "1c3d61dfcd2ecbb2997dccf9f2efa8b451f7f21bdeb5b6e4820453e27ac4d208"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n8-matched-half/protocol.json",
+            "sha256": "dea3e3c4f778c0c66fee4e4dba2f53d64aa509014d3afb8ebd9c3617fa7e29dc"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n8-matched-zero/protocol.json",
+            "sha256": "633aac3724c82ba52cad2c5895a17496bab776bf90b20619e7c41fa4bb89ea82"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n8-p0.5-k2-eta0-institutional/protocol.json",
+            "sha256": "21eb1759a5de58595e826c56314ac4180392edf49d7ea2f9aded759480eb720e"
+          },
+          {
+            "control_floor": [
+              {
+                "json_path": "$.config.control_floor",
+                "value": 0.0
+              }
+            ],
+            "path": "versions/v10_width/results/pilot-inputs/cases/n8-p0.5-k2-eta0.1-institutional/protocol.json",
+            "sha256": "f1746fb9021bfa9d97f2b45520f6371fa089b63cd91211d14e190bb4f99c3f39"
+          }
+        ],
+        "root": "versions/v10_width/results",
+        "value_counts": {
+          "0.0": 155
+        }
+      }
+    ],
+    "missing_floor_files": 0,
+    "positive_floor_occurrences": 0,
+    "total_floor_occurrences": 351,
+    "total_protocol_files": 291
+  },
+  "audit_date": "2026-12-14",
+  "baseline_commit": "5cd1bec146c222b366b887ebcfbdcc42aeadb5ce",
+  "c022_committed_artifact": {
+    "address": {
+      "Actor": 0,
+      "Country": 0,
+      "Event": "",
+      "Index": 0,
+      "Namespace": "v11/legal-project-funding-support-check",
+      "Path": 2,
+      "World": "c022",
+      "Year": 0
+    },
+    "completed_years": 60,
+    "compressed_sha256": "f80d9fbbad58711a25bf350d36c1a68a73718b2d8738627674d1fed0e4dac8ac",
+    "countries": [
+      {
+        "country_index": 0,
+        "first_prepared_width_below_2": {
+          "effective_width": 1.7002946619750057,
+          "hhi": 0.5881333526263226,
+          "year_index": 9
+        },
+        "last_prepared_width": {
+          "effective_width": 1.0000013087442845,
+          "hhi": 0.9999986912574284,
+          "year_index": 59
+        },
+        "maximum_control": {
+          "control": 0.9999999977170374,
+          "holder_index": 3,
+          "owner_id": "4",
+          "phase": "Prepared, before execution/power/finalization of this year",
+          "year_index": 13
+        },
+        "minimum_incumbent_control": {
+          "control": 3.151959855342131e-36,
+          "holder_index": 0,
+          "owner_id": "1",
+          "year_index": 59
+        },
+        "minimum_positive_control": {
+          "control": 7.076862942826678e-46,
+          "holder_index": 2,
+          "owner_id": "3",
+          "phase": "Prepared, before execution/power/finalization of this year",
+          "year_index": 58
+        }
+      },
+      {
+        "country_index": 1,
+        "first_prepared_width_below_2": {
+          "effective_width": 1.0812494074265937,
+          "hhi": 0.9248559981919715,
+          "year_index": 9
+        },
+        "last_prepared_width": {
+          "effective_width": 1.0,
+          "hhi": 1.0,
+          "year_index": 59
+        },
+        "maximum_control": {
+          "control": 1,
+          "holder_index": 2,
+          "owner_id": "3",
+          "phase": "Prepared, before execution/power/finalization of this year",
+          "year_index": 15
+        },
+        "minimum_incumbent_control": {
+          "control": 3.678863303184608e-117,
+          "holder_index": 0,
+          "owner_id": "1",
+          "year_index": 57
+        },
+        "minimum_positive_control": {
+          "control": 5.551513807409925e-240,
+          "holder_index": 3,
+          "owner_id": "4",
+          "phase": "Prepared, before execution/power/finalization of this year",
+          "year_index": 59
+        }
+      },
+      {
+        "country_index": 2,
+        "first_prepared_width_below_2": {
+          "effective_width": 1.9222522712739547,
+          "hhi": 0.5202230815090984,
+          "year_index": 9
+        },
+        "last_prepared_width": {
+          "effective_width": 1.0032518560908512,
+          "hhi": 0.99675868420167,
+          "year_index": 59
+        },
+        "maximum_control": {
+          "control": 0.9983767070207384,
+          "holder_index": 2,
+          "owner_id": "3",
+          "phase": "Prepared, before execution/power/finalization of this year",
+          "year_index": 59
+        },
+        "minimum_incumbent_control": {
+          "control": 0.0016232929792613766,
+          "holder_index": 0,
+          "owner_id": "1",
+          "year_index": 59
+        },
+        "minimum_positive_control": {
+          "control": 2.320137605357127e-25,
+          "holder_index": 3,
+          "owner_id": "4",
+          "phase": "Prepared, before execution/power/finalization of this year",
+          "year_index": 59
+        }
+      }
+    ],
+    "path": "versions/v11/results/fiscal-amendment/authorized-funding-replay.json.gz",
+    "raw_sha256": "a5befe8c2dad864c852f31a212b51fc90976ccd8761c39ea2ad721c76136b025",
+    "scope": "One prescribed support history, not an optimizing policy or regime-incidence estimate. Figures here inspect60 saved Prepared snapshots (year indices0..59), not an unavailable terminal ownership snapshot. Zero-mass residual holders are retained in HHI but excluded from minimum-positive-control.",
+    "status": "completed_60_years"
+  },
+  "earlier_v10_floor": {
+    "legacy_implemented_widths": [
+      4,
+      6
+    ],
+    "maximum_supported_players_with_positive_free_mass": 9,
+    "value": 0.1,
+    "version": "v10_coalition"
+  },
+  "finding": "PR17 width baseline already used control_floor=0. No positive PR17 floor was removed in the v11 baseline. The older v10_coalition floor=.1 is a different model.",
+  "h3_interpretation": "Endogenous concentration/collapse is a reported outcome relevant to H3, not discarded noise. Formal H3 additionally requires C/DeltaC and upper/lower mechanism attribution;1/HHI alone does not establish which mechanism caused collapse.",
+  "h6_interpretation": {
+    "no_resampling": "All21 confirmation worlds of initial mean trust.5 are retained;8 input-only anchors are diagnostic. Do not change frozen worlds, widths, random streams, sample sizes or final comparison family in response to collapse.",
+    "primary": "Compare preregistered initial nominal widths n; focal width grid2,3,4,6,8,12,20, opponents fixed at4; candidate neighbors fixed from validation only.",
+    "realized_width": "Publish annual1/HHI and first strict crossing below2 separately. Realized width is an endogenous outcome/mediator, not a basis for reassigning, excluding or resampling trajectories or worlds."
+  },
+  "mechanism": {
+    "selection": "free=1-n*floor; a_i=max(0,c_i-floor)*exp(clamp(selection_rate*return_i,-20,20)); c_i_next=floor+free*a_i/sum(a)",
+    "transfer": "move <= c_from - floor",
+    "zero_floor_meaning": "No positive protected minimum is imposed; zeros are allowed. Numerical underflow is not permission to invent a positive right."
+  },
+  "model_decision": {
+    "baseline_positive_floor_added": false,
+    "economic_trajectory_change_from_this_provenance_note": false,
+    "explicit_c_min": 0.0,
+    "positive_minimum_classification": "An economic protected right on axis B alongside a_min and o_min, equal across D/T/H and subject to real amendment-blocking rights; not a numerical stabilization constant.",
+    "positive_minimum_not_selected": "Do not infer .1, epsilon, a width-dependent minimum or a new grid from this audit. Such a counterfactual needs an explicit common rights specification and feasibility checks."
+  },
+  "pr17_floor": {
+    "configured_positive_floor_supported": true,
+    "first_width_commit": "0561a0a90a5c73d883dcab60489ed38669dc3ecf",
+    "floor_constraint": "0 <= control_floor < 1 / actors",
+    "reviewed_pr17_head": "f8de26a6edefe3ae824d54d5797603e5bb3b23f3",
+    "value": 0.0,
+    "version": "v10_width"
+  },
+  "schema": "ai-race-v11-control-floor-provenance-v1",
+  "source_evidence": [
+    {
+      "commit": "08e0e11917581ed378dfd324103f5b2856158992",
+      "path": "versions/v10_coalition/kernel.cpp",
+      "sha256": "5015c87d9fb0c6fb6f9a585e082840b0b9b5684f7069fc056ea4bce629e64984",
+      "snippets": [
+        {
+          "line_end": 12,
+          "line_start": 10,
+          "text": "constexpr int GROUPS=CONTROL_WEIGHT+1, COMP_ENABLED=GROUPS+1;\nconstexpr double FLOOR=.1, SUPPORT_EPS=1e-12;\nstruct Rule { double s,r,se; bool purge; int te,tau,trigger,compensation; };"
+        },
+        {
+          "line_end": 121,
+          "line_start": 115,
+          "text": "inline void redistribute(State&s,int from,int to,double part) {\n double move=std::max(0.,std::min(s.c[from]-FLOOR,part*s.c[from]));\n s.c[from]-=move;s.c[to]+=move;s.k[from]=0;\n}\ninline double control_move(const State&s,const double*p) {\n return std::max(0.,std::min(p[SHIFT]*std::min(p[SPEED],1-s.alignment),s.c[s.donor]-FLOOR));\n}"
+        }
+      ],
+      "url": "https://github.com/megamen32/ai-race/blob/08e0e11917581ed378dfd324103f5b2856158992/versions/v10_coalition/kernel.cpp"
+    },
+    {
+      "commit": "0561a0a90a5c73d883dcab60489ed38669dc3ecf",
+      "path": "versions/v10_width/engine.py",
+      "sha256": "9a8668ba525839f1409318a21ec32fbfb12e264d8c4f4bc2db25f39834f6d115",
+      "snippets": [
+        {
+          "line_end": 55,
+          "line_start": 47,
+          "text": "@dataclass(frozen=True)\nclass Config(PhysicalConfig):\n    symmetric_countries: bool = True\n    actors: int = 4\n    compensation_enabled: bool = True\n    enabled: bool = True\n    control_floor: float = 0.\n    own_plan_quality: float = .65\n    imitation_eta: float = 0."
+        },
+        {
+          "line_end": 73,
+          "line_start": 69,
+          "text": "        if int(self.actors) != self.actors or not 2 <= self.actors <= MAX_ACTORS:\n            raise ValueError('actors includes the incumbent and must be an integer in [2,20]')\n        if not 0 <= self.control_floor < 1 / self.actors:\n            raise ValueError('the floor must leave positive allocatable control')\n        for key in ('own_plan_quality', 'imitation_eta', 'adoption_persistence',"
+        },
+        {
+          "line_end": 103,
+          "line_start": 96,
+          "text": "\n    def width_vector(self):\n        names = ('enabled', 'control_floor', 'own_plan_quality', 'imitation_eta',\n                 'adoption_persistence', 'leader_perfect', 'exact_limit',\n                 'shapley_samples', 'shock_correlation', 'selection_rate', 'coup_orderings')\n        return np.ascontiguousarray([float(getattr(self, name)) for name in names])\n\n"
+        }
+      ],
+      "url": "https://github.com/megamen32/ai-race/blob/0561a0a90a5c73d883dcab60489ed38669dc3ecf/versions/v10_width/engine.py"
+    },
+    {
+      "commit": "f8de26a6edefe3ae824d54d5797603e5bb3b23f3",
+      "path": "versions/v10_width/engine.py",
+      "sha256": "e1e9c6738a3dbef0a52d65cf191f8bc51d0a50bd10e884719f2f69b8a49f4e7e",
+      "snippets": [
+        {
+          "line_end": 55,
+          "line_start": 47,
+          "text": "@dataclass(frozen=True)\nclass Config(PhysicalConfig):\n    symmetric_countries: bool = True\n    actors: int = 4\n    compensation_enabled: bool = True\n    enabled: bool = True\n    control_floor: float = 0.\n    own_plan_quality: float = .65\n    imitation_eta: float = 0."
+        },
+        {
+          "line_end": 76,
+          "line_start": 72,
+          "text": "        if int(self.actors) != self.actors or not 2 <= self.actors <= MAX_ACTORS:\n            raise ValueError('actors includes the incumbent and must be an integer in [2,20]')\n        if not 0 <= self.control_floor < 1 / self.actors:\n            raise ValueError('the floor must leave positive allocatable control')\n        for key in ('own_plan_quality', 'imitation_eta', 'adoption_persistence',"
+        }
+      ],
+      "url": "https://github.com/megamen32/ai-race/blob/f8de26a6edefe3ae824d54d5797603e5bb3b23f3/versions/v10_width/engine.py"
+    },
+    {
+      "commit": "f8de26a6edefe3ae824d54d5797603e5bb3b23f3",
+      "path": "versions/v10_width/kernel.cpp",
+      "sha256": "d932b3e31aeb84b0f75abf5d9cbab4f35e23272236e4aece43a985b7c94b9471",
+      "snippets": [
+        {
+          "line_end": 168,
+          "line_start": 160,
+          "text": " double move=std::max(0.,std::min(s.c[from]-s.spec->floor,part*s.c[from]));\n s.c[from]-=move;s.c[to]+=move;s.k[from]=0;\n}\ninline double control_move(const State&s,const double*p) {\n if(!s.proposal_oracle)return 0;\n return std::max(0.,std::min((1-s.autonomy)*p[SHIFT]*std::min(p[SPEED],1-s.alignment),s.c[s.donor]-s.spec->floor));\n}\ninline State progressed(State s,const double*p) {\n double move=control_move(s,p);s.c[s.donor]-=move;s.c[s.recipient]+=move;"
+        },
+        {
+          "line_end": 555,
+          "line_start": 550,
+          "text": "  for(int i=0;i<s.n;++i){adjusted[i]=std::max(0.,s.c[i]-s.spec->floor)*\n    std::exp(std::clamp(s.spec->selection_rate*s.returns[i],-20.,20.));sum+=adjusted[i];}\n  if(sum>0)for(int i=0;i<s.n;++i)s.c[i]=s.spec->floor+free*adjusted[i]/sum;\n }\n int teacher=-1;double best=0;\n for(int i=0;i<s.n;++i){"
+        },
+        {
+          "line_end": 746,
+          "line_start": 741,
+          "text": " if(spec.exact_limit<2||spec.exact_limit>6||spec.samples<1||spec.coup_orderings<2||spec.floor<0||actors*spec.floor>=1||\n  spec.quality<0||spec.quality>1||spec.eta<0||spec.eta>1||spec.persistence<0||spec.persistence>1||spec.correlation<0||spec.correlation>1||spec.selection_rate<0||\n  spec.leader_perfect_country < -1 || spec.leader_perfect_country > 2 ||\n  (spec.leader_perfect && spec.leader_perfect_country >= n))return 401;\n if(!spec.enabled&&actors!=4&&actors!=6)return 402;\n int years=int(params[v10::YEARS]);"
+        }
+      ],
+      "url": "https://github.com/megamen32/ai-race/blob/f8de26a6edefe3ae824d54d5797603e5bb3b23f3/versions/v10_width/kernel.cpp"
+    },
+    {
+      "commit": "6a8aa806a65a845f6b558f871a5f7991b0c99012",
+      "path": "docs/v11-assignment-20261213.md",
+      "sha256": "f296a61e5b2d917a9292f013aead18309a49e12273f616d82b06692b07a4f146",
+      "snippets": [
+        {
+          "line_end": 239,
+          "line_start": 222,
+          "text": "| Ось | Параметр | Смысл | Сетка |\n| --- | --- | --- | --- |\n| А | s | нужная поддержка решения (вместе с долей лидера) | 0,3; 0,4; 0,5; 0,67; 0,8 |\n| А | r | как снимают лидера | голосованием 0,51 или 0,67; только переворотом |\n| А | T\\_e | плановая смена лидера, лет | 4; 8; 12; нет |\n| А | выбор лидера | кто выбирает и какую информацию видит (3.6) | все держатели контроля; узкий круг |\n| А | π | право на чистку | нет, есть |\n| А | E: s\\_e, τ | чрезвычайная делегация: сниженный порог и его срок | нет; 0,3 или 0,4 на 1, 2, 4, 8 лет |\n| Б | a\\_min | автономия, которую лидер не может отнять | 0; 0,25; 0,5 |\n| Б | o\\_min | защищённая прозрачность | 0; 0,5; 1 |\n| Б | T\\_s | программы истекают сами через, лет | 4; 8; никогда |\n| Б | q\\_a | порог изменения самих правил | 0,51; 0,67; 0,8 |\n| Б | блокировка | кто может заблокировать отмену защищённых прав | никто (гарантия фиктивна); группы с долей ≥ 1 − q\\_a |\n\n### 5.2. Классы\n\n- **D (демократия):** лидера снимают голосованием, есть плановая смена, чисток нет.\n- **T (тирания):** лидера можно снять только переворотом, плановой смены нет; чистки перебираются."
+        },
+        {
+          "line_end": 420,
+          "line_start": 409,
+          "text": "\n| # | Гипотеза | Что её опровергнет |\n| --- | --- | --- |\n| 1 | Рациональный тиран сам выбирает низкую автономию, и тем ниже, чем дороже ему власть (λ\\_вл) | выбранная автономия в T не ниже 0,25 в большинстве миров |\n| 2 | При эндогенной автономии D всё равно выигрывает у T по среднему ВВП, но меньше, чем 10%; главный вклад у блока автономии | T не хуже D или главный вклад у другого блока |\n| 3 | Вертикаль костенеет сверху (O5, O6), горизонталь снизу (O1, O3, O4) | в росте R\\_t у T и D лидируют одни и те же механизмы |\n| 4 | Чем чаще ИИ меняет курс (λ), тем больше преимущество D и H; при одном курсе на всю историю T не хуже D | Δ\\_DT не растёт с λ |\n| 5 | Автоматическое истечение программ (T\\_s) улучшает любой режим, сильнее всего D | лучшие θ выбирают T\\_s = «никогда» |\n| 6 | У D есть оптимальная ширина при среднем доверии; у T ширина не помогает | ВВП D монотонен по n во всех мирах |\n| 7 | Тиран, доверяющий ИИ, выигрывает (как в PR 17), но редко приходит к власти и недолго остаётся доверяющим: отбор по лояльности и O5–O6 съедают преимущество | среднее доверие лидера T по траекториям не ниже, чем у D |\n| 8 | «Диктатор на один ход» лучший среди самоподдерживающихся режимов только при коротком горизонте элит; доля захвата власти растёт со сроком полномочий τ | гибрид выигрывает и при H = 24, или захват не зависит от τ |\n| 9 | Чистки не окупаются для страны, но окупаются для личного U лидера | лидер с правом чистки им не пользуется |"
+        },
+        {
+          "line_end": 448,
+          "line_start": 442,
+          "text": "| --- | --- |\n| 1 | Ресурсно-взвешенную автономию T и её изменение с ценностью власти. Низкий уровень сам по себе не доказывает отрицательную зависимость от λ\\_вл. |\n| 2 | Знак и размер D−T при общей сетке прав; затем вклад автономии по выбранному разложению. «Меньше 10%» по точечной оценке не считать доказанным. |\n| 3 | Вклады верхних и нижних механизмов в сопоставимый рост C. Не проверять через переменные, которым этот рост уже присвоен по определению. |\n| 4 | Зависимость разницы режимов от частоты смены курса и отдельно случай постоянного курса. Изменение частоты не должно менять другие неизвестные. |\n| 5 | Парный эффект истечения и продления при одинаковом правиле; затем лучший срок. «Никогда» при статистической ничьей или неполном поиске гипотезу не опровергает. |\n| 6 | Внутренний максимум D и эффект ширины T — два утверждения. Заранее задать область среднего доверия, материальный эффект и долю миров; проверить края и соседние ширины. |"
+        }
+      ],
+      "url": "https://github.com/megamen32/ai-race/blob/6a8aa806a65a845f6b558f871a5f7991b0c99012/docs/v11-assignment-20261213.md"
+    },
+    {
+      "commit": "5cd1bec146c222b366b887ebcfbdcc42aeadb5ce",
+      "path": "versions/v10_recursive/scripts/prepare_inputs.py",
+      "sha256": "8c4d23e21d12b29f0e39901cb8c40c21983c092a9f8a8f3dd7e655d1da353d8d",
+      "snippets": [
+        {
+          "line_end": 472,
+          "line_start": 464,
+          "text": "                      prior_study_baseline_override=dict(symmetric_countries=True),\n                      scope=\"parameters only; new empirical actor populations and no .1 floor\"),\n        normalization=dict(empirical_resources=\"continuous source proportions\",\n                           control_floor=0, leader_added_resource=0,\n                           leader_added_vote_weight=0, political_discretization=\"separate runtime approximation\",\n                           prior_positive_lattice_counts=dict(four_actors=84, six_actors=126),\n                           prior_continuous_floor=.1,\n                           legacy_floor_compatible_with_2165_actors=False),\n        search_requirements=dict(method=\"heuristic unless runtime proves full enumeration\","
+        }
+      ],
+      "url": "https://github.com/megamen32/ai-race/blob/5cd1bec146c222b366b887ebcfbdcc42aeadb5ce/versions/v10_recursive/scripts/prepare_inputs.py"
+    }
+  ]
+}
