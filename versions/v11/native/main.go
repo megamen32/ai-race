@@ -59,7 +59,7 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 	}
 	switch args[0] {
 	case "capabilities":
-		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
+		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "audit-scheduled-tail", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
 		if err := json.NewEncoder(out).Encode(value); err != nil {
 			fmt.Fprintln(errors, err)
 			return 1
@@ -68,7 +68,7 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 	case "run-batch":
 		fmt.Fprintln(errors, "scientific or full-solver batch refused: calibrated production posterior/history filtering, full political transition-domain closure and numerical continuation/refinement gates are not complete; the annual component adapter and fiscal tests are not a substitute")
 		return 2
-	case "audit-economy":
+	case "audit-economy", "audit-scheduled-tail":
 		var input FrozenEconomicInput
 		decoder := json.NewDecoder(io.LimitReader(in, 64<<20))
 		decoder.DisallowUnknownFields()
@@ -81,7 +81,13 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 			fmt.Fprintln(errors, "exactly one frozen economic input object is required")
 			return 2
 		}
-		report, err := AuditFrozenEconomicInput(input)
+		var report any
+		var err error
+		if args[0] == "audit-scheduled-tail" {
+			report, err = AuditScheduledTail(input)
+		} else {
+			report, err = AuditFrozenEconomicInput(input)
+		}
 		if err != nil {
 			fmt.Fprintln(errors, err)
 			return 2

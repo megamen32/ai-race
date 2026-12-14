@@ -226,8 +226,11 @@ func investmentValidateAction(p PoliticalCountry, a InvestmentAction, autonomyEn
 // and political moves are left to their subsequent, explicitly owned stages.
 func ExecuteInvestments(s SimulationState, actions [3]InvestmentAction, m *SimulationModel, address RandomAddress) (InvestmentResult, error) {
 	var result InvestmentResult
-	if m == nil || m.Economy.N != 3 || s.Year < 0 || s.Year+1 >= len(m.Economy.Growth) {
+	if m == nil || m.Economy.N != 3 || s.Year < 0 {
 		return result, fmt.Errorf("investment requires three countries and current/next physical schedule rows")
+	}
+	if _, err := economicGrowthAt(&m.Economy, s.Year+1); err != nil {
+		return result, err
 	}
 	if err := econValidate(s.Economy, s.Year, [3]EconomicAction{}, &m.Economy); err != nil {
 		return result, err

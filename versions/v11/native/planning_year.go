@@ -66,8 +66,8 @@ func AdvancePlanningYear(prepared SimulationState, view PlannerObservation, m *S
 	if err = econValidate(prepared.Economy, prepared.Year, [3]EconomicAction{}, &m.Economy); err != nil {
 		return result, err
 	}
-	if prepared.Year+1 >= len(m.Economy.Growth) {
-		return result, fmt.Errorf("planned year requires the next physical schedule row")
+	if _, err := economicGrowthAt(&m.Economy, prepared.Year+1); err != nil {
+		return result, err
 	}
 	o := AnnualOptions{Provider: options.Provider, Audit: options.Audit, AmendmentRules: options.AmendmentRules}
 	useValueCall := func() error {

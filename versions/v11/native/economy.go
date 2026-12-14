@@ -66,6 +66,7 @@ type EconomyModel struct {
 	GridCap        [][3]float64
 	Targets        [3]float64
 	Discount       float64
+	Schedule       *EconomicScheduleContract `json:",omitempty"`
 }
 
 type EconomicAction struct {
@@ -96,16 +97,20 @@ func econFinite(value float64) bool {
 // request terminal output using the final Growth entry without a supply row.
 // Invalid output inputs return NaN; AdvanceEconomy instead returns an error.
 func EconomicOutput(e Economy, country, year int, m *EconomyModel) float64 {
-	if m == nil || m.N < 1 || m.N > 3 || country < 0 || country >= m.N || year < 0 || year >= len(m.Growth) {
+	if m == nil || m.N < 1 || m.N > 3 || country < 0 || country >= m.N || year < 0 {
+		return math.NaN()
+	}
+	growth, err := economicGrowthAt(m, year)
+	if err != nil {
 		return math.NaN()
 	}
 	v := &m.Country[country]
-	for _, value := range []float64{v[EconGDP], v[EconK0], e.Stocks[country][EconK], e.Stocks[country][EconF], m.Growth[year]} {
+	for _, value := range []float64{v[EconGDP], v[EconK0], e.Stocks[country][EconK], e.Stocks[country][EconF], growth} {
 		if !econFinite(value) || value <= 0 {
 			return math.NaN()
 		}
 	}
-	value := v[EconGDP] * math.Pow(e.Stocks[country][EconK]/v[EconK0], .65) * e.Stocks[country][EconF] * m.Growth[year]
+	value := v[EconGDP] * math.Pow(e.Stocks[country][EconK]/v[EconK0], .65) * e.Stocks[country][EconF] * growth
 	if !econFinite(value) {
 		return math.NaN()
 	}
@@ -116,8 +121,12 @@ func econValidate(e Economy, year int, acts [3]EconomicAction, m *EconomyModel) 
 	if m == nil || m.N < 1 || m.N > 3 {
 		return fmt.Errorf("economy requires 1..3 countries")
 	}
-	if len(m.Constants) <= EconOver2 || year < 0 || year >= len(m.Supply) || year >= len(m.Growth) || year >= len(m.GridCap) {
+	if len(m.Constants) <= EconOver2 || year < 0 {
 		return fmt.Errorf("economy constants or year arrays are incomplete")
+	}
+	schedule, scheduleErr := EconomicScheduleAt(m, year)
+	if scheduleErr != nil {
+		return scheduleErr
 	}
 	c := m.Constants
 	for _, value := range c {
@@ -140,7 +149,7 @@ func econValidate(e Economy, year int, acts [3]EconomicAction, m *EconomyModel) 
 			return fmt.Errorf("economic divisor %d must be positive", index)
 		}
 	}
-	if !econFinite(m.Supply[year]) || m.Supply[year] <= 0 || !econFinite(m.Growth[year]) || m.Growth[year] <= 0 {
+	if !econFinite(schedule.Supply) || schedule.Supply <= 0 || !econFinite(schedule.Growth) || schedule.Growth <= 0 {
 		return fmt.Errorf("supply and growth must be positive finite values")
 	}
 	for j := 0; j < m.N; j++ {
@@ -156,7 +165,7 @@ func econValidate(e Economy, year int, acts [3]EconomicAction, m *EconomyModel) 
 		if !econFinite(e.DomesticArrears[j]) || e.DomesticArrears[j] < 0 {
 			return fmt.Errorf("invalid domestic arrears in country %d", j)
 		}
-		if !econFinite(m.GridCap[year][j]) || m.GridCap[year][j] < 0 || e.Previous[j] < 0 || e.Previous[j] > 2 {
+		if !econFinite(schedule.GridCap[j]) || schedule.GridCap[j] < 0 || e.Previous[j] < 0 || e.Previous[j] > 2 {
 			return fmt.Errorf("invalid grid or previous financing mode %d", j)
 		}
 		for _, value := range e.Stocks[j] {
@@ -225,6 +234,10 @@ func AdvanceEconomy(e Economy, year int, acts [3]EconomicAction, m *EconomyModel
 	}
 	var result EconomicStep
 	result.Next = e
+	schedule, scheduleErr := EconomicScheduleAt(m, year)
+	if scheduleErr != nil {
+		return EconomicStep{}, scheduleErr
+	}
 	c, n := m.Constants, m.N
 	var ordinary, amortDomestic, amortExternal, serviceDomestic, serviceExternal [3]float64
 	var newDomestic, newExternal, costs, share [3]float64
@@ -345,16 +358,16 @@ func AdvanceEconomy(e Economy, year int, acts [3]EconomicAction, m *EconomyModel
 			return EconomicStep{}, fmt.Errorf("fiscal/debt invariant failed in country %d", j)
 		}
 		weights[j], h0[j], e0[j] = .40*result.J[j], .88*old[EconH], .95*old[EconE]
-		ecap[j] = math.Max(e0[j], m.GridCap[year][j])
+		ecap[j] = math.Max(e0[j], schedule.GridCap[j])
 		available[j] = math.Max(weights[j]+costs[j]*(e0[j]-h0[j]), 0)
-		caps[j] = math.Min(v[EconAccess]*m.Supply[year], math.Max(ecap[j]-h0[j], 0))
+		caps[j] = math.Min(v[EconAccess]*schedule.Supply, math.Max(ecap[j]-h0[j], 0))
 		for _, value := range []float64{weights[j], h0[j], e0[j], ecap[j], available[j], caps[j]} {
 			if !econFinite(value) {
 				return EconomicStep{}, fmt.Errorf("nonfinite chip-market input in country %d", j)
 			}
 		}
 	}
-	price := econMarket(n, &weights, &available, &caps, &costs, m.Supply[year], c[EconFloor])
+	price := econMarket(n, &weights, &available, &caps, &costs, schedule.Supply, c[EconFloor])
 	quantitySum := 0.
 	for j := 0; j < n; j++ {
 		a, old, v := acts[j], &e.Stocks[j], &m.Country[j]
@@ -396,7 +409,7 @@ func AdvanceEconomy(e Economy, year int, acts [3]EconomicAction, m *EconomyModel
 			}
 		}
 	}
-	result.MarketExcess = math.Max(0, quantitySum-m.Supply[year])
+	result.MarketExcess = math.Max(0, quantitySum-schedule.Supply)
 	if !econFinite(result.MarketExcess) || result.MarketExcess > 1e-7 {
 		return EconomicStep{}, fmt.Errorf("shared chip market exceeds supply")
 	}

@@ -128,8 +128,11 @@ func annualValidate(s SimulationState, m *SimulationModel, o AnnualOptions) erro
 	if _, err := annualOrder(o.CountryOrder); err != nil {
 		return err
 	}
-	if s.Year >= len(m.Economy.Supply) || s.Year >= len(m.Economy.GridCap) || s.Year+1 >= len(m.Economy.Growth) {
-		return fmt.Errorf("annual transition requires current and next schedule rows; reporting year60 is not an implicit terminal payoff")
+	if _, err := EconomicScheduleAt(&m.Economy, s.Year); err != nil {
+		return fmt.Errorf("annual current schedule: %w", err)
+	}
+	if _, err := economicGrowthAt(&m.Economy, s.Year+1); err != nil {
+		return fmt.Errorf("annual next schedule: %w", err)
 	}
 	for c, p := range s.Countries {
 		if s.Economy.Stocks[c][EconLE] != 0 {
