@@ -15,6 +15,17 @@ type TrainingRolloutOptions struct {
 	AllowDoubledHorizon                          bool
 	Year                                         PlanningYearOptions
 	Continuation                                 ContinuationPredictor
+	Checkpoints                                  []TrainingCheckpointSpec
+}
+type TrainingCheckpointSpec struct {
+	Name         string
+	Horizon      int
+	Continuation ContinuationPredictor
+}
+type TrainingCheckpointResult struct {
+	Name                       string
+	Horizon                    int
+	PathValues, TerminalValues []float64
 }
 type TrainingRolloutResult struct {
 	Scope, InformationKey, Namespace                           string
@@ -24,6 +35,7 @@ type TrainingRolloutResult struct {
 	PathValues, FirstYearUtility, TerminalValues               []float64
 	DepartedPaths                                              int
 	UnresolvedPolicySteps                                      int
+	Checkpoints                                                []TrainingCheckpointResult `json:",omitempty"`
 }
 
 func trainingRolloutDraws(o TrainingRolloutOptions, key TrainingSampleKey, path uint64, year int) PlanningDraws {
@@ -41,6 +53,14 @@ func trainingRolloutOptions(m *SimulationModel, key TrainingSampleKey, o Trainin
 		(o.Horizon != o.PolicyHorizon && (!o.AllowDoubledHorizon || o.Horizon != 2*o.PolicyHorizon)) ||
 		o.PathStart > ^uint64(0)-uint64(o.Paths-1) {
 		return fmt.Errorf("training labels require a permitted root, independent draws, H/2H, fixed behavioral H and explicit total work/continuation bounds")
+	}
+	names := map[string]bool{}
+	for _, checkpoint := range o.Checkpoints {
+		if checkpoint.Name == "" || names[checkpoint.Name] || checkpoint.Continuation == nil ||
+			(checkpoint.Horizon != o.PolicyHorizon && checkpoint.Horizon != 2*o.PolicyHorizon) || checkpoint.Horizon > o.Horizon {
+			return fmt.Errorf("checkpoint requires a unique label, explicit continuation and registered H/2H")
+		}
+		names[checkpoint.Name] = true
 	}
 	return gameDiscount(m.Param("discount"))
 }
@@ -91,6 +111,10 @@ func evaluateTrainingRoot(key TrainingSampleKey, view PlannerObservation, root S
 	r.PathValues = make([]float64, o.Paths)
 	r.FirstYearUtility = make([]float64, o.Paths)
 	r.TerminalValues = make([]float64, o.Paths)
+	for _, checkpoint := range o.Checkpoints {
+		r.Checkpoints = append(r.Checkpoints, TrainingCheckpointResult{Name: checkpoint.Name, Horizon: checkpoint.Horizon,
+			PathValues: make([]float64, o.Paths), TerminalValues: make([]float64, o.Paths)})
+	}
 	beta := m.Param("discount")
 	for path := 0; path < o.Paths; path++ {
 		current := root.Clone()
@@ -141,6 +165,11 @@ func evaluateTrainingRoot(key TrainingSampleKey, view PlannerObservation, root S
 			if next.Person != identity.Person {
 				departed = true
 				r.DepartedPaths++
+				for j, checkpoint := range o.Checkpoints {
+					if checkpoint.Horizon >= depth+1 {
+						r.Checkpoints[j].PathValues[path] = r.PathValues[path]
+					}
+				}
 				break
 			}
 			if step.Next.Year != key.GlobalYear+depth+1 {
@@ -157,6 +186,23 @@ func evaluateTrainingRoot(key TrainingSampleKey, view PlannerObservation, root S
 			currentView, e = ProjectSimulation(current, key.Country, key.Actor, "rights")
 			if e != nil {
 				return r, e
+			}
+			for j, checkpoint := range o.Checkpoints {
+				if checkpoint.Horizon != depth+1 {
+					continue
+				}
+				terminal, e := checkpoint.Continuation.Predict(currentView)
+				if e != nil {
+					return r, e
+				}
+				if len(terminal) != 1 || !gameFinite(terminal[0]) {
+					return r, fmt.Errorf("invalid checkpoint continuation value")
+				}
+				r.Checkpoints[j].TerminalValues[path] = weight * terminal[0]
+				r.Checkpoints[j].PathValues[path] = r.PathValues[path] + r.Checkpoints[j].TerminalValues[path]
+				if !gameFinite(r.Checkpoints[j].PathValues[path]) {
+					return r, fmt.Errorf("nonfinite checkpoint private utility")
+				}
 			}
 		}
 		if !departed {

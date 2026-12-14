@@ -24,6 +24,8 @@ type ConditionalTrainingRequest struct {
 	FuturePolicy                                                       NumericalPolicySource
 	Continuation                                                       FrozenModelFile
 	DoubleHorizon                                                      bool
+	AuditCheckpoints                                                   bool
+	AlternativeContinuation                                            FrozenModelFile
 }
 type ConditionalTrainingRow struct {
 	Key                                                                      TrainingSampleKey
@@ -229,8 +231,12 @@ func GenerateConditionalTrainingPath(request ConditionalTrainingRequest) (Condit
 		return result, err
 	}
 	if request.Schema != ConditionalTrainingSchema || request.CaseID == "" || request.WorldID == "" || request.Width < 2 || request.Width > 20 || request.Iteration < 1 || request.Iteration > GamePolicyIterationCap ||
-		(request.Split != "fit0" && request.Split != "fit1" && request.Split != "holdout") || request.CandidatesPerStage < 1 || request.CandidatesPerStage > 16 || request.PathsPerLabel < 1 || request.PathsPerLabel > 4096 || request.MaxValueCalls < 1 || len(request.ObservationYears) == 0 {
+		(request.Split != "fit0" && request.Split != "fit1" && request.Split != "holdout" && request.Split != "audit") || request.CandidatesPerStage < 1 || request.CandidatesPerStage > 16 || request.PathsPerLabel < 1 || request.PathsPerLabel > 4096 || request.MaxValueCalls < 1 || len(request.ObservationYears) == 0 {
 		return fail(-1, fmt.Errorf("conditional training requires explicit independent split, iteration and work bounds"))
+	}
+	if request.AuditCheckpoints != (request.Split == "audit") || (request.AuditCheckpoints && !request.DoubleHorizon) ||
+		(!request.AuditCheckpoints && (request.AlternativeContinuation.Path != "" || request.AlternativeContinuation.SHA256 != "")) {
+		return fail(-1, fmt.Errorf("paired checkpoint diagnostics require a separate audit split, both fits and doubled lookahead"))
 	}
 	path, err := strconv.ParseUint(request.PathID, 10, 64)
 	if err != nil || strconv.FormatUint(path, 10) != request.PathID {
@@ -271,11 +277,23 @@ func GenerateConditionalTrainingPath(request ConditionalTrainingRequest) (Condit
 		return fail(-1, err)
 	}
 	wanted := request.Split
-	if wanted == "holdout" {
+	if wanted == "holdout" || wanted == "audit" {
 		wanted = "fit0"
 	}
 	if artifact.TrainingSplit != wanted {
 		return fail(-1, fmt.Errorf("conditional label used the wrong independent continuation fit"))
+	}
+	var checkpoints []TrainingCheckpointSpec
+	if request.AuditCheckpoints {
+		alternative, other, e := LoadNumericalContinuation(&model, request.AlternativeContinuation, provider.ID)
+		if e != nil {
+			return fail(-1, e)
+		}
+		if other.TrainingSplit != "fit1" || other.TrainingManifestSHA256 != artifact.TrainingManifestSHA256 {
+			return fail(-1, fmt.Errorf("checkpoint continuation fits must be independent fits of one declared training population"))
+		}
+		checkpoints = []TrainingCheckpointSpec{{Name: "H_fit0", Horizon: h, Continuation: continuation},
+			{Name: "H_fit1", Horizon: h, Continuation: alternative}, {Name: "2H_fit0", Horizon: 2 * h, Continuation: continuation}}
 	}
 	result.Provider = provider.ID
 	result.Namespace = NumericTrainingNamespace + "conditional/" + request.Split + "/iteration" + strconv.Itoa(request.Iteration)
@@ -294,7 +312,7 @@ func GenerateConditionalTrainingPath(request ConditionalTrainingRequest) (Condit
 		horizon *= 2
 	}
 	rollout := TrainingRolloutOptions{Horizon: horizon, PolicyHorizon: h, Paths: request.PathsPerLabel, MaxValueCalls: request.MaxValueCalls, Seed: uint64(37459281 + request.Iteration), AllowDoubledHorizon: request.DoubleHorizon,
-		Year: PlanningYearOptions{Provider: provider, DynamicAmendments: true, MaxValueCalls: request.MaxValueCalls}, Continuation: continuation}
+		Year: PlanningYearOptions{Provider: provider, DynamicAmendments: true, MaxValueCalls: request.MaxValueCalls}, Continuation: continuation, Checkpoints: checkpoints}
 	options := AnnualOptions{Mode: AnnualComponentMode, Address: address, Provider: provider, DynamicAmendments: true}
 	for year := 0; year <= years[len(years)-1]; year++ {
 		samplingID := request.SamplingID
