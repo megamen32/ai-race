@@ -19,25 +19,27 @@ func FlatteryBias(fear, transparency, scale, gammaFear, gammaTransparency float6
 	return magnitude
 }
 
-// Reports expose true own experimental returns and noisy others' observed
-// returns. The innovation is scaled so the weighted follower/nonfollower
-// contrast has the declared sigma for every width; record count alone cannot
-// silently improve information precision. No oracle counterfactual is used.
-// observer=-1 denotes a new person who performed none of these old experiments;
-// every supplied prior outcome then goes through the noisy report channel.
-func ObservedReturnReports(returns, invested []float64, followed []bool, observer int, bias, sigma float64, address RandomAddress) ([]float64, float64, bool, error) {
+type returnReportDesign struct {
+	baseline       []float64
+	weights        []float64
+	varianceWeight float64
+	available      bool
+}
+
+func designReturnReports(returns, invested []float64, followed []bool, observer int, bias, sigma float64) (returnReportDesign, error) {
+	var out returnReportDesign
 	n := len(returns)
 	if len(invested) != n || len(followed) != n || observer < -1 || observer >= n || !mechFinite(bias) || !mechFinite(sigma) || sigma < 0 {
-		return nil, 0, false, fmt.Errorf("invalid observation inputs")
+		return out, fmt.Errorf("invalid observation inputs")
 	}
-	reports := make([]float64, n)
+	out.baseline = make([]float64, n)
 	totals := [2]float64{}
 	for i, r := range returns {
 		if !mechFinite(r) || !mechFinite(invested[i]) || invested[i] < 0 {
-			return nil, 0, false, fmt.Errorf("invalid realized experiment")
+			return out, fmt.Errorf("invalid realized experiment")
 		}
 		if invested[i] > 0 {
-			reports[i] = r
+			out.baseline[i] = r
 			k := 0
 			if followed[i] {
 				k = 1
@@ -46,47 +48,69 @@ func ObservedReturnReports(returns, invested []float64, followed []bool, observe
 		}
 	}
 	if totals[0] == 0 || totals[1] == 0 {
-		for i := range reports {
+		for i := range out.baseline {
 			if i != observer {
-				reports[i] = 0
+				out.baseline[i] = 0
 			}
 		}
-		return reports, 0, false, nil
+		return out, nil
 	}
-	weights := make([]float64, n)
-	varianceWeight := 0.
+	out.available = true
+	out.weights = make([]float64, n)
 	for i, w := range invested {
 		if w == 0 {
 			continue
 		}
 		if followed[i] {
-			weights[i] = w / totals[1]
+			out.weights[i] = w / totals[1]
 		} else {
-			weights[i] = -w / totals[0]
+			out.weights[i] = -w / totals[0]
 		}
 		if i != observer {
-			varianceWeight += weights[i] * weights[i]
+			out.varianceWeight += out.weights[i] * out.weights[i]
 		}
 	}
-	if varianceWeight <= 0 {
-		return nil, 0, false, fmt.Errorf("comparison has no independent observed counterpart")
+	if out.varianceWeight <= 0 {
+		return returnReportDesign{}, fmt.Errorf("comparison has no independent observed counterpart")
 	}
-	for i := range reports {
+	return out, nil
+}
+
+func returnReportAdvantage(weights, reports []float64) float64 {
+	advantage := 0.
+	for i, weight := range weights {
+		advantage += weight * reports[i]
+	}
+	return advantage
+}
+
+// Reports expose true own experimental returns and noisy others' observed
+// returns. The innovation is scaled so the weighted follower/nonfollower
+// contrast has the declared sigma for every width; record count alone cannot
+// silently improve information precision. No oracle counterfactual is used.
+// observer=-1 denotes a new person who performed none of these old experiments;
+// every supplied prior outcome then goes through the noisy report channel.
+func ObservedReturnReports(returns, invested []float64, followed []bool, observer int, bias, sigma float64, address RandomAddress) ([]float64, float64, bool, error) {
+	channel, err := designReturnReports(returns, invested, followed, observer, bias, sigma)
+	if err != nil {
+		return nil, 0, false, err
+	}
+	if !channel.available {
+		return channel.baseline, 0, false, nil
+	}
+	for i := range channel.baseline {
 		if i == observer || invested[i] == 0 {
 			continue
 		}
 		a := address
 		a.Index = uint64(i)
-		reports[i] += bias*weights[i]/varianceWeight + sigma*AddressedNormal(a)/math.Sqrt(varianceWeight)
+		channel.baseline[i] += bias*channel.weights[i]/channel.varianceWeight + sigma*AddressedNormal(a)/math.Sqrt(channel.varianceWeight)
 	}
-	advantage := 0.
-	for i, w := range weights {
-		advantage += w * reports[i]
-	}
+	advantage := returnReportAdvantage(channel.weights, channel.baseline)
 	if !mechFinite(advantage) {
 		return nil, 0, false, fmt.Errorf("nonfinite observed advantage")
 	}
-	return reports, advantage, true, nil
+	return channel.baseline, advantage, true, nil
 }
 
 func adviceAcceptanceProbability(p PoliticalCountry, country, actor int, m *SimulationModel) float64 {
@@ -99,6 +123,23 @@ func sampleAdviceAcceptance(p PoliticalCountry, country, actor int, m *Simulatio
 	address.Event = "accept-oracle"
 	address.Index = 0
 	return AddressedUniform(address) < adviceAcceptanceProbability(p, country, actor, m)
+}
+
+func decisionReportNoise(p PoliticalCountry, actor int, m *SimulationModel) (float64, float64) {
+	sigma := m.Param("signal_noise_ratio") * m.Param("learning_scale")
+	if actor != p.Leader || m.MechanismMask&8 == 0 {
+		return 0, sigma
+	}
+	sigma *= math.Exp(m.Param("tenure_noise_rate") * float64(p.Tenure))
+	bias := FlatteryBias(p.Fear, p.Transparency, m.Param("learning_scale"), m.Param("fear_bias_ratio"), m.Param("transparency_bias_ratio"), p.Holders[actor].LastFollowed)
+	return bias, sigma
+}
+
+func experimentObserver(s SimulationState, country, actor int) int {
+	if s.LastAutonomousPersons[country][actor] != s.Countries[country].Holders[actor].Person {
+		return -1
+	}
+	return actor
 }
 
 func PrepareSimulationYear(s SimulationState, m *SimulationModel, address RandomAddress) (SimulationState, error) {
@@ -150,16 +191,8 @@ func PrepareSimulationYear(s SimulationState, m *SimulationModel, address Random
 			a.Actor = h.Person
 			a.Event = "decision-report"
 			a.Index = 0
-			sigma := m.Param("signal_noise_ratio") * m.Param("learning_scale")
-			bias := 0.
-			if i == p.Leader && m.MechanismMask&8 != 0 {
-				sigma *= math.Exp(m.Param("tenure_noise_rate") * float64(p.Tenure))
-				bias = FlatteryBias(p.Fear, p.Transparency, m.Param("learning_scale"), m.Param("fear_bias_ratio"), m.Param("transparency_bias_ratio"), p.Holders[p.Leader].LastFollowed)
-			}
-			observer := i
-			if out.LastAutonomousPersons[c][i] != h.Person {
-				observer = -1
-			}
+			bias, sigma := decisionReportNoise(*p, i, m)
+			observer := experimentObserver(out, c, i)
 			reports, adv, available, err := ObservedReturnReports(out.LastAutonomousReturns[c], out.LastAutonomousInvested[c], oldFollows, observer, bias, sigma, a)
 			if err != nil {
 				return out, err
