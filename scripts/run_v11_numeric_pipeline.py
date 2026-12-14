@@ -79,7 +79,7 @@ def main(argv=None):
     parser.add_argument('--candidates-per-stage', type=int, default=2)
     parser.add_argument('--paths-per-label', type=int, default=1)
     args = parser.parse_args(argv)
-    if not 1 <= args.workers <= 32 or not 1 <= args.paths <= 64 or not 1 <= args.iterations <= 20:
+    if not 1 <= args.workers <= 64 or not 1 <= args.paths <= 64 or not 1 <= args.iterations <= 20:
         parser.error('Numerical worker, sample or policy-iteration bound is invalid')
     if not 1 <= args.candidates_per_stage <= 16 or not 1 <= args.paths_per_label <= 4096:
         parser.error('Conditional label work bound is invalid')

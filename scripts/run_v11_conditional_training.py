@@ -76,10 +76,11 @@ def main(argv=None):
     parser.add_argument('--years-per-job',type=int,default=1,help='Split numerical training by root-year blocks; preserve all requested root years')
     parser.add_argument('--workers',type=int,default=16);parser.add_argument('--timeout',type=int,default=21600)
     parser.add_argument('--double-horizon',action='store_true');parser.add_argument('--fit-after',action='store_true')
+    parser.add_argument('--prepare-only',action='store_true')
     parser.add_argument('--bootstrap-provider',choices=['bootstrap_indifference_v1','bootstrap_exploration_v1'],default='bootstrap_indifference_v1')
     parser.add_argument('--case-limit',type=int,help='Explicit development integration prefix; never scientific confirmation')
     args=parser.parse_args(argv)
-    if not 1<=args.iteration<=20 or not 1<=args.paths<=128 or not 1<=args.workers<=32 or not 1<=args.timeout<=21600:parser.error('Invalid fixed numerical work bounds')
+    if not 1<=args.iteration<=20 or not 1<=args.paths<=128 or not 1<=args.workers<=64 or not 1<=args.timeout<=21600:parser.error('Invalid fixed numerical work bounds')
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     with _exclusive_lock(out/'run.lock'):
         native=NativeEngine(args.native_bin) if args.native_bin else build_native(go='/usr/bin/go')
@@ -102,6 +103,9 @@ def main(argv=None):
             cases=cases[:args.case_limit]
         plan=dict(schema='ai-race-v11/conditional-training-plan/1',scope='development conditional private-utility fitting',native=native.identity,runner_sha256=file_sha256(__file__),iteration=args.iteration,requests=[{k:v for k,v in r.items() if k!='Economic'} for r in cases],frozen_economic_sha256=file_sha256(ROOT/'versions/v11/inputs/economic-input.json'),integration_case_limit=args.case_limit,scientific_valid=False)
         _immutable_json(out/'plan.json',plan);plan_sha=object_sha256(plan)
+        if args.prepare_only:
+            print(json.dumps(dict(status='prepared',plan_sha256=plan_sha,planned=len(cases),scientific_valid=False)),flush=True)
+            return 0
         completed=[]
         _atomic_json(out/'progress.json',dict(status='running',finished=0,planned=len(cases),failed=0,llm_workers=0,scientific_valid=False))
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
