@@ -270,6 +270,57 @@ func annualPowerBase(prepared SimulationState, inv InvestmentResult) SimulationS
 	return base
 }
 
+func annualInvestmentCountry(prepared SimulationState, m *SimulationModel, o AnnualOptions, country int, funding InvestmentFunding, forcedRights *InvestmentAction) (InvestmentAction, InvestmentDecisionReceipt, countryHistory, error) {
+	local := prepared
+	options := InvestmentDecisionOptions{
+		Country: country, Value: annualInvestmentValue(&local, country, o.Provider), Audit: o.Audit,
+		AvailableConsumption: funding.AvailableConsumption, FundingProvided: true, forcedRights: forcedRights,
+		commit: func(stage string, action InvestmentAction) error {
+			var err error
+			local.history[country], err = local.history[country].withInvestment(local, country, stage, action)
+			return err
+		},
+	}
+	action, receipt, err := ChooseInvestments(prepared, m, options)
+	return action, receipt, local.history[country], err
+}
+
+func annualPowerCountry(base SimulationState, inv InvestmentResult, m *SimulationModel, o AnnualOptions, address RandomAddress, country int) (SimulationState, PowerReceipt, countryHistory, error) {
+	history := base.history[country]
+	options := PowerPhaseOptions{Country: country, Rules: simulationCopySlice(o.AmendmentRules[country]), PublicSupport: simulationCopySlice(o.PublicSupport[country]), AvailableCash: simulationCopySlice(inv.Countries[country].Cash), ProjectBudget: inv.Physical.B0[country], Audit: o.Audit, DrawNamespace: address.Namespace,
+		Project: func(state SimulationState, c, a int) (PlannerObservation, error) {
+			state.history[c] = history
+			return ProjectSimulation(state, c, a, "power")
+		},
+		Value: annualPowerValue(o.Provider),
+		commit: func(stage string, receipt PowerReceipt) error {
+			var err error
+			history, err = history.withPower(base.Year, stage, receipt)
+			return err
+		},
+		Draw: func(event string, person uint64, index uint64) float64 {
+			draw := address
+			draw.Country = country
+			draw.Actor = person
+			draw.Event = event
+			draw.Index = index
+			return AddressedUniform(draw)
+		},
+	}
+	local, receipt, err := RunPowerPhase(base, m, options)
+	if err != nil {
+		return local, receipt, history, err
+	}
+	// A country phase cannot mutate another country or physical/private
+	// global arrays. Reject a future implementation regression explicitly.
+	expected := base
+	expected.Countries[country] = local.Countries[country]
+	if !reflect.DeepEqual(local, expected) {
+		return local, receipt, history, fmt.Errorf("country power phase modified state outside its local political domain")
+	}
+	return local, receipt, history, nil
+}
+
 // AdvanceSimulationYear composes one ACTUAL annual transition. It does not
 // implement a posterior, infer an equilibrium from fixture values, or replace
 // continuation audits. Providers receive only detached permitted observations
@@ -336,20 +387,12 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 	complete(2, "signals")
 	var investmentHistory [3]countryHistory
 	for _, country := range order {
-		local := prepared
-		options := InvestmentDecisionOptions{Country: country, Value: annualInvestmentValue(&local, country, o.Provider), Audit: o.Audit, AvailableConsumption: result.Funding[country].AvailableConsumption, FundingProvided: true,
-			commit: func(stage string, action InvestmentAction) error {
-				var err error
-				local.history[country], err = local.history[country].withInvestment(local, country, stage, action)
-				return err
-			},
-		}
-		action, receipt, err := ChooseInvestments(prepared, m, options)
+		action, receipt, history, err := annualInvestmentCountry(prepared, m, o, country, result.Funding[country], nil)
 		result.InvestmentDecisions[country] = receipt
 		if err != nil {
 			return fail("investment_decisions", country, err)
 		}
-		investmentHistory[country] = local.history[country]
+		investmentHistory[country] = history
 		result.InvestmentActions[country] = investmentDecisionClone(action)
 		result.DecisionCompleted[country] = true
 	}
@@ -379,38 +422,10 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 	}
 	for _, index := range order {
 		country := index
-		history := base.history[country]
-		options := PowerPhaseOptions{Country: country, Rules: simulationCopySlice(o.AmendmentRules[country]), PublicSupport: simulationCopySlice(o.PublicSupport[country]), AvailableCash: simulationCopySlice(inv.Countries[country].Cash), ProjectBudget: inv.Physical.B0[country], Audit: o.Audit, DrawNamespace: address.Namespace,
-			Project: func(state SimulationState, c, a int) (PlannerObservation, error) {
-				state.history[c] = history
-				return ProjectSimulation(state, c, a, "power")
-			},
-			Value: annualPowerValue(o.Provider),
-			commit: func(stage string, receipt PowerReceipt) error {
-				var err error
-				history, err = history.withPower(base.Year, stage, receipt)
-				return err
-			},
-			Draw: func(event string, person uint64, index uint64) float64 {
-				draw := address
-				draw.Country = country
-				draw.Actor = person
-				draw.Event = event
-				draw.Index = index
-				return AddressedUniform(draw)
-			},
-		}
-		local, receipt, err := RunPowerPhase(base, m, options)
+		local, receipt, history, err := annualPowerCountry(base, inv, m, o, address, country)
 		result.Power[country] = receipt
 		if err != nil {
 			return fail("power", country, err)
-		}
-		// A country phase cannot mutate another country or physical/private
-		// global arrays. Reject a future implementation regression explicitly.
-		expected := base.Clone()
-		expected.Countries[country] = local.Countries[country].Clone()
-		if !reflect.DeepEqual(local, expected) {
-			return fail("power", country, fmt.Errorf("country power phase modified state outside its local political domain"))
 		}
 		merged.Countries[country] = local.Countries[country].Clone()
 		merged.history[country] = history

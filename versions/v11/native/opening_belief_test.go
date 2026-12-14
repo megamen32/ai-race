@@ -14,6 +14,7 @@ func openingBeliefFixture(t *testing.T, seed uint64, path uint64) (SimulationSta
 	address.Path = path
 	address.Namespace = "opening-belief-observations/" + strconv.FormatUint(seed, 10)
 	m.Parameters["course_rate"] = 1.5
+	m.Parameters["discount"] = m.Economy.Discount
 	var rules [3]Institution
 	for c, p := range s.Countries {
 		rules[c] = p.Rule

@@ -25,7 +25,8 @@ type InvestmentDecisionOptions struct {
 	AvailableConsumption float64
 	FundingProvided      bool
 	// Called once after each real stage selection by the annual adapter.
-	commit func(stage string, action InvestmentAction) error
+	commit       func(stage string, action InvestmentAction) error
+	forcedRights *InvestmentAction
 }
 
 type InvestmentStageDecisionReceipt struct {
@@ -338,6 +339,22 @@ func (c *investmentDecisionContext) rights(a InvestmentAction) (InvestmentAction
 	rec.ValueCalls = c.stageCalls["rights"] - calls
 	c.record(rec)
 	return a, nil
+}
+
+// A planning branch fixes only the current rights chosen by the incumbent.
+// Autonomous and central choices still go through their own decision stages.
+func (c *investmentDecisionContext) conditionRights(action InvestmentAction) (InvestmentAction, error) {
+	action.Autonomy = simulationCopySlice(c.opts.forcedRights.Autonomy)
+	action.Transparency = c.opts.forcedRights.Transparency
+	if err := investmentValidateAction(c.p, action, c.m.MechanismMask&1 != 0); err != nil {
+		return InvestmentAction{}, err
+	}
+	id, err := investmentDecisionID(action, c.p)
+	if err != nil {
+		return InvestmentAction{}, err
+	}
+	c.record(InvestmentStageDecisionReceipt{Stage: "rights", ActorID: fmt.Sprint(c.p.Holders[c.p.Leader].ID), SelectedActionID: id, Status: "conditioned_rights"})
+	return action, nil
 }
 
 func (c *investmentDecisionContext) autonomous(a InvestmentAction) (InvestmentAction, error) {
@@ -816,11 +833,15 @@ func ChooseInvestments(s SimulationState, m *SimulationModel, opts InvestmentDec
 		action.OwnFollows[i] = false
 		action.Compensations[i] = 0
 	}
+	rights := context.rights
+	if opts.forcedRights != nil {
+		rights = context.conditionRights
+	}
 	for _, step := range []struct {
 		stage  string
 		choose func(InvestmentAction) (InvestmentAction, error)
 	}{
-		{"rights", context.rights},
+		{"rights", rights},
 		{"autonomous_commitments", context.autonomous},
 		{"proposal", context.proposals},
 	} {
