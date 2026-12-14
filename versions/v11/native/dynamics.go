@@ -89,6 +89,18 @@ func ObservedReturnReports(returns, invested []float64, followed []bool, observe
 	return reports, advantage, true, nil
 }
 
+func adviceAcceptanceProbability(p PoliticalCountry, country, actor int, m *SimulationModel) float64 {
+	return EffectiveOfficeTrust(p.Holders[actor].Trust, actor == p.Leader, m.LeaderPerfect && (m.LeaderPerfectCountry < 0 || m.LeaderPerfectCountry == country))
+}
+
+func sampleAdviceAcceptance(p PoliticalCountry, country, actor int, m *SimulationModel, address RandomAddress) bool {
+	address.Country = country
+	address.Actor = p.Holders[actor].Person
+	address.Event = "accept-oracle"
+	address.Index = 0
+	return AddressedUniform(address) < adviceAcceptanceProbability(p, country, actor, m)
+}
+
 func PrepareSimulationYear(s SimulationState, m *SimulationModel, address RandomAddress) (SimulationState, error) {
 	out := s.Clone()
 	address.World = m.WorldID
@@ -155,9 +167,7 @@ func PrepareSimulationYear(s SimulationState, m *SimulationModel, address Random
 			out.Reports[c][i] = reports
 			out.ObservedAdvantage[c][i] = adv
 			out.ComparisonAvailable[c] = available
-			a.Event = "accept-oracle"
-			trust := EffectiveOfficeTrust(h.Trust, i == p.Leader, m.LeaderPerfect && (m.LeaderPerfectCountry < 0 || m.LeaderPerfectCountry == c))
-			out.Follows[c][i] = AddressedUniform(a) < trust
+			out.Follows[c][i] = sampleAdviceAcceptance(*p, c, i, m, a)
 			out.PreparedObserverPersons[c][i] = h.Person
 		}
 		if s.BeliefObserverCountry == c && s.BeliefObserverActor >= 0 {
