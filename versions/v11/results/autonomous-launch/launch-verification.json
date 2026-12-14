@@ -1,0 +1,40 @@
+{
+  "schema": "ai-race-v11-autonomous-launch-verification/1",
+  "checked_at": "2026-12-14T15:38:26.438226+00:00",
+  "host": "server-44",
+  "branch": "feat/v11-native-solver-20261214",
+  "implementation_commit": "bd445b12ab9a2d9af5b4257d376fd63217fc1237",
+  "worktree": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213",
+  "service": "ai-race-v11-autonomous.service",
+  "service_properties": [
+    "NRestarts=0",
+    "TasksCurrent=365",
+    "TasksMax=4096",
+    "ActiveState=active",
+    "SubState=running",
+    "UnitFileState=enabled"
+  ],
+  "linger": true,
+  "session_id": "01a2752f-797a-7343-bf9d-3b89f368bbdf",
+  "resumed_same_session": true,
+  "observed_turn": 2,
+  "successful_commands_after_resume": 3,
+  "supervisor_tests": {
+    "passed": 5,
+    "model_calls": 0
+  },
+  "initial_thread_limit_failure": {
+    "TasksMax": 512,
+    "observed_limit_hits": 75,
+    "fixed_TasksMax": 4096
+  },
+  "source_sha256": {
+    "scripts/continue_v11_autonomous.py": "3f1d9cc11005e51b717cd2b2ec6df73b20827dd22bfaa4a2019f1f5c03d98beb",
+    "scripts/systemd/ai-race-v11-autonomous.service": "e650303a49199903ae3d19ceb8000e6632ada2690408358189cf175d20f1c2ed",
+    "docs/v11-autonomous-assignment-20261214.md": "fb8a4ed64d7d6d70529b938b1a5f5166051c1e78078c4a532535795c40ef83c5",
+    "tests/test_v11_autonomous_supervisor.py": "1eda930abcecb72a8c77a673a22fc5a55f7374793ac855f7a994ee02174409aa"
+  },
+  "scientific_execution_ready": false,
+  "scope": "Autonomous implementation and staged execution launched; the full solver gates, benchmark, pilot and final study remain pending.",
+  "completion_rule": "Read-only study-level verification, never an agent final message or one component replay"
+}
