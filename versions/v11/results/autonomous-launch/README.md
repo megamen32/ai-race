@@ -1,3 +1,11 @@
+# External Codex worker disabled by the user
+
+On 2026-12-14 the user revoked the external LLM worker and directed ChatGPT to implement the remaining work itself. The task-local service is stopped and masked. Do not start Codex, another LLM agent, or an LLM-based supervisor for this study. Numerical Go/Python jobs remain authorized. Preserve the code already written.
+
+The material below is historical and does not authorize an external worker.
+
+---
+
 # Autonomous continuation launched
 
 The persistent task was started on server-44 on 2026-12-14. This is launch and recovery evidence, not a scientific result.

@@ -31,7 +31,7 @@ func TestAnnualHistoryDisclosesOnlyCommittedActionsAtTheirStage(t *testing.T) {
 		d := annualAssertValueView(t, v, c.Country, c.Actor, s.Year, "power")
 		if c.Country == 0 && c.Actor == s.Countries[0].Leader {
 			events := d.PublicHistory()
-			if len(events) < 3 || len(events) > 4 {
+			if len(events) < 5 || len(events) > 6 {
 				t.Fatal("power callback saw events outside its phase")
 			}
 			observed["power"] = events
@@ -43,10 +43,10 @@ func TestAnnualHistoryDisclosesOnlyCommittedActionsAtTheirStage(t *testing.T) {
 		t.Fatal(err)
 	}
 	for stage, want := range map[string][]string{
-		"rights":   {},
-		"autonomy": {"rights"},
-		"proposal": {"rights", "autonomous_commitments"},
-		"power":    {"rights", "autonomous_commitments", "proposal", "power_amendment"},
+		"rights":   {"signals_public"},
+		"autonomy": {"signals_public", "rights"},
+		"proposal": {"signals_public", "rights", "autonomous_commitments"},
+		"power":    {"signals_public", "rights", "autonomous_commitments", "proposal", "execution_public", "power_amendment"},
 	} {
 		events, ok := observed[stage]
 		if !ok || len(events) != len(want) {
@@ -59,7 +59,7 @@ func TestAnnualHistoryDisclosesOnlyCommittedActionsAtTheirStage(t *testing.T) {
 		}
 	}
 	var got InvestmentAction
-	if err := json.Unmarshal([]byte(observed["power"][2].Payload), &got); err != nil {
+	if err := json.Unmarshal([]byte(observed["power"][3].Payload), &got); err != nil {
 		t.Fatal(err)
 	}
 	want := investmentDecisionVisible(r.InvestmentActions[0], s.Countries[0], -1, "proposal")
@@ -87,7 +87,7 @@ func TestAnnualHistoryIsDetachedAndBoundToTheObserverAndKey(t *testing.T) {
 	if len(events) == 0 {
 		t.Fatal("continuing person lost their completed private observations")
 	}
-	var opening SimulationDecisionData
+	var opening PrivateSimulationObservation
 	if err := json.Unmarshal([]byte(events[0].Payload), &opening); err != nil {
 		t.Fatal(err)
 	}

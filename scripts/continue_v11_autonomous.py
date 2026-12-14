@@ -248,6 +248,13 @@ def main():
     state_dir = args.state_dir.resolve()
     os.umask(0o077)
     state_dir.mkdir(parents=True, exist_ok=True)
+    revocations = (
+        state_dir / "disabled-by-user.json",
+        root / "versions/v11/results/autonomous-launch/disabled-by-user.json",
+    )
+    if any(path.is_file() for path in revocations):
+        print("External LLM worker was disabled by the user; no model process started.", flush=True)
+        return 0
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     with (state_dir / ".supervisor.lock").open("a") as lock:

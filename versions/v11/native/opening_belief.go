@@ -18,7 +18,7 @@ func SampleOpeningSimulationBelief(view PlannerObservation, draws PlanningDraws,
 	if err != nil {
 		return zero, err
 	}
-	if m == nil || view.GlobalYear != 0 || data.Stage != "rights" || data.history.public != nil ||
+	if m == nil || view.GlobalYear != 0 || data.Stage != "rights" ||
 		draws.GlobalYear() != 0 || !strings.HasPrefix(draws.Namespace(), "ai-race-v11/planning/") {
 		return zero, fmt.Errorf("opening posterior requires independent year-zero planning draws before any action disclosure")
 	}
@@ -96,15 +96,22 @@ func SampleOpeningSimulationBelief(view PlannerObservation, draws PlanningDraws,
 
 func openingKnownHistory(data SimulationDecisionData) error {
 	node := data.history.private
-	if node == nil {
+	public := data.history.public
+	if node == nil && public == nil {
 		return nil
 	}
-	if node.previous != nil || node.event.Year != 0 || node.event.Stage != "signals" {
+	if node == nil || public == nil || node.previous != nil || node.event.Year != 0 || node.event.Stage != "signals" ||
+		public.previous != nil || public.event.Year != 0 || public.event.Stage != "signals_public" {
 		return fmt.Errorf("opening posterior received history beyond initial signals")
 	}
-	data.Stage = "signals"
-	data.HistoryPrefix = SimulationHistoryPrefix{}
-	raw, err := json.Marshal(data)
+	knownPublic, err := json.Marshal(publicSimulationObservation(data))
+	if err != nil {
+		return err
+	}
+	if public.event.Payload != string(knownPublic) {
+		return fmt.Errorf("opening public history differs from current information")
+	}
+	raw, err := json.Marshal(privateSimulationObservation(data, public.digest))
 	if err != nil {
 		return err
 	}

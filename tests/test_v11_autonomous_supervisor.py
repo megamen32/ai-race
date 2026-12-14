@@ -16,6 +16,19 @@ SPEC.loader.exec_module(supervisor)
 
 
 class SupervisorTests(unittest.TestCase):
+    def test_owner_revocation_blocks_restart_without_a_model_call(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            assignment = root / "assignment.md"
+            assignment.write_text("Historical assignment, revoked by the user.")
+            (root / "disabled-by-user.json").write_text('{"reason":"no external LLM workers"}')
+            args = ["supervisor", "--worktree", str(root), "--state-dir", str(root),
+                    "--assignment", str(assignment)]
+            with patch.object(supervisor.sys, "argv", args), \
+                    patch.object(supervisor, "compute_active", return_value=False), \
+                    patch.object(supervisor.subprocess, "Popen", side_effect=AssertionError("model spawn forbidden")):
+                self.assertEqual(supervisor.main(), 0)
+
     def test_compute_unknown_never_looks_idle(self):
         for result, expected in (
             (SimpleNamespace(stdout="active\n", returncode=0), True),

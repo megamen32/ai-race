@@ -95,3 +95,8 @@ The [funding decision](v11-project-funding-decision.md) is approved and enabled 
 5. **Power and scientific execution:** the independent 512-path v11 pilot has **not been run**. Complete it after the prerequisite gates, freeze the resulting scientific sample sizes and final manifests, then proceed to search and confirmation only under the [computation protocol](v11-computation-protocol.md).
 
 No v11 regime ranking, optimal width, incidence estimate or confirmed scientific trajectory result is established by this implementation checkpoint.
+
+
+## Direct history checkpoint, 2026-12-14
+
+The external Codex worker was stopped and masked at the user's request. Direct implementation now records shared public economic/institutional snapshots and observer-only private packets, reconstructs their causal observation boundaries, and preserves successor privacy. The full native suite passed 279 test events; six supervisor checks also pass without model calls. [Evidence](../versions/v11/results/direct-history/README.md). These changes do not certify the full selected-history posterior or unlock scientific execution.

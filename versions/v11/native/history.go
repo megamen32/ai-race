@@ -40,6 +40,40 @@ type simulationHistoryView struct {
 	public, private *historyNode
 }
 
+// Every holder observes this same detached physical and institutional state.
+// Store it once in the country stream, so successors retain the public past.
+type PublicSimulationObservation struct {
+	Economy       Economy
+	Countries     [3]PublicSimulationCountry
+	CourseChanged [3]bool
+}
+
+// A private packet refers to its public snapshot by digest. It neither copies
+// another observer's packet nor duplicates the complete public country arrays.
+type PrivateSimulationObservation struct {
+	PublicDigest                               string
+	Country, Actor                             int
+	Own                                        PrivateHolderView
+	OwnPreviousFollowed, OwnCurrentFollows     bool
+	Reports                                    []float64
+	OwnSignal                                  float64
+	ComparisonAvailable                        bool
+	OwnAutonomousReturn, OwnAutonomousInvested float64
+}
+
+func publicSimulationObservation(data SimulationDecisionData) PublicSimulationObservation {
+	return PublicSimulationObservation{data.Economy, data.Countries, data.CourseChanged}
+}
+
+func privateSimulationObservation(data SimulationDecisionData, publicDigest string) PrivateSimulationObservation {
+	return PrivateSimulationObservation{
+		PublicDigest: publicDigest, Country: data.Country, Actor: data.Actor, Own: data.Own,
+		OwnPreviousFollowed: data.OwnPreviousFollowed, OwnCurrentFollows: data.OwnCurrentFollows,
+		Reports: data.Reports, OwnSignal: data.OwnSignal, ComparisonAvailable: data.ComparisonAvailable,
+		OwnAutonomousReturn: data.OwnAutonomousReturn, OwnAutonomousInvested: data.OwnAutonomousInvested,
+	}
+}
+
 func historyDigest(node *historyNode) string {
 	if node == nil {
 		return ""
@@ -76,7 +110,7 @@ func appendHistory(previous *historyNode, year int, stage string, payload any) (
 	if err != nil {
 		return nil, fmt.Errorf("encode observed %s event: %w", stage, err)
 	}
-	digest := plannerDigest("ai-race-v11/observer-history/1", historyDigest(previous), strconv.Itoa(year), stage, string(raw))
+	digest := plannerDigest("ai-race-v11/observer-history/2", historyDigest(previous), strconv.Itoa(year), stage, string(raw))
 	node := &historyNode{
 		previous: previous,
 		event:    HistoryEvent{Year: year, Stage: stage, Payload: string(raw)},
@@ -116,9 +150,23 @@ func (h countryHistory) withPrivateEvents(political PoliticalCountry, year int, 
 
 func (h countryHistory) withObservations(s SimulationState, country int, stage string) (countryHistory, error) {
 	s.history[country] = h
+	first, err := ProjectSimulation(s, country, 0, stage)
+	if err != nil {
+		return h, err
+	}
+	data := first.Data.(SimulationDecisionData)
+	public, err := appendHistory(h.public, s.Year, stage+"_public", publicSimulationObservation(data))
+	if err != nil {
+		return h, err
+	}
+	h.public = public
+	s.history[country] = h
 	return h.withPrivateEvents(s.Countries[country], s.Year, stage, func(actor int) (any, error) {
 		view, err := ProjectSimulation(s, country, actor, stage)
-		return view.Data, err
+		if err != nil {
+			return nil, err
+		}
+		return privateSimulationObservation(view.Data.(SimulationDecisionData), public.digest), nil
 	})
 }
 

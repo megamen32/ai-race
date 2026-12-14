@@ -1,0 +1,14 @@
+{
+  "schema": "ai-race-v11-external-worker-revocation/1",
+  "at": "2026-12-14T15:56:22.503873+00:00",
+  "reason": "User explicitly requires direct work in the existing ChatGPT conversation and no extra LLM agents or Codex quota consumption.",
+  "external_worker_model": "gpt-6.2-sol",
+  "external_worker_reasoning": "high",
+  "service_state": [
+    "MainPID=0",
+    "ActiveState=inactive",
+    "SubState=dead",
+    "UnitFileState=masked"
+  ],
+  "scope": "Only the task-local autonomous Codex worker was stopped and masked. Source changes are preserved. Future compute may run Go/Python numerical code, not another LLM worker."
+}
