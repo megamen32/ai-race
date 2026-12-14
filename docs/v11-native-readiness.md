@@ -100,3 +100,16 @@ No v11 regime ranking, optimal width, incidence estimate or confirmed scientific
 ## Direct history checkpoint, 2026-12-14
 
 The external Codex worker was stopped and masked at the user's request. Direct implementation now records shared public economic/institutional snapshots and observer-only private packets, reconstructs their causal observation boundaries, and preserves successor privacy. The full native suite passed 279 test events; six supervisor checks also pass without model calls. [Evidence](../versions/v11/results/direct-history/README.md). These changes do not certify the full selected-history posterior or unlock scientific execution.
+
+## Direct implementation checkpoint, 14 December 2026
+
+The [96-case prescribed transition support experiment](../versions/v11/results/domain-support-20261214/README.md)
+completed all 60-year paths without a numerical failure. The [later-stage planning adapter](v11-later-stage-planning-20261214.md)
+now preserves public commitments and sampled private histories at rights,
+autonomy and proposal information sets. All 240 native top-level tests pass.
+
+The production posterior/history filter and calibrated monetary continuation
+remain absent. No qualifying full-solver benchmark, independent variance pilot,
+policy search, final N or confirmation run has been launched. The component
+service completed successfully; it does not automatically advance to these
+unimplemented scientific stages. The external LLM worker remains revoked.

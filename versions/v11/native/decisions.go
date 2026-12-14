@@ -27,6 +27,7 @@ type InvestmentDecisionOptions struct {
 	// Called once after each real stage selection by the annual adapter.
 	commit       func(stage string, action InvestmentAction) error
 	forcedRights *InvestmentAction
+	condition    *PlanningInvestmentCondition
 }
 
 type InvestmentStageDecisionReceipt struct {
@@ -344,8 +345,12 @@ func (c *investmentDecisionContext) rights(a InvestmentAction) (InvestmentAction
 // A planning branch fixes only the current rights chosen by the incumbent.
 // Autonomous and central choices still go through their own decision stages.
 func (c *investmentDecisionContext) conditionRights(action InvestmentAction) (InvestmentAction, error) {
-	action.Autonomy = simulationCopySlice(c.opts.forcedRights.Autonomy)
-	action.Transparency = c.opts.forcedRights.Transparency
+	forced := c.opts.forcedRights
+	if c.opts.condition != nil {
+		forced = &c.opts.condition.Action
+	}
+	action.Autonomy = simulationCopySlice(forced.Autonomy)
+	action.Transparency = forced.Transparency
 	if err := investmentValidateAction(c.p, action, c.m.MechanismMask&1 != 0); err != nil {
 		return InvestmentAction{}, err
 	}
@@ -367,6 +372,22 @@ func (c *investmentDecisionContext) autonomous(a InvestmentAction) (InvestmentAc
 			a.OwnTargets[actor] = c.p.Oracle
 		}
 		a.OwnMove[actor] = 0
+		if c.opts.condition != nil && c.opts.condition.Stage == "autonomy" && c.opts.condition.Actor == actor {
+			forced := c.opts.condition.Action
+			if forced.OwnTargets[actor] != a.OwnTargets[actor] || forced.OwnFollows[actor] != a.OwnFollows[actor] {
+				return a, fmt.Errorf("conditional autonomous action changed the focal actor's private accepted plan")
+			}
+			a.OwnMove[actor] = forced.OwnMove[actor]
+			if a.Autonomy[actor] == 0 && a.OwnMove[actor] != 0 {
+				return a, fmt.Errorf("conditional autonomous action moves an unavailable tranche")
+			}
+			id, err := investmentDecisionID(investmentDecisionVisible(a, c.p, actor, "autonomy"), c.p)
+			if err != nil {
+				return a, err
+			}
+			c.record(InvestmentStageDecisionReceipt{Stage: "autonomy", ActorID: fmt.Sprint(h.ID), SelectedActionID: id, Status: "conditioned_focal_autonomous_action"})
+			continue
+		}
 		if a.Autonomy[actor] == 0 {
 			continue
 		}
@@ -825,6 +846,14 @@ func ChooseInvestments(s SimulationState, m *SimulationModel, opts InvestmentDec
 		return InvestmentAction{}, receipt, fmt.Errorf("invalid current effective project support")
 	}
 	context := investmentDecisionContext{p: p, m: m, s: s, opts: opts, receipt: &receipt, cache: map[string]float64{}, stageCalls: map[string]int{}}
+	if opts.condition != nil {
+		if opts.forcedRights != nil || opts.condition.Actor < 0 || opts.condition.Actor >= len(p.Holders) {
+			return InvestmentAction{}, receipt, fmt.Errorf("invalid or ambiguous conditional investment branch")
+		}
+		if err := investmentValidateAction(p, opts.condition.Action, m.MechanismMask&1 != 0); err != nil {
+			return InvestmentAction{}, receipt, err
+		}
+	}
 	action := DefaultInvestmentAction(p)
 	action.RenewPrograms = false
 	for i := range action.OwnMove {
@@ -834,17 +863,40 @@ func ChooseInvestments(s SimulationState, m *SimulationModel, opts InvestmentDec
 		action.Compensations[i] = 0
 	}
 	rights := context.rights
-	if opts.forcedRights != nil {
+	if opts.forcedRights != nil || (opts.condition != nil && opts.condition.Stage == "rights") {
 		rights = context.conditionRights
 	}
-	for _, step := range []struct {
+	start := 0
+	proposal := context.proposals
+	if opts.condition != nil {
+		switch opts.condition.Stage {
+		case "rights":
+			if opts.condition.Actor != p.Leader {
+				return InvestmentAction{}, receipt, fmt.Errorf("only the incumbent can condition current rights")
+			}
+		case "autonomy":
+			start = 1
+			action.Autonomy = simulationCopySlice(opts.condition.Action.Autonomy)
+			action.Transparency = opts.condition.Action.Transparency
+		case "proposal":
+			start = 2
+			action = investmentDecisionClone(opts.condition.Action)
+			proposal = context.conditionProposal
+		default:
+			return InvestmentAction{}, receipt, fmt.Errorf("unknown conditional investment stage")
+		}
+	}
+	for index, step := range []struct {
 		stage  string
 		choose func(InvestmentAction) (InvestmentAction, error)
 	}{
 		{"rights", rights},
 		{"autonomous_commitments", context.autonomous},
-		{"proposal", context.proposals},
+		{"proposal", proposal},
 	} {
+		if index < start {
+			continue
+		}
 		action, err = step.choose(action)
 		if err != nil {
 			return InvestmentAction{}, receipt, err

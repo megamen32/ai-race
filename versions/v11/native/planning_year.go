@@ -12,6 +12,7 @@ type PlanningYearOptions struct {
 	AmendmentRules [3][]Institution
 	MaxValueCalls  int
 	Rights         *InvestmentAction // forces only the focal incumbent's stage-three proposal
+	Condition      *PlanningInvestmentCondition
 }
 
 type PlanningInvestmentPhase struct {
@@ -53,14 +54,15 @@ func AdvancePlanningYear(prepared SimulationState, view PlannerObservation, m *S
 		return result, err
 	}
 	country, actor := prepared.BeliefObserverCountry, prepared.BeliefObserverActor
-	if data.Stage != "rights" || country != data.Country || actor != data.Actor ||
+	if country != data.Country || actor != data.Actor ||
 		options.Provider.ID == "" || options.Provider.Investment == nil || options.Provider.Power == nil || options.MaxValueCalls < 1 {
-		return result, fmt.Errorf("planning requires a sampled rights-stage state, its focal view and an explicit bounded value provider")
-	}
-	if options.Rights != nil && prepared.Countries[country].Leader != actor {
-		return result, fmt.Errorf("only the incumbent's own rights action can be forced at this stage")
+		return result, fmt.Errorf("planning requires a sampled investment-stage state, its focal view and an explicit bounded value provider")
 	}
 	if err = CheckSimulationBeliefKnownFacts(view, prepared); err != nil {
+		return result, err
+	}
+	condition, err := planningInvestmentCondition(prepared, data, options)
+	if err != nil {
 		return result, err
 	}
 	if err = econValidate(prepared.Economy, prepared.Year, [3]EconomicAction{}, &m.Economy); err != nil {
@@ -96,7 +98,14 @@ func AdvancePlanningYear(prepared SimulationState, view PlannerObservation, m *S
 		}
 		h := p.Holders[p.Leader]
 		prefix := prepared.history[c].forObserver(h.ID, h.Person).private
-		if prefix == nil || prefix.event.Year != prepared.Year || prefix.event.Stage != "signals" {
+		hasSignals := false
+		for node := prefix; node != nil && node.event.Year == prepared.Year; node = node.previous {
+			if node.event.Stage == "signals" {
+				hasSignals = true
+				break
+			}
+		}
+		if !hasSignals {
 			prepared.history[c], err = prepared.history[c].withObservations(prepared, c, "signals")
 			if err != nil {
 				return result, err
@@ -108,11 +117,11 @@ func AdvancePlanningYear(prepared SimulationState, view PlannerObservation, m *S
 		if err != nil {
 			return result, err
 		}
-		var forced *InvestmentAction
+		var forced *PlanningInvestmentCondition
 		if c == country {
-			forced = options.Rights
+			forced = condition
 		}
-		decision, receipt, history, err := annualInvestmentCountry(prepared, m, o, c, funding, forced)
+		decision, receipt, history, err := annualConditionalInvestmentCountry(prepared, m, o, c, funding, forced)
 		result.Investment.Decisions[c], result.Investment.Receipts[c], investmentHistory[c] = decision, receipt, history
 		if err != nil {
 			return result, err

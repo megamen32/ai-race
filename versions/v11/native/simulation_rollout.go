@@ -10,6 +10,7 @@ import (
 
 type SimulationRolloutOptions struct {
 	Country, Actor int
+	Stage          string // defaults to rights; applies only to the initial decision
 	Posterior      func(PlannerObservation, PlanningDraws, *SimulationModel) (SimulationState, error)
 	Year           PlanningYearOptions
 }
@@ -21,6 +22,7 @@ type sampledSimulationRollout struct {
 	identity   observerIdentity
 	departed   bool
 	globalYear int
+	stage      string
 }
 
 type departedSimulationObserver struct {
@@ -30,11 +32,15 @@ type departedSimulationObserver struct {
 }
 
 // NewSimulationRolloutModel connects the planner to sampled economic and
-// political transitions through one focal rights-stage information set.
+// political transitions through one focal investment-stage information set.
 // This constructor does not validate its caller's posterior or continuation.
 func NewSimulationRolloutModel(m *SimulationModel, options SimulationRolloutOptions) (RolloutModel, error) {
 	out := RolloutModel{}
-	if m == nil || options.Posterior == nil || options.Country < 0 || options.Country > 2 || options.Actor < 0 || options.Actor > 20 {
+	if options.Stage == "" {
+		options.Stage = "rights"
+	}
+	if m == nil || options.Posterior == nil || options.Country < 0 || options.Country > 2 || options.Actor < 0 || options.Actor > 20 ||
+		(options.Stage != "rights" && options.Stage != "autonomy" && options.Stage != "proposal") {
 		return out, fmt.Errorf("simulation rollout needs a model, observer and explicit posterior")
 	}
 	if err := gameDiscount(m.Param("discount")); err != nil {
@@ -46,14 +52,14 @@ func NewSimulationRolloutModel(m *SimulationModel, options SimulationRolloutOpti
 		if !ok || player != 0 {
 			return PlannerObservation{}, fmt.Errorf("simulation rollout projection requires its single focal observer")
 		}
-		return ProjectSimulation(s, options.Country, options.Actor, "rights")
+		return ProjectSimulation(s, options.Country, options.Actor, options.Stage)
 	}
 	out.SampleBelief = func(v PlannerObservation, draws PlanningDraws) (any, error) {
 		data, err := simulationObservationData(v)
 		if err != nil {
 			return nil, err
 		}
-		if data.Country != options.Country || data.Actor != options.Actor || data.Stage != "rights" {
+		if data.Country != options.Country || data.Actor != options.Actor || data.Stage != options.Stage {
 			return nil, fmt.Errorf("simulation rollout posterior has a different focal information set")
 		}
 		s, err := options.Posterior(v, draws, m)
@@ -66,7 +72,7 @@ func NewSimulationRolloutModel(m *SimulationModel, options SimulationRolloutOpti
 		if err = CheckSimulationBeliefKnownFacts(v, s); err != nil {
 			return nil, err
 		}
-		return sampledSimulationRollout{prepared: s, identity: observerIdentity{Owner: data.Own.ID, Person: data.Own.Person}, globalYear: v.GlobalYear}, nil
+		return sampledSimulationRollout{prepared: s, identity: observerIdentity{Owner: data.Own.ID, Person: data.Own.Person}, globalYear: v.GlobalYear, stage: options.Stage}, nil
 	}
 	out.Observe = func(state any, player int) (PlannerObservation, error) {
 		s, ok := state.(sampledSimulationRollout)
@@ -79,7 +85,7 @@ func NewSimulationRolloutModel(m *SimulationModel, options SimulationRolloutOpti
 				strconv.FormatUint(data.Person, 10), strconv.Itoa(s.globalYear))
 			return PlannerObservation{GlobalYear: s.globalYear, Data: data, InformationKey: hex.EncodeToString(digest[:])}, nil
 		}
-		return ProjectSimulation(s.prepared, options.Country, options.Actor, "rights")
+		return ProjectSimulation(s.prepared, options.Country, options.Actor, s.stage)
 	}
 	out.Features = simulationValueFeatures
 	out.Step = func(state any, first *DecisionAction, ctx PlannerPolicyContext, draws PlanningDraws) (PlannerTransition, error) {
@@ -94,13 +100,14 @@ func NewSimulationRolloutModel(m *SimulationModel, options SimulationRolloutOpti
 		}
 		year := options.Year
 		year.Rights = nil
+		year.Condition = nil
 		year.Audit = ctx.AnnualCandidateCap == 512
 		if first != nil {
 			action, ok := first.Data.(InvestmentAction)
 			if !ok {
-				return transition, fmt.Errorf("the rights-stage rollout requires an investment-rights choice")
+				return transition, fmt.Errorf("an investment-stage rollout requires an investment action")
 			}
-			year.Rights = &action
+			year.Condition = &PlanningInvestmentCondition{Stage: s.stage, Actor: options.Actor, Action: action}
 		}
 		step, err := AdvancePlanningYear(s.prepared, ctx.Observation, m, draws, year)
 		if err != nil {
@@ -111,6 +118,7 @@ func NewSimulationRolloutModel(m *SimulationModel, options SimulationRolloutOpti
 			return transition, err
 		}
 		s.globalYear++
+		s.stage = "rights"
 		next := step.Next.Countries[options.Country].Holders[options.Actor]
 		if next.ID != s.identity.Owner {
 			return transition, fmt.Errorf("planning transition changed the immutable ownership identity")

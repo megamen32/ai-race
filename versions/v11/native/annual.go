@@ -294,10 +294,18 @@ func annualPowerBase(prepared SimulationState, inv InvestmentResult) SimulationS
 }
 
 func annualInvestmentCountry(prepared SimulationState, m *SimulationModel, o AnnualOptions, country int, funding InvestmentFunding, forcedRights *InvestmentAction) (InvestmentAction, InvestmentDecisionReceipt, countryHistory, error) {
+	var condition *PlanningInvestmentCondition
+	if forcedRights != nil {
+		condition = &PlanningInvestmentCondition{Stage: "rights", Actor: prepared.Countries[country].Leader, Action: *forcedRights}
+	}
+	return annualConditionalInvestmentCountry(prepared, m, o, country, funding, condition)
+}
+
+func annualConditionalInvestmentCountry(prepared SimulationState, m *SimulationModel, o AnnualOptions, country int, funding InvestmentFunding, condition *PlanningInvestmentCondition) (InvestmentAction, InvestmentDecisionReceipt, countryHistory, error) {
 	local := prepared
 	options := InvestmentDecisionOptions{
 		Country: country, Value: annualInvestmentValue(&local, country, o.Provider), Audit: o.Audit,
-		AvailableConsumption: funding.AvailableConsumption, FundingProvided: true, forcedRights: forcedRights,
+		AvailableConsumption: funding.AvailableConsumption, FundingProvided: true, condition: condition,
 		commit: func(stage string, action InvestmentAction) error {
 			var err error
 			local.history[country], err = local.history[country].withInvestment(local, country, stage, action)
