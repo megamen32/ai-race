@@ -35,6 +35,9 @@ def requests(paths):
     worlds=strict_json((ROOT/'versions/v11/worlds.json').read_bytes())
     protocol=strict_json((ROOT/'versions/v11/protocol.json').read_bytes())
     policies=protocol['reference_ensemble']['policies']
+    rival=dict(power=protocol['dimensions']['reference_power'],rights=protocol['dimensions']['reference_rights'])
+    rival_widths=protocol['dimensions']['reference_actors']
+    if rival_widths!=[4,4]:raise ValueError('Frozen rival widths changed')
     if len(policies)!=12 or {p['family'] for p in policies}!={'D','T','H'}:raise ValueError('Frozen reference ensemble changed')
     result=[]
     for split in ('fit0','fit1','holdout'):
@@ -42,9 +45,10 @@ def requests(paths):
             for width in (4,20):
                 for policy in sorted(policies,key=lambda p:(p['rights_cell'],p['family'])):
                     for path in range(paths):
-                        case=f"{split}-{world['id']}-n{width}-{policy['family']}-r{policy['rights_cell']}-p{path:05}"
+                        case=f"{split}-{world['id']}-n{width}-{policy['family']}-r{policy['rights_cell']}-p{path:05}-focal"
                         result.append(dict(Schema=SCHEMA,CaseID=case,WorldID=world['id'],PathID=str(path),Split=split,
                             Width=width,Rule={k:policy[k] for k in ('power','rights')},Economic=economic,
+                            Widths=[width,*rival_widths],Institutions=[{k:policy[k] for k in ('power','rights')},rival,rival],
                             Parameters=dict(world['parameters'],compensation_cap_fraction=.1),
                             ObservationYears=OBSERVATION_YEARS,Provider='bootstrap_indifference_v1'))
     return result
@@ -54,6 +58,7 @@ def validate(request,result):
         raise ValueError('Training scope was promoted to scientific inference')
     for name in ('CaseID','WorldID','PathID','Split','Width'):
         if result.get(name)!=request[name]:raise ValueError('Training identity changed: '+name)
+    if result.get('EffectiveWidths')!=request['Widths']:raise ValueError('Training changed the frozen rival widths')
     suffix={'bootstrap_indifference_v1':'bootstrap-v1','bootstrap_exploration_v1':'exploration-v1'}.get(request['Provider'])
     if suffix is None:suffix='conditional-iteration'+str(request['Iteration'])
     expected='ai-race-v11/numeric-training/continuation/'+request['Split']+'/'+suffix

@@ -34,6 +34,7 @@ def validate(request,result):
     if result.get('Schema')!=SCHEMA or any(result.get(k) is not False for k in ('Scientific','PosteriorCalibrated','FullSolverBenchmark')):raise ValueError('Conditional training was promoted to a scientific result')
     for key in ('CaseID','WorldID','PathID','Split','Width','Iteration'):
         if result.get(key)!=request[key]:raise ValueError('Conditional training identity changed: '+key)
+    if result.get('EffectiveWidths')!=request['Widths']:raise ValueError('Conditional training changed the frozen rival widths')
     if result.get('Status') not in ('complete','failed'):raise ValueError('Missing conditional training completion or failed prefix')
     if result['Status']=='complete':
         if result['CompletedYears']!=max(request['ObservationYears'])+1 or not result['Rows']:raise ValueError('Conditional training root prefix is incomplete')
@@ -95,7 +96,7 @@ def main(argv=None):
             for start in range(0,len(root_years),args.years_per_job):
                 selected=root_years[start:start+args.years_per_job]
                 case=old['CaseID']+'-y'+str(selected[0])+'to'+str(selected[-1])
-                cases.append(dict(Schema=SCHEMA,CaseID=case,SamplingID=old['CaseID'],WorldID=old['WorldID'],PathID=old['PathID'],Split=old['Split'],Width=old['Width'],Iteration=args.iteration,Rule=old['Rule'],Economic=old['Economic'],Parameters=old['Parameters'],ObservationYears=selected,CandidatesPerStage=args.candidates_per_stage,PathsPerLabel=args.paths_per_label,MaxValueCalls=args.max_value_calls,FuturePolicy=provider,Continuation=continuation[(h,fold)],DoubleHorizon=args.double_horizon))
+                cases.append(dict(Schema=SCHEMA,CaseID=case,SamplingID=old['CaseID'],WorldID=old['WorldID'],PathID=old['PathID'],Split=old['Split'],Width=old['Width'],Widths=old['Widths'],Institutions=old['Institutions'],Iteration=args.iteration,Rule=old['Rule'],Economic=old['Economic'],Parameters=old['Parameters'],ObservationYears=selected,CandidatesPerStage=args.candidates_per_stage,PathsPerLabel=args.paths_per_label,MaxValueCalls=args.max_value_calls,FuturePolicy=provider,Continuation=continuation[(h,fold)],DoubleHorizon=args.double_horizon))
         if args.case_limit is not None:
             if args.case_limit<1:raise ValueError('Nonempty fixed integration prefix required')
             cases=cases[:args.case_limit]

@@ -14,6 +14,8 @@ type ContinuationTrainingRequest struct {
 	Schema, CaseID, WorldID, PathID, Split string
 	Width                                  int
 	Rule                                   Institution
+	Widths                                 *[3]int
+	Institutions                           *[3]Institution
 	Economic                               FrozenEconomicInput
 	Parameters                             map[string]float64
 	ObservationYears                       []int
@@ -32,6 +34,7 @@ type ContinuationTrainingResult struct {
 	Schema, Scope, CaseID, WorldID, PathID, Split, Namespace, Provider, Status, Failure, FeatureSchema, Termination string
 	Scientific, FullSolverBenchmark, PosteriorCalibrated                                                            bool
 	Width, CompletedYears, FailureYear, BehavioralHorizon                                                           int
+	EffectiveWidths                                                                                                 [3]int
 	Seconds, Discount, SurvivalProbability, UtilityCoefficient                                                      float64
 	Tail                                                                                                            TailStoppingReceipt
 	FeatureNames                                                                                                    []string
@@ -249,7 +252,12 @@ func GenerateContinuationTrainingPath(request ContinuationTrainingRequest) (Cont
 	}
 	r.Namespace = NumericTrainingNamespace + "continuation/" + request.Split + "/" + suffix
 	address := RandomAddress{Namespace: r.Namespace, World: request.WorldID, Path: path}
-	state, err := InitializeSimulation(request.Economic.Initial, [3]int{request.Width, request.Width, request.Width}, [3]Institution{request.Rule, request.Rule, request.Rule}, &model, address)
+	widths, rules, err := trainingConfiguration(request.Width, request.Rule, request.Widths, request.Institutions)
+	if err != nil {
+		return fail(-1, err)
+	}
+	r.EffectiveWidths = widths
+	state, err := InitializeSimulation(request.Economic.Initial, widths, rules, &model, address)
 	if err != nil {
 		return fail(-1, err)
 	}

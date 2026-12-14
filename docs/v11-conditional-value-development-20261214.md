@@ -70,3 +70,26 @@ The60-year policy-path adapter retains all183 control endpoints, all180 fiscal
 country-years, global monetary timing and failed prefixes. It remains explicitly
 development-scoped. A completed path is not automatically an eligible
 scientific observation.
+
+## Completed warm start and focal configuration
+
+The initial homogeneous bootstrap completed all1152 planned paths without a
+failed slot:211488 model years and62208 observer/year labels. All six exported
+continuation models match native inference within4.45e-16 on the transport
+probes. Their independent accuracy checks do **not** pass: the95th percentile
+of the relative difference between the two fits is about43.2–76.6%, depending
+on H. This is a noisy initial approximation, not a scientific terminal value.
+The report and every case receipt are retained under
+`versions/v11/results/bootstrap-training-20261214/`.
+
+Subsequent training binds the protocol's actual experiment: focal width4 or20,
+two rival widths4, and `dimensions.reference_power/reference_rights` for both
+rivals. It varies the focal starting institution over the12 reference slots.
+The earlier homogeneous bootstrap remains a separately identified warm start;
+it is never relabelled as a focal-only width test. Explicit country arrays are
+checked against the focal identity. A real-model integration with widths20/4/4
+completed11 root years and10 paired utility labels across five decision stages.
+
+The next fitter also reports cluster-level absolute prediction error. Opposite
+signed errors cannot cancel into an accuracy pass. These diagnostics still do
+not replace the independent pointwise/value-deviation and GDP refinement audits.

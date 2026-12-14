@@ -72,14 +72,23 @@ def cluster_summary(errors,clusters,comparisons):
     totals={}
     for error,cluster in zip(errors,clusters):totals.setdefault(cluster,[]).append(float(error))
     means=np.asarray([np.mean(v) for _,v in sorted(totals.items())],dtype=np.float64)
+    absolute=np.asarray([np.mean(np.abs(v)) for _,v in sorted(totals.items())],dtype=np.float64)
     mean=float(np.mean(means)) if len(means) else None
     se=float(np.std(means,ddof=1)/math.sqrt(len(means))) if len(means)>1 else None
     # These are policy-value accuracy checks, not a multiplicity family of
     # institutional hypotheses. The report exposes every declared stratum.
     critical=float(scipy.stats.t.ppf(1-.05/(2*comparisons),len(means)-1)) if len(means)>1 else None
     upper=abs(mean)+critical*se if se is not None else None
+    absolute_mean=float(np.mean(absolute)) if len(absolute) else None
+    absolute_se=float(np.std(absolute,ddof=1)/math.sqrt(len(absolute))) if len(absolute)>1 else None
+    absolute_upper=absolute_mean+critical*absolute_se if absolute_se is not None else None
     return dict(independent_path_clusters=len(means),mean_relative_error=mean,standard_error=se,
-        simultaneous_upper_absolute_mean=upper,precision_passed=len(means)>=128 and upper is not None and upper<=.005)
+        simultaneous_upper_absolute_mean=upper,mean_absolute_relative_error=absolute_mean,
+        absolute_error_standard_error=absolute_se,simultaneous_upper_mean_absolute_error=absolute_upper,
+        # Signed bias can cancel while the conditional forecasts are wrong.
+        # This remains a conservative development diagnostic: latent/future
+        # label noise contributes too, and it is not pointwise posterior proof.
+        precision_passed=len(means)>=128 and absolute_upper is not None and absolute_upper<=.005)
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
