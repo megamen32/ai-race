@@ -59,8 +59,31 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 	}
 	switch args[0] {
 	case "capabilities":
-		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "audit-scheduled-tail", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
+		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "audit-scheduled-tail", "audit-domain-path", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
 		if err := json.NewEncoder(out).Encode(value); err != nil {
+			fmt.Fprintln(errors, err)
+			return 1
+		}
+		return 0
+	case "audit-domain-path":
+		var request DomainProbeRequest
+		decoder := json.NewDecoder(io.LimitReader(in, 64<<20))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&request); err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		var trailing any
+		if err := decoder.Decode(&trailing); err != io.EOF {
+			fmt.Fprintln(errors, "exactly one component request required")
+			return 2
+		}
+		report, err := AuditDomainPath(request)
+		if err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		if err := json.NewEncoder(out).Encode(report); err != nil {
 			fmt.Fprintln(errors, err)
 			return 1
 		}

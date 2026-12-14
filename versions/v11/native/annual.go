@@ -180,6 +180,12 @@ func annualDetachedObservation(view PlannerObservation) (PlannerObservation, err
 	if err != nil {
 		return PlannerObservation{}, err
 	}
+	return annualCloneVerifiedObservation(view, data), nil
+}
+
+// Only use with a view that this adapter has already validated and retained
+// privately. Public callbacks receive detached arrays and cannot mutate it.
+func annualCloneVerifiedObservation(view PlannerObservation, data SimulationDecisionData) PlannerObservation {
 	data.Reports = simulationCopySlice(data.Reports)
 	for c := range data.Countries {
 		p := &data.Countries[c]
@@ -189,22 +195,32 @@ func annualDetachedObservation(view PlannerObservation) (PlannerObservation, err
 		p.AutonomousExperimentFollowers = simulationCopySlice(p.AutonomousExperimentFollowers)
 	}
 	view.Data = data
-	return view, nil
+	return view
 }
 
 func annualInvestmentValue(s *SimulationState, country int, provider AnnualValueProvider) func(int, string, InvestmentAction) (float64, error) {
+	type key struct {
+		Actor                  int
+		Stage, Public, Private string
+	}
+	views := map[key]PlannerObservation{}
 	return func(actor int, stage string, candidate InvestmentAction) (float64, error) {
 		if stage != "rights" && stage != "autonomy" && stage != "proposal" {
 			return 0, fmt.Errorf("unknown annual investment stage %s", stage)
 		}
-		view, err := ProjectSimulation(*s, country, actor, stage)
-		if err != nil {
-			return 0, err
+		holder := s.Countries[country].Holders[actor]
+		prefix := s.history[country].forObserver(holder.ID, holder.Person).prefix()
+		k := key{actor, stage, prefix.Public, prefix.Private}
+		view, cached := views[k]
+		if !cached {
+			var err error
+			view, err = ProjectSimulation(*s, country, actor, stage)
+			if err != nil {
+				return 0, err
+			}
+			views[k] = view
 		}
-		view, err = annualDetachedObservation(view)
-		if err != nil {
-			return 0, err
-		}
+		view = annualCloneVerifiedObservation(view, view.Data.(SimulationDecisionData))
 		visible := investmentDecisionVisible(candidate, s.Countries[country], actor, stage)
 		id, err := investmentDecisionID(visible, s.Countries[country])
 		if err != nil {
@@ -222,18 +238,22 @@ func annualInvestmentValue(s *SimulationState, country int, provider AnnualValue
 }
 
 func annualPowerValue(provider AnnualValueProvider) func(PlannerObservation, PowerMove, PowerValueContext) (float64, error) {
+	verified := map[string]PlannerObservation{}
 	return func(view PlannerObservation, candidate PowerMove, context PowerValueContext) (float64, error) {
-		data, err := simulationObservationData(view)
-		if err != nil {
-			return 0, err
+		data, typed := view.Data.(SimulationDecisionData)
+		old, cached := verified[view.InformationKey]
+		if !typed || !cached || view.GlobalYear != old.GlobalYear || !reflect.DeepEqual(view.Data, old.Data) {
+			var err error
+			data, err = simulationObservationData(view)
+			if err != nil {
+				return 0, err
+			}
+			verified[view.InformationKey] = annualCloneVerifiedObservation(view, data)
 		}
 		if data.Country != context.Country || data.Actor != context.Actor || data.Stage != "power" || view.GlobalYear != context.GlobalYear || !context.FutureAmendments {
 			return 0, fmt.Errorf("power continuation observer/stage contract mismatch")
 		}
-		view, err = annualDetachedObservation(view)
-		if err != nil {
-			return 0, err
-		}
+		view = annualCloneVerifiedObservation(view, data)
 		candidate.Members = simulationCopySlice(candidate.Members)
 		candidate.Baseline = nil
 		candidate.Proposed = nil
