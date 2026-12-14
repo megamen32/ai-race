@@ -500,11 +500,39 @@ func powerNewHead(p *PoliticalCountry, s SimulationState, m *SimulationModel, o 
 }
 
 func powerContest(a, b, exponent float64) (float64, error) {
-	if !gameFinite(a) || !gameFinite(b) || a < 0 || b < 0 || !gameFinite(exponent) || exponent <= 0 || a+b <= 0 {
+	if !gameFinite(a) || !gameFinite(b) || a < 0 || b < 0 || !gameFinite(exponent) || exponent <= 0 || (a == 0 && b == 0) {
 		return 0, fmt.Errorf("invalid force contest")
 	}
+	if a == 0 {
+		return 0, nil
+	}
+	if b == 0 {
+		return 1, nil
+	}
 	x, y := math.Pow(a, exponent), math.Pow(b, exponent)
-	return x / (x + y), nil
+	const smallestNormal = 0x1p-1022
+	if x >= smallestNormal && y >= smallestNormal && gameFinite(x+y) {
+		return x / (x + y), nil
+	}
+	// The law is homogeneous in force. Scale before exponentiation when the
+	// direct powers have lost their precision or their sum cannot be stored.
+	if a <= b {
+		r := powerRelativeForce(a, b, exponent)
+		return r / (1 + r), nil
+	}
+	r := powerRelativeForce(b, a, exponent)
+	return 1 / (1 + r), nil
+}
+
+func powerRelativeForce(smaller, larger, exponent float64) float64 {
+	ratio := smaller / larger
+	if ratio >= 0x1p-1022 {
+		return math.Pow(ratio, exponent)
+	}
+	smallFraction, smallExp := math.Frexp(smaller)
+	largeFraction, largeExp := math.Frexp(larger)
+	logRatio := math.Log(smallFraction/largeFraction) + float64(smallExp-largeExp)*math.Ln2
+	return math.Exp(exponent * logRatio)
 }
 
 func powerExecute(s SimulationState, a PowerMove, m *SimulationModel, o PowerPhaseOptions, conditional bool) (SimulationState, PowerReceipt, error) {
