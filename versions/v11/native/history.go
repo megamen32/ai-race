@@ -25,6 +25,15 @@ type historyNode struct {
 	event    HistoryEvent
 	digest   string
 	count    int
+	verified *historyValidationRecord
+	decoded  *historyDecodedCache
+}
+
+type historyValidationRecord struct {
+	previous               *historyNode
+	event                  HistoryEvent
+	digest, previousDigest string
+	count                  int
 }
 
 type countryHistory struct {
@@ -116,10 +125,14 @@ func appendHistory(previous *historyNode, year int, stage string, payload any) (
 		event:    HistoryEvent{Year: year, Stage: stage, Payload: string(raw)},
 		digest:   hex.EncodeToString(digest[:]),
 		count:    1,
+		decoded:  &historyDecodedCache{},
 	}
 	if previous != nil {
 		node.count += previous.count
 	}
+	// This binds immutable strings and pointers, not a trust flag. Validation
+	// still traverses every ancestor and detects any changed field or edge.
+	node.verified = &historyValidationRecord{previous, node.event, node.digest, historyDigest(previous), node.count}
 	return node, nil
 }
 

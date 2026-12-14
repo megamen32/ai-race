@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"fmt"
 	"math"
+	"math/big"
 	"sort"
 	"strconv"
 	"strings"
@@ -72,6 +73,7 @@ type PowerReceipt struct {
 	PurgeCount                                  int
 	FearShock                                   float64
 	ControlResidual, AssetResidual              float64
+	ControlRoundoffCorrection                   float64 `json:",omitempty"`
 	EffectiveFamilyBefore, EffectiveFamilyAfter string
 }
 
@@ -366,7 +368,7 @@ func powerTotals(p PoliticalCountry) (float64, [3]float64) {
 	return control, assets
 }
 
-func powerTransfer(p *PoliticalCountry, from, to int, fraction float64) {
+func powerTransfer(p *PoliticalCountry, from, to int, fraction float64) (float64, error) {
 	a, b := &p.Holders[from], &p.Holders[to]
 	moved := a.Control * fraction
 	a.Control -= moved
@@ -384,6 +386,28 @@ func powerTransfer(p *PoliticalCountry, from, to int, fraction float64) {
 	// Execution history, private returns and latent beliefs are NOT allocations
 	// or assets and must not be transferred with a resource ownership row.
 	a.Entrenchment = 0
+	// Preserve every representable minority share. The validated input simplex
+	// can carry a few ulps of rounding mass; adding a purge transfer to its
+	// dominant holder can then round just above one. Only that invalid boundary
+	// is reconciled, using the exact complement of all unchanged smaller rows.
+	// Ordinary transfers retain their historical binary64 arithmetic bitwise.
+	correction := 0.
+	if b.Control > 1 {
+		rest := new(big.Rat)
+		for i, h := range p.Holders {
+			if i != to {
+				rest.Add(rest, new(big.Rat).SetFloat64(h.Control))
+			}
+		}
+		target, _ := new(big.Rat).Sub(big.NewRat(1, 1), rest).Float64()
+		bound := (8*float64(len(p.Holders)) + 8) * math.Ldexp(1, -52)
+		correction = target - b.Control
+		if !stateFraction(target) || math.Abs(correction) > bound {
+			return 0, fmt.Errorf("political control transfer exceeds binary64 roundoff bound")
+		}
+		b.Control = target
+	}
+	return correction, nil
 }
 
 func powerReplaceLeader(p *PoliticalCountry, target int) {
@@ -621,7 +645,10 @@ func powerExecute(s SimulationState, a PowerMove, m *SimulationModel, o PowerPha
 		}
 		r.Success = draw < prob
 		if r.Success {
-			powerTransfer(pc, a.Target, pc.Leader, PowerPurgeTransfer)
+			r.ControlRoundoffCorrection, err = powerTransfer(pc, a.Target, pc.Leader, PowerPurgeTransfer)
+			if err != nil {
+				return s, r, err
+			}
 			change, e := powerNewHead(pc, s, m, o, a.Target)
 			if e != nil {
 				return s, r, e
@@ -642,7 +669,10 @@ func powerExecute(s SimulationState, a PowerMove, m *SimulationModel, o PowerPha
 			pc.Fear += 1 // approved O5: fear_next=(1-decay)*fear+purge indicator
 		} else {
 			old := pc.Leader
-			powerTransfer(pc, old, a.Target, PowerPurgeTransfer)
+			r.ControlRoundoffCorrection, err = powerTransfer(pc, old, a.Target, PowerPurgeTransfer)
+			if err != nil {
+				return s, r, err
+			}
 			powerReplaceLeader(pc, a.Target)
 		}
 	case "coup", "emergency_capture":
@@ -691,7 +721,10 @@ func powerExecute(s SimulationState, a PowerMove, m *SimulationModel, o PowerPha
 			if target < 0 {
 				return s, r, fmt.Errorf("refused return has no opposing holder")
 			}
-			powerTransfer(pc, old, target, PowerPurgeTransfer)
+			r.ControlRoundoffCorrection, err = powerTransfer(pc, old, target, PowerPurgeTransfer)
+			if err != nil {
+				return s, r, err
+			}
 			powerReplaceLeader(pc, target)
 			pc.EmergencyCaptured = false
 			pc.EmergencyRemaining = 0
@@ -1253,6 +1286,7 @@ func powerMergeReceipt(total *PowerReceipt, child PowerReceipt) {
 	total.RuleAfter = child.RuleAfter
 	total.EffectiveFamilyAfter = child.EffectiveFamilyAfter
 	total.ControlResidual = math.Max(total.ControlResidual, child.ControlResidual)
+	total.ControlRoundoffCorrection += child.ControlRoundoffCorrection
 	total.AssetResidual = math.Max(total.AssetResidual, child.AssetResidual)
 	total.CandidateCount += child.CandidateCount
 	total.ValueCalls += child.ValueCalls

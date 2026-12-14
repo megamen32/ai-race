@@ -224,7 +224,7 @@ func (p PoliticalCountry) Validate() error {
 			autonomyValid = autonomyValid && h.Autonomy+1e-12 >= p.Rule.Rights.AMin
 		}
 		if !stateFraction(h.Control) || !stateSimplex(h.Allocation, h.Control) || !autonomyValid || !stateFraction(h.Trust) || !stateFraction(h.Loyalty) || !stateFraction(h.Entrenchment) || !stateFinite(h.BaseCompetence) || h.BaseCompetence < .5 || h.BaseCompetence > 1.5 || !stateFinite(h.Competence) || h.Competence < 0 || h.Competence > h.BaseCompetence+1e-12 || !stateSimplex(h.OwnTarget, 1) {
-			return fmt.Errorf("invalid holder %d ownership, action or latent type", i)
+			return fmt.Errorf("invalid holder %d ownership, action or latent type: control=%.17g allocation=%v autonomy=%.17g min_autonomy=%.17g disabled=%t trust=%.17g loyalty=%.17g entrenchment=%.17g base_competence=%.17g competence=%.17g own_target=%v", i, h.Control, h.Allocation, h.Autonomy, p.Rule.Rights.AMin, p.AutonomyDisabled, h.Trust, h.Loyalty, h.Entrenchment, h.BaseCompetence, h.Competence, h.OwnTarget)
 		}
 		if h.Vetos < 0 || !stateFinite(h.LastReturn) || !stateFinite(h.LastInvested) || h.LastInvested < 0 {
 			return fmt.Errorf("invalid holder %d realized memory", i)

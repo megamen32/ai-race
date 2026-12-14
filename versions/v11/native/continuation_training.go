@@ -18,6 +18,8 @@ type ContinuationTrainingRequest struct {
 	Parameters                             map[string]float64
 	ObservationYears                       []int
 	Provider                               string
+	Iteration                              int
+	PolicySource                           *NumericalPolicySource
 }
 type ContinuationTrainingRow struct {
 	Year, Country, Actor                            int
@@ -142,6 +144,27 @@ func bootstrapTrainingProvider() AnnualValueProvider {
 		Power: func(PlannerObservation, PowerMove, PowerValueContext) (float64, error) { return 0, nil }}
 }
 
+// An admissible information-respecting starting strategy for policy iteration.
+// These ordinal scores are NOT private utilities. Its evaluation targets are
+// still actual approved monetary utilities from the complete transition.
+// Public/private observation keys are allowed; actual future RNG addresses,
+// hidden state and regime labels never enter this exploratory strategy.
+func bootstrapExplorationProvider() AnnualValueProvider {
+	score := func(view PlannerObservation, candidate string) (float64, error) {
+		if len(view.InformationKey) != 64 || candidate == "" {
+			return 0, fmt.Errorf("exploratory policy needs an observed information key and disclosed action")
+		}
+		return 2*AddressedUniform(RandomAddress{Namespace: "ai-race-v11/development-policy-exploration/1", World: view.InformationKey, Event: candidate}) - 1, nil
+	}
+	return AnnualValueProvider{ID: "bootstrap-observation-exploration-v1-not-private-value-estimates", immutableViews: true, proposerScreen: true,
+		Investment: func(view PlannerObservation, _ InvestmentAction, c AnnualInvestmentValueContext) (float64, error) {
+			return score(view, c.CandidateID)
+		},
+		Power: func(view PlannerObservation, _ PowerMove, c PowerValueContext) (float64, error) {
+			return score(view, c.CandidateID)
+		}}
+}
+
 // This produces independent development labels under an explicitly identified
 // bootstrap policy. It does not calibrate that policy, solve private incentives,
 // pass the production gate, select a winning rule or estimate a regime effect.
@@ -155,7 +178,8 @@ func GenerateContinuationTrainingPath(request ContinuationTrainingRequest) (Cont
 		return r, err
 	}
 	if request.Schema != ContinuationTrainingSchema || request.CaseID == "" || request.WorldID == "" || request.Width < 2 || request.Width > 20 ||
-		(request.Split != "fit0" && request.Split != "fit1" && request.Split != "holdout") || request.Provider != "bootstrap_indifference_v1" || len(request.ObservationYears) == 0 {
+		(request.Split != "fit0" && request.Split != "fit1" && request.Split != "holdout") ||
+		(request.Provider != "bootstrap_indifference_v1" && request.Provider != "bootstrap_exploration_v1" && request.Provider != "conditional_private_value_v1") || len(request.ObservationYears) == 0 {
 		return fail(-1, fmt.Errorf("training requires explicit independent fit/holdout provenance, widths2..20, observation years and named bootstrap scope"))
 	}
 	path, err := strconv.ParseUint(request.PathID, 10, 64)
@@ -208,13 +232,31 @@ func GenerateContinuationTrainingPath(request ContinuationTrainingRequest) (Cont
 		return fail(-1, err)
 	}
 	r.Discount, r.SurvivalProbability, r.UtilityCoefficient, r.Tail = beta, q, coefficient, stop
-	r.Namespace = NumericTrainingNamespace + "continuation/" + request.Split + "/bootstrap-v1"
+	source := NumericalPolicySource{Kind: "bootstrap_indifference_v1"}
+	suffix := "bootstrap-v1"
+	if request.Provider == "bootstrap_exploration_v1" {
+		source.Kind = request.Provider
+		suffix = "exploration-v1"
+	}
+	if request.Provider == "conditional_private_value_v1" {
+		if request.PolicySource == nil || request.PolicySource.Kind != request.Provider || request.Iteration < 1 || request.Iteration > GamePolicyIterationCap {
+			return fail(-1, fmt.Errorf("fitted-policy continuation needs its frozen source and iteration"))
+		}
+		source = *request.PolicySource
+		suffix = "conditional-iteration" + strconv.Itoa(request.Iteration)
+	} else if request.PolicySource != nil || request.Iteration != 0 {
+		return fail(-1, fmt.Errorf("bootstrap continuation source changed"))
+	}
+	r.Namespace = NumericTrainingNamespace + "continuation/" + request.Split + "/" + suffix
 	address := RandomAddress{Namespace: r.Namespace, World: request.WorldID, Path: path}
 	state, err := InitializeSimulation(request.Economic.Initial, [3]int{request.Width, request.Width, request.Width}, [3]Institution{request.Rule, request.Rule, request.Rule}, &model, address)
 	if err != nil {
 		return fail(-1, err)
 	}
-	provider := bootstrapTrainingProvider()
+	provider, err := LoadNumericalPolicy(&model, source)
+	if err != nil {
+		return fail(-1, err)
+	}
 	r.Provider = provider.ID
 	options := AnnualOptions{Mode: AnnualComponentMode, Address: address, Provider: provider, DynamicAmendments: true}
 	var ledger []continuationTrainingYear

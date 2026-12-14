@@ -58,6 +58,82 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 		return 2
 	}
 	switch args[0] {
+	case "run-evaluated-path":
+		var request EvaluatedPathRequest
+		decoder := json.NewDecoder(io.LimitReader(in, 64<<20))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&request); err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		var extra any
+		if err := decoder.Decode(&extra); err != io.EOF {
+			fmt.Fprintln(errors, "exactly one evaluated-path request required")
+			return 2
+		}
+		report, cause := RunEvaluatedPath(request)
+		if err := json.NewEncoder(out).Encode(report); err != nil {
+			fmt.Fprintln(errors, err)
+			return 1
+		}
+		if cause != nil {
+			fmt.Fprintln(errors, cause)
+			return 1
+		}
+		return 0
+	case "inspect-numerical-policy":
+		var request struct {
+			Policy            NumericalPolicySource
+			BehavioralHorizon int
+		}
+		decoder := json.NewDecoder(io.LimitReader(in, 1<<20))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&request); err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		var extra any
+		if err := decoder.Decode(&extra); err != io.EOF {
+			fmt.Fprintln(errors, "exactly one source-bound policy request required")
+			return 2
+		}
+		model := SimulationModel{Normalization: FrozenUtilityNormalization(), Parameters: map[string]float64{"H": float64(request.BehavioralHorizon)}}
+		provider, err := LoadNumericalPolicy(&model, request.Policy)
+		if err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		if err = json.NewEncoder(out).Encode(struct {
+			ProviderID string
+			Scientific bool
+		}{provider.ID, false}); err != nil {
+			fmt.Fprintln(errors, err)
+			return 1
+		}
+		return 0
+	case "train-conditional-path":
+		var request ConditionalTrainingRequest
+		decoder := json.NewDecoder(io.LimitReader(in, 64<<20))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&request); err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		var extra any
+		if err := decoder.Decode(&extra); err != io.EOF {
+			fmt.Fprintln(errors, "exactly one conditional training request required")
+			return 2
+		}
+		report, cause := GenerateConditionalTrainingPath(request)
+		if err := json.NewEncoder(out).Encode(report); err != nil {
+			fmt.Fprintln(errors, err)
+			return 1
+		}
+		if cause != nil {
+			fmt.Fprintln(errors, cause)
+			return 1
+		}
+		return 0
 	case "predict-value-forest":
 		var request struct {
 			Artifact ValueForestArtifact
@@ -121,7 +197,7 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 		}
 		return 0
 	case "capabilities":
-		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "audit-scheduled-tail", "audit-domain-path", "train-value-path", "predict-value-forest", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
+		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "audit-scheduled-tail", "audit-domain-path", "train-value-path", "train-conditional-path", "predict-value-forest", "inspect-numerical-policy", "run-evaluated-path", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "conditional_private_value_provider_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
 		if err := json.NewEncoder(out).Encode(value); err != nil {
 			fmt.Fprintln(errors, err)
 			return 1

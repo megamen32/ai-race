@@ -29,13 +29,20 @@ func checkedHistoryNodes(last *historyNode, globalYear int) ([]*historyNode, err
 			}
 		}
 		if node.count != expectedCount || node.count <= 0 || node.event.Year < 0 ||
-			node.event.Year > globalYear || node.event.Stage == "" || !json.Valid([]byte(node.event.Payload)) {
+			node.event.Year > globalYear || node.event.Stage == "" {
 			return nil, fmt.Errorf("invalid history count, time, stage or payload")
 		}
-		digest := plannerDigest("ai-race-v11/observer-history/2", historyDigest(node.previous),
-			strconv.Itoa(node.event.Year), node.event.Stage, node.event.Payload)
-		if node.digest != hex.EncodeToString(digest[:]) {
-			return nil, fmt.Errorf("history content differs from its prefix digest")
+		v := node.verified
+		unchanged := v != nil && v.previous == node.previous && v.event == node.event && v.digest == node.digest && v.count == node.count && v.previousDigest == historyDigest(node.previous)
+		if !unchanged {
+			if !json.Valid([]byte(node.event.Payload)) {
+				return nil, fmt.Errorf("invalid history payload")
+			}
+			digest := plannerDigest("ai-race-v11/observer-history/2", historyDigest(node.previous),
+				strconv.Itoa(node.event.Year), node.event.Stage, node.event.Payload)
+			if node.digest != hex.EncodeToString(digest[:]) {
+				return nil, fmt.Errorf("history content differs from its prefix digest")
+			}
 		}
 		reverse = append(reverse, node)
 	}

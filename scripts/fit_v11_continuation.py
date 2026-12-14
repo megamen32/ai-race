@@ -98,7 +98,7 @@ def main(argv=None):
             raise ValueError('No fitting on incomplete or selectively retained training paths')
         requests={r['CaseID']:r for r in plan['requests']}
         if set(requests)!={r['case_id'] for r in summary['receipts']}:raise ValueError('Training case denominator changed')
-        data={};names=None;policy_id=None
+        data={};names=None;policy_ids={}
         for receipt in summary['receipts']:
             case=receipt['case_id'];path=run/'cases'/case/'result.json.gz'
             if file_sha256(path)!=receipt['gzip_sha256'] or receipt['native_sha256']!=plan['native']['native_sha256']:
@@ -109,8 +109,8 @@ def main(argv=None):
             if split not in ('fit0','fit1','holdout') or h not in (6,12,24):raise ValueError('Unrecognized independent fit/holdout or behavioral horizon')
             if names is None:names=value['FeatureNames']
             if names!=value['FeatureNames']:raise ValueError('Feature names changed across training paths')
-            if policy_id is None:policy_id=value['Provider']
-            if policy_id!=value['Provider']:raise ValueError('Mixed future policies in one continuation fit')
+            if h in policy_ids and policy_ids[h]!=value['Provider']:raise ValueError('Mixed future policies at one behavioral horizon')
+            policy_ids[h]=value['Provider']
             block=data.setdefault((h,split),dict(x=[],y=[],truth=[],scale=[],potential=[],clusters=[],strata=[]))
             req=requests[case]
             for row in value['Rows']:
@@ -122,7 +122,7 @@ def main(argv=None):
             algorithm='ExtraTreesRegressor',sklearn_version=sklearn.__version__,numpy_version=np.__version__,
             parameters=dict(n_estimators=64,max_depth=18,min_samples_leaf=8,max_features=.5,bootstrap=False),
             seeds={f'H{h}-{s}':984621+100*h+s for h in (6,12,24) for s in (0,1)},
-            source_sha256=file_sha256(__file__),policy_id=policy_id,scope='development conditional policy-value approximation')
+            source_sha256=file_sha256(__file__),policy_ids=policy_ids,scope='development conditional policy-value approximation')
         _immutable_json(out/'fit-plan.json',configuration)
         models={};artifacts=[]
         for h in (6,12,24):
@@ -133,7 +133,7 @@ def main(argv=None):
                 if not np.isfinite(x).all() or not np.isfinite(y).all():raise ValueError('Nonfinite training target or feature')
                 estimator=ExtraTreesRegressor(**configuration['parameters'],random_state=configuration['seeds'][f'H{h}-{fold}'],n_jobs=8)
                 estimator.fit(x,y)
-                artifact=export_forest(estimator,names,h,split,manifest_sha,policy_id)
+                artifact=export_forest(estimator,names,h,split,manifest_sha,policy_ids[h])
                 probe=x[:min(128,len(x))]
                 expected=estimator.predict(probe);mapped=exported_predictions(artifact,probe)
                 if not np.allclose(expected,mapped,rtol=2e-13,atol=2e-13):raise ValueError('Exported tree thresholds changed predictions')

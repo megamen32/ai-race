@@ -54,7 +54,9 @@ def validate(request,result):
         raise ValueError('Training scope was promoted to scientific inference')
     for name in ('CaseID','WorldID','PathID','Split','Width'):
         if result.get(name)!=request[name]:raise ValueError('Training identity changed: '+name)
-    expected='ai-race-v11/numeric-training/continuation/'+request['Split']+'/bootstrap-v1'
+    suffix={'bootstrap_indifference_v1':'bootstrap-v1','bootstrap_exploration_v1':'exploration-v1'}.get(request['Provider'])
+    if suffix is None:suffix='conditional-iteration'+str(request['Iteration'])
+    expected='ai-race-v11/numeric-training/continuation/'+request['Split']+'/'+suffix
     if result.get('Namespace')!=expected:raise ValueError('Independent training namespace changed')
     if result.get('Status') not in ('complete','failed'):raise ValueError('Missing completed or failed training prefix')
     if result['Status']=='complete':
@@ -105,6 +107,9 @@ def main(argv=None):
     parser.add_argument('--timeout',type=int,default=21600)
     parser.add_argument('--go',default='/usr/bin/go')
     parser.add_argument('--fit-after',action='store_true')
+    parser.add_argument('--policy-dir',type=Path)
+    parser.add_argument('--iteration',type=int,default=0)
+    parser.add_argument('--bootstrap-provider',choices=['bootstrap_indifference_v1','bootstrap_exploration_v1'],default='bootstrap_indifference_v1')
     args=parser.parse_args(argv)
     if not 1<=args.paths<=64 or not 1<=args.workers<=32 or not 1<=args.timeout<=21600:parser.error('Invalid fixed training work bounds')
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
@@ -112,6 +117,16 @@ def main(argv=None):
         native=NativeEngine(args.native_bin) if args.native_bin else build_native(go=args.go)
         if native.identity['provenance']!='verified_build_receipt':raise ValueError('Verified source-bound native build required')
         cases=requests(args.paths)
+        for request in cases:request['Provider']=args.bootstrap_provider
+        if args.policy_dir:
+            if not 1<=args.iteration<=20:raise ValueError('Explicit fitted-policy iteration required')
+            from run_v11_conditional_training import model_index
+            policies=model_index(args.policy_dir.resolve(),'policy')
+            for request in cases:
+                request['Provider']='conditional_private_value_v1'
+                request['Iteration']=args.iteration
+                request['PolicySource']=dict(Kind='conditional_private_value_v1',Artifact=policies[(int(request['Parameters']['H']),'fit0')])
+        elif args.iteration:raise ValueError('Bootstrap continuation has iteration0')
         # Store shared inputs once; the exact reconstructed per-case request is
         # independently hashed in every durable receipt.
         plan=dict(schema='ai-race-v11/value-training-plan/1',scope='independent bootstrap development, not scientific confirmation',

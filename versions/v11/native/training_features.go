@@ -51,6 +51,10 @@ func (b *permittedFeatureBuilder) rule(prefix string, r Institution) {
 // is accepted. The finite history map is NOT asserted to be a sufficient
 // Bayesian statistic: conditional holdout tests must assess its remaining error.
 func PermittedValueFeatures(view PlannerObservation, m *SimulationModel) ([]float64, []string, error) {
+	return permittedValueFeatures(view, m, true)
+}
+
+func permittedValueFeatures(view PlannerObservation, m *SimulationModel, lagged bool) ([]float64, []string, error) {
 	data, err := simulationObservationData(view)
 	if err != nil {
 		return nil, nil, err
@@ -173,21 +177,30 @@ func PermittedValueFeatures(view PlannerObservation, m *SimulationModel) ([]floa
 		}
 		b.log("own/report"+strconv.Itoa(i), v)
 	}
-	packets, err := ObservedSimulationHistory(view)
-	if err != nil {
-		return nil, nil, err
+	var packets []featureHistorySnapshot
+	var learning []ObservedLearningPacket
+	if lagged {
+		packets, learning, err = permittedLaggedHistory(view, data)
+	} else {
+		var full []ObservedSimulationPacket
+		full, err = ObservedSimulationHistory(view)
+		if err == nil {
+			for _, p := range full {
+				packets = append(packets, featureHistorySnapshot{p.Observation.GlobalYear, p.Observation.Data.(SimulationDecisionData)})
+			}
+			learning, err = ObservedLearningHistory(view)
+		}
 	}
-	learning, err := ObservedLearningHistory(view)
 	if err != nil {
 		return nil, nil, err
 	}
 	b.add("history/public_count", float64(len(data.PublicHistory())))
 	b.add("history/private_count", float64(len(data.PrivateHistory())))
-	for _, lag := range []int{0, 1, 2, 4, 8, 16, 32, 64, 128} {
+	for _, lag := range permittedHistoryLags {
 		prefix := "history/lag" + strconv.Itoa(lag) + "/"
 		at := -1
 		for i, packet := range packets {
-			if packet.Observation.GlobalYear <= view.GlobalYear-lag {
+			if packet.year <= view.GlobalYear-lag {
 				at = i
 			}
 		}
@@ -219,8 +232,8 @@ func PermittedValueFeatures(view PlannerObservation, m *SimulationModel) ([]floa
 		old := SimulationDecisionData{}
 		age := 0.
 		if at >= 0 {
-			old = packets[at].Observation.Data.(SimulationDecisionData)
-			age = float64(view.GlobalYear - packets[at].Observation.GlobalYear)
+			old = packets[at].data
+			age = float64(view.GlobalYear - packets[at].year)
 		}
 		b.add(prefix+"age", age)
 		b.add(prefix+"trust", old.Own.Trust)

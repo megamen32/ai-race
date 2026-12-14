@@ -10,11 +10,13 @@ package main
 
 import (
 	"crypto/sha256"
+	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"math"
 	"sort"
+	"sync"
 )
 
 type InvestmentDecisionOptions struct {
@@ -119,7 +121,72 @@ type investmentDecisionIDRow struct {
 	Follows                 bool
 }
 
+var investmentIDMemo = struct {
+	sync.Mutex
+	values map[string]string
+}{values: map[string]string{}}
+
+// Memoize the original JSON/SHA identity, including its exact tie-breaking
+// order. A compact binary key is only an internal lookup; it NEVER replaces
+// the registered action ID, changes float formatting or chooses a move.
 func investmentDecisionID(a InvestmentAction, p PoliticalCountry) (string, error) {
+	rows := make([]int, len(p.Holders))
+	for i := range rows {
+		rows[i] = i
+	}
+	sort.Slice(rows, func(i, j int) bool { return p.Holders[rows[i]].ID < p.Holders[rows[j]].ID })
+	buf := make([]byte, 0, 64+58*len(rows))
+	add := func(v uint64) {
+		var raw [8]byte
+		binary.LittleEndian.PutUint64(raw[:], v)
+		buf = append(buf, raw[:]...)
+	}
+	flag := func(v bool) {
+		if v {
+			buf = append(buf, 1)
+		} else {
+			buf = append(buf, 0)
+		}
+	}
+	add(uint64(len(rows)))
+	for _, i := range rows {
+		add(p.Holders[i].ID)
+		add(math.Float64bits(a.Autonomy[i]))
+		add(math.Float64bits(a.OwnMove[i]))
+		add(math.Float64bits(a.Compensations[i]))
+		for _, v := range a.OwnTargets[i] {
+			add(math.Float64bits(v))
+		}
+		flag(a.OwnFollows[i])
+	}
+	add(math.Float64bits(a.Transparency))
+	add(math.Float64bits(a.CentralMove))
+	for _, v := range a.CentralTarget {
+		add(math.Float64bits(v))
+	}
+	flag(a.CentralApproved)
+	flag(a.RenewPrograms)
+	key := string(buf)
+	investmentIDMemo.Lock()
+	id, ok := investmentIDMemo.values[key]
+	investmentIDMemo.Unlock()
+	if ok {
+		return id, nil
+	}
+	id, err := investmentDecisionIDUncached(a, p)
+	if err != nil {
+		return "", err
+	}
+	investmentIDMemo.Lock()
+	if len(investmentIDMemo.values) >= 32768 {
+		investmentIDMemo.values = map[string]string{}
+	}
+	investmentIDMemo.values[key] = id
+	investmentIDMemo.Unlock()
+	return id, nil
+}
+
+func investmentDecisionIDUncached(a InvestmentAction, p PoliticalCountry) (string, error) {
 	rows := make([]investmentDecisionIDRow, len(p.Holders))
 	for i, h := range p.Holders {
 		rows[i] = investmentDecisionIDRow{h.ID, a.Autonomy[i], a.OwnMove[i], a.Compensations[i], a.OwnTargets[i], a.OwnFollows[i]}
