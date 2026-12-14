@@ -479,4 +479,29 @@ func TestAnnualSuccessfulPurgeFinalizesFearAndIdentityOnce(t *testing.T) {
 	if math.IsNaN(r.Utility[0][1]) {
 		t.Fatal("completed cash utility missing after replacement")
 	}
+	prepared, err := PrepareSimulationYear(r.Next, m, o.Address)
+	if err != nil {
+		t.Fatal(err)
+	}
+	successor, err := ProjectSimulation(prepared, 0, 1, "rights")
+	if err != nil {
+		t.Fatal(err)
+	}
+	data := successor.Data.(SimulationDecisionData)
+	if len(data.PrivateHistory()) != 0 || data.Own.Person != p.Holders[1].Person {
+		t.Fatal("purged predecessor's history was visible to their successor")
+	}
+	public := data.PublicHistory()
+	var purge struct {
+		Success       bool
+		ReplacedHeads []PowerHeadReplacement
+	}
+	if len(public) == 0 || json.Unmarshal([]byte(public[len(public)-1].Payload), &purge) != nil ||
+		!purge.Success || len(purge.ReplacedHeads) != 1 || purge.ReplacedHeads[0].OldPerson != oldPerson {
+		t.Fatal("successor lost the public replacement event")
+	}
+	continuing, err := ProjectSimulation(prepared, 0, p.Leader, "rights")
+	if err != nil || len(continuing.Data.(SimulationDecisionData).PrivateHistory()) == 0 {
+		t.Fatal("surviving officeholder lost their private prefix", err)
+	}
 }

@@ -189,12 +189,12 @@ func annualDetachedObservation(view PlannerObservation) (PlannerObservation, err
 	return view, nil
 }
 
-func annualInvestmentValue(s SimulationState, country int, provider AnnualValueProvider) func(int, string, InvestmentAction) (float64, error) {
+func annualInvestmentValue(s *SimulationState, country int, provider AnnualValueProvider) func(int, string, InvestmentAction) (float64, error) {
 	return func(actor int, stage string, candidate InvestmentAction) (float64, error) {
 		if stage != "rights" && stage != "autonomy" && stage != "proposal" {
 			return 0, fmt.Errorf("unknown annual investment stage %s", stage)
 		}
-		view, err := ProjectSimulation(s, country, actor, stage)
+		view, err := ProjectSimulation(*s, country, actor, stage)
 		if err != nil {
 			return 0, err
 		}
@@ -326,15 +326,30 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 	if err != nil {
 		return fail("prepare", -1, err)
 	}
+	for c := range prepared.Countries {
+		prepared.history[c], err = prepared.history[c].withObservations(prepared, c, "signals")
+		if err != nil {
+			return fail("signal_history", c, err)
+		}
+	}
 	result.Prepared = prepared
 	complete(2, "signals")
+	var investmentHistory [3]countryHistory
 	for _, country := range order {
-		options := InvestmentDecisionOptions{Country: country, Value: annualInvestmentValue(prepared, country, o.Provider), Audit: o.Audit, AvailableConsumption: result.Funding[country].AvailableConsumption, FundingProvided: true}
+		local := prepared
+		options := InvestmentDecisionOptions{Country: country, Value: annualInvestmentValue(&local, country, o.Provider), Audit: o.Audit, AvailableConsumption: result.Funding[country].AvailableConsumption, FundingProvided: true,
+			commit: func(stage string, action InvestmentAction) error {
+				var err error
+				local.history[country], err = local.history[country].withInvestment(local, country, stage, action)
+				return err
+			},
+		}
 		action, receipt, err := ChooseInvestments(prepared, m, options)
 		result.InvestmentDecisions[country] = receipt
 		if err != nil {
 			return fail("investment_decisions", country, err)
 		}
+		investmentHistory[country] = local.history[country]
 		result.InvestmentActions[country] = investmentDecisionClone(action)
 		result.DecisionCompleted[country] = true
 	}
@@ -350,6 +365,13 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 	result.MacroTransitions = 1
 	complete(6, "execution")
 	base := annualPowerBase(prepared, inv)
+	base.history = investmentHistory
+	for c := range base.Countries {
+		base.history[c], err = base.history[c].withObservations(base, c, "execution")
+		if err != nil {
+			return fail("execution_history", c, err)
+		}
+	}
 	merged := base.Clone()
 	var purges [3]int
 	for c := 0; c < 3; c++ {
@@ -357,11 +379,18 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 	}
 	for _, index := range order {
 		country := index
+		history := base.history[country]
 		options := PowerPhaseOptions{Country: country, Rules: simulationCopySlice(o.AmendmentRules[country]), PublicSupport: simulationCopySlice(o.PublicSupport[country]), AvailableCash: simulationCopySlice(inv.Countries[country].Cash), ProjectBudget: inv.Physical.B0[country], Audit: o.Audit, DrawNamespace: address.Namespace,
 			Project: func(state SimulationState, c, a int) (PlannerObservation, error) {
+				state.history[c] = history
 				return ProjectSimulation(state, c, a, "power")
 			},
 			Value: annualPowerValue(o.Provider),
+			commit: func(stage string, receipt PowerReceipt) error {
+				var err error
+				history, err = history.withPower(base.Year, stage, receipt)
+				return err
+			},
 			Draw: func(event string, person uint64, index uint64) float64 {
 				draw := address
 				draw.Country = country
@@ -384,6 +413,7 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 			return fail("power", country, fmt.Errorf("country power phase modified state outside its local political domain"))
 		}
 		merged.Countries[country] = local.Countries[country].Clone()
+		merged.history[country] = history
 		result.CashAfter[country] = simulationCopySlice(receipt.CashAfter)
 		result.PowerCompleted[country] = true
 		purges[country] = receipt.PurgeCount

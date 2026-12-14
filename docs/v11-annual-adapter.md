@@ -103,10 +103,24 @@ Component mode is available for the authorized implementation checks. Its receip
 
 This adapter therefore does not authorize the scientific pilot, regime comparisons, sample-size selection or confirmation run. A complete posterior/history filter and validated continuation remain prerequisites. The bounded decision primitives also retain their candidate-cap and unresolved-deviation disclosures; annual composition establishes neither a global equilibrium nor accuracy of a hidden-information solution. Closure of the fiscal transition alone does not establish a successful sixty-year path or resolve a later control-selection precision failure.
 
-## Next implementation boundary
+## Observer history
 
-The next information component is an **observer-owned causal history**, keyed by both immutable ownership ID and person ID. It should append detached permitted observations and actual decisions only when those decisions become public at their approved stage. Hypothetical candidates, rejected alternatives inspected by the solver and another person's hidden packet must never become observed events merely because a value callback evaluated them.
+The annual adapter now records each person's detached stage2 packet and
+stage6 observation in a private history keyed by immutable ownership ID and
+person ID. It records that person's own autonomous choice after the simultaneous
+stage. The local public history records chosen rights, disclosed autonomous
+commitments, the committed central decision and executed power outcomes.
+Investment and political candidate evaluations read the prefix available at their
+stage. A political outcome becomes visible to subsequent local decisions after
+execution. Power histories exclude other actors' private utilities and accounts.
+Calculation order leaves simultaneous cross-country choices unchanged.
 
-Reelection preserves the same person's history. A purge closes the predecessor's private history and starts the successor with permitted public facts and its own information; it cannot copy the old packet or relabel its performer. The history prefix needs a digest bound to the planner's information key, because equal current snapshots need not imply equal information about persistent hidden states.
+The planner key commits to both prefix digests and the current permitted view.
+Continuing personnel keep their private prefix through office changes. A
+successor can read the local public prefix and receives a newly prepared private
+packet. The history API returns detached events.
 
-This is the next implementation boundary, not a posterior model supplied by the fiscal amendment. A conditional filter must subsequently use the approved transition and observation process, including action/selection information, and pass independent calibration and exact known-fact checks. Resetting hidden states from their initial priors, or storing a history without validating that filter, cannot set `PosteriorCalibrated=true`. No history or posterior module is implemented by this checkpoint; production remains blocked.
+The conditional posterior still needs to infer persistent hidden state from
+these histories, including realized action and leader selection likelihoods.
+Production requires independent posterior and predictive calibration under
+frozen source and input provenance and exact known-fact round trips.

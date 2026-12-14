@@ -19,6 +19,7 @@ type SimulationModel struct {
 func (m *SimulationModel) Param(name string) float64 { return m.Parameters[name] }
 
 type SimulationState struct {
+	history   [3]countryHistory // persistent, observer-owned information prefixes
 	Year      int
 	Economy   Economy
 	Countries [3]PoliticalCountry

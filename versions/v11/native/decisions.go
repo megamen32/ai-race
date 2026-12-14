@@ -24,6 +24,8 @@ type InvestmentDecisionOptions struct {
 	// Supplied by InvestmentStage1Funding before current investment executes.
 	AvailableConsumption float64
 	FundingProvided      bool
+	// Called once after each real stage selection by the annual adapter.
+	commit func(stage string, action InvestmentAction) error
 }
 
 type InvestmentStageDecisionReceipt struct {
@@ -814,17 +816,23 @@ func ChooseInvestments(s SimulationState, m *SimulationModel, opts InvestmentDec
 		action.OwnFollows[i] = false
 		action.Compensations[i] = 0
 	}
-	action, err = context.rights(action)
-	if err != nil {
-		return InvestmentAction{}, receipt, err
-	}
-	action, err = context.autonomous(action)
-	if err != nil {
-		return InvestmentAction{}, receipt, err
-	}
-	action, err = context.proposals(action)
-	if err != nil {
-		return InvestmentAction{}, receipt, err
+	for _, step := range []struct {
+		stage  string
+		choose func(InvestmentAction) (InvestmentAction, error)
+	}{
+		{"rights", context.rights},
+		{"autonomous_commitments", context.autonomous},
+		{"proposal", context.proposals},
+	} {
+		action, err = step.choose(action)
+		if err != nil {
+			return InvestmentAction{}, receipt, err
+		}
+		if opts.commit != nil {
+			if err = opts.commit(step.stage, action); err != nil {
+				return InvestmentAction{}, receipt, err
+			}
+		}
 	}
 	return action, receipt, nil
 }

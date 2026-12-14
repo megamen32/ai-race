@@ -52,6 +52,8 @@ type SimulationDecisionData struct {
 	OwnSignal                                  float64
 	ComparisonAvailable                        bool
 	OwnAutonomousReturn, OwnAutonomousInvested float64
+	HistoryPrefix                              SimulationHistoryPrefix
+	history                                    simulationHistoryView
 }
 
 type SimulationPosteriorReceipt struct {
@@ -66,6 +68,9 @@ var ErrStaleSimulationPrivatePacket = errors.New("stale-private-packet: current 
 func simulationObservationKey(data SimulationDecisionData, year int) (string, error) {
 	if data.Schema != SimulationObservationSchema || year < 0 || data.Stage == "" || len(data.Stage) > 64 || strings.TrimSpace(data.Stage) != data.Stage || data.Country < 0 || data.Country > 2 || data.Actor < 0 || data.Actor >= len(data.Countries[data.Country].Holders) {
 		return "", fmt.Errorf("invalid typed simulation observation")
+	}
+	if data.HistoryPrefix != data.history.prefix() {
+		return "", fmt.Errorf("simulation observation history digest differs from its prefix")
 	}
 	raw, err := json.Marshal(struct {
 		GlobalYear int
@@ -164,6 +169,8 @@ func ProjectSimulation(s SimulationState, country, actor int, stage string) (Pla
 	}
 	h := p.Holders[actor]
 	data.Own = PrivateHolderView{ID: h.ID, Person: h.Person, Trust: h.Trust, Competence: h.Competence, BaseCompetence: h.BaseCompetence, Loyalty: h.Loyalty, OwnTarget: h.OwnTarget, Assets: h.Assets, Exposure: h.Exposure, OwnInvestment: h.OwnInvestment, ProgramFunding: h.ProgramFunding, LastReturn: h.LastReturn, LastInvested: h.LastInvested}
+	data.history = s.history[country].forObserver(h.ID, h.Person)
+	data.HistoryPrefix = data.history.prefix()
 	data.OwnPreviousFollowed, data.OwnCurrentFollows = h.LastFollowed, s.Follows[country][actor]
 	key, err := simulationObservationKey(data, s.Year)
 	if err != nil {

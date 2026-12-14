@@ -39,6 +39,7 @@ type PowerPhaseOptions struct {
 	DrawNamespace string
 	Audit         bool
 	Phase         string // ordinary/amendment; RunPowerPhase supplies the public sequence
+	commit        func(stage string, receipt PowerReceipt) error
 }
 
 type PowerHeadReplacement struct {
@@ -1212,7 +1213,7 @@ func RunPowerPhase(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (
 	result.Accepted = true
 	result.Success = true
 	result.Reason = "power_phase_completed"
-	apply := func(move PowerMove, choice PowerReceipt) error {
+	apply := func(stage string, move PowerMove, choice PowerReceipt) error {
 		updated, receipt, err := ApplyPowerMove(next, move, m, o)
 		if err != nil {
 			return err
@@ -1230,6 +1231,9 @@ func RunPowerPhase(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (
 		next = updated
 		powerMergeReceipt(&result, receipt)
 		o.AvailableCash = gameCopy(receipt.CashAfter)
+		if o.commit != nil {
+			return o.commit(stage, receipt)
+		}
 		return nil
 	}
 	pc := &next.Countries[o.Country]
@@ -1264,7 +1268,7 @@ func RunPowerPhase(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (
 					}
 				}
 			}
-			if err := apply(selected, choice); err != nil {
+			if err := apply("power_emergency_expiry", selected, choice); err != nil {
 				return s, result, err
 			}
 		}
@@ -1274,7 +1278,7 @@ func RunPowerPhase(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (
 		if err != nil {
 			return s, result, err
 		}
-		if err = apply(move, choice); err != nil {
+		if err = apply("power_election", move, choice); err != nil {
 			return s, result, err
 		}
 	}
@@ -1285,10 +1289,15 @@ func RunPowerPhase(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (
 			return s, result, err
 		}
 		if choice.Accepted {
-			if err = apply(move, choice); err != nil {
+			if err = apply("power_"+phase, move, choice); err != nil {
 				return s, result, err
 			}
 		} else {
+			if o.commit != nil {
+				if err = o.commit("power_"+phase, PowerReceipt{}); err != nil {
+					return s, result, err
+				}
+			}
 			result.CandidateCount += choice.CandidateCount
 			result.ValueCalls += choice.ValueCalls
 			result.MaxCandidatesPerDecision = int(math.Max(float64(result.MaxCandidatesPerDecision), float64(choice.MaxCandidatesPerDecision)))
