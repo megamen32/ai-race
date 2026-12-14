@@ -58,8 +58,70 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 		return 2
 	}
 	switch args[0] {
+	case "predict-value-forest":
+		var request struct {
+			Artifact ValueForestArtifact
+			Features [][]float64
+		}
+		decoder := json.NewDecoder(io.LimitReader(in, 64<<20))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&request); err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		var extra any
+		if err := decoder.Decode(&extra); err != io.EOF {
+			fmt.Fprintln(errors, "exactly one development predictor request required")
+			return 2
+		}
+		forest, err := FreezeValueForest(request.Artifact)
+		if err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		values := make([]float64, len(request.Features))
+		for i, features := range request.Features {
+			values[i], err = forest.predictFeatures(features)
+			if err != nil {
+				fmt.Fprintln(errors, err)
+				return 2
+			}
+		}
+		if err := json.NewEncoder(out).Encode(struct {
+			Scientific bool
+			Values     []float64
+		}{false, values}); err != nil {
+			fmt.Fprintln(errors, err)
+			return 1
+		}
+		return 0
+	case "train-value-path":
+		var request ContinuationTrainingRequest
+		decoder := json.NewDecoder(io.LimitReader(in, 64<<20))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&request); err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		var extra any
+		if err := decoder.Decode(&extra); err != io.EOF {
+			fmt.Fprintln(errors, "exactly one independent training request required")
+			return 2
+		}
+		report, cause := GenerateContinuationTrainingPath(request)
+		// Preserve an explicit failed-prefix receipt; never drop a numerical
+		// failure or use its incomplete rows as zero-valued training targets.
+		if err := json.NewEncoder(out).Encode(report); err != nil {
+			fmt.Fprintln(errors, err)
+			return 1
+		}
+		if cause != nil {
+			fmt.Fprintln(errors, cause)
+			return 1
+		}
+		return 0
 	case "capabilities":
-		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "audit-scheduled-tail", "audit-domain-path", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
+		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "audit-scheduled-tail", "audit-domain-path", "train-value-path", "predict-value-forest", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
 		if err := json.NewEncoder(out).Encode(value); err != nil {
 			fmt.Fprintln(errors, err)
 			return 1

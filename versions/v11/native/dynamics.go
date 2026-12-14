@@ -396,6 +396,7 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 		p := &out.Countries[c]
 		old := before.Countries[c]
 		result := inv.Countries[c]
+		var learningPackets []LearningHistoryPacket
 		n := len(p.Holders)
 		changed := p.Holders[p.Leader].Person != old.Holders[old.Leader].Person
 		if changed {
@@ -462,7 +463,7 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 					sigma *= math.Exp(m.Param("tenure_noise_rate") * tenure)
 					bias = FlatteryBias(p.Fear, p.Transparency, m.Param("learning_scale"), m.Param("fear_bias_ratio"), m.Param("transparency_bias_ratio"), p.Holders[p.Leader].LastFollowed)
 				}
-				_, adv, available, err := ObservedReturnReports(result.AutonomousReturns, result.AutonomousInvested, result.Followers, i, bias, sigma, a)
+				reports, adv, available, err := ObservedReturnReports(result.AutonomousReturns, result.AutonomousInvested, result.Followers, i, bias, sigma, a)
 				if err != nil {
 					return out, err
 				}
@@ -470,6 +471,9 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 				if err != nil {
 					return out, err
 				}
+				learningPackets = append(learningPackets, LearningHistoryPacket{Country: c, Actor: i, Owner: h.ID, Person: h.Person,
+					Reports: reports, Advantage: adv, Available: available, OwnReturn: result.AutonomousReturns[i],
+					OwnInvested: result.AutonomousInvested[i], TrustBefore: h.Trust, TrustAfter: trust})
 				h.Trust = trust
 			}
 		}
@@ -534,6 +538,11 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 		if err := p.ValidateAgainstPhysical([3]float64{out.Economy.Stocks[c][EconK], out.Economy.Stocks[c][EconH], out.Economy.Stocks[c][EconE]}); err != nil {
 			return out, err
 		}
+		history, err := out.history[c].withLearning(before.Year, learningPackets)
+		if err != nil {
+			return out, err
+		}
+		out.history[c] = history
 	}
 	return out, nil
 }

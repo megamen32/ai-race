@@ -82,6 +82,18 @@ func ObservedSimulationHistory(view PlannerObservation) ([]ObservedSimulationPac
 	var packets []ObservedSimulationPacket
 	lastPublicCount := 0
 	for _, node := range privateNodes {
+		if node.event.Stage == "learning" {
+			packet, err := decodeLearningHistory(node, data, publicByDigest)
+			if err != nil {
+				return nil, err
+			}
+			public := publicByDigest[packet.PublicDigest]
+			if public.count < lastPublicCount {
+				return nil, fmt.Errorf("learning report points behind already observed public facts")
+			}
+			lastPublicCount = public.count
+			continue
+		}
 		if node.event.Stage == "own_autonomous_commitment" {
 			var commitment struct {
 				Owner, Person uint64

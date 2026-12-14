@@ -113,3 +113,9 @@ remain absent. No qualifying full-solver benchmark, independent variance pilot,
 policy search, final N or confirmation run has been launched. The component
 service completed successfully; it does not automatically advance to these
 unimplemented scientific stages. The external LLM worker remains revoked.
+
+## Independent continuation training, 14 December 2026
+
+Conditional investment and political rollouts now preserve the full stage and global clock. Independent development paths use randomized infinite continuation with a certified deterministic tail omission bound; two frozen regression fits are prepared from separate training streams. The current provider is explicitly bootstrap indifference, not optimized private utility. Production posterior, continuation, numerical and full-solver benchmark gates remain closed pending the complete conditional decision solver and independent accuracy checks. Stage-eight observed learning reports are retained in the existing observer-specific history; successor privacy is unchanged. See [implementation and evidence](v11-direct-value-training-20261214.md).
+
+The complete native test run passed 314 events, including package events. Three development paths completed 134, 140 and 179 years. The new native provider optimizations preserve all numerical labels on an exact 134-year replay. These are integration checks, not the qualifying 240-path benchmark and not regime results.

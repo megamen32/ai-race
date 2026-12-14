@@ -20,10 +20,12 @@ const (
 )
 
 type PowerValueContext struct {
-	Actor, Country, GlobalYear int
-	FutureAmendments           bool
-	Stage, CandidateID         string
-	OwnCashCost                float64
+	Actor, Country, GlobalYear      int
+	FutureAmendments                bool
+	Stage, CandidateID              string
+	OwnCashCost                     float64
+	AgendaStage                     string
+	OwnAvailableCash, ProjectBudget float64
 }
 
 type PowerPhaseOptions struct {
@@ -34,12 +36,14 @@ type PowerPhaseOptions struct {
 	Project                      func(SimulationState, int, int) (PlannerObservation, error)
 	// Returns this actor's TOTAL expected private utility, including the quoted
 	// funded cost. Other actors' utility vectors are never passed to this callback.
-	Value         func(PlannerObservation, PowerMove, PowerValueContext) (float64, error)
-	Draw          func(event string, immutablePerson uint64, index uint64) float64
-	DrawNamespace string
-	Audit         bool
-	Phase         string // ordinary/amendment; RunPowerPhase supplies the public sequence
-	commit        func(stage string, receipt PowerReceipt) error
+	Value           func(PlannerObservation, PowerMove, PowerValueContext) (float64, error)
+	Draw            func(event string, immutablePerson uint64, index uint64) float64
+	DrawNamespace   string
+	Audit           bool
+	Phase           string // ordinary/amendment; RunPowerPhase supplies the public sequence
+	commit          func(stage string, receipt PowerReceipt) error
+	trainingCapture func(SimulationState, []float64, PlannerObservation, PowerMove, PowerValueContext) error
+	proposerScreen  bool
 }
 
 type PowerHeadReplacement struct {
@@ -856,7 +860,13 @@ func (e *powerEvaluator) value(actor int, a PowerMove) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	u, err := e.o.Value(view, clean, PowerValueContext{Actor: actor, Country: e.o.Country, GlobalYear: e.s.Year, FutureAmendments: true, Stage: "power", CandidateID: PowerMoveID(clean), OwnCashCost: costs[actor]})
+	context := PowerValueContext{Actor: actor, Country: e.o.Country, GlobalYear: e.s.Year, FutureAmendments: true, Stage: "power", CandidateID: PowerMoveID(clean), OwnCashCost: costs[actor], AgendaStage: e.o.Phase, OwnAvailableCash: e.o.AvailableCash[actor], ProjectBudget: e.o.ProjectBudget}
+	if e.o.trainingCapture != nil {
+		if err = e.o.trainingCapture(e.s, e.o.AvailableCash, view, clean, context); err != nil {
+			return 0, err
+		}
+	}
+	u, err := e.o.Value(view, clean, context)
 	if err != nil {
 		return 0, err
 	}
@@ -904,6 +914,9 @@ func powerNewEvaluator(s SimulationState, m *SimulationModel, o PowerPhaseOption
 }
 
 func powerSelectLeader(s SimulationState, m *SimulationModel, o PowerPhaseOptions, kind string, excludeIncumbent bool) (PowerMove, PowerReceipt, error) {
+	if kind == "election" {
+		o.Phase = "election"
+	}
 	p := s.Countries[o.Country]
 	r := powerReceipt(p, o)
 	selectors, err := PowerSelectors(p, o.PublicSupport)
@@ -1083,6 +1096,9 @@ func powerOrdinaryCandidates(p PoliticalCountry, proposer int, m *SimulationMode
 // public agenda, not a population-wide utilitarian score, selects the first
 // proposer with a feasible privately profitable move.
 func ChoosePowerMove(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (PowerMove, PowerReceipt, error) {
+	if o.Phase == "" {
+		o.Phase = "ordinary"
+	}
 	if err := powerValidate(s, m, o); err != nil {
 		return PowerMove{}, PowerReceipt{}, err
 	}
@@ -1168,6 +1184,22 @@ func ChoosePowerMove(s SimulationState, m *SimulationModel, o PowerPhaseOptions)
 			if !powerFund(costs, o) {
 				continue
 			}
+			if o.proposerScreen {
+				// The registered agenda chooses a strictly profitable move for
+				// its proposer. Other private replies cannot rescue a proposal
+				// with gain <= tie tolerance, even through a later ID tie-break.
+				base, err := e.value(proposer, baseline)
+				if err != nil {
+					return PowerMove{}, r, err
+				}
+				proposed, err := e.value(proposer, a)
+				if err != nil {
+					return PowerMove{}, r, err
+				}
+				if proposed-base <= GameUtilityTieTolerance {
+					continue
+				}
+			}
 			a, err = e.utilities(a, baseline)
 			if err != nil {
 				return PowerMove{}, r, err
@@ -1233,6 +1265,14 @@ func powerMergeReceipt(total *PowerReceipt, child PowerReceipt) {
 // executed costly move sees only the balances remaining after earlier moves.
 // Tenure is NOT incremented here: stage8 increments once iff no person changed.
 func RunPowerPhase(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (SimulationState, PowerReceipt, error) {
+	return runPowerPhaseAfter(s, m, o, "")
+}
+
+func runPowerPhaseAfter(s SimulationState, m *SimulationModel, o PowerPhaseOptions, completed string) (SimulationState, PowerReceipt, error) {
+	start, err := powerAgendaIndex(completed)
+	if err != nil {
+		return s, PowerReceipt{}, err
+	}
 	if err := powerValidate(s, m, o); err != nil {
 		return s, PowerReceipt{}, err
 	}
@@ -1265,10 +1305,11 @@ func RunPowerPhase(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (
 		return nil
 	}
 	pc := &next.Countries[o.Country]
-	if !pc.EmergencyCaptured && pc.EmergencyRemaining > 0 {
+	if start < 0 && !pc.EmergencyCaptured && pc.EmergencyRemaining > 0 {
 		if pc.EmergencyRemaining > 1 {
 			pc.EmergencyRemaining--
 		} else {
+			o.Phase = "emergency_expiry"
 			ret := PowerMove{Kind: "emergency_return", Proposer: pc.Leader}
 			refuse := PowerMove{Kind: "emergency_capture", Proposer: pc.Leader}
 			selected := ret
@@ -1301,7 +1342,8 @@ func RunPowerPhase(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (
 			}
 		}
 	}
-	if PowerElectionDue(next.Countries[o.Country]) {
+	if start < 1 && PowerElectionDue(next.Countries[o.Country]) {
+		o.Phase = "election"
 		move, choice, err := powerSelectLeader(next, m, o, "election", false)
 		if err != nil {
 			return s, result, err
@@ -1311,6 +1353,10 @@ func RunPowerPhase(s SimulationState, m *SimulationModel, o PowerPhaseOptions) (
 		}
 	}
 	for _, phase := range []string{"amendment", "ordinary"} {
+		index, _ := powerAgendaIndex(phase)
+		if index <= start {
+			continue
+		}
 		o.Phase = phase
 		move, choice, err := ChoosePowerMove(next, m, o)
 		if err != nil {

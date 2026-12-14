@@ -7,12 +7,14 @@ import (
 )
 
 type PlanningYearOptions struct {
-	Provider       AnnualValueProvider
-	Audit          bool
-	AmendmentRules [3][]Institution
-	MaxValueCalls  int
-	Rights         *InvestmentAction // forces only the focal incumbent's stage-three proposal
-	Condition      *PlanningInvestmentCondition
+	Provider           AnnualValueProvider
+	Audit              bool
+	AmendmentRules     [3][]Institution
+	DynamicAmendments  bool
+	AmendmentFinalists []Institution
+	MaxValueCalls      int
+	Rights             *InvestmentAction // forces only the focal incumbent's stage-three proposal
+	Condition          *PlanningInvestmentCondition
 }
 
 type PlanningInvestmentPhase struct {
@@ -71,7 +73,11 @@ func AdvancePlanningYear(prepared SimulationState, view PlannerObservation, m *S
 	if _, err := economicGrowthAt(&m.Economy, prepared.Year+1); err != nil {
 		return result, err
 	}
-	o := AnnualOptions{Provider: options.Provider, Audit: options.Audit, AmendmentRules: options.AmendmentRules}
+	o := AnnualOptions{Provider: options.Provider, Audit: options.Audit, AmendmentRules: options.AmendmentRules, DynamicAmendments: options.DynamicAmendments, AmendmentFinalists: options.AmendmentFinalists}
+	o, err = annualResolveAmendments(prepared, m, o)
+	if err != nil {
+		return result, err
+	}
 	useValueCall := func() error {
 		if result.ValueCalls >= options.MaxValueCalls {
 			return fmt.Errorf("planning annual value-call budget exhausted")

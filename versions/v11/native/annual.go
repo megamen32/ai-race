@@ -35,6 +35,10 @@ type AnnualReadiness struct {
 type AnnualValueProvider struct {
 	ID       string
 	Evidence AnnualProviderEvidence
+	// Internal optimization for native read-only estimators constructed here.
+	// External/component callbacks keep detached copies and mutation checks.
+	immutableViews bool
+	proposerScreen bool
 	// Each result is this observer's TOTAL private continuation value. The
 	// caller must propagate unresolved posterior/value audits as errors rather
 	// than hiding a failed fit behind a finite scalar.
@@ -42,12 +46,16 @@ type AnnualValueProvider struct {
 	Power      func(PlannerObservation, PowerMove, PowerValueContext) (float64, error)
 }
 type AnnualOptions struct {
-	Mode           string
-	Address        RandomAddress
-	Provider       AnnualValueProvider
-	Gates          AnnualReadiness
-	Audit          bool
-	AmendmentRules [3][]Institution
+	Mode               string
+	Address            RandomAddress
+	Provider           AnnualValueProvider
+	Gates              AnnualReadiness
+	Audit              bool
+	AmendmentRules     [3][]Institution
+	DynamicAmendments  bool
+	AmendmentFinalists []Institution
+	TrainingCapture    *AnnualTrainingCapture
+	trainingPrepared   *SimulationState
 	// Explicit current public prior support; nil uses the power module's
 	// deterministic public control/ID ranking. No actual future draw is used.
 	PublicSupport [3][]float64
@@ -110,6 +118,9 @@ func annualOrder(order []int) ([]int, error) {
 }
 
 func annualValidate(s SimulationState, m *SimulationModel, o AnnualOptions) error {
+	if err := validateTrainingCapture(o); err != nil {
+		return err
+	}
 	if o.Mode != AnnualComponentMode && o.Mode != AnnualProductionMode {
 		return fmt.Errorf("explicit component or production annual mode required")
 	}
@@ -198,7 +209,7 @@ func annualCloneVerifiedObservation(view PlannerObservation, data SimulationDeci
 	return view
 }
 
-func annualInvestmentValue(s *SimulationState, country int, provider AnnualValueProvider) func(int, string, InvestmentAction) (float64, error) {
+func annualInvestmentValue(s *SimulationState, country int, provider AnnualValueProvider, capture *AnnualTrainingCapture) func(int, string, InvestmentAction) (float64, error) {
 	type key struct {
 		Actor                  int
 		Stage, Public, Private string
@@ -220,13 +231,19 @@ func annualInvestmentValue(s *SimulationState, country int, provider AnnualValue
 			}
 			views[k] = view
 		}
-		view = annualCloneVerifiedObservation(view, view.Data.(SimulationDecisionData))
+		if !provider.immutableViews {
+			view = annualCloneVerifiedObservation(view, view.Data.(SimulationDecisionData))
+		}
 		visible := investmentDecisionVisible(candidate, s.Countries[country], actor, stage)
 		id, err := investmentDecisionID(visible, s.Countries[country])
 		if err != nil {
 			return 0, err
 		}
-		value, err := provider.Investment(view, investmentDecisionClone(visible), AnnualInvestmentValueContext{Actor: actor, Country: country, GlobalYear: s.Year, Stage: stage, CandidateID: id, FutureAmendments: true})
+		context := AnnualInvestmentValueContext{Actor: actor, Country: country, GlobalYear: s.Year, Stage: stage, CandidateID: id, FutureAmendments: true}
+		if err = captureTrainingInvestment(*s, view, visible, context, capture); err != nil {
+			return 0, err
+		}
+		value, err := provider.Investment(view, investmentDecisionClone(visible), context)
 		if err != nil {
 			return 0, err
 		}
@@ -242,18 +259,24 @@ func annualPowerValue(provider AnnualValueProvider) func(PlannerObservation, Pow
 	return func(view PlannerObservation, candidate PowerMove, context PowerValueContext) (float64, error) {
 		data, typed := view.Data.(SimulationDecisionData)
 		old, cached := verified[view.InformationKey]
-		if !typed || !cached || view.GlobalYear != old.GlobalYear || !reflect.DeepEqual(view.Data, old.Data) {
+		if !typed || !cached || view.GlobalYear != old.GlobalYear || (!provider.immutableViews && !reflect.DeepEqual(view.Data, old.Data)) {
 			var err error
 			data, err = simulationObservationData(view)
 			if err != nil {
 				return 0, err
 			}
-			verified[view.InformationKey] = annualCloneVerifiedObservation(view, data)
+			if provider.immutableViews {
+				verified[view.InformationKey] = view
+			} else {
+				verified[view.InformationKey] = annualCloneVerifiedObservation(view, data)
+			}
 		}
 		if data.Country != context.Country || data.Actor != context.Actor || data.Stage != "power" || view.GlobalYear != context.GlobalYear || !context.FutureAmendments {
 			return 0, fmt.Errorf("power continuation observer/stage contract mismatch")
 		}
-		view = annualCloneVerifiedObservation(view, data)
+		if !provider.immutableViews {
+			view = annualCloneVerifiedObservation(view, data)
+		}
 		candidate.Members = simulationCopySlice(candidate.Members)
 		candidate.Baseline = nil
 		candidate.Proposed = nil
@@ -304,7 +327,7 @@ func annualInvestmentCountry(prepared SimulationState, m *SimulationModel, o Ann
 func annualConditionalInvestmentCountry(prepared SimulationState, m *SimulationModel, o AnnualOptions, country int, funding InvestmentFunding, condition *PlanningInvestmentCondition) (InvestmentAction, InvestmentDecisionReceipt, countryHistory, error) {
 	local := prepared
 	options := InvestmentDecisionOptions{
-		Country: country, Value: annualInvestmentValue(&local, country, o.Provider), Audit: o.Audit,
+		Country: country, Value: annualInvestmentValue(&local, country, o.Provider, o.TrainingCapture), Audit: o.Audit,
 		AvailableConsumption: funding.AvailableConsumption, FundingProvided: true, condition: condition,
 		commit: func(stage string, action InvestmentAction) error {
 			var err error
@@ -317,6 +340,10 @@ func annualConditionalInvestmentCountry(prepared SimulationState, m *SimulationM
 }
 
 func annualPowerCountry(base SimulationState, inv InvestmentResult, m *SimulationModel, o AnnualOptions, address RandomAddress, country int) (SimulationState, PowerReceipt, countryHistory, error) {
+	return annualConditionalPowerCountry(base, inv, m, o, address, country, nil, nil)
+}
+
+func annualConditionalPowerCountry(base SimulationState, inv InvestmentResult, m *SimulationModel, o AnnualOptions, address RandomAddress, country int, condition *planningPowerCondition, cash []float64) (SimulationState, PowerReceipt, countryHistory, error) {
 	history := base.history[country]
 	options := PowerPhaseOptions{Country: country, Rules: simulationCopySlice(o.AmendmentRules[country]), PublicSupport: simulationCopySlice(o.PublicSupport[country]), AvailableCash: simulationCopySlice(inv.Countries[country].Cash), ProjectBudget: inv.Physical.B0[country], Audit: o.Audit, DrawNamespace: address.Namespace,
 		Project: func(state SimulationState, c, a int) (PlannerObservation, error) {
@@ -338,7 +365,26 @@ func annualPowerCountry(base SimulationState, inv InvestmentResult, m *Simulatio
 			return AddressedUniform(draw)
 		},
 	}
-	local, receipt, err := RunPowerPhase(base, m, options)
+	if cash != nil {
+		options.AvailableCash = simulationCopySlice(cash)
+	}
+	options.proposerScreen = o.Provider.proposerScreen
+	if o.TrainingCapture != nil {
+		if o.trainingPrepared == nil {
+			return base, PowerReceipt{}, history, fmt.Errorf("training capture omitted the prepared annual state")
+		}
+		options.trainingCapture = func(current SimulationState, cash []float64, view PlannerObservation, action PowerMove, context PowerValueContext) error {
+			current.history[country] = history
+			return captureTrainingPower(*o.trainingPrepared, current, inv, cash, view, action, context, o.TrainingCapture)
+		}
+	}
+	advance := RunPowerPhase
+	if condition != nil {
+		advance = func(s SimulationState, model *SimulationModel, options PowerPhaseOptions) (SimulationState, PowerReceipt, error) {
+			return RunPlanningPowerRemainder(s, condition.Action, condition.Stage, model, options)
+		}
+	}
+	local, receipt, err := advance(base, m, options)
 	if err != nil {
 		return local, receipt, history, err
 	}
@@ -369,6 +415,11 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 		result.FailedCountry = country
 		return result, fmt.Errorf("annual %s country%d: %w", stage, country, err)
 	}
+	resolved, resolveErr := annualResolveAmendments(s, m, o)
+	if resolveErr != nil {
+		return fail("amendment_catalog", -1, resolveErr)
+	}
+	o = resolved
 	if err := annualValidate(s, m, o); err != nil {
 		return fail("validation", -1, err)
 	}
@@ -415,6 +466,9 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 		}
 	}
 	result.Prepared = prepared
+	if o.TrainingCapture != nil {
+		o.trainingPrepared = &prepared
+	}
 	complete(2, "signals")
 	var investmentHistory [3]countryHistory
 	for _, country := range order {

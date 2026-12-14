@@ -569,13 +569,15 @@ func plannerFitOptions(m RolloutModel, opts ContinuationFitOptions, train, hold 
 	return opts, nil
 }
 
+const MaxContinuationFeatures = 256
+
 func plannerFeatures(m RolloutModel, view PlannerObservation, dimension int) ([]float64, error) {
 	x, err := m.Features(view)
 	if err != nil {
 		return nil, err
 	}
-	if len(x) < 1 || len(x) > 64 || (dimension > 0 && len(x) != dimension) {
-		return nil, errors.New("continuation needs a stable1..64-dimensional feature vector")
+	if len(x) < 1 || len(x) > MaxContinuationFeatures || (dimension > 0 && len(x) != dimension) {
+		return nil, fmt.Errorf("continuation needs a stable1..%d-dimensional feature vector", MaxContinuationFeatures)
 	}
 	for _, v := range x {
 		if !gameFinite(v) {
