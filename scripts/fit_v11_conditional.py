@@ -17,6 +17,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'scripts'))
 from versions.v11.engine import file_sha256,object_sha256,strict_json,_atomic_bytes,_atomic_json,_immutable_json,_exclusive_lock
 from fit_v11_continuation import export_forest,exported_predictions,cluster_summary
+from v11_feature_rows import FeatureRowStore,native_bounded_leaf_size
 
 STAGES=['rights','autonomy','proposal','power:emergency_expiry','power:election','power:amendment','power:ordinary']
 
@@ -24,7 +25,7 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run',required=True,type=Path);parser.add_argument('--out',required=True,type=Path);parser.add_argument('--native-bin',required=True,type=Path)
     args=parser.parse_args(argv);run,out=args.run.resolve(),args.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    with _exclusive_lock(out/'fit.lock'):
+    with _exclusive_lock(out/'fit.lock'), FeatureRowStore(out) as feature_store:
         plan=strict_json((run/'plan.json').read_bytes());manifest_sha=object_sha256(plan)
         summary=strict_json((run/'summary.json').read_bytes());native=args.native_bin.resolve()
         if file_sha256(native)!=plan['native']['native_sha256']:raise ValueError('Fitting verifier differs from the frozen training executable')
@@ -48,7 +49,12 @@ def main(argv=None):
             for row in value['Rows']:
                 stage=row['Key']['Stage'];domain='power' if stage.startswith('power:') else 'investment'
                 if stage not in STAGES:raise ValueError('Unknown training stage')
-                block=data.setdefault((h,split,domain),dict(base=[],action=[],zero=[],baseline=[],gain=[],scale=[],potential=[],cluster=[],stratum=[]))
+                if (h,split,domain) not in data:
+                    prefix=f'H{h}-{split}-{domain}'
+                    data[(h,split,domain)]=dict(base=feature_store.new(prefix+'-base'),
+                        action=feature_store.new(prefix+'-action'),zero=feature_store.new(prefix+'-zero'),
+                        baseline=[],gain=[],scale=[],potential=[],cluster=[],stratum=[])
+                block=data[(h,split,domain)]
                 block['base'].append(row['BaseFeatures']);block['action'].append(row['ActionFeatures']);block['zero'].append(row['BaselineActionFeatures'])
                 block['baseline'].append((row['BaselineValue']-row['Potential'])/row['Scale']);block['gain'].append(row['Gain']/row['Scale'])
                 block['scale'].append(row['Scale']);block['potential'].append(row['Potential']);block['cluster'].append((value['WorldID'],value['PathID']))
@@ -59,6 +65,11 @@ def main(argv=None):
                 for domain in ('investment','power'):
                     if (h,split,domain) not in data:raise ValueError('Conditional integration prefix is too small to fit every horizon and independent stream')
         configuration=dict(schema='ai-race-v11/conditional-fit-plan/1',training_manifest_sha256=manifest_sha,algorithm='ExtraTreesRegressor',sklearn_version=sklearn.__version__,numpy_version=np.__version__,parameters=dict(n_estimators=64,max_depth=20,min_samples_leaf=8,max_features=.5,bootstrap=False),source_sha256=file_sha256(__file__),policy_ids=policy_ids,scope='development approximate conditional private utilities',stage_pooling='shared investment and power forests; explicit agenda stage in every state; empty stages remain uncovered in the audit')
+        configuration['feature_storage']=dict(dtype='float32',conversion='same conversion already performed by the tree learner',
+            helper_sha256=file_sha256(ROOT/'scripts/v11_feature_rows.py'))
+        configuration['model_parameters']={f'H{h}-{s}-{d}-{target}':dict(configuration['parameters'],
+            min_samples_leaf=native_bounded_leaf_size(len(data[(h,s,d)]['baseline'])*(2 if target=='gain' else 1)))
+            for h in (6,12,24) for s in ('fit0','fit1') for d in ('investment','power') for target in ('baseline','gain')}
         _immutable_json(out/'fit-plan.json',configuration)
         models={};forests={};transport=[]
         for h in (6,12,24):
@@ -66,14 +77,14 @@ def main(argv=None):
                 split=f'fit{fold}'
                 for di,domain in enumerate(('investment','power')):
                     block=data[(h,split,domain)]
-                    base=np.asarray(block['base'],dtype=np.float64);action=np.asarray(block['action']);zero=np.asarray(block['zero'])
+                    base=np.asarray(block['base'],dtype=np.float32);action=np.asarray(block['action']);zero=np.asarray(block['zero'])
                     for ti,target in enumerate(('baseline','gain')):
                         if target=='baseline':x=base;y=np.asarray(block['baseline']);feature_names=names['base']
                         else:
                             x=np.concatenate((np.concatenate((base,action),axis=1),np.concatenate((base,zero),axis=1)),axis=0)
                             y=np.concatenate((np.asarray(block['gain']),np.zeros(len(base))));feature_names=names['base']+names[domain]
                         if not np.isfinite(x).all() or not np.isfinite(y).all():raise ValueError('Nonfinite conditional fitting inputs')
-                        estimator=ExtraTreesRegressor(**configuration['parameters'],random_state=782316+1000*h+100*fold+10*di+ti,n_jobs=8).fit(x,y)
+                        estimator=ExtraTreesRegressor(**configuration['model_parameters'][f'H{h}-{split}-{domain}-{target}'],random_state=782316+1000*h+100*fold+10*di+ti,n_jobs=8).fit(x,y)
                         artifact=export_forest(estimator,feature_names,h,split,manifest_sha,policy_ids[h])
                         artifact['Target']='stage_baseline_relative_residual' if target=='baseline' else 'paired_action_relative_gain'
                         probe=x[:min(128,len(x))];expected=estimator.predict(probe);mapped=exported_predictions(artifact,probe)

@@ -22,8 +22,10 @@ from sklearn.ensemble import ExtraTreesRegressor
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+sys.path.insert(0,str(ROOT/'scripts'))
 from versions.v11.engine import (file_sha256,object_sha256,strict_json,
     _atomic_bytes,_atomic_json,_immutable_json,_exclusive_lock)
+from v11_feature_rows import FeatureRowStore,native_bounded_leaf_size
 
 def mapped_threshold(theta):
     """The exact binary64 boundary of float32(x)<=theta, including ties.
@@ -98,7 +100,7 @@ def main(argv=None):
     args=parser.parse_args(argv)
     run,out=args.run.resolve(),args.out.resolve()
     out.mkdir(parents=True,exist_ok=True)
-    with _exclusive_lock(out/'fit.lock'):
+    with _exclusive_lock(out/'fit.lock'), FeatureRowStore(out) as feature_store:
         plan=strict_json((run/'plan.json').read_bytes());manifest_sha=object_sha256(plan)
         native=args.native_bin.resolve()
         if file_sha256(native)!=plan['native']['native_sha256']:raise ValueError('Predictor verification uses a different native source')
@@ -120,7 +122,9 @@ def main(argv=None):
             if names!=value['FeatureNames']:raise ValueError('Feature names changed across training paths')
             if h in policy_ids and policy_ids[h]!=value['Provider']:raise ValueError('Mixed future policies at one behavioral horizon')
             policy_ids[h]=value['Provider']
-            block=data.setdefault((h,split),dict(x=[],y=[],truth=[],scale=[],potential=[],clusters=[],strata=[]))
+            if (h,split) not in data:
+                data[(h,split)]=dict(x=feature_store.new(f'H{h}-{split}'),y=[],truth=[],scale=[],potential=[],clusters=[],strata=[])
+            block=data[(h,split)]
             req=requests[case]
             for row in value['Rows']:
                 block['x'].append(row['Features']);block['y'].append((row['Value']-row['Potential'])/row['ResidualScale'])
@@ -132,15 +136,20 @@ def main(argv=None):
             parameters=dict(n_estimators=64,max_depth=18,min_samples_leaf=8,max_features=.5,bootstrap=False),
             seeds={f'H{h}-{s}':984621+100*h+s for h in (6,12,24) for s in (0,1)},
             source_sha256=file_sha256(__file__),policy_ids=policy_ids,scope='development conditional policy-value approximation')
+        configuration['feature_storage']=dict(dtype='float32',conversion='same conversion already performed by the tree learner',
+            helper_sha256=file_sha256(ROOT/'scripts/v11_feature_rows.py'))
+        configuration['model_parameters']={f'H{h}-{s}':dict(configuration['parameters'],
+            min_samples_leaf=native_bounded_leaf_size(len(data[(h,s)]['y'])))
+            for h in (6,12,24) for s in ('fit0','fit1')}
         _immutable_json(out/'fit-plan.json',configuration)
         models={};artifacts=[]
         for h in (6,12,24):
             for fold in (0,1):
                 split=f'fit{fold}'
                 block=data[(h,split)]
-                x=np.asarray(block['x'],dtype=np.float64);y=np.asarray(block['y'],dtype=np.float64)
+                x=np.asarray(block['x'],dtype=np.float32);y=np.asarray(block['y'],dtype=np.float64)
                 if not np.isfinite(x).all() or not np.isfinite(y).all():raise ValueError('Nonfinite training target or feature')
-                estimator=ExtraTreesRegressor(**configuration['parameters'],random_state=configuration['seeds'][f'H{h}-{fold}'],n_jobs=8)
+                estimator=ExtraTreesRegressor(**configuration['model_parameters'][f'H{h}-{split}'],random_state=configuration['seeds'][f'H{h}-{fold}'],n_jobs=8)
                 estimator.fit(x,y)
                 artifact=export_forest(estimator,names,h,split,manifest_sha,policy_ids[h])
                 probe=x[:min(128,len(x))]

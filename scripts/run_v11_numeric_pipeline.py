@@ -131,7 +131,7 @@ def main(argv=None):
         scientific_valid=False, llm_workers=0,
         scripts={name:file_sha256(ROOT/'scripts'/name) for name in (
             'run_v11_numeric_pipeline.py','run_v11_value_training.py',
-            'fit_v11_continuation.py','run_v11_conditional_training.py','fit_v11_conditional.py')},
+            'fit_v11_continuation.py','run_v11_conditional_training.py','fit_v11_conditional.py','v11_feature_rows.py')},
         purpose='Policy evaluation and improvement before independent solver eligibility audits',
         final_gate='Development models cannot authorize a scientific benchmark, pilot, search or final run')
     with _exclusive_lock(out/'pipeline.lock'):

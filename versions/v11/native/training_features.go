@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"strconv"
+	"strings"
 )
 
 const PermittedFeatureSchema = "ai-race-v11/permitted-value-features/1"
@@ -19,30 +20,45 @@ var permittedModelParameters = []string{
 }
 
 type permittedFeatureBuilder struct {
-	values []float64
-	names  []string
+	values    []float64
+	names     []string
+	skipNames bool
 }
 
 func (b *permittedFeatureBuilder) add(name string, v float64) {
-	b.names = append(b.names, name)
+	if !b.skipNames {
+		b.names = append(b.names, name)
+	}
 	b.values = append(b.values, v)
 }
 func (b *permittedFeatureBuilder) flag(name string, v bool)   { b.add(name, simulationFeatureFlag(v)) }
 func signedFeatureLog(v float64) float64                      { return math.Copysign(math.Log1p(math.Abs(v)), v) }
 func (b *permittedFeatureBuilder) log(name string, v float64) { b.add(name, signedFeatureLog(v)) }
+func (b *permittedFeatureBuilder) addParts(v float64, parts ...string) {
+	if !b.skipNames {
+		b.names = append(b.names, strings.Join(parts, ""))
+	}
+	b.values = append(b.values, v)
+}
+func (b *permittedFeatureBuilder) flagParts(v bool, parts ...string) {
+	b.addParts(simulationFeatureFlag(v), parts...)
+}
+func (b *permittedFeatureBuilder) logParts(v float64, parts ...string) {
+	b.addParts(signedFeatureLog(v), parts...)
+}
 func (b *permittedFeatureBuilder) rule(prefix string, r Institution) {
-	b.add(prefix+"support", r.Power.S)
-	b.add(prefix+"recall", r.Power.R)
-	b.add(prefix+"term", float64(r.Power.Te))
-	b.flag(prefix+"all_selectors", r.Power.Selector == "all_holders")
-	b.flag(prefix+"purge", r.Power.Purge)
-	b.add(prefix+"emergency_support", r.Power.Se)
-	b.add(prefix+"emergency_term", float64(r.Power.Tau))
-	b.add(prefix+"autonomy_min", r.Rights.AMin)
-	b.add(prefix+"transparency_min", r.Rights.OMin)
-	b.add(prefix+"sunset", float64(r.Rights.Ts))
-	b.add(prefix+"amendment_quorum", r.Rights.QA)
-	b.flag(prefix+"independent_blocker", r.Rights.Blocker == "opposition_quorum")
+	b.addParts(r.Power.S, prefix, "support")
+	b.addParts(r.Power.R, prefix, "recall")
+	b.addParts(float64(r.Power.Te), prefix, "term")
+	b.flagParts(r.Power.Selector == "all_holders", prefix, "all_selectors")
+	b.flagParts(r.Power.Purge, prefix, "purge")
+	b.addParts(r.Power.Se, prefix, "emergency_support")
+	b.addParts(float64(r.Power.Tau), prefix, "emergency_term")
+	b.addParts(r.Rights.AMin, prefix, "autonomy_min")
+	b.addParts(r.Rights.OMin, prefix, "transparency_min")
+	b.addParts(float64(r.Rights.Ts), prefix, "sunset")
+	b.addParts(r.Rights.QA, prefix, "amendment_quorum")
+	b.flagParts(r.Rights.Blocker == "opposition_quorum", prefix, "independent_blocker")
 }
 
 // The full current permitted view, public rule coordinates, frozen world
@@ -55,6 +71,13 @@ func PermittedValueFeatures(view PlannerObservation, m *SimulationModel) ([]floa
 }
 
 func permittedValueFeatures(view PlannerObservation, m *SimulationModel, lagged bool) ([]float64, []string, error) {
+	return permittedValueFeaturesMode(view, m, lagged, false)
+}
+
+// Name construction is optional only for a provider that already checked the
+// fixed padded feature schema. Every information, history and numeric check is
+// shared with the public named-vector path.
+func permittedValueFeaturesMode(view PlannerObservation, m *SimulationModel, lagged, skipNames bool) ([]float64, []string, error) {
 	data, err := simulationObservationData(view)
 	if err != nil {
 		return nil, nil, err
@@ -62,46 +85,49 @@ func permittedValueFeatures(view PlannerObservation, m *SimulationModel, lagged 
 	if m == nil || m.Normalization != FrozenUtilityNormalization() {
 		return nil, nil, fmt.Errorf("permitted features need the frozen common numeraire")
 	}
-	b := permittedFeatureBuilder{}
-	b.add("global_year", float64(view.GlobalYear))
-	b.add("observer_country", float64(data.Country))
-	b.add("observer_row", float64(data.Actor))
+	b := permittedFeatureBuilder{values: make([]float64, 0, 2048), skipNames: skipNames}
+	b.addParts(float64(view.GlobalYear), "global_year")
+	b.addParts(float64(data.Country), "observer_country")
+	b.addParts(float64(data.Actor), "observer_row")
 	for _, stage := range []string{"rights", "autonomy", "proposal", "power"} {
-		b.flag("stage_"+stage, data.Stage == stage)
+		b.flagParts(data.Stage == stage, "stage_", stage)
 	}
 	for _, key := range permittedModelParameters {
 		value, known := m.Parameters[key]
-		b.add("world_"+key, value)
-		b.flag("world_known_"+key, known)
+		b.addParts(value, "world_", key)
+		b.flagParts(known, "world_known_", key)
 	}
-	b.add("mechanism_mask", float64(m.MechanismMask))
-	b.add("off_trust", m.OffTrust)
-	b.flag("leader_perfect", m.LeaderPerfect)
-	b.add("leader_perfect_country", float64(m.LeaderPerfectCountry))
+	b.addParts(float64(m.MechanismMask), "mechanism_mask")
+	b.addParts(m.OffTrust, "off_trust")
+	b.flagParts(m.LeaderPerfect, "leader_perfect")
+	b.addParts(float64(m.LeaderPerfectCountry), "leader_perfect_country")
 	detrend := math.Exp(-m.Normalization.LogGrowth*float64(view.GlobalYear)) / m.Normalization.InitialScale
 	for c, p := range data.Countries {
-		prefix := "country" + strconv.Itoa(c) + "/"
-		b.add(prefix+"owner_rows", float64(len(p.Holders)))
-		b.add(prefix+"leader_row", float64(p.Leader))
-		b.add(prefix+"tenure", float64(p.Tenure))
-		b.log(prefix+"fear", p.Fear)
-		b.add(prefix+"transparency", p.Transparency)
-		b.log(prefix+"gdp_normalized", p.LastGDP*detrend)
-		b.add(prefix+"emergency_remaining", float64(p.EmergencyRemaining))
-		b.flag(prefix+"emergency_captured", p.EmergencyCaptured)
-		b.flag(prefix+"autonomy_disabled", p.AutonomyDisabled)
-		b.flag(prefix+"course_changed", data.CourseChanged[c])
+		prefix := ""
+		if !skipNames {
+			prefix = "country" + strconv.Itoa(c) + "/"
+		}
+		b.addParts(float64(len(p.Holders)), prefix, "owner_rows")
+		b.addParts(float64(p.Leader), prefix, "leader_row")
+		b.addParts(float64(p.Tenure), prefix, "tenure")
+		b.logParts(p.Fear, prefix, "fear")
+		b.addParts(p.Transparency, prefix, "transparency")
+		b.logParts(p.LastGDP*detrend, prefix, "gdp_normalized")
+		b.addParts(float64(p.EmergencyRemaining), prefix, "emergency_remaining")
+		b.flagParts(p.EmergencyCaptured, prefix, "emergency_captured")
+		b.flagParts(p.AutonomyDisabled, prefix, "autonomy_disabled")
+		b.flagParts(data.CourseChanged[c], prefix, "course_changed")
 		b.rule(prefix, p.Rule)
 		for d, v := range p.Oracle {
-			b.add(prefix+"oracle"+strconv.Itoa(d), v)
+			b.addParts(v, prefix, "oracle", strconv.Itoa(d))
 		}
 		for k, v := range data.Economy.Stocks[c] {
-			b.log(prefix+"stock"+strconv.Itoa(k), v)
+			b.logParts(v, prefix, "stock", strconv.Itoa(k))
 		}
-		b.add(prefix+"previous_mode", float64(data.Economy.Previous[c]))
-		b.log(prefix+"arrears", data.Economy.DomesticArrears[c]*detrend)
+		b.addParts(float64(data.Economy.Previous[c]), prefix, "previous_mode")
+		b.logParts(data.Economy.DomesticArrears[c]*detrend, prefix, "arrears")
 		for k, v := range m.Economy.Country[c] {
-			b.log(prefix+"fixed_economy"+strconv.Itoa(k), v)
+			b.logParts(v, prefix, "fixed_economy", strconv.Itoa(k))
 		}
 		for d, person := range p.ProgramAuthors {
 			row := -1
@@ -111,30 +137,33 @@ func permittedValueFeatures(view PlannerObservation, m *SimulationModel, lagged 
 					break
 				}
 			}
-			b.add(prefix+"program_author_row"+strconv.Itoa(d), float64(row))
+			b.addParts(float64(row), prefix, "program_author_row", strconv.Itoa(d))
 		}
 		for i := 0; i < 21; i++ {
-			hp := prefix + "holder" + strconv.Itoa(i) + "/"
+			hp := ""
+			if !skipNames {
+				hp = prefix + "holder" + strconv.Itoa(i) + "/"
+			}
 			exists := i < len(p.Holders)
-			b.flag(hp+"exists", exists)
+			b.flagParts(exists, hp, "exists")
 			h := PublicHolderView{}
 			if exists {
 				h = p.Holders[i]
 			}
-			b.add(hp+"control", h.Control)
-			b.add(hp+"autonomy", h.Autonomy)
-			b.add(hp+"entrenchment", h.Entrenchment)
-			b.add(hp+"vetos", float64(h.Vetos))
-			b.flag(hp+"political", h.Political)
-			b.flag(hp+"leader", exists && p.Leader == i)
-			b.flag(hp+"last_followed", h.LastFollowed)
+			b.addParts(h.Control, hp, "control")
+			b.addParts(h.Autonomy, hp, "autonomy")
+			b.addParts(h.Entrenchment, hp, "entrenchment")
+			b.addParts(float64(h.Vetos), hp, "vetos")
+			b.flagParts(h.Political, hp, "political")
+			b.flagParts(exists && p.Leader == i, hp, "leader")
+			b.flagParts(h.LastFollowed, hp, "last_followed")
 			for d := 0; d < 3; d++ {
-				b.add(hp+"allocation"+strconv.Itoa(d), h.Allocation[d])
+				b.addParts(h.Allocation[d], hp, "allocation", strconv.Itoa(d))
 				remaining := 0
 				if exists {
 					remaining = h.Expiry[d] - view.GlobalYear
 				}
-				b.add(hp+"expiry_remaining"+strconv.Itoa(d), float64(remaining))
+				b.addParts(float64(remaining), hp, "expiry_remaining", strconv.Itoa(d))
 			}
 			available, performed, followed := false, false, false
 			if exists {
@@ -142,32 +171,32 @@ func permittedValueFeatures(view PlannerObservation, m *SimulationModel, lagged 
 				performed = available && p.AutonomousExperimentPersons[i] == h.Person
 				followed = available && p.AutonomousExperimentFollowers[i]
 			}
-			b.flag(hp+"experiment_available", available)
-			b.flag(hp+"experiment_own_person", performed)
-			b.flag(hp+"experiment_followed", followed)
+			b.flagParts(available, hp, "experiment_available")
+			b.flagParts(performed, hp, "experiment_own_person")
+			b.flagParts(followed, hp, "experiment_followed")
 		}
 	}
 	own := data.Own
-	b.add("own/trust", own.Trust)
-	b.add("own/competence", own.Competence)
-	b.add("own/base_competence", own.BaseCompetence)
-	b.add("own/loyalty", own.Loyalty)
-	b.log("own/last_return", own.LastReturn)
-	b.log("own/last_invested", own.LastInvested*detrend)
-	b.log("own/signal", data.OwnSignal)
-	b.flag("own/comparison_available", data.ComparisonAvailable)
-	b.log("own/experiment_return", data.OwnAutonomousReturn)
-	b.log("own/experiment_invested", data.OwnAutonomousInvested*detrend)
-	b.flag("own/previous_followed", data.OwnPreviousFollowed)
-	b.flag("own/current_follows", data.OwnCurrentFollows)
+	b.addParts(own.Trust, "own/trust")
+	b.addParts(own.Competence, "own/competence")
+	b.addParts(own.BaseCompetence, "own/base_competence")
+	b.addParts(own.Loyalty, "own/loyalty")
+	b.logParts(own.LastReturn, "own/last_return")
+	b.logParts(own.LastInvested*detrend, "own/last_invested")
+	b.logParts(data.OwnSignal, "own/signal")
+	b.flagParts(data.ComparisonAvailable, "own/comparison_available")
+	b.logParts(data.OwnAutonomousReturn, "own/experiment_return")
+	b.logParts(data.OwnAutonomousInvested*detrend, "own/experiment_invested")
+	b.flagParts(data.OwnPreviousFollowed, "own/previous_followed")
+	b.flagParts(data.OwnCurrentFollows, "own/current_follows")
 	for d := 0; d < 3; d++ {
 		suffix := strconv.Itoa(d)
-		b.add("own/target"+suffix, own.OwnTarget[d])
-		b.log("own/exposure"+suffix, own.Exposure[d]*detrend)
-		b.log("own/projects"+suffix, own.OwnInvestment[d]*detrend)
-		b.add("own/funding"+suffix, own.ProgramFunding[d])
+		b.addParts(own.OwnTarget[d], "own/target", suffix)
+		b.logParts(own.Exposure[d]*detrend, "own/exposure", suffix)
+		b.logParts(own.OwnInvestment[d]*detrend, "own/projects", suffix)
+		b.addParts(own.ProgramFunding[d], "own/funding", suffix)
 		for k, v := range own.Assets[d] {
-			b.log("own/asset"+suffix+"/"+strconv.Itoa(k), v)
+			b.logParts(v, "own/asset", suffix, "/", strconv.Itoa(k))
 		}
 	}
 	for i := 0; i < 21; i++ {
@@ -175,7 +204,7 @@ func permittedValueFeatures(view PlannerObservation, m *SimulationModel, lagged 
 		if i < len(data.Reports) {
 			v = data.Reports[i]
 		}
-		b.log("own/report"+strconv.Itoa(i), v)
+		b.logParts(v, "own/report", strconv.Itoa(i))
 	}
 	var packets []featureHistorySnapshot
 	var learning []ObservedLearningPacket
@@ -194,40 +223,43 @@ func permittedValueFeatures(view PlannerObservation, m *SimulationModel, lagged 
 	if err != nil {
 		return nil, nil, err
 	}
-	b.add("history/public_count", float64(len(data.PublicHistory())))
-	b.add("history/private_count", float64(len(data.PrivateHistory())))
+	b.addParts(float64(len(data.PublicHistory())), "history/public_count")
+	b.addParts(float64(len(data.PrivateHistory())), "history/private_count")
 	for _, lag := range permittedHistoryLags {
-		prefix := "history/lag" + strconv.Itoa(lag) + "/"
+		prefix := ""
+		if !skipNames {
+			prefix = "history/lag" + strconv.Itoa(lag) + "/"
+		}
 		at := -1
 		for i, packet := range packets {
 			if packet.year <= view.GlobalYear-lag {
 				at = i
 			}
 		}
-		b.flag(prefix+"present", at >= 0)
+		b.flagParts(at >= 0, prefix, "present")
 		learned := -1
 		for i, packet := range learning {
 			if packet.Year <= view.GlobalYear-lag {
 				learned = i
 			}
 		}
-		b.flag(prefix+"learning_present", learned >= 0)
+		b.flagParts(learned >= 0, prefix, "learning_present")
 		lp := LearningHistoryPacket{}
 		if learned >= 0 {
 			lp = learning[learned].Packet
 		}
-		b.add(prefix+"trust_before_learning", lp.TrustBefore)
-		b.add(prefix+"trust_after_learning", lp.TrustAfter)
-		b.log(prefix+"learning_advantage", lp.Advantage)
-		b.flag(prefix+"learning_comparison", lp.Available)
-		b.log(prefix+"learning_own_return", lp.OwnReturn)
-		b.log(prefix+"learning_own_invested", lp.OwnInvested*detrend)
+		b.addParts(lp.TrustBefore, prefix, "trust_before_learning")
+		b.addParts(lp.TrustAfter, prefix, "trust_after_learning")
+		b.logParts(lp.Advantage, prefix, "learning_advantage")
+		b.flagParts(lp.Available, prefix, "learning_comparison")
+		b.logParts(lp.OwnReturn, prefix, "learning_own_return")
+		b.logParts(lp.OwnInvested*detrend, prefix, "learning_own_invested")
 		for i := 0; i < 21; i++ {
 			v := 0.
 			if i < len(lp.Reports) {
 				v = lp.Reports[i]
 			}
-			b.log(prefix+"learning_report"+strconv.Itoa(i), v)
+			b.logParts(v, prefix, "learning_report", strconv.Itoa(i))
 		}
 		old := SimulationDecisionData{}
 		age := 0.
@@ -235,20 +267,20 @@ func permittedValueFeatures(view PlannerObservation, m *SimulationModel, lagged 
 			old = packets[at].data
 			age = float64(view.GlobalYear - packets[at].year)
 		}
-		b.add(prefix+"age", age)
-		b.add(prefix+"trust", old.Own.Trust)
-		b.add(prefix+"competence", old.Own.Competence)
-		b.log(prefix+"signal", old.OwnSignal)
-		b.flag(prefix+"follows", old.OwnCurrentFollows)
-		b.flag(prefix+"comparison", old.ComparisonAvailable)
-		b.log(prefix+"return", old.Own.LastReturn)
-		b.log(prefix+"investment", old.Own.LastInvested*detrend)
+		b.addParts(age, prefix, "age")
+		b.addParts(old.Own.Trust, prefix, "trust")
+		b.addParts(old.Own.Competence, prefix, "competence")
+		b.logParts(old.OwnSignal, prefix, "signal")
+		b.flagParts(old.OwnCurrentFollows, prefix, "follows")
+		b.flagParts(old.ComparisonAvailable, prefix, "comparison")
+		b.logParts(old.Own.LastReturn, prefix, "return")
+		b.logParts(old.Own.LastInvested*detrend, prefix, "investment")
 		for i := 0; i < 21; i++ {
 			v := 0.
 			if at >= 0 && i < len(old.Reports) {
 				v = old.Reports[i]
 			}
-			b.log(prefix+"report"+strconv.Itoa(i), v)
+			b.logParts(v, prefix, "report", strconv.Itoa(i))
 		}
 		for c := 0; c < 3; c++ {
 			hhi, tenure, ownControl := 0., 0., 0.
@@ -264,9 +296,9 @@ func permittedValueFeatures(view PlannerObservation, m *SimulationModel, lagged 
 					ownControl = p.Holders[old.Actor].Control
 				}
 			}
-			b.add(prefix+"hhi"+strconv.Itoa(c), hhi)
-			b.add(prefix+"tenure"+strconv.Itoa(c), tenure)
-			b.add(prefix+"own_control"+strconv.Itoa(c), ownControl)
+			b.addParts(hhi, prefix, "hhi", strconv.Itoa(c))
+			b.addParts(tenure, prefix, "tenure", strconv.Itoa(c))
+			b.addParts(ownControl, prefix, "own_control", strconv.Itoa(c))
 		}
 	}
 	for _, v := range b.values {

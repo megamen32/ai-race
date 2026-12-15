@@ -17,12 +17,30 @@ type ConditionalPolicyArtifact struct {
 	Stages                                                               map[string]ConditionalStageArtifact
 }
 type frozenConditionalStage struct{ baseline, gain *frozenValueForest }
+type conditionalBaselinePrediction struct {
+	features    []float64
+	value       float64
+	initialized bool
+}
 type conditionalCachedObservation struct {
 	features                   []float64
 	names                      []string
 	potential, scale, baseline float64
 	data                       SimulationDecisionData
 	year                       int
+	baselinePrediction         *conditionalBaselinePrediction
+}
+
+func sameConditionalFeatureBits(a, b []float64) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i, v := range a {
+		if math.Float64bits(v) != math.Float64bits(b[i]) {
+			return false
+		}
+	}
+	return true
 }
 
 // This is the executable greedy policy for independently fitted conditional
@@ -67,6 +85,8 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 	digest := sha256.Sum256(payload)
 	cache := map[string]conditionalCachedObservation{}
 	checkedNames := map[string]bool{}
+	var baseFeatureNames []string
+	baseFeatureNamesDigest := ""
 	cached := func(view PlannerObservation, stage string, context PowerValueContext) (conditionalCachedObservation, error) {
 		key := fmt.Sprintf("%s/%s/%x/%x", view.InformationKey, stage, math.Float64bits(context.OwnAvailableCash), math.Float64bits(context.ProjectBudget))
 		if stored, ok := cache[key]; ok {
@@ -75,12 +95,18 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 			}
 			return stored, nil
 		}
-		features, names, e := ConditionalBaseFeatures(view, m, context)
+		features, names, e := conditionalBaseFeatures(view, m, context, baseFeatureNames != nil)
 		if e != nil {
 			return conditionalCachedObservation{}, e
 		}
 		forest := stages[stage].baseline
-		if featureNamesDigest(names) != forest.artifact.FeatureNamesSHA256 {
+		if baseFeatureNames == nil {
+			baseFeatureNames = names
+			baseFeatureNamesDigest = featureNamesDigest(names)
+		} else {
+			names = baseFeatureNames
+		}
+		if len(features) != len(names) || baseFeatureNamesDigest != forest.artifact.FeatureNamesSHA256 {
 			return conditionalCachedObservation{}, fmt.Errorf("conditional baseline feature names differ")
 		}
 		residual, e := forest.predictFeatures(features)
@@ -96,7 +122,7 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 		if e != nil {
 			return conditionalCachedObservation{}, e
 		}
-		entry := conditionalCachedObservation{features: features, names: names, potential: potential, scale: scale, baseline: potential + scale*residual, data: detached.Data.(SimulationDecisionData), year: view.GlobalYear}
+		entry := conditionalCachedObservation{features: features, names: names, potential: potential, scale: scale, baseline: potential + scale*residual, data: detached.Data.(SimulationDecisionData), year: view.GlobalYear, baselinePrediction: &conditionalBaselinePrediction{}}
 		if !gameFinite(entry.baseline) {
 			return entry, fmt.Errorf("nonfinite conditional baseline value")
 		}
@@ -119,9 +145,18 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 		if err != nil {
 			return 0, err
 		}
-		zero, err := forest.predictParts(entry.features, baseline)
-		if err != nil {
-			return 0, err
+		// Candidates in one information set often share an identical baseline.
+		// Retain the exact previous evaluation, including signed-zero bits; never
+		// reuse it across observations, agenda stages or a changed action vector.
+		memo := entry.baselinePrediction
+		zero := memo.value
+		if !memo.initialized || !sameConditionalFeatureBits(memo.features, baseline) {
+			zero, err = forest.predictParts(entry.features, baseline)
+			if err != nil {
+				return 0, err
+			}
+			memo.features = append(memo.features[:0], baseline...)
+			memo.value, memo.initialized = zero, true
 		}
 		value := entry.baseline + entry.scale*(gain-zero)
 		if !gameFinite(value) {
@@ -146,15 +181,15 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 		if err != nil {
 			return 0, err
 		}
-		features, names, err := conditionalInvestmentFeatures(data, view.GlobalYear, m, action)
+		features, err := conditionalInvestmentValues(data, view.GlobalYear, m, action)
 		if err != nil {
 			return 0, err
 		}
-		base, _, err := conditionalInvestmentFeatures(data, view.GlobalYear, m, baseline)
+		base, err := conditionalInvestmentValues(data, view.GlobalYear, m, baseline)
 		if err != nil {
 			return 0, err
 		}
-		return predict(entry, context.Stage, features, base, names)
+		return predict(entry, context.Stage, features, base, conditionalInvestmentNames)
 	}
 	provider.Power = func(view PlannerObservation, action PowerMove, context PowerValueContext) (float64, error) {
 		stage := "power:" + context.AgendaStage
@@ -168,7 +203,7 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 		if context.Actor != entry.data.Actor || context.Country != entry.data.Country || context.GlobalYear != entry.year || !context.FutureAmendments {
 			return 0, fmt.Errorf("political conditional value changed observer or year")
 		}
-		features, names, err := conditionalPowerFeatures(entry.data, view.GlobalYear, m, action, context)
+		features, err := conditionalPowerValues(entry.data, view.GlobalYear, m, action, context)
 		if err != nil {
 			return 0, err
 		}
@@ -176,11 +211,11 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 		if err != nil {
 			return 0, err
 		}
-		base, _, err := conditionalPowerFeatures(entry.data, view.GlobalYear, m, baseAction, baseContext)
+		base, err := conditionalPowerValues(entry.data, view.GlobalYear, m, baseAction, baseContext)
 		if err != nil {
 			return 0, err
 		}
-		return predict(entry, stage, features, base, names)
+		return predict(entry, stage, features, base, conditionalPowerNames)
 	}
 	return provider, nil
 }
