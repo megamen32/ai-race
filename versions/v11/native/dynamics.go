@@ -221,6 +221,8 @@ type ControlTransferAudit struct {
 	DonorMass, RecipientMass                                  float64
 	AllocationResidual                                        [3]float64
 	AssetResidual                                             [3][3]float64
+	SelectionBoundaryOwner                                    uint64  `json:",omitempty"`
+	SelectionBoundaryCorrection                               float64 `json:",omitempty"`
 }
 
 // The largest old owner absorbs only the rounding discrepancy of an otherwise
@@ -230,7 +232,7 @@ type ControlTransferAudit struct {
 // real microscopic transfers or invent a one-ulp transfer pool.
 func ApplyControlReceiptAudited(p PoliticalCountry, r ControlSelectionReceipt) (PoliticalCountry, ControlTransferAudit, error) {
 	out := p.Clone()
-	audit := ControlTransferAudit{}
+	audit := ControlTransferAudit{SelectionBoundaryOwner: r.BoundaryOwner, SelectionBoundaryCorrection: r.BoundaryCorrection}
 	if len(p.Holders) == 0 || len(r.Old) != len(p.Holders) || len(r.New) != len(p.Holders) {
 		return out, audit, fmt.Errorf("control receipt owner set does not match ledger")
 	}
@@ -240,7 +242,7 @@ func ApplyControlReceiptAudited(p PoliticalCountry, r ControlSelectionReceipt) (
 		old, ok := r.Old[h.ID]
 		next, ok2 := r.New[h.ID]
 		if !ok || !ok2 || old != h.Control || !mechFraction(next) {
-			return out, audit, fmt.Errorf("control receipt does not match owner ledger")
+			return out, audit, fmt.Errorf("control receipt does not match owner ledger: owner=%d old_present=%t new_present=%t receipt_old=%.17g ledger=%.17g target=%.17g", h.ID, ok, ok2, old, h.Control, next)
 		}
 		if !mechFinite(old) || old < 0 {
 			return out, audit, fmt.Errorf("invalid source ownership")

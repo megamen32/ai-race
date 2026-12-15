@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"hash/fnv"
 	"math"
+	"math/big"
 	"sort"
 )
 
@@ -315,8 +316,10 @@ type ControlRecord struct {
 	Control, Return float64
 }
 type ControlSelectionReceipt struct {
-	MassTransferred float64
-	Old, New        map[uint64]float64
+	MassTransferred    float64
+	Old, New           map[uint64]float64
+	BoundaryOwner      uint64  `json:",omitempty"`
+	BoundaryCorrection float64 `json:",omitempty"`
 }
 
 // Selection reallocates the same control mass among the same immutable owners.
@@ -374,10 +377,47 @@ func SelectControl(records []ControlRecord, rate float64) ([]ControlRecord, Cont
 		receipt.MassTransferred = 0
 		return out, receipt, nil
 	}
+	if err := reconcileControlSelectionBoundary(&receipt, ids, total); err != nil {
+		return nil, receipt, err
+	}
 	for i, r := range out {
 		if receipt.Old[r.Owner] > 0 {
 			out[i].Control = receipt.New[r.Owner] * r.Control / receipt.Old[r.Owner]
 		}
 	}
 	return out, receipt, nil
+}
+
+// Reconcile only an invalid upper boundary produced by binary64 accumulation.
+// All representable minority targets remain bitwise unchanged. This introduces
+// no protected minimum, and does not normalize ordinary selection trajectories.
+func reconcileControlSelectionBoundary(receipt *ControlSelectionReceipt, ids []uint64, total float64) error {
+	for _, id := range ids {
+		before := receipt.New[id]
+		if before <= 1 {
+			continue
+		}
+		rest := new(big.Rat)
+		for _, other := range ids {
+			if other != id {
+				rest.Add(rest, new(big.Rat).SetFloat64(receipt.New[other]))
+			}
+		}
+		target, _ := new(big.Rat).Sub(big.NewRat(1, 1), rest).Float64()
+		correction := target - before
+		bound := (8*float64(len(ids)) + 8) * math.Ldexp(1, -52) * total
+		if !mechFraction(target) || !mechFinite(correction) || math.Abs(correction) > bound {
+			return fmt.Errorf("control selection exceeds binary64 roundoff bound")
+		}
+		receipt.New[id] = target
+		receipt.BoundaryOwner = id
+		receipt.BoundaryCorrection = correction
+	}
+	if receipt.BoundaryCorrection != 0 {
+		receipt.MassTransferred = 0
+		for _, id := range ids {
+			receipt.MassTransferred += math.Abs(receipt.New[id]-receipt.Old[id]) / 2
+		}
+	}
+	return nil
 }
