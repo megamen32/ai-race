@@ -47,6 +47,15 @@ def validate_plan(plan, unit_root=Path('/etc/systemd/system')):
             raise ValueError('Successor service lost its frozen source/native binding')
 
 
+
+def write_owner_status(path, value):
+    _atomic_json(path, value)
+    # The handoff needs root for systemd, but progress belongs to the project
+    # owner and must remain readable by ordinary calculation/status commands.
+    owner = path.parent.stat()
+    os.chown(path, owner.st_uid, owner.st_gid)
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--plan',type=Path,required=True)
@@ -71,12 +80,12 @@ def main(argv=None):
             receipt=completed_stage(Path(plan['wait_for_stage']),'continuation')
             if receipt is not None:
                 break
-            _atomic_json(progress,dict(status='waiting_for_complete_continuation_fit',
+            write_owner_status(progress,dict(status='waiting_for_complete_continuation_fit',
                 stage=plan['wait_for_stage'],updated_unix=time.time(),
                 llm_workers=0,scientific_valid=False))
             time.sleep(20)
         validate_plan(plan)
-        _atomic_json(progress,dict(status='switching_verified_stage_boundary',
+        write_owner_status(progress,dict(status='switching_verified_stage_boundary',
             prior_stage=receipt,updated_unix=time.time(),llm_workers=0,scientific_valid=False))
         subprocess.run(['systemctl','stop',*UNITS],check=True,timeout=100)
         for unit,item in plan['units'].items():
@@ -98,8 +107,8 @@ def main(argv=None):
             status='successor_services_activated',plan_sha256=file_sha256(plan_path),
             prior_stage=receipt,units=observations,updated_unix=time.time(),
             llm_workers=0,scientific_valid=False)
-        _atomic_json(receipt_path,result)
-        _atomic_json(progress,result)
+        write_owner_status(receipt_path,result)
+        write_owner_status(progress,result)
         print(json.dumps(result,sort_keys=True))
     return 0
 

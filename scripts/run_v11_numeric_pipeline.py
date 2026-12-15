@@ -84,6 +84,8 @@ def run_child(command, folder, kind, state, progress_path):
     if already:
         return already
     folder.mkdir(parents=True, exist_ok=True)
+    for key in ('stage_progress','last_case_id','last_path_update_unix','fitted_artifacts_written','substage'):
+        state.pop(key,None)
     state.update(status='running', current_directory=str(folder),
         current_stage=kind, command=command, updated_unix=time.time())
     _atomic_json(progress_path, state)
@@ -93,8 +95,28 @@ def run_child(command, folder, kind, state, progress_path):
                 OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', PYTHONUNBUFFERED='1'))
         state['child_pid'] = process.pid
         _atomic_json(progress_path, state)
-        code = process.wait()
+        while True:
+            try:
+                code = process.wait(timeout=15)
+                break
+            except subprocess.TimeoutExpired:
+                # The stage can take hours. Keep the parent status alive and
+                # expose its actual child denominator instead of an old timestamp.
+                child_path = folder/'progress.json'
+                child = strict_json(child_path.read_bytes()) if child_path.exists() else {}
+                state.update(updated_unix=time.time(), heartbeat_unix=time.time(),
+                    child_process_alive=True,
+                    stage_progress={k:child[k] for k in ('status','finished','planned','failed') if k in child},
+                    substage='fitting' if (folder/'summary.json').exists() else 'trajectories')
+                if child_path.exists():
+                    state['last_path_update_unix'] = child_path.stat().st_mtime
+                if isinstance(child.get('last'),dict):
+                    state['last_case_id'] = child['last'].get('case_id')
+                if state['substage']=='fitting':
+                    state['fitted_artifacts_written'] = len(list((folder/'fits').glob('H*.json.gz')))
+                _atomic_json(progress_path, state)
     state.pop('child_pid', None)
+    state.pop('child_process_alive', None)
     if code:
         raise RuntimeError(f'Numerical {kind} stage exited {code}; all case receipts retained in {folder}')
     receipt = completed_stage(folder, kind)

@@ -27,3 +27,7 @@ The currently running first continuation iteration uses its frozen source and na
 Independent conditional-utility and continuation accuracy remain unresolved. Training completion and the registered policy-iteration cap do not establish convergence. No scientific inference may use these development paths.
 
 Evidence: [results](../versions/v11/results/exact-acceleration-20261215/).
+
+## Visible liveness
+
+The numerical controller now refreshes its parent progress every15 seconds with the active child denominator and an explicit trajectory/fitting substage. Earlier parent timestamps advanced only at stage boundaries, even while the child completed new paths. scripts/status_v11_numeric.py reads both the active systemd state and actual child counters, including during an older frozen stage. The root-only service handoff leaves its status readable by the project owner.
