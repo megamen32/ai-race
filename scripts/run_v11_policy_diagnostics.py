@@ -24,6 +24,7 @@ from versions.v11.control_width import validate_control_path
 from run_v11_value_training import requests as training_requests,INPUTS
 from run_v11_conditional_training import model_index
 from run_v11_numeric_pipeline import completed_stage
+from report_v11_policy_diagnostics import publish as publish_diagnostics
 
 VARIANTS=('fit0','fit1','action_refinement')
 
@@ -115,7 +116,8 @@ def run_iteration(qfolder,out,native,iteration,paths,workers,timeout):
         input_sha256={**INPUTS,'versions/v11/protocol.json':file_sha256(ROOT/'versions/v11/protocol.json')},
         source_sha256={p:file_sha256(ROOT/p) for p in ('scripts/run_v11_policy_diagnostics.py',
             'scripts/run_v11_value_training.py','scripts/run_v11_conditional_training.py',
-            'scripts/run_v11_numeric_pipeline.py','versions/v11/engine.py','versions/v11/control_width.py')},
+            'scripts/run_v11_numeric_pipeline.py','scripts/report_v11_policy_diagnostics.py',
+            'versions/v11/engine.py','versions/v11/control_width.py')},
         requests=[{k:v for k,v in r.items() if k!='Economic'} for r in cases],
         scientific_valid=False,full_solver_benchmark=False,
         scope='paired development sensitivity, complete60-year outcomes and actual control/fiscal paths')
@@ -154,6 +156,7 @@ def run_iteration(qfolder,out,native,iteration,paths,workers,timeout):
             scope='development only; no independent reference scale, power, numerical eligibility or regime superiority claim')
         _atomic_json(out/'summary.json',summary)
         _atomic_json(out/'progress.json',{k:v for k,v in summary.items() if k not in ('receipts','paired_sensitivities')})
+        publish_diagnostics(out,out/'control-report',plot=True)
         return summary
 
 
