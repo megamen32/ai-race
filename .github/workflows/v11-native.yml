@@ -8,6 +8,8 @@ on:
       - "scripts/*v11*.py"
       - "docs/v11*"
       - ".github/workflows/v11-native.yml"
+      - "requirements-v10.txt"
+      - "requirements-v11.txt"
   push:
     branches: [main]
     paths:
@@ -15,6 +17,8 @@ on:
       - "tests/test_v11*"
       - "scripts/*v11*.py"
       - ".github/workflows/v11-native.yml"
+      - "requirements-v10.txt"
+      - "requirements-v11.txt"
   workflow_dispatch:
 
 permissions:
@@ -41,7 +45,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pinned statistical dependencies
-        run: python -m pip install -r requirements-v10.txt
+        run: python -m pip install -r requirements-v11.txt
       - name: Verify native components and funding-domain witness
         working-directory: versions/v11/native
         run: |
