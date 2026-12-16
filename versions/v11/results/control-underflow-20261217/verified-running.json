@@ -1,5 +1,5 @@
 {
-  "checked_at_moscow": "2026-12-17T02:42:49+03:00",
+  "checked_at_moscow": "2026-12-17T02:48:45+03:00",
   "scientific_valid": false,
   "llm_workers": 0,
   "progress": {
@@ -9,43 +9,28 @@
       "current_stage": "continuation",
       "stage_progress": {
         "failed": 0,
-        "finished": 250,
+        "finished": 472,
         "planned": 1152,
         "status": "running"
       },
-      "heartbeat_unix": 1797464566.3072271,
-      "completed_stages": [
-        {
-          "stage": "initial_continuation",
-          "iteration": null,
-          "planned": 1152,
-          "finished": 1152,
-          "failed": 0,
-          "unresolved_holdout_case_ids": []
-        },
-        {
-          "stage": "conditional",
-          "iteration": 5,
-          "planned": 5760,
-          "finished": 5760,
-          "failed": 1,
-          "unresolved_holdout_case_ids": [
-            "holdout-d006-n4-H-r0-p00000-focal-y0to0"
-          ]
-        }
-      ]
+      "heartbeat_unix": 1797464912.4859092
     },
     "V5": {
       "status": "running",
-      "finished": 251,
+      "finished": 482,
       "planned": 1152,
       "failed": 0
     },
     "control5": {
       "status": "running",
-      "finished": 29,
+      "finished": 31,
       "planned": 54,
       "failed": 0
+    },
+    "control_supervisor": {
+      "status": "resuming_frozen_iteration",
+      "iteration": 5,
+      "retained_progress": "/srv/storage/ai-race/runs/v11-numerical-supervision-heldout-20261217/policy-diagnostics/iteration-05/progress.json"
     },
     "checkpoints": {
       "status": "waiting_for_policy_and_continuation",
@@ -53,7 +38,7 @@
     },
     "opening4": {
       "status": "running",
-      "finished": 253,
+      "finished": 271,
       "planned": 288,
       "failed": 0
     },
@@ -62,5 +47,6 @@
       "iteration": 20
     }
   },
-  "service_state": "MainPID=608213\nControlGroup=/system.slice/ai-race-v11-numeric-pipeline.service\nId=ai-race-v11-numeric-pipeline.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=637755\nControlGroup=/system.slice/ai-race-v11-checkpoint-audits.service\nId=ai-race-v11-checkpoint-audits.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=0\nControlGroup=\nId=ai-race-v11-policy-diagnostics.service\nActiveState=failed\nUnitFileState=enabled\n\nMainPID=637771\nControlGroup=/system.slice/ai-race-v11-opening-final-audit.service\nId=ai-race-v11-opening-final-audit.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=2439773\nControlGroup=/system.slice/ai-race-v11-opening-audits.service\nId=ai-race-v11-opening-audits.service\nActiveState=active\nUnitFileState=enabled\n"
+  "service_state": "MainPID=608213\nControlGroup=/system.slice/ai-race-v11-numeric-pipeline.service\nId=ai-race-v11-numeric-pipeline.service\nActiveState=active\nSubState=running\nUnitFileState=enabled\n\nMainPID=637755\nControlGroup=/system.slice/ai-race-v11-checkpoint-audits.service\nId=ai-race-v11-checkpoint-audits.service\nActiveState=active\nSubState=running\nUnitFileState=enabled\n\nMainPID=671830\nControlGroup=/system.slice/ai-race-v11-policy-diagnostics.service\nId=ai-race-v11-policy-diagnostics.service\nActiveState=active\nSubState=running\nUnitFileState=enabled\n\nMainPID=2439773\nControlGroup=/system.slice/ai-race-v11-opening-audits.service\nId=ai-race-v11-opening-audits.service\nActiveState=active\nSubState=running\nUnitFileState=enabled\n\nMainPID=637771\nControlGroup=/system.slice/ai-race-v11-opening-final-audit.service\nId=ai-race-v11-opening-final-audit.service\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+  "diagnostic_children": " 672381       00:49 00:00:48 v11-native-beaa\n 672391       00:48 00:00:48 v11-native-beaa\n 676010       00:13 00:00:13 v11-native-beaa\n 676202       00:11 00:00:11 v11-native-beaa\n"
 }
