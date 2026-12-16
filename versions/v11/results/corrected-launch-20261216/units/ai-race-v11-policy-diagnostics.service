@@ -1,0 +1,19 @@
+[Unit]
+Description=AI Race v11 corrected numerical calculation without LLM
+After=network.target
+[Service]
+Type=simple
+User=roomhacker
+WorkingDirectory=/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/source-2272cf6
+ExecStart=/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/venv-v10-width/bin/python /home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/source-2272cf6/scripts/run_v11_policy_diagnostics.py --pipeline-run /home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/pipeline --out /home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/policy-diagnostics --native-bin /home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/source-2272cf6/out/compiled/v11/v11-native-beaaa1a4e23cef3aa4d5426e9393576056c96cfb02b83a4bfb87bf9c473f936f --workers 4 --paths 1 --iterations 20 --start-iteration 4
+Environment=GOMAXPROCS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+CPUQuota=400%
+MemoryMax=12G
+TasksMax=96
+Nice=10
+Restart=on-abnormal
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=30
+[Install]
+WantedBy=multi-user.target
