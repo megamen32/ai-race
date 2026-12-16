@@ -18,7 +18,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
-from v11_conditional_completion import check_unresolved_report
+from v11_conditional_completion import check_unresolved_report, unresolved_holdout_cases
 from versions.v11.engine import (NativeEngine, file_sha256, object_sha256,
     strict_json, _atomic_json, _immutable_json, _exclusive_lock)
 
@@ -33,9 +33,14 @@ def completed_stage(folder: Path, report_kind: str):
     report_path = folder / 'fits' / 'report.json'
     if not report_path.exists():
         if summary['failed']:
-            # A stopped cohort cannot wait forever for a report that no process
-            # is producing. Explicit development fitting must finish first.
-            raise ValueError('Conditional failures require an explicit complete-training development report')
+            try:
+                plan=strict_json((folder/'plan.json').read_bytes())
+            except (OSError,ValueError) as error:
+                raise ValueError('Missing source manifest for failed holdout') from error
+            unresolved_holdout_cases(plan,summary,allow=True)
+            # Complete training is still being fitted. Observers wait; their
+            # parent loop independently checks for a failed source pipeline.
+            # No completed model or precision certificate is returned here.
         return None
     # report.json precedes policies-index.json in the conditional fitter.
     # Hold a shared fit lock while verifying the complete publication, so

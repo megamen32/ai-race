@@ -69,6 +69,17 @@ class ConditionalDevelopmentCompletionTests(unittest.TestCase):
         (folder/'plan.json').write_bytes(encoded(plan));(folder/'summary.json').write_bytes(encoded(summary))
         return summary,report
 
+    def test_eligible_development_fitting_is_pending_until_report_is_published(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp);self.make_report(folder)
+            self.assertIsNone(pipeline.completed_stage(folder,'conditional'))
+            summary=json.loads((folder/'summary.json').read_bytes())
+            summary['receipts'][0]['status']='failed';summary['receipts'][0]['failure']='training failed'
+            summary['failed']=2
+            (folder/'summary.json').write_bytes(encoded(summary))
+            with self.assertRaises(ValueError):
+                pipeline.completed_stage(folder,'conditional')
+
     def test_incomplete_holdout_cannot_be_promoted_or_omitted(self):
         for field in ('holdout_complete','independent_holdout_precision_passed','coverage_passed','scientific_valid','checks','unresolved_holdout'):
             with self.subTest(field=field),tempfile.TemporaryDirectory() as tmp:
