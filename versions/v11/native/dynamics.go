@@ -224,6 +224,7 @@ type ControlTransferAudit struct {
 	SelectionBoundaryOwner                                    uint64                 `json:",omitempty"`
 	SelectionBoundaryCorrection                               float64                `json:",omitempty"`
 	UsageSubnormalResiduals                                   []ControlUsageRounding `json:",omitempty"`
+	ReassignedFromOwner                                       uint64                 `json:",omitempty"`
 }
 
 // The largest old owner absorbs only the rounding discrepancy of an otherwise
@@ -287,6 +288,21 @@ func ApplyControlReceiptAudited(p PoliticalCountry, r ControlSelectionReceipt) (
 	}
 	flows[anchor], _ = new(big.Rat).Neg(nonAnchorSum).Float64()
 	anchorOld := p.Holders[anchor].Control
+	if flows[anchor] < -anchorOld {
+		// The old-largest owner can lose nearly everything. It then has no
+		// representable room to absorb the balanced pool's rounding residual.
+		// Keep every stored target unchanged and use the largest target owner
+		// for the numerical balancing row instead. Ordinary valid transfers
+		// retain their original arithmetic, including their original anchor.
+		previous := anchor
+		anchor, flows = reanchorControlTransfer(p, r)
+		if anchor == previous {
+			return out, audit, fmt.Errorf("ownership overdraw has no alternative numerical anchor")
+		}
+		audit.ReassignedFromOwner = p.Holders[previous].ID
+		audit.AnchorOwner = p.Holders[anchor].ID
+		anchorOld = p.Holders[anchor].Control
+	}
 	audit.AnchorRoundingResidual = (r.New[audit.AnchorOwner] - anchorOld) - flows[anchor]
 	if !mechFinite(flows[anchor]) || math.Abs(audit.AnchorRoundingResidual) > audit.RoundoffBound || flows[anchor] < -anchorOld-audit.RoundoffBound {
 		return out, audit, fmt.Errorf("anchor transfer cannot reconcile selection within machine roundoff")
@@ -320,7 +336,7 @@ func ApplyControlReceiptAudited(p PoliticalCountry, r ControlSelectionReceipt) (
 		if lostFraction > 1 {
 			// No silent clamp: an overdraw, even if a rounded control target
 			// passed its mass check, needs a better numerical representation.
-			return out, audit, fmt.Errorf("balanced ownership donor is overdrawn")
+			return out, audit, fmt.Errorf("balanced ownership donor is overdrawn: owner=%d index=%d anchor=%d old=%.17g next=%.17g flow=%.17g fraction=%.17g mass_residual=%.17g bound=%.17g targets=%v source=%v", h.ID, i, anchor, h.Control, next, flows[i], lostFraction, audit.TargetMassResidual, audit.RoundoffBound, r.New, r.Old)
 		}
 		retainedFraction := next / h.Control
 		for d := 0; d < 3; d++ {

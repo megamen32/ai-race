@@ -63,7 +63,7 @@ def run_case(request,native,folder,plan_sha,timeout):
         _atomic_bytes(folder/'invalid-output.bin',process.stdout);raise
     if (process.returncode==0)!=(result['Status']=='complete'):raise ValueError('Native conditional exit status contradicts its receipt')
     _atomic_bytes(payload,gzip.compress(encoded(result),mtime=0))
-    saved=dict(schema='ai-race-v11/conditional-training-case/1',plan_sha256=plan_sha,request_sha256=request_sha,native_sha256=native.sha256,gzip_sha256=file_sha256(payload),case_id=request['CaseID'],world_id=request['WorldID'],split=request['Split'],width=request['Width'],horizon=result['BehavioralHorizon'],iteration=request['Iteration'],status=result['Status'],failure=result['Failure'],rows=len(result['Rows']),captured_by_stage=result['CapturedByStage'],elapsed_seconds=time.monotonic()-started,scientific_valid=False)
+    saved=dict(schema='ai-race-v11/conditional-training-case/1',plan_sha256=plan_sha,request_sha256=request_sha,native_sha256=native.sha256,gzip_sha256=file_sha256(payload),case_id=request['CaseID'],world_id=request['WorldID'],split=request['Split'],width=request['Width'],horizon=result['BehavioralHorizon'],iteration=request['Iteration'],status=result['Status'],failure=result['Failure'],rows=len(result.get('Rows') or []),captured_by_stage=result['CapturedByStage'],elapsed_seconds=time.monotonic()-started,scientific_valid=False)
     _atomic_json(receipt,saved);return saved
 
 def main(argv=None):
