@@ -111,6 +111,29 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 			return 1
 		}
 		return 0
+	case "audit-opening-conditional":
+		var request OpeningAuditRequest
+		decoder := json.NewDecoder(io.LimitReader(in, 64<<20))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&request); err != nil {
+			fmt.Fprintln(errors, err)
+			return 2
+		}
+		var extra any
+		if err := decoder.Decode(&extra); err != io.EOF {
+			fmt.Fprintln(errors, "exactly one opening component audit request required")
+			return 2
+		}
+		report, cause := RunOpeningConditionalAudit(request)
+		if err := json.NewEncoder(out).Encode(report); err != nil {
+			fmt.Fprintln(errors, err)
+			return 1
+		}
+		if cause != nil {
+			fmt.Fprintln(errors, cause)
+			return 1
+		}
+		return 0
 	case "train-conditional-path":
 		var request ConditionalTrainingRequest
 		decoder := json.NewDecoder(io.LimitReader(in, 64<<20))
@@ -197,7 +220,7 @@ func RunNativeCommand(args []string, in io.Reader, out, errors io.Writer) int {
 		}
 		return 0
 	case "capabilities":
-		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "audit-scheduled-tail", "audit-domain-path", "train-value-path", "train-conditional-path", "predict-value-forest", "inspect-numerical-policy", "run-evaluated-path", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "conditional_private_value_provider_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
+		value := map[string]any{"schema": "ai-race-v11-native-capabilities/1", "scope": "component_audit", "commands": []string{"audit-economy", "audit-scheduled-tail", "audit-domain-path", "train-value-path", "train-conditional-path", "audit-opening-conditional", "predict-value-forest", "inspect-numerical-policy", "run-evaluated-path", "capabilities"}, "scientific_run_available": false, "complete_solver_benchmark_available": false, "fiscal_rule": DomesticFundingContract, "fiscal_metric_columns": 255, "annual_component_adapter_available": true, "conditional_private_value_provider_available": true, "control_width_contract": ControlWidthContract, "control_width_endpoints_per_country": 61, "control_floor": 0., "production_posterior_calibrated": SimulationPosteriorStatus().PosteriorCalibrated}
 		if err := json.NewEncoder(out).Encode(value); err != nil {
 			fmt.Fprintln(errors, err)
 			return 1

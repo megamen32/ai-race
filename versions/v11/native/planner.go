@@ -11,7 +11,6 @@ import (
 	"errors"
 	"fmt"
 	"math"
-	"reflect"
 	"strconv"
 )
 
@@ -267,7 +266,11 @@ func plannerSample(m RolloutModel, view PlannerObservation, player int, draws Pl
 	if err = plannerObservationValid(observed); err != nil {
 		return nil, observed, err
 	}
-	if observed.GlobalYear != view.GlobalYear || observed.InformationKey != view.InformationKey || !reflect.DeepEqual(observed.Data, view.Data) {
+	equal, err := samePlannerObservationData(observed.Data, view.Data, view.GlobalYear)
+	if err != nil {
+		return nil, observed, err
+	}
+	if observed.GlobalYear != view.GlobalYear || observed.InformationKey != view.InformationKey || !equal {
 		return nil, observed, errors.New("posterior sample changed known facts or leaked a different information/year view")
 	}
 	return state, observed, nil

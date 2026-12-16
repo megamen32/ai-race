@@ -131,7 +131,7 @@ func NewSimulationRolloutModel(m *SimulationModel, options SimulationRolloutOpti
 			if err != nil {
 				return transition, err
 			}
-			s.prepared, err = PrepareSimulationYear(step.Next, m, address)
+			s.prepared, err = PreparePlanningObservation(step.Next, m, address)
 			if err != nil {
 				return transition, err
 			}

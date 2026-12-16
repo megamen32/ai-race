@@ -179,7 +179,7 @@ func evaluateTrainingRoot(key TrainingSampleKey, view PlannerObservation, root S
 			if e != nil {
 				return r, e
 			}
-			current, e = PrepareSimulationYear(step.Next, m, address)
+			current, e = PreparePlanningObservation(step.Next, m, address)
 			if e != nil {
 				return r, e
 			}

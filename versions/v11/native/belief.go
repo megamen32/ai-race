@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"reflect"
 	"strings"
 )
 
@@ -191,7 +190,11 @@ func CheckSimulationBeliefKnownFacts(view PlannerObservation, s SimulationState)
 	if err != nil {
 		return err
 	}
-	if again.GlobalYear != view.GlobalYear || again.InformationKey != view.InformationKey || !reflect.DeepEqual(again.Data, view.Data) {
+	equal, err := samePlannerObservationData(again.Data, view.Data, view.GlobalYear)
+	if err != nil {
+		return err
+	}
+	if again.GlobalYear != view.GlobalYear || again.InformationKey != view.InformationKey || !equal {
 		return fmt.Errorf("belief sample changed a known public or own-private fact")
 	}
 	return nil

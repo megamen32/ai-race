@@ -1,5 +1,7 @@
 # v11 native implementation: readiness and remaining gates
 
+Latest implementation correction: [current-signal history and audited restart, 16 December](v11-information-boundary-recovery-20261216.md). Corrected numerical training resumes at iteration 4; scientific execution remains blocked.
+
 **Status: component implementation; scientific execution remains blocked.**
 The focused prerun amendments are recorded in [PR 19](https://github.com/megamen32/ai-race/pull/19), commit [71daf371](https://github.com/megamen32/ai-race/commit/71daf371f3706e5e6d9c6eb8a9ca069c7f21b591). This report concerns the subsequent native implementation, not a completed v11 study or a D/T/H result.
 

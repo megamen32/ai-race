@@ -165,6 +165,8 @@ def main(argv=None):
     parser.add_argument('--workers', type=int, default=32)
     parser.add_argument('--paths', type=int, default=1)
     parser.add_argument('--iterations', type=int, default=20)
+    parser.add_argument('--start-iteration', type=int, default=1)
+    parser.add_argument('--warm-start-policy-run', type=Path)
     parser.add_argument('--candidates-per-stage', type=int, default=2)
     parser.add_argument('--paths-per-label', type=int, default=1)
     args = parser.parse_args(argv)
@@ -172,6 +174,10 @@ def main(argv=None):
         parser.error('Numerical worker, sample or policy-iteration bound is invalid')
     if not 1 <= args.candidates_per_stage <= 16 or not 1 <= args.paths_per_label <= 4096:
         parser.error('Conditional label work bound is invalid')
+    if not 1 <= args.start_iteration <= args.iterations:
+        parser.error('Start iteration must be within the original 20-iteration cap')
+    if (args.start_iteration > 1) != (args.warm_start_policy_run is not None):
+        parser.error('A later start requires an explicit frozen starting policy; iteration 1 uses bootstrap')
     out = args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
     initial = args.initial_continuation_run.resolve()
     native = NativeEngine(args.native_bin)
@@ -179,7 +185,9 @@ def main(argv=None):
         raise ValueError('A source-bound frozen native executable is required')
     plan = dict(schema='ai-race-v11/numerical-pipeline-plan/1',
         initial_continuation_run=str(initial), native=native.identity,
-        paths_per_cell=args.paths, iterations=args.iterations,
+        paths_per_cell=args.paths, iterations=args.iterations, start_iteration=args.start_iteration,
+        warm_start_policy_run=str(args.warm_start_policy_run.resolve()) if args.warm_start_policy_run else None,
+        warm_start_scope='Starting strategy only; earlier conditional labels are not reused or certified',
         candidates_per_stage=args.candidates_per_stage, paths_per_label=args.paths_per_label,
         root_years=[0,10,20,40,59], reporting_years=60,
         scientific_valid=False, llm_workers=0,
@@ -207,7 +215,15 @@ def main(argv=None):
             state['completed_stages'].append(dict(stage='initial_continuation', **receipt))
             continuation_dir = initial/'fits'
             policy_dir = None
-            for iteration in range(1, args.iterations+1):
+            if args.warm_start_policy_run:
+                warm_run=args.warm_start_policy_run.resolve()
+                warm_receipt=completed_stage(warm_run,'conditional')
+                if warm_receipt is None:
+                    raise ValueError('Frozen starting policy is incomplete')
+                policy_dir=warm_run/'fits'
+                state['starting_policy']=dict(scope='strategy initialization only',
+                    earlier_labels_reused=False,source=str(warm_run),receipt=warm_receipt)
+            for iteration in range(args.start_iteration, args.iterations+1):
                 state['iteration'] = iteration
                 qfolder = out/f'iteration-{iteration:02d}'/'conditional'
                 command = [sys.executable, str(ROOT/'scripts/run_v11_conditional_training.py'),
