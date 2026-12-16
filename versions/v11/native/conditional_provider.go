@@ -29,6 +29,7 @@ type conditionalCachedObservation struct {
 	data                       SimulationDecisionData
 	year                       int
 	baselinePrediction         *conditionalBaselinePrediction
+	actionForest               *specializedValueForest
 }
 
 func sameConditionalFeatureBits(a, b []float64) bool {
@@ -113,21 +114,26 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 		if e != nil {
 			return conditionalCachedObservation{}, e
 		}
-		potential, e := PermittedContinuationPotential(view, m)
+		data := view.Data.(SimulationDecisionData) // verified by conditionalBaseFeatures
+		potential, e := permittedContinuationPotential(data, view.GlobalYear, m)
 		if e != nil {
 			return conditionalCachedObservation{}, e
 		}
 		scale := math.Max(1, math.Abs(potential))
-		detached, e := annualDetachedObservation(view)
-		if e != nil {
-			return conditionalCachedObservation{}, e
-		}
+		detached := annualCloneVerifiedObservation(view, data)
 		entry := conditionalCachedObservation{features: features, names: names, potential: potential, scale: scale, baseline: potential + scale*residual, data: detached.Data.(SimulationDecisionData), year: view.GlobalYear, baselinePrediction: &conditionalBaselinePrediction{}}
 		if !gameFinite(entry.baseline) {
 			return entry, fmt.Errorf("nonfinite conditional baseline value")
 		}
 		if len(cache) >= 512 {
 			cache = map[string]conditionalCachedObservation{}
+		}
+		// At most one root index per original tree (maximum256). Reuse only
+		// the initial observation-only prefix; all later comparisons still
+		// execute in the original forest with its exact summation order.
+		entry.actionForest, e = stages[stage].gain.specializeBase(features, 256)
+		if e != nil {
+			return conditionalCachedObservation{}, e
 		}
 		cache[key] = entry
 		return entry, nil
@@ -141,7 +147,13 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 			}
 			checkedNames[stage] = true
 		}
-		gain, err := forest.predictParts(entry.features, features)
+		predictAction := func(action []float64) (float64, error) {
+			if entry.actionForest != nil {
+				return entry.actionForest.predictAction(action)
+			}
+			return forest.predictParts(entry.features, action)
+		}
+		gain, err := predictAction(features)
 		if err != nil {
 			return 0, err
 		}
@@ -151,7 +163,7 @@ func NewConditionalValueProvider(m *SimulationModel, a ConditionalPolicyArtifact
 		memo := entry.baselinePrediction
 		zero := memo.value
 		if !memo.initialized || !sameConditionalFeatureBits(memo.features, baseline) {
-			zero, err = forest.predictParts(entry.features, baseline)
+			zero, err = predictAction(baseline)
 			if err != nil {
 				return 0, err
 			}

@@ -111,12 +111,19 @@ func (f *frozenValueForest) predictFeatures(features []float64) (float64, error)
 // Separate immutable observation features from short per-action features, so
 // hundreds of candidates do not repeatedly copy the same public history.
 func (f *frozenValueForest) predictParts(base, action []float64) (float64, error) {
+	return f.predictPartsFrom(base, action, nil)
+}
+
+func (f *frozenValueForest) predictPartsFrom(base, action []float64, roots []int) (float64, error) {
 	if f == nil || len(base)+len(action) != f.artifact.FeatureCount {
 		return 0, fmt.Errorf("value-forest feature dimension differs")
 	}
 	value := 0.
-	for _, tree := range f.trees {
+	for k, tree := range f.trees {
 		index := 0
+		if roots != nil {
+			index = roots[k]
+		}
 		for tree[index].Feature >= 0 {
 			node := tree[index]
 			x := 0.
@@ -147,6 +154,12 @@ func PermittedContinuationPotential(view PlannerObservation, m *SimulationModel)
 	if err != nil {
 		return 0, err
 	}
+	return permittedContinuationPotential(data, view.GlobalYear, m)
+}
+
+// Internal callers must first validate the exact observation and history.
+// Reusing those verified facts avoids serializing the same immutable view twice.
+func permittedContinuationPotential(data SimulationDecisionData, year int, m *SimulationModel) (float64, error) {
 	if m == nil || m.Normalization != FrozenUtilityNormalization() {
 		return 0, fmt.Errorf("continuation potential requires the common monetary units")
 	}
@@ -154,11 +167,11 @@ func PermittedContinuationPotential(view PlannerObservation, m *SimulationModel)
 	p := data.Countries[c]
 	control := p.Holders[data.Actor].Control
 	beta := m.Param("discount")
-	if err = gameDiscount(beta); err != nil {
+	if err := gameDiscount(beta); err != nil {
 		return 0, err
 	}
-	income := control * math.Max(0, 1-m.Economy.Country[c][EconOrdinary]-2*m.Economy.Constants[EconFund]) * EconomicOutput(data.Economy, c, view.GlobalYear, &m.Economy)
-	cash, err := MoneyFlowUtility(income, view.GlobalYear, m.Normalization)
+	income := control * math.Max(0, 1-m.Economy.Country[c][EconOrdinary]-2*m.Economy.Constants[EconFund]) * EconomicOutput(data.Economy, c, year, &m.Economy)
+	cash, err := MoneyFlowUtility(income, year, m.Normalization)
 	if err != nil {
 		return 0, err
 	}
@@ -166,7 +179,7 @@ func PermittedContinuationPotential(view PlannerObservation, m *SimulationModel)
 	if p.Leader == data.Actor {
 		power += m.Param("office_value")
 	}
-	office, err := MoneyFlowUtility(m.Normalization.InitialScale*power, view.GlobalYear, m.Normalization)
+	office, err := MoneyFlowUtility(m.Normalization.InitialScale*power, year, m.Normalization)
 	if err != nil {
 		return 0, err
 	}
@@ -197,7 +210,7 @@ func NewFittedContinuation(m *SimulationModel, a ValueForestArtifact) (Continuat
 		if err != nil {
 			return nil, err
 		}
-		potential, err := PermittedContinuationPotential(view, m)
+		potential, err := permittedContinuationPotential(view.Data.(SimulationDecisionData), view.GlobalYear, m)
 		if err != nil {
 			return nil, err
 		}

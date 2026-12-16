@@ -30,6 +30,9 @@ type InvestmentDecisionOptions struct {
 	commit       func(stage string, action InvestmentAction) error
 	forcedRights *InvestmentAction
 	condition    *PlanningInvestmentCondition
+	// Native annual adapter consumes the already sanitized move and its
+	// original identity. Public callbacks retain the defensive clone boundary.
+	knownValue func(int, string, InvestmentAction, string) (float64, error)
 }
 
 type InvestmentStageDecisionReceipt struct {
@@ -242,7 +245,12 @@ func (c *investmentDecisionContext) value(actor int, stage string, a InvestmentA
 	if cached, ok := c.cache[key]; ok {
 		return cached, nil
 	}
-	v, err := c.opts.Value(actor, stage, investmentDecisionClone(visible))
+	var v float64
+	if c.opts.knownValue != nil {
+		v, err = c.opts.knownValue(actor, stage, visible, id)
+	} else {
+		v, err = c.opts.Value(actor, stage, investmentDecisionClone(visible))
+	}
 	if err != nil {
 		return 0, fmt.Errorf("%s observer%d: %w", stage, c.p.Holders[actor].ID, err)
 	}
@@ -897,7 +905,7 @@ func ChooseInvestments(s SimulationState, m *SimulationModel, opts InvestmentDec
 		receipt.CandidateCap = 512
 		receipt.MoneyUnits = 32
 	}
-	if m == nil || opts.Country < 0 || opts.Country > 2 || opts.Value == nil || !opts.FundingProvided || s.Year < 0 {
+	if m == nil || opts.Country < 0 || opts.Country > 2 || (opts.Value == nil && opts.knownValue == nil) || !opts.FundingProvided || s.Year < 0 {
 		return InvestmentAction{}, receipt, fmt.Errorf("explicit country, value callback and stage1 funding required")
 	}
 	if m.Normalization != FrozenUtilityNormalization() {

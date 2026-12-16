@@ -1,0 +1,33 @@
+File: native.test
+Type: cpu
+Time: Dec 16, 2026 at 7:47pm (MSK)
+Duration: 33.37s, Total samples = 33.24s (99.62%)
+Showing nodes accounting for 18.73s, 56.35% of 33.24s total
+Dropped 443 nodes (cum <= 0.17s)
+Showing top 25 nodes out of 197
+      flat  flat%   sum%        cum   cum%
+     3.84s 11.55% 11.55%      4.23s 12.73%  ai-race/versions/v11/native.(*frozenValueForest).predictPartsFrom
+     2.32s  6.98% 18.53%      2.32s  6.98%  crypto/sha256.block
+     1.33s  4.00% 22.53%      1.33s  4.00%  runtime.memmove
+     0.87s  2.62% 25.15%      3.66s 11.01%  runtime.mallocgc
+     0.79s  2.38% 27.53%      0.79s  2.38%  runtime.duffcopy
+     0.72s  2.17% 29.69%      3.55s 10.68%  strconv.genericFtoa
+     0.71s  2.14% 31.83%      1.52s  4.57%  ai-race/versions/v11/native.featureHistoryNode
+     0.65s  1.96% 33.78%      0.65s  1.96%  strconv.ryuDigits32
+     0.59s  1.77% 35.56%      0.59s  1.77%  runtime.memclrNoHeapPointers
+     0.58s  1.74% 37.30%      0.61s  1.84%  strconv.fmtF
+     0.57s  1.71% 39.02%      3.48s 10.47%  ai-race/versions/v11/native.permittedLaggedHistory
+     0.54s  1.62% 40.64%      0.54s  1.62%  aeshashbody
+     0.54s  1.62% 42.27%      5.74s 17.27%  encoding/json.structEncoder.encode
+     0.52s  1.56% 43.83%      1.24s  3.73%  strconv.ryuDigits
+     0.45s  1.35% 45.19%      0.45s  1.35%  math.archExp
+     0.44s  1.32% 46.51%      0.92s  2.77%  runtime.scanobject
+     0.42s  1.26% 47.77%      2.15s  6.47%  fmt.(*pp).doPrintf
+     0.42s  1.26% 49.04%      1.57s  4.72%  runtime.growslice
+     0.42s  1.26% 50.30%      0.42s  1.26%  runtime.nextFreeFast (inline)
+     0.37s  1.11% 51.41%      2.03s  6.11%  ai-race/versions/v11/native.conditionalInvestmentValues
+     0.34s  1.02% 52.44%      0.65s  1.96%  ai-race/versions/v11/native.gameFinite (partial-inline)
+     0.33s  0.99% 53.43%      1.62s  4.87%  fmt.(*pp).printArg
+     0.33s  0.99% 54.42%      0.33s  0.99%  math.IsInf (partial-inline)
+     0.32s  0.96% 55.39%      0.35s  1.05%  runtime.findObject
+     0.32s  0.96% 56.35%      1.93s  5.81%  strconv.ryuFtoaShortest

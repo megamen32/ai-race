@@ -58,3 +58,43 @@ func TestPrivateProposerScreenPreservesAdoptedMovesAndPhysicalOutcomes(t *testin
 		}
 	}
 }
+
+func TestKnownInvestmentIdentityPreservesCallbacksAndChoices(t *testing.T) {
+	s, m := decisionFixture(t, 20, .1)
+	var ordinary, forwarded []string
+	value := func(actor int, stage string, a InvestmentAction) (float64, error) {
+		return a.Transparency + a.CentralMove + a.Autonomy[actor]/2 - a.OwnMove[actor]/3, nil
+	}
+	o := decisionOptions(func(actor int, stage string, a InvestmentAction) (float64, error) {
+		id, err := investmentDecisionID(a, s.Countries[0])
+		if err != nil {
+			return 0, err
+		}
+		ordinary = append(ordinary, stage+"/"+id)
+		return value(actor, stage, a)
+	})
+	want, wr, err := ChooseInvestments(s, m, o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	o.Value = nil
+	o.knownValue = func(actor int, stage string, a InvestmentAction, id string) (float64, error) {
+		verified, err := investmentDecisionID(a, s.Countries[0])
+		if err != nil {
+			return 0, err
+		}
+		if verified != id {
+			t.Fatal("wrong canonical action identity")
+		}
+		visible := investmentDecisionVisible(a, s.Countries[0], actor, stage)
+		if !reflect.DeepEqual(a, visible) {
+			t.Fatal("unsanitized private action forwarded")
+		}
+		forwarded = append(forwarded, stage+"/"+id)
+		return value(actor, stage, a)
+	}
+	got, gr, err := ChooseInvestments(s, m, o)
+	if err != nil || !reflect.DeepEqual(got, want) || !reflect.DeepEqual(gr, wr) || !reflect.DeepEqual(forwarded, ordinary) {
+		t.Fatal("known identity changed callback order, decisions, or receipts", err)
+	}
+}

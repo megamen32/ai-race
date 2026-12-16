@@ -210,12 +210,30 @@ func annualCloneVerifiedObservation(view PlannerObservation, data SimulationDeci
 }
 
 func annualInvestmentValue(s *SimulationState, country int, provider AnnualValueProvider, capture *AnnualTrainingCapture) func(int, string, InvestmentAction) (float64, error) {
+	known := annualInvestmentKnownValue(s, country, provider, capture)
+	return func(actor int, stage string, candidate InvestmentAction) (float64, error) {
+		if stage != "rights" && stage != "autonomy" && stage != "proposal" {
+			return 0, fmt.Errorf("unknown annual investment stage %s", stage)
+		}
+		visible := investmentDecisionVisible(candidate, s.Countries[country], actor, stage)
+		id, err := investmentDecisionID(visible, s.Countries[country])
+		if err != nil {
+			return 0, err
+		}
+		return known(actor, stage, visible, id)
+	}
+}
+
+// Only the native decision adapter may supply this already sanitized action and
+// its canonical identity. The same observer projection and callback isolation
+// apply as in the standalone boundary above.
+func annualInvestmentKnownValue(s *SimulationState, country int, provider AnnualValueProvider, capture *AnnualTrainingCapture) func(int, string, InvestmentAction, string) (float64, error) {
 	type key struct {
 		Actor                  int
 		Stage, Public, Private string
 	}
 	views := map[key]PlannerObservation{}
-	return func(actor int, stage string, candidate InvestmentAction) (float64, error) {
+	return func(actor int, stage string, visible InvestmentAction, id string) (float64, error) {
 		if stage != "rights" && stage != "autonomy" && stage != "proposal" {
 			return 0, fmt.Errorf("unknown annual investment stage %s", stage)
 		}
@@ -234,13 +252,8 @@ func annualInvestmentValue(s *SimulationState, country int, provider AnnualValue
 		if !provider.immutableViews {
 			view = annualCloneVerifiedObservation(view, view.Data.(SimulationDecisionData))
 		}
-		visible := investmentDecisionVisible(candidate, s.Countries[country], actor, stage)
-		id, err := investmentDecisionID(visible, s.Countries[country])
-		if err != nil {
-			return 0, err
-		}
 		context := AnnualInvestmentValueContext{Actor: actor, Country: country, GlobalYear: s.Year, Stage: stage, CandidateID: id, FutureAmendments: true}
-		if err = captureTrainingInvestment(*s, view, visible, context, capture); err != nil {
+		if err := captureTrainingInvestment(*s, view, visible, context, capture); err != nil {
 			return 0, err
 		}
 		value, err := provider.Investment(view, investmentDecisionClone(visible), context)
@@ -327,7 +340,7 @@ func annualInvestmentCountry(prepared SimulationState, m *SimulationModel, o Ann
 func annualConditionalInvestmentCountry(prepared SimulationState, m *SimulationModel, o AnnualOptions, country int, funding InvestmentFunding, condition *PlanningInvestmentCondition) (InvestmentAction, InvestmentDecisionReceipt, countryHistory, error) {
 	local := prepared
 	options := InvestmentDecisionOptions{
-		Country: country, Value: annualInvestmentValue(&local, country, o.Provider, o.TrainingCapture), Audit: o.Audit,
+		Country: country, knownValue: annualInvestmentKnownValue(&local, country, o.Provider, o.TrainingCapture), Audit: o.Audit,
 		AvailableConsumption: funding.AvailableConsumption, FundingProvided: true, condition: condition,
 		commit: func(stage string, action InvestmentAction) error {
 			var err error

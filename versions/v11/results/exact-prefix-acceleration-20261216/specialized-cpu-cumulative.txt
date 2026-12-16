@@ -1,0 +1,33 @@
+File: native.test
+Type: cpu
+Time: Dec 16, 2026 at 7:47pm (MSK)
+Duration: 33.37s, Total samples = 33.24s (99.62%)
+Showing nodes accounting for 0.75s, 2.26% of 33.24s total
+Dropped 443 nodes (cum <= 0.17s)
+Showing top 25 nodes out of 197
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     32.41s 97.50%  ai-race/versions/v11/native.RunNativeCommand
+         0     0%     0%     32.41s 97.50%  ai-race/versions/v11/native.TestProfileEvaluatedPath
+         0     0%     0%     32.41s 97.50%  testing.tRunner
+         0     0%     0%     32.40s 97.47%  ai-race/versions/v11/native.RunEvaluatedPath
+         0     0%     0%     29.67s 89.26%  ai-race/versions/v11/native.AdvanceSimulationYear
+         0     0%     0%     18.46s 55.54%  ai-race/versions/v11/native.ChooseInvestments
+         0     0%     0%     18.46s 55.54%  ai-race/versions/v11/native.annualConditionalInvestmentCountry
+         0     0%     0%     18.46s 55.54%  ai-race/versions/v11/native.annualInvestmentCountry
+     0.03s  0.09%  0.09%     14.43s 43.41%  ai-race/versions/v11/native.(*investmentDecisionContext).value
+         0     0%  0.09%     12.12s 36.46%  ai-race/versions/v11/native.(*investmentDecisionContext).proposals
+         0     0%  0.09%     11.85s 35.65%  ai-race/versions/v11/native.Solve
+     0.11s  0.33%  0.42%     11.74s 35.32%  ai-race/versions/v11/native.annualInvestmentKnownValue.func1
+     0.01s  0.03%  0.45%     10.91s 32.82%  ai-race/versions/v11/native.(*investmentDecisionContext).values
+     0.19s  0.57%  1.02%     10.09s 30.35%  ai-race/versions/v11/native.NewConditionalValueProvider.func3
+         0     0%  1.02%      9.27s 27.89%  ai-race/versions/v11/native.annualConditionalPowerCountry
+         0     0%  1.02%      9.27s 27.89%  ai-race/versions/v11/native.annualPowerCountry
+         0     0%  1.02%      9.24s 27.80%  ai-race/versions/v11/native.RunPowerPhase
+         0     0%  1.02%      9.24s 27.80%  ai-race/versions/v11/native.runPowerPhaseAfter
+     0.01s  0.03%  1.05%      9.09s 27.35%  ai-race/versions/v11/native.ChoosePowerMove
+     0.04s  0.12%  1.17%      8.70s 26.17%  ai-race/versions/v11/native.(*powerEvaluator).value
+         0     0%  1.17%      8.23s 24.76%  ai-race/versions/v11/native.(*investmentDecisionContext).proposals.func2
+     0.31s  0.93%  2.11%      6.85s 20.61%  ai-race/versions/v11/native.NewConditionalValueProvider.func1
+     0.02s  0.06%  2.17%      6.25s 18.80%  ai-race/versions/v11/native.(*powerEvaluator).utilities
+     0.02s  0.06%  2.23%      6.02s 18.11%  encoding/json.Marshal
+     0.01s  0.03%  2.26%      5.79s 17.42%  encoding/json.(*encodeState).marshal

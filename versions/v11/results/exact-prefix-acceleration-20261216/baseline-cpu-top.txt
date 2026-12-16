@@ -1,0 +1,38 @@
+File: native.test
+Type: cpu
+Time: Dec 16, 2026 at 7:31pm (MSK)
+Duration: 45.27s, Total samples = 44.38s (98.04%)
+Showing nodes accounting for 28.34s, 63.86% of 44.38s total
+Dropped 482 nodes (cum <= 0.22s)
+Showing top 30 nodes out of 178
+      flat  flat%   sum%        cum   cum%
+     6.19s 13.95% 13.95%      7.05s 15.89%  ai-race/versions/v11/native.(*frozenValueForest).predictParts
+     3.46s  7.80% 21.74%      3.46s  7.80%  crypto/sha256.block
+     2.10s  4.73% 26.48%      2.10s  4.73%  runtime.memmove
+     1.18s  2.66% 29.13%      1.18s  2.66%  runtime.duffcopy
+     1.14s  2.57% 31.70%      5.09s 11.47%  runtime.mallocgc
+        1s  2.25% 33.96%         1s  2.25%  runtime.memclrNoHeapPointers
+     0.94s  2.12% 36.07%      0.99s  2.23%  strconv.fmtF
+     0.91s  2.05% 38.13%      8.42s 18.97%  encoding/json.structEncoder.encode
+     0.89s  2.01% 40.13%      5.09s 11.47%  strconv.genericFtoa
+     0.85s  1.92% 42.05%      1.78s  4.01%  strconv.ryuDigits
+     0.80s  1.80% 43.85%      0.81s  1.83%  strconv.ryuDigits32
+     0.68s  1.53% 45.38%      1.69s  3.81%  ai-race/versions/v11/native.featureHistoryNode
+     0.63s  1.42% 46.80%      1.26s  2.84%  runtime.scanobject
+     0.61s  1.37% 48.17%      0.61s  1.37%  aeshashbody
+     0.57s  1.28% 49.46%      2.99s  6.74%  strconv.ryuFtoaShortest
+     0.55s  1.24% 50.70%      1.06s  2.39%  ai-race/versions/v11/native.gameFinite (inline)
+     0.55s  1.24% 51.94%      2.49s  5.61%  runtime.growslice
+     0.55s  1.24% 53.18%      0.58s  1.31%  strconv.mult128bitPow10
+     0.50s  1.13% 54.30%      0.51s  1.15%  math.IsInf
+     0.45s  1.01% 55.32%      0.45s  1.01%  runtime.nextFreeFast (inline)
+     0.44s  0.99% 56.31%      0.56s  1.26%  runtime.findObject
+     0.44s  0.99% 57.30%      0.50s  1.13%  runtime.heapBitsSetType
+     0.41s  0.92% 58.22%      2.03s  4.57%  ai-race/versions/v11/native.conditionalInvestmentValues
+     0.39s  0.88% 59.10%      2.32s  5.23%  fmt.(*pp).doPrintf
+     0.39s  0.88% 59.98%      0.39s  0.88%  math.archExp
+     0.38s  0.86% 60.84%      3.56s  8.02%  ai-race/versions/v11/native.permittedLaggedHistory
+     0.36s  0.81% 61.65%      2.26s  5.09%  ai-race/versions/v11/native.investmentDecisionClone
+     0.34s  0.77% 62.42%      5.40s 12.17%  ai-race/versions/v11/native.investmentDecisionID
+     0.33s  0.74% 63.16%      0.34s  0.77%  ai-race/versions/v11/native.investmentDecisionID.func2 (inline)
+     0.31s   0.7% 63.86%      1.01s  2.28%  sync.(*Once).Do (inline)
