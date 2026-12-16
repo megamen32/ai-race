@@ -71,7 +71,7 @@ export function buildCoalitionArticle({sourceText, marked, data: source, base, r
     <figcaption id="coalition-map-caption">В этих условиях выбранный H превысил D и T по выпуску после поправки на карту. Серые клетки не устанавливают его преимущество.</figcaption></figure>`;
   const safeData = JSON.stringify(data).replaceAll('<', '\\u003c');
   const html = `<!doctype html>
-<html lang="ru" data-article-model="v10-coalition"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<html lang="ru" data-article-model="v10-coalition"><head><script>if(location.hostname==="megamen32.github.io"){const s=document.createElement("script");s.defer=true;s.src="https://rybbit.bezrabotnyi.com/api/script.js?siteId=10";document.head.appendChild(s)}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <meta name="description" content="Кто способен выполнить совет ИИ, когда он требует переделить власть? Лидер, коалиции и четыре политических конструкции в проверяемой модели."><title>${esc(title)}</title>
 <link rel="stylesheet" href="site.css?v=${revision}"><link rel="stylesheet" href="figures.css?v=${revision}"><link rel="stylesheet" href="experiments.css?v=${revision}"><link rel="stylesheet" href="coalition-article.css?v=${revision}">
 <script id="coalition-article-data" type="application/json">${safeData}</script><script src="site.js?v=${revision}" defer></script><script type="module" src="experiments.js?v=${revision}"></script><script type="module" src="coalition-article.js?v=${revision}"></script></head><body>
