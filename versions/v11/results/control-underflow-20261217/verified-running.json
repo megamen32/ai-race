@@ -1,0 +1,66 @@
+{
+  "checked_at_moscow": "2026-12-17T02:42:49+03:00",
+  "scientific_valid": false,
+  "llm_workers": 0,
+  "progress": {
+    "pipeline": {
+      "status": "running",
+      "iteration": 5,
+      "current_stage": "continuation",
+      "stage_progress": {
+        "failed": 0,
+        "finished": 250,
+        "planned": 1152,
+        "status": "running"
+      },
+      "heartbeat_unix": 1797464566.3072271,
+      "completed_stages": [
+        {
+          "stage": "initial_continuation",
+          "iteration": null,
+          "planned": 1152,
+          "finished": 1152,
+          "failed": 0,
+          "unresolved_holdout_case_ids": []
+        },
+        {
+          "stage": "conditional",
+          "iteration": 5,
+          "planned": 5760,
+          "finished": 5760,
+          "failed": 1,
+          "unresolved_holdout_case_ids": [
+            "holdout-d006-n4-H-r0-p00000-focal-y0to0"
+          ]
+        }
+      ]
+    },
+    "V5": {
+      "status": "running",
+      "finished": 251,
+      "planned": 1152,
+      "failed": 0
+    },
+    "control5": {
+      "status": "running",
+      "finished": 29,
+      "planned": 54,
+      "failed": 0
+    },
+    "checkpoints": {
+      "status": "waiting_for_policy_and_continuation",
+      "iteration": 5
+    },
+    "opening4": {
+      "status": "running",
+      "finished": 253,
+      "planned": 288,
+      "failed": 0
+    },
+    "opening20": {
+      "status": "waiting_for_policy_and_continuation",
+      "iteration": 20
+    }
+  },
+  "service_state": "MainPID=608213\nControlGroup=/system.slice/ai-race-v11-numeric-pipeline.service\nId=ai-race-v11-numeric-pipeline.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=637755\nControlGroup=/system.slice/ai-race-v11-checkpoint-audits.service\nId=ai-race-v11-checkpoint-audits.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=0\nControlGroup=\nId=ai-race-v11-policy-diagnostics.service\nActiveState=failed\nUnitFileState=enabled\n\nMainPID=637771\nControlGroup=/system.slice/ai-race-v11-opening-final-audit.service\nId=ai-race-v11-opening-final-audit.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=2439773\nControlGroup=/system.slice/ai-race-v11-opening-audits.service\nId=ai-race-v11-opening-audits.service\nActiveState=active\nUnitFileState=enabled\n"
+}
