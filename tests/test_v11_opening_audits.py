@@ -1,4 +1,9 @@
 import copy
+import gzip
+import subprocess
+import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
 from pathlib import Path
 import sys
 import unittest
@@ -70,5 +75,53 @@ class OpeningAuditSummaryTests(unittest.TestCase):
         self.assertEqual(len(groups),18)
         for draws in groups.values():
             self.assertEqual(draws,list(range(128)))
+
+
+class OpeningExecutionFailureTests(unittest.TestCase):
+    def entry(self):
+        return dict(root_id='root',request=dict(CaseID='case',WorldID='d000',
+            RootPathID='7',Draws=8,DrawStart='16',Seed='123',Country=0))
+
+    def test_timeout_and_launch_errors_have_resumable_failed_receipts(self):
+        errors=[subprocess.TimeoutExpired('native',60,output=b'partial',stderr=b'timed out'),
+                OSError('executable unavailable')]
+        for error,kind in zip(errors,('timeout','launch_error')):
+            with self.subTest(kind=kind),tempfile.TemporaryDirectory() as tmp:
+                folder=Path(tmp)/'case'
+                executable=Path(tmp)/'native';executable.write_bytes(b'fake executable')
+                native=SimpleNamespace(path=executable,sha256=audit.file_sha256(executable))
+                with patch.object(audit.subprocess,'run',side_effect=error) as process:
+                    receipt=audit.run_case(self.entry(),native,folder,'plan',60)
+                    self.assertEqual(receipt['status'],'failed')
+                    self.assertEqual(receipt['failure_origin'],kind)
+                    self.assertEqual(receipt['requested_draws'],8)
+                    result=audit.strict_json(gzip.decompress((folder/'result.json.gz').read_bytes()))
+                    self.assertFalse(result['Scientific'])
+                    self.assertEqual(result['EmittedBy'],'python_opening_supervisor')
+                    self.assertEqual(result['DrawStart'],'16')
+                    self.assertEqual(audit.run_case(self.entry(),native,folder,'plan',60),receipt)
+                    self.assertEqual(process.call_count,1)
+                if kind=='timeout':
+                    self.assertEqual((folder/'partial-output.bin').read_bytes(),b'partial')
+
+    def test_bad_output_is_retained_and_included_as_failed_case(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            executable=Path(tmp)/'native';executable.write_bytes(b'native')
+            native=SimpleNamespace(path=executable,sha256=audit.file_sha256(executable))
+            folder=Path(tmp)/'cases'/'case'
+            reply=SimpleNamespace(stdout=b'not JSON',stderr=b'crashed',returncode=-9)
+            with patch.object(audit.subprocess,'run',return_value=reply):
+                receipt=audit.run_case(self.entry(),native,folder,'plan',60)
+            self.assertEqual(receipt['status'],'failed')
+            self.assertEqual(receipt['failure_origin'],'invalid_native_output')
+            self.assertEqual((folder/'invalid-output.bin').read_bytes(),b'not JSON')
+            report=audit.summarize(Path(tmp),
+                dict(entries=[self.entry()],comparisons_bound=504,family_alpha=.005),
+                [receipt])
+            self.assertEqual(report['status'],'failed')
+            self.assertEqual(report['planned_cases'],1)
+            self.assertEqual(len(report['failed_cases']),1)
+            self.assertFalse(report['sampled_precision_passed'])
+            self.assertFalse(report['scientific_valid'])
 
 if __name__=='__main__':unittest.main()

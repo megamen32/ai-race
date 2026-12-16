@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent exact-opening conditional-value diagnostics; no scientific promotion.
 
-Every fixed information set has128 posterior/future draws. Chunking does not
+Every fixed information set has 128 posterior/future draws. Chunking does not
 change those draws. Later histories, selected policies and infinite-tail
 accuracy remain separate gates; a passed opening comparison cannot open them.
 """
@@ -43,7 +43,7 @@ def requests(policies,continuations,iteration,chunk):
     roots=[r for r in roots if r['Split']=='holdout' and '-r2-' in r['CaseID']
            and r['WorldID']==worlds[int(r['Parameters']['H'])]]
     if len(roots)!=18:
-        raise ValueError('Opening diagnostic must cover all3 classes,3 horizons and2 widths')
+        raise ValueError('Opening diagnostic must cover all 3 classes, 3 horizons and 2 widths')
     entries=[]
     for root in sorted(roots,key=lambda r:r['CaseID']):
         h=int(root['Parameters']['H'])
@@ -101,6 +101,17 @@ def validate(request,result):
     return result
 
 
+
+def execution_failure(request,kind,detail):
+    """Retain a failed requested case without pretending the native emitted it."""
+    return dict(Schema=SCHEMA,Scope='opening conditional component audit',
+        CaseID=request['CaseID'],WorldID=request['WorldID'],RootPathID=request['RootPathID'],
+        Status='failed',Failure=detail,FailureOrigin=kind,
+        EmittedBy='python_opening_supervisor',Scientific=False,
+        FullHistoryPosteriorCalibrated=False,FullSolverBenchmark=False,
+        CompletedDraws=0,RequestedDraws=request['Draws'],Draws=[],
+        DrawStart=request['DrawStart'],Seed=request['Seed'],Country=request['Country'])
+
 def run_case(entry,native,folder,plan_sha,timeout):
     request=entry['request']
     folder.mkdir(parents=True,exist_ok=True)
@@ -120,20 +131,32 @@ def run_case(entry,native,folder,plan_sha,timeout):
     if file_sha256(native.path)!=native.sha256:
         raise ValueError('Frozen executable changed')
     started=time.monotonic()
-    process=subprocess.run([str(native.path),'audit-opening-conditional'],input=encoded(request),
-        capture_output=True,env=dict(os.environ,GOMAXPROCS='1'),timeout=timeout)
-    _atomic_bytes(folder/'stderr.txt',process.stderr)
     try:
-        result=validate(request,strict_json(process.stdout))
-    except Exception:
-        _atomic_bytes(folder/'invalid-output.bin',process.stdout)
-        raise
-    if (process.returncode==0)!=(result['Status']=='complete'):
-        raise ValueError('Opening process status disagrees with its output')
+        process=subprocess.run([str(native.path),'audit-opening-conditional'],input=encoded(request),
+            capture_output=True,env=dict(os.environ,GOMAXPROCS='1'),timeout=timeout)
+    except subprocess.TimeoutExpired as error:
+        _atomic_bytes(folder/'partial-output.bin',error.stdout or b'')
+        _atomic_bytes(folder/'stderr.txt',error.stderr or b'')
+        result=execution_failure(request,'timeout',f'Exceeded the declared {timeout}-second case limit')
+    except OSError as error:
+        _atomic_bytes(folder/'stderr.txt',str(error).encode())
+        result=execution_failure(request,'launch_error',str(error))
+    else:
+        _atomic_bytes(folder/'stderr.txt',process.stderr)
+        try:
+            result=validate(request,strict_json(process.stdout))
+            if (process.returncode==0)!=(result['Status']=='complete'):
+                raise ValueError('Opening process status disagrees with its output')
+        except (ValueError,TypeError,KeyError,AttributeError,IndexError) as error:
+            _atomic_bytes(folder/'invalid-output.bin',process.stdout)
+            result=execution_failure(request,'invalid_native_output',
+                f'Exit {process.returncode}; {type(error).__name__}: {error}')
+    validate(request,result)
     _atomic_bytes(payload,gzip.compress(encoded(result),mtime=0))
     saved=dict(schema='ai-race-v11/opening-audit-case/1',**binding,
         gzip_sha256=file_sha256(payload),case_id=request['CaseID'],root_id=entry['root_id'],
         status=result['Status'],failure=result.get('Failure',''),
+        failure_origin=result.get('FailureOrigin','native'),
         completed_draws=result.get('CompletedDraws',0),requested_draws=request['Draws'],
         elapsed_seconds=time.monotonic()-started,scientific_valid=False)
     _atomic_json(receipt,saved)
@@ -156,7 +179,7 @@ def paired_checks(results,comparisons,alpha):
                 raise ValueError('Duplicate posterior draw')
             rows[row['DrawID']]=row
     if set(rows)!={str(i) for i in range(DRAW_COUNT)}:
-        raise ValueError('The fixed128-draw denominator is incomplete')
+        raise ValueError('The fixed 128-draw denominator is incomplete')
     ordered=[rows[str(i)] for i in range(DRAW_COUNT)]
     array=np.asarray([[[a[k] for k in ('PredictedValue',*CHECKPOINTS)] for a in r['Actions']]
                       for r in ordered],dtype=np.float64)
@@ -225,8 +248,8 @@ def summarize(out,plan,receipts):
         sampled_precision_passed=not failures and len(roots)==18 and bool(checks) and all(c['sampled_error_within_tolerance'] for c in checks),
         roots=roots,limitations=[
             'Only the initial incumbent rights information set is conditioned exactly; later selected histories are not certified.',
-            'The18 fixed roots cover three discovery worlds, D/T/H and widths4/20, with focal country0 and rights cell r2.',
-            'These are fixed diagnostic actions, not the512-action deviation search.',
+            'The 18 fixed roots cover three discovery worlds, D/T/H and widths 4/20, with focal country 0 and rights cell r2.',
+            'These are fixed diagnostic actions, not the 512-action deviation search.',
             'Monte Carlo t intervals are sampling diagnostics, not distribution-free bounds.',
             'Continuation errors and all scientific eligibility gates remain separate; no automatic promotion.'])
     _atomic_json(out/'report.json',report)
@@ -253,6 +276,8 @@ def run_iteration(pipeline,out,native,iteration,chunk,workers,timeout,looks):
         _immutable_json(out/'plan.json',plan)
         digest=object_sha256(plan)
         receipts=[]
+        _atomic_json(out/'progress.json',dict(status='running',finished=0,planned=len(entries),
+            failed=0,scientific_valid=False,llm_workers=0,updated_unix=time.time()))
         with ThreadPoolExecutor(max_workers=workers) as pool:
             jobs={pool.submit(run_case,e,native,out/'cases'/e['request']['CaseID'],digest,timeout):e for e in entries}
             for job in as_completed(jobs):
@@ -287,25 +312,33 @@ def main(argv=None):
         raise ValueError('Source-bound native binary required')
     with _exclusive_lock(out/'supervisor.lock'):
         _immutable_json(out/'schedule.json',dict(pipeline=str(pipeline),iterations=args.iterations,
-            draws=DRAW_COUNT,chunk=args.chunk,native=native.identity,scientific_valid=False,llm_workers=0))
-        for iteration in args.iterations:
-            while any(completed_stage(pipeline/f'iteration-{iteration:02d}'/stage,stage) is None
-                      for stage in ('conditional','continuation')):
-                _atomic_json(out/'progress.json',dict(status='waiting_for_policy_and_continuation',iteration=iteration,
+            draws=DRAW_COUNT,chunk=args.chunk,native=native.identity,
+            script_sha256=file_sha256(__file__),scientific_valid=False,llm_workers=0))
+        iteration=None
+        try:
+            for iteration in args.iterations:
+                while any(completed_stage(pipeline/f'iteration-{iteration:02d}'/stage,stage) is None
+                          for stage in ('conditional','continuation')):
+                    _atomic_json(out/'progress.json',dict(status='waiting_for_policy_and_continuation',iteration=iteration,
+                        scientific_valid=False,llm_workers=0,updated_unix=time.time()))
+                    state=pipeline/'progress.json'
+                    if state.exists() and strict_json(state.read_bytes()).get('status')=='blocked_by_recorded_numerical_failure':
+                        raise RuntimeError('Source numerical pipeline failed; no substituted model')
+                    time.sleep(20)
+                report=run_iteration(pipeline,out/f'iteration-{iteration:02d}',native,iteration,
+                                     args.chunk,args.workers,args.timeout,len(args.iterations))
+                _atomic_json(out/'progress.json',dict(status='iteration_complete',iteration=iteration,
+                    sampled_precision_passed=report['sampled_precision_passed'],
                     scientific_valid=False,llm_workers=0,updated_unix=time.time()))
-                state=pipeline/'progress.json'
-                if state.exists() and strict_json(state.read_bytes()).get('status')=='blocked_by_recorded_numerical_failure':
-                    raise RuntimeError('Source numerical pipeline failed; no substituted model')
-                time.sleep(20)
-            report=run_iteration(pipeline,out/f'iteration-{iteration:02d}',native,iteration,
-                                 args.chunk,args.workers,args.timeout,len(args.iterations))
-            _atomic_json(out/'progress.json',dict(status='iteration_complete',iteration=iteration,
-                sampled_precision_passed=report['sampled_precision_passed'],
+                if report['failed_cases']:
+                    raise RuntimeError('Recorded opening audit failures retained')
+            _atomic_json(out/'progress.json',dict(status='all_declared_opening_audits_complete',
                 scientific_valid=False,llm_workers=0,updated_unix=time.time()))
-            if report['failed_cases']:
-                raise RuntimeError('Recorded opening audit failures retained')
-        _atomic_json(out/'progress.json',dict(status='all_declared_opening_audits_complete',
-            scientific_valid=False,llm_workers=0,updated_unix=time.time()))
+        except Exception as error:
+            _atomic_json(out/'progress.json',dict(status='blocked_by_recorded_audit_failure',
+                iteration=iteration,failure=str(error),scientific_valid=False,llm_workers=0,
+                updated_unix=time.time()))
+            raise
     return 0
 
 if __name__=='__main__':
