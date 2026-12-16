@@ -23,7 +23,7 @@ from versions.v11.engine import (NativeEngine,encoded,file_sha256,object_sha256,
 from versions.v11.control_width import validate_control_path
 from run_v11_value_training import requests as training_requests,INPUTS
 from run_v11_conditional_training import model_index
-from run_v11_numeric_pipeline import completed_stage
+from run_v11_numeric_pipeline import completed_stage, verified_prior_audits
 from report_v11_policy_diagnostics import publish as publish_diagnostics
 
 VARIANTS=('fit0','fit1','action_refinement')
@@ -166,16 +166,19 @@ def main(argv=None):
     p.add_argument('--native-bin',type=Path,required=True);p.add_argument('--paths',type=int,default=1)
     p.add_argument('--workers',type=int,default=4);p.add_argument('--iterations',type=int,default=20)
     p.add_argument('--timeout',type=int,default=21600)
+    p.add_argument('--start-iteration',type=int,default=1,help='Resume after source-bound completed audit iterations')
     a=p.parse_args(argv)
-    if not 1<=a.paths<=128 or not 1<=a.workers<=16 or not 1<=a.iterations<=20 or not 1<=a.timeout<=21600:p.error('Invalid diagnostic work bounds')
+    if not 1<=a.paths<=128 or not 1<=a.workers<=16 or not 1<=a.start_iteration<=a.iterations<=20 or not 1<=a.timeout<=21600:p.error('Invalid diagnostic work bounds')
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);pipeline=a.pipeline_run.resolve()
     native=NativeEngine(a.native_bin)
     if native.identity['provenance']!='verified_build_receipt':raise ValueError('Source-bound native executable required')
     with _exclusive_lock(out/'supervisor.lock'):
+        prior=verified_prior_audits(out,a.start_iteration)
         _immutable_json(out/'supervisor-plan.json',dict(schema='ai-race-v11/policy-diagnostics-supervisor/1',
             pipeline=str(pipeline),native=native.identity,paths=a.paths,iterations=a.iterations,
+            start_iteration=a.start_iteration,retained_iterations=prior,
             script_sha256=file_sha256(__file__),scientific_valid=False,llm_workers=0))
-        for iteration in range(1,a.iterations+1):
+        for iteration in range(a.start_iteration,a.iterations+1):
             qfolder=pipeline/f'iteration-{iteration:02d}'/'conditional'
             while completed_stage(qfolder,'conditional') is None:
                 _atomic_json(out/'progress.json',dict(status='waiting_for_fitted_policy',iteration=iteration,

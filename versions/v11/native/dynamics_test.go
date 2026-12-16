@@ -307,7 +307,7 @@ func TestDynamicsDisabledSelectionClearsPreviousTransferAudit(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if out.LastControlTransfers != [3]ControlTransferAudit{} {
+	if !reflect.DeepEqual(out.LastControlTransfers, [3]ControlTransferAudit{}) {
 		t.Fatal("disabled selection reported a stale previous-year transfer")
 	}
 	if s.LastControlTransfers[0].DonorMass != .1 {

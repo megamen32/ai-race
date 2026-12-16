@@ -30,7 +30,14 @@ def snapshot(run):
         path=child/'progress.json';progress=json.loads(path.read_bytes())
         result['child_progress']={k:progress.get(k) for k in ('status','finished','planned','failed')}
         result['last_completed_case_age_seconds']=round(now-path.stat().st_mtime,1)
-        result['substage']='fitting' if (child/'summary.json').exists() else 'trajectories'
+        summary_path=child/'summary.json'
+        summary=json.loads(summary_path.read_bytes()) if summary_path.exists() else None
+        if summary is not None and (summary.get('failed',0) or summary.get('status')=='training_failed'):
+            result['substage']='failed_trajectories'
+        elif summary is not None:
+            result['substage']='fitting'
+        else:
+            result['substage']='trajectories'
         result['fitted_artifacts_written']=len(list((child/'fits').glob('H*.json.gz')))
     status=subprocess.run(['systemctl','show',UNIT,'--property=ActiveState,SubState,MainPID,MemoryCurrent,NRestarts'],capture_output=True,text=True)
     result['service']={k:v for line in status.stdout.splitlines() if '=' in line for k,v in [line.split('=',1)]}

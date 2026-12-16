@@ -23,7 +23,7 @@ from versions.v11.engine import (NativeEngine,file_sha256,object_sha256,strict_j
     _atomic_json,_immutable_json,_exclusive_lock)
 from run_v11_value_training import requests as training_requests,INPUTS
 from run_v11_conditional_training import model_index,run_case
-from run_v11_numeric_pipeline import completed_stage
+from run_v11_numeric_pipeline import completed_stage, verified_prior_audits
 
 CHECKPOINTS=('H_fit0','H_fit1','2H_fit0')
 
@@ -144,15 +144,18 @@ def main(argv=None):
     p.add_argument('--native-bin',type=Path,required=True);p.add_argument('--paths',type=int,default=1)
     p.add_argument('--future-paths',type=int,default=4);p.add_argument('--workers',type=int,default=4)
     p.add_argument('--iterations',type=int,default=20);p.add_argument('--timeout',type=int,default=21600)
+    p.add_argument('--start-iteration',type=int,default=1,help='Resume after source-bound completed audit iterations')
     a=p.parse_args(argv)
-    if not 1<=a.paths<=128 or not 2<=a.future_paths<=4096 or not 1<=a.workers<=16 or not 1<=a.iterations<=20 or not 1<=a.timeout<=21600:p.error('Invalid numerical work bounds')
+    if not 1<=a.paths<=128 or not 2<=a.future_paths<=4096 or not 1<=a.workers<=16 or not 1<=a.start_iteration<=a.iterations<=20 or not 1<=a.timeout<=21600:p.error('Invalid numerical work bounds')
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);pipeline=a.pipeline_run.resolve();native=NativeEngine(a.native_bin)
     if native.identity['provenance']!='verified_build_receipt':raise ValueError('Source-bound executable required')
     with _exclusive_lock(out/'supervisor.lock'):
+        prior=verified_prior_audits(out,a.start_iteration)
         _immutable_json(out/'supervisor-plan.json',dict(schema='ai-race-v11/checkpoint-audit-supervisor/1',
             pipeline=str(pipeline),native=native.identity,paths=a.paths,future_paths=a.future_paths,iterations=a.iterations,
+            start_iteration=a.start_iteration,retained_iterations=prior,
             source_sha256=file_sha256(__file__),scientific_valid=False,llm_workers=0))
-        for iteration in range(1,a.iterations+1):
+        for iteration in range(a.start_iteration,a.iterations+1):
             while any(completed_stage(pipeline/f'iteration-{iteration:02d}'/kind,kind) is None for kind in ('conditional','continuation')):
                 _atomic_json(out/'progress.json',dict(status='waiting_for_policy_and_continuation',iteration=iteration,
                     updated_unix=time.time(),scientific_valid=False,llm_workers=0))

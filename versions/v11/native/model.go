@@ -57,6 +57,7 @@ func simulationCopySlice[T any](v []T) []T {
 func (s SimulationState) Clone() SimulationState {
 	for c := 0; c < 3; c++ {
 		s.Countries[c] = s.Countries[c].Clone()
+		s.LastControlTransfers[c].UsageSubnormalResiduals = simulationCopySlice(s.LastControlTransfers[c].UsageSubnormalResiduals)
 		reports := s.Reports[c]
 		s.Reports[c] = simulationCopySlice(reports)
 		for i, row := range reports {
@@ -132,13 +133,7 @@ func DefaultInvestmentAction(s PoliticalCountry) InvestmentAction {
 	a := InvestmentAction{Autonomy: make([]float64, n), OwnMove: make([]float64, n), OwnTargets: make([][3]float64, n), OwnFollows: make([]bool, n), Compensations: make([]float64, n), Transparency: s.Transparency, CentralTarget: s.Oracle, CentralApproved: true}
 	for i, h := range s.Holders {
 		a.Autonomy[i] = h.Autonomy
-		if h.Control > 0 {
-			for d := 0; d < 3; d++ {
-				a.OwnTargets[i][d] = h.Allocation[d] / h.Control
-			}
-		} else {
-			a.OwnTargets[i] = s.Oracle
-		}
+		a.OwnTargets[i] = investmentDecisionPublicTarget(s, i)
 	}
 	return a
 }

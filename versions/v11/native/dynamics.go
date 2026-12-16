@@ -221,8 +221,9 @@ type ControlTransferAudit struct {
 	DonorMass, RecipientMass                                  float64
 	AllocationResidual                                        [3]float64
 	AssetResidual                                             [3][3]float64
-	SelectionBoundaryOwner                                    uint64  `json:",omitempty"`
-	SelectionBoundaryCorrection                               float64 `json:",omitempty"`
+	SelectionBoundaryOwner                                    uint64                 `json:",omitempty"`
+	SelectionBoundaryCorrection                               float64                `json:",omitempty"`
+	UsageSubnormalResiduals                                   []ControlUsageRounding `json:",omitempty"`
 }
 
 // The largest old owner absorbs only the rounding discrepancy of an otherwise
@@ -257,8 +258,10 @@ func ApplyControlReceiptAudited(p PoliticalCountry, r ControlSelectionReceipt) (
 			if row != 0 {
 				return out, audit, fmt.Errorf("zero-control owner has a positive usage row")
 			}
-		} else if !mechFinite(row/old) || math.Abs(row/old-1) > 1e-12 {
-			return out, audit, fmt.Errorf("source usage row does not match its own control relatively")
+		} else if ok, residual := controlUsageMatches(old, row); !ok {
+			return out, audit, fmt.Errorf("source usage row does not match its own control relatively: owner=%d control=%.17g allocation=%v row=%.17g relative=%.17g", h.ID, old, h.Allocation, row, row/old-1)
+		} else if residual != 0 {
+			audit.UsageSubnormalResiduals = append(audit.UsageSubnormalResiduals, ControlUsageRounding{Owner: h.ID, Stage: "source", Control: old, Row: row, Residual: residual})
 		}
 	}
 	total, _ := oldMass.Float64()
@@ -362,8 +365,10 @@ func ApplyControlReceiptAudited(p PoliticalCountry, r ControlSelectionReceipt) (
 			if row != 0 {
 				return out, audit, fmt.Errorf("zero target control retained a usage row")
 			}
-		} else if !mechFinite(row/next) || math.Abs(row/next-1) > 1e-12 {
-			return out, audit, fmt.Errorf("resulting usage row does not match its own control relatively")
+		} else if ok, residual := controlUsageMatches(next, row); !ok {
+			return out, audit, fmt.Errorf("resulting usage row does not match its own control relatively: owner=%d control=%.17g allocation=%v row=%.17g relative=%.17g", out.Holders[i].ID, next, out.Holders[i].Allocation, row, row/next-1)
+		} else if residual != 0 {
+			audit.UsageSubnormalResiduals = append(audit.UsageSubnormalResiduals, ControlUsageRounding{Owner: h.ID, Stage: "target", Control: next, Row: row, Residual: residual})
 		}
 		for d := 0; d < 3; d++ {
 			audit.AllocationResidual[d] += out.Holders[i].Allocation[d] - h.Allocation[d]

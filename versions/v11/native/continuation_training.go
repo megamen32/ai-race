@@ -30,6 +30,10 @@ type ContinuationTrainingRow struct {
 	Features                                        []float64
 	Value, CurrentUtility, Potential, ResidualScale float64
 }
+type ContinuationUsageRounding struct {
+	Year, Country int
+	Rounding      ControlUsageRounding
+}
 type ContinuationTrainingResult struct {
 	Schema, Scope, CaseID, WorldID, PathID, Split, Namespace, Provider, Status, Failure, FeatureSchema, Termination string
 	Scientific, FullSolverBenchmark, PosteriorCalibrated                                                            bool
@@ -42,6 +46,7 @@ type ContinuationTrainingResult struct {
 	YearSeconds                                                                                                     []float64
 	ValueCalls                                                                                                      int64
 	MaximumFiscalResidual                                                                                           float64
+	UsageRounding                                                                                                   []ContinuationUsageRounding `json:",omitempty"`
 }
 type continuationTrainingYear struct {
 	utility                [3][]float64
@@ -342,6 +347,11 @@ func GenerateContinuationTrainingPath(request ContinuationTrainingRequest) (Cont
 				h := p.Holders[actor]
 				potential := entry.baseline[c][actor]
 				r.Rows = append(r.Rows, ContinuationTrainingRow{Year: year, Country: c, Actor: actor, Owner: h.ID, Person: h.Person, InformationKey: view.InformationKey, Features: features, CurrentUtility: step.Utility[c][actor], Potential: potential, ResidualScale: math.Max(1, math.Abs(potential))})
+			}
+		}
+		for c, transfer := range step.Next.LastControlTransfers {
+			for _, rounding := range transfer.UsageSubnormalResiduals {
+				r.UsageRounding = append(r.UsageRounding, ContinuationUsageRounding{Year: year, Country: c, Rounding: rounding})
 			}
 		}
 		state = step.Next

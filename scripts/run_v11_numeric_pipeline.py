@@ -79,6 +79,38 @@ def _completed_fit(folder,report_kind,summary,report_path):
         scientific_valid=False)
 
 
+
+def verified_prior_audits(out: Path, first_iteration: int):
+    """Bind retained completed audit iterations without rewriting their native provenance."""
+    prior = []
+    for iteration in range(1, first_iteration):
+        folder = out/f'iteration-{iteration:02d}'
+        plan = strict_json((folder/'plan.json').read_bytes())
+        summary = strict_json((folder/'summary.json').read_bytes())
+        digest = object_sha256(plan)
+        requests = plan['requests']
+        ids = [r['CaseID'] for r in requests]
+        if (len(set(ids)) != len(ids) or summary.get('scientific_valid') is not False
+                or summary.get('plan_sha256') != digest or summary.get('failed') != 0
+                or summary.get('finished') != len(ids) or summary.get('planned') != len(ids)):
+            raise ValueError(f'Cannot resume past incomplete or changed audit iteration {iteration}')
+        native_sha = plan['native']['native_sha256']
+        for case in ids:
+            if not isinstance(case,str) or Path(case).name != case:
+                raise ValueError('Audit case must be a basename')
+            case_dir = folder/'cases'/case
+            receipt = strict_json((case_dir/'receipt.json').read_bytes())
+            if (receipt.get('status') != 'complete' or receipt.get('case_id') != case
+                    or receipt.get('plan_sha256') != digest
+                    or receipt.get('native_sha256') != native_sha
+                    or receipt.get('gzip_sha256') != file_sha256(case_dir/'result.json.gz')):
+                raise ValueError(f'Retained audit case changed: {case}')
+        prior.append(dict(iteration=iteration,directory=str(folder.resolve()),
+            plan_sha256=digest,summary_sha256=file_sha256(folder/'summary.json'),
+            native_sha256=native_sha,finished=len(ids)))
+    return prior
+
+
 def run_child(command, folder, kind, state, progress_path):
     already = completed_stage(folder, kind)
     if already:

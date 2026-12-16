@@ -82,6 +82,21 @@ func investmentDecisionPublicTarget(p PoliticalCountry, i int) [3]float64 {
 	for d := 0; d < 3; d++ {
 		target[d] = h.Allocation[d] / h.Control
 	}
+	// This is a public no-move placeholder, not a transfer of control.
+	// Quantized subnormal allocation/control can have incompatible relative
+	// rounding even though their absolute intervals overlap. Form a normalized
+	// direction from the disclosed allocation itself only in that case.
+	if !stateSimplex(target, 1) {
+		row := sumDirection(h.Allocation)
+		if ok, residual := controlUsageMatches(h.Control, row); ok && residual != 0 {
+			if row == 0 {
+				return p.Oracle
+			}
+			for d := 0; d < 3; d++ {
+				target[d] = h.Allocation[d] / row
+			}
+		}
+	}
 	return target
 }
 
