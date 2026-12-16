@@ -21,6 +21,13 @@ def result(start=0,count=128,error=0.):
 
 
 class OpeningAuditSummaryTests(unittest.TestCase):
+    def test_retained_earlier_look_keeps_the_same_family_budget(self):
+        self.assertEqual(audit.audit_family_looks([4,20]),2)
+        self.assertEqual(audit.audit_family_looks([20],2),2)
+        for value in (0,1,True,21):
+            with self.assertRaises(ValueError):
+                audit.audit_family_looks([4,20],value)
+
     def test_chunks_preserve_fixed_denominator_and_error_scale(self):
         full=audit.paired_checks([result()],504,.005)
         chunks=audit.paired_checks([result(i,8) for i in range(0,128,8)],504,.005)

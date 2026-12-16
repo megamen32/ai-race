@@ -293,12 +293,20 @@ def run_iteration(pipeline,out,native,iteration,chunk,workers,timeout,looks):
         return result
 
 
+
+def audit_family_looks(iterations,declared=None):
+    looks=len(iterations) if declared is None else declared
+    if isinstance(looks,bool) or not isinstance(looks,int) or not len(iterations)<=looks<=20:
+        raise ValueError('Retained earlier looks cannot reduce the registered comparison family')
+    return looks
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pipeline-run',required=True,type=Path)
     parser.add_argument('--out',required=True,type=Path)
     parser.add_argument('--native-bin',required=True,type=Path)
     parser.add_argument('--iterations',nargs='+',type=int,default=[4,20])
+    parser.add_argument('--family-looks',type=int,help='Total declared looks including separately retained earlier audits')
     parser.add_argument('--workers',type=int,default=8)
     parser.add_argument('--chunk',type=int,default=8)
     parser.add_argument('--timeout',type=int,default=21600)
@@ -306,13 +314,17 @@ def main(argv=None):
     if (not 1<=args.workers<=32 or not 1<=args.chunk<=16 or not 1<=args.timeout<=21600 or
         args.iterations!=sorted(set(args.iterations)) or any(not 1<=i<=20 for i in args.iterations)):
         parser.error('Invalid immutable diagnostic work bounds')
+    try:
+        looks=audit_family_looks(args.iterations,args.family_looks)
+    except ValueError as error:
+        parser.error(str(error))
     pipeline=args.pipeline_run.resolve();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     native=NativeEngine(args.native_bin)
     if native.identity['provenance']!='verified_build_receipt':
         raise ValueError('Source-bound native binary required')
     with _exclusive_lock(out/'supervisor.lock'):
         _immutable_json(out/'schedule.json',dict(pipeline=str(pipeline),iterations=args.iterations,
-            draws=DRAW_COUNT,chunk=args.chunk,native=native.identity,
+            draws=DRAW_COUNT,chunk=args.chunk,native=native.identity,family_looks=looks,
             script_sha256=file_sha256(__file__),scientific_valid=False,llm_workers=0))
         iteration=None
         try:
@@ -326,7 +338,7 @@ def main(argv=None):
                         raise RuntimeError('Source numerical pipeline failed; no substituted model')
                     time.sleep(20)
                 report=run_iteration(pipeline,out/f'iteration-{iteration:02d}',native,iteration,
-                                     args.chunk,args.workers,args.timeout,len(args.iterations))
+                                     args.chunk,args.workers,args.timeout,looks)
                 _atomic_json(out/'progress.json',dict(status='iteration_complete',iteration=iteration,
                     sampled_precision_passed=report['sampled_precision_passed'],
                     scientific_valid=False,llm_workers=0,updated_unix=time.time()))
