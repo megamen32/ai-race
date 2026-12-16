@@ -67,6 +67,7 @@ def run_case(request,native,folder,plan_sha,timeout):
     _atomic_json(receipt,saved);return saved
 
 def main(argv=None):
+    from v11_conditional_completion import unresolved_holdout_cases
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',required=True,type=Path);parser.add_argument('--continuation-dir',required=True,type=Path)
     parser.add_argument('--policy-dir',type=Path);parser.add_argument('--native-bin',type=Path)
@@ -77,6 +78,7 @@ def main(argv=None):
     parser.add_argument('--workers',type=int,default=16);parser.add_argument('--timeout',type=int,default=21600)
     parser.add_argument('--double-horizon',action='store_true');parser.add_argument('--fit-after',action='store_true')
     parser.add_argument('--prepare-only',action='store_true')
+    parser.add_argument('--allow-unresolved-holdout',action='store_true')
     parser.add_argument('--bootstrap-provider',choices=['bootstrap_indifference_v1','bootstrap_exploration_v1'],default='bootstrap_indifference_v1')
     parser.add_argument('--case-limit',type=int,help='Explicit development integration prefix; never scientific confirmation')
     args=parser.parse_args(argv)
@@ -121,8 +123,13 @@ def main(argv=None):
         completed.sort(key=lambda r:r['case_id']);failed=sum(r['status']!='complete' for r in completed)
         summary=dict(schema='ai-race-v11/conditional-training-summary/1',status='training_failed' if failed else 'conditional_labels_complete',plan_sha256=plan_sha,finished=len(completed),planned=len(cases),failed=failed,receipts=completed,llm_workers=0,scientific_valid=False)
         _atomic_json(out/'summary.json',summary);_atomic_json(out/'progress.json',{k:v for k,v in summary.items() if k!='receipts'})
-        if failed:return 2
-        if args.fit_after:subprocess.run([sys.executable,str(ROOT/'scripts/fit_v11_conditional.py'),'--run',str(out),'--out',str(out/'fits'),'--native-bin',str(native.path)],check=True)
+        if failed:
+            if not args.allow_unresolved_holdout or not args.fit_after:return 2
+            unresolved_holdout_cases(plan,summary,allow=True)
+        if args.fit_after:
+            command=[sys.executable,str(ROOT/'scripts/fit_v11_conditional.py'),'--run',str(out),'--out',str(out/'fits'),'--native-bin',str(native.path)]
+            if args.allow_unresolved_holdout:command.append('--allow-unresolved-holdout')
+            subprocess.run(command,check=True)
     return 0
 
 if __name__=='__main__':raise SystemExit(main())

@@ -1,5 +1,7 @@
 # v11 native implementation: readiness and remaining gates
 
+Latest numerical limitation: [unrepresentable positive control in one held-out path, 17 December](v11-control-underflow-20261217.md). Development may continue only from complete training streams; failed validation remains explicitly ineligible.
+
 Latest implementation correction: [current-signal history and audited restart, 16 December](v11-information-boundary-recovery-20261216.md). Corrected numerical training resumes at iteration 4; scientific execution remains blocked.
 
 [Verified running processes and automatic stage sequence](v11-current-run.md).

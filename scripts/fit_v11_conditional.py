@@ -18,26 +18,34 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'scripts'))
 from versions.v11.engine import file_sha256,object_sha256,strict_json,_atomic_bytes,_atomic_json,_immutable_json,_exclusive_lock
 from fit_v11_continuation import export_forest,exported_predictions,cluster_summary
 from v11_feature_rows import FeatureRowStore,native_bounded_leaf_size
+from v11_conditional_completion import CONTRACT,unresolved_holdout_cases
+from run_v11_conditional_training import validate as validate_conditional
 
 STAGES=['rights','autonomy','proposal','power:emergency_expiry','power:election','power:amendment','power:ordinary']
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run',required=True,type=Path);parser.add_argument('--out',required=True,type=Path);parser.add_argument('--native-bin',required=True,type=Path)
+    parser.add_argument('--allow-unresolved-holdout',action='store_true')
     args=parser.parse_args(argv);run,out=args.run.resolve(),args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     with _exclusive_lock(out/'fit.lock'), FeatureRowStore(out) as feature_store:
         plan=strict_json((run/'plan.json').read_bytes());manifest_sha=object_sha256(plan)
         summary=strict_json((run/'summary.json').read_bytes());native=args.native_bin.resolve()
         if file_sha256(native)!=plan['native']['native_sha256']:raise ValueError('Fitting verifier differs from the frozen training executable')
-        if summary['plan_sha256']!=manifest_sha or summary['failed'] or summary['finished']!=summary['planned']:raise ValueError('No fitting on an incomplete or selectively retained path set')
+        unresolved=unresolved_holdout_cases(plan,summary,allow=args.allow_unresolved_holdout)
         requests={r['CaseID']:r for r in plan['requests']}
-        if set(requests)!={r['case_id'] for r in summary['receipts']}:raise ValueError('Conditional training path denominator changed')
         data={};names={};policy_ids={};coverage=Counter()
         for receipt in summary['receipts']:
             path=run/'cases'/receipt['case_id']/'result.json.gz'
             if file_sha256(path)!=receipt['gzip_sha256'] or receipt['native_sha256']!=plan['native']['native_sha256']:raise ValueError('Conditional payload or native provenance changed')
             value=strict_json(gzip.decompress(path.read_bytes()))
-            if value['Status']!='complete' or value['Scientific'] or value['PosteriorCalibrated']:raise ValueError('Invalid conditional training scope')
+            validate_conditional(requests[receipt['case_id']],value)
+            if value['Status']!=receipt['status']:raise ValueError('Conditional receipt completion changed')
+            # No partial failed path is scored as an independent holdout. Its
+            # original case and failure remain in the full denominator below.
+            if value['Status']=='failed':
+                if value['Split']!='holdout' or not unresolved:raise ValueError('Incomplete fit stream')
+                continue
             h,split=value['BehavioralHorizon'],value['Split']
             if h not in (6,12,24) or split not in ('fit0','fit1','holdout'):raise ValueError('Unknown horizon or independent stream')
             if h in policy_ids and policy_ids[h]!=value['Provider']:raise ValueError('Different future policies were pooled at one horizon')
@@ -65,6 +73,9 @@ def main(argv=None):
                 for domain in ('investment','power'):
                     if (h,split,domain) not in data:raise ValueError('Conditional integration prefix is too small to fit every horizon and independent stream')
         configuration=dict(schema='ai-race-v11/conditional-fit-plan/1',training_manifest_sha256=manifest_sha,algorithm='ExtraTreesRegressor',sklearn_version=sklearn.__version__,numpy_version=np.__version__,parameters=dict(n_estimators=64,max_depth=20,min_samples_leaf=8,max_features=.5,bootstrap=False),source_sha256=file_sha256(__file__),policy_ids=policy_ids,scope='development approximate conditional private utilities',stage_pooling='shared investment and power forests; explicit agenda stage in every state; empty stages remain uncovered in the audit')
+        configuration['development_continuation_contract']=CONTRACT if unresolved else None
+        configuration['unresolved_holdout']=unresolved
+        configuration['completion_helper_sha256']=file_sha256(ROOT/'scripts/v11_conditional_completion.py')
         configuration['feature_storage']=dict(dtype='float32',conversion='same conversion already performed by the tree learner',
             helper_sha256=file_sha256(ROOT/'scripts/v11_feature_rows.py'))
         configuration['model_parameters']={f'H{h}-{s}-{d}-{target}':dict(configuration['parameters'],
@@ -125,9 +136,19 @@ def main(argv=None):
                             checks.append(dict(horizon=h,fit=split,domain=domain,target=target,stratum=key,rows=len(index),**cluster_summary(errors[index],[block['cluster'][i] for i in index],comparisons)))
                 gap=np.abs(estimates[0]-estimates[1])
                 checks.append(dict(horizon=h,domain=domain,comparison='two_independent_conditional_fits',maximum_relative_gap=float(np.max(gap)),p95_relative_gap=float(np.quantile(gap,.95)),precision_passed=bool(np.all(gap<=.005))))
+        if unresolved:
+            for check in checks:
+                check['precision_passed']=False
+                check['invalidated_by_unresolved_holdout']=True
         coverage_rows=[dict(horizon=h,split=split,stage=stage,rows=coverage[(h,split,stage)]) for h in (6,12,24) for split in ('fit0','fit1','holdout') for stage in STAGES]
-        coverage_passed=all(row['rows']>0 for row in coverage_rows)
+        coverage_passed=not unresolved and all(row['rows']>0 for row in coverage_rows)
         report=dict(schema='ai-race-v11/conditional-fit-report/1',scope='development conditional private-utility evaluation; scientific gates remain independent',scientific_valid=False,training_manifest_sha256=manifest_sha,fit_plan_sha256=object_sha256(configuration),iteration=plan['iteration'],conditional_accuracy_comparisons=comparisons,independent_holdout_precision_passed=coverage_passed and all(c['precision_passed'] for c in checks),coverage_passed=coverage_passed,coverage=coverage_rows,checks=checks,transport=transport,limitations=['Finite permitted-history features have not been proved posterior sufficient.','Sparse or unvisited agenda stages are disclosed as uncovered, never counted as calibrated.','Only private expected-utility forecasts are fitted; no institutional GDP winner enters these targets.','H/2H, action refinement and visited-state deviation checks remain required.'])
+        report.update(development_continuation_contract=CONTRACT if unresolved else None,
+            unresolved_holdout=unresolved,holdout_complete=not unresolved,
+            planned_cases=summary['planned'],finished_cases=summary['finished'],
+            failed_cases=summary['failed'],training_case_failures=0)
+        if unresolved:
+            report['limitations'].append('All reported holdout checks are ineligible: original failed holdout cases remain unresolved; both fitting streams are complete.')
         _atomic_json(out/'report.json',report)
         _atomic_json(out/'policies-index.json',dict(schema='ai-race-v11/conditional-policy-index/1',scientific_valid=False,training_manifest_sha256=manifest_sha,report_sha256=file_sha256(out/'report.json'),policies=policies))
         print(json.dumps({k:v for k,v in report.items() if k not in ('checks','coverage','transport')},sort_keys=True),flush=True)

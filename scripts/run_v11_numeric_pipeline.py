@@ -17,7 +17,8 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
+from v11_conditional_completion import check_unresolved_report
 from versions.v11.engine import (NativeEngine, file_sha256, object_sha256,
     strict_json, _atomic_json, _immutable_json, _exclusive_lock)
 
@@ -27,10 +28,14 @@ def completed_stage(folder: Path, report_kind: str):
     if not summary_path.exists():
         return None
     summary = strict_json(summary_path.read_bytes())
-    if summary['failed'] or summary['finished'] != summary['planned']:
+    if summary['finished'] != summary['planned'] or (summary['failed'] and report_kind!='conditional'):
         raise ValueError(f'Incomplete numerical denominator in {folder}: {summary["failed"]} failures')
     report_path = folder / 'fits' / 'report.json'
     if not report_path.exists():
+        if summary['failed']:
+            # A stopped cohort cannot wait forever for a report that no process
+            # is producing. Explicit development fitting must finish first.
+            raise ValueError('Conditional failures require an explicit complete-training development report')
         return None
     # report.json precedes policies-index.json in the conditional fitter.
     # Hold a shared fit lock while verifying the complete publication, so
@@ -50,6 +55,9 @@ def _completed_fit(folder,report_kind,summary,report_path):
         raise ValueError('Invalid numerical stage scope or report type')
     if report['training_manifest_sha256'] != summary['plan_sha256']:
         raise ValueError('Fitted report differs from its complete training manifest')
+    unresolved=[]
+    if summary['failed']:
+        unresolved=check_unresolved_report(folder,summary,report)
     if report_kind=='conditional':
         index_path=folder/'fits'/'policies-index.json'
         if not index_path.exists():
@@ -76,6 +84,7 @@ def _completed_fit(folder,report_kind,summary,report_path):
         summary_sha256=file_sha256(folder/'summary.json'), planned=summary['planned'],
         finished=summary['finished'], failed=summary['failed'],
         independent_holdout_precision_passed=report['independent_holdout_precision_passed'],
+        unresolved_holdout_case_ids=[r['case_id'] for r in unresolved],
         scientific_valid=False)
 
 
@@ -193,8 +202,9 @@ def main(argv=None):
         scientific_valid=False, llm_workers=0,
         scripts={name:file_sha256(ROOT/'scripts'/name) for name in (
             'run_v11_numeric_pipeline.py','run_v11_value_training.py',
-            'fit_v11_continuation.py','run_v11_conditional_training.py','fit_v11_conditional.py','v11_feature_rows.py')},
+            'fit_v11_continuation.py','run_v11_conditional_training.py','fit_v11_conditional.py','v11_feature_rows.py','v11_conditional_completion.py')},
         purpose='Policy evaluation and improvement before independent solver eligibility audits',
+        unresolved_holdout_handling='Complete fit0/fit1 may continue development; every failed holdout remains unresolved and forces all eligibility flags off',
         final_gate='Development models cannot authorize a scientific benchmark, pilot, search or final run')
     with _exclusive_lock(out/'pipeline.lock'):
         _immutable_json(out/'plan.json', plan)
@@ -231,7 +241,7 @@ def main(argv=None):
                     '--continuation-dir',str(continuation_dir),
                     '--iteration',str(iteration),'--paths',str(args.paths),
                     '--workers',str(args.workers),'--candidates-per-stage',str(args.candidates_per_stage),
-                    '--paths-per-label',str(args.paths_per_label),'--years-per-job','1','--fit-after']
+                    '--paths-per-label',str(args.paths_per_label),'--years-per-job','1','--fit-after','--allow-unresolved-holdout']
                 if policy_dir:
                     command += ['--policy-dir',str(policy_dir)]
                 receipt = run_child(command,qfolder,'conditional',state,progress_path)
