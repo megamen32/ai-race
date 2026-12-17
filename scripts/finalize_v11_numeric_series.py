@@ -22,9 +22,10 @@ from versions.v11.engine import strict_json,object_sha256,file_sha256,_atomic_js
 FINISHED={
     'checkpoints':'all_iteration_checkpoints_complete',
     'policy_diagnostics':'all_iteration_diagnostics_complete',
-    'opening_audits':'all_declared_opening_audits_complete'}
+    'opening_audits':'all_declared_opening_audits_complete',
+    'recovery_comparison':'all_cases_compared'}
 FAILED={'blocked_by_recorded_numerical_failure','source_pipeline_failed','blocked_by_recorded_audit_failure'}
-OBSERVERS={'checkpoints':'checkpoint-audits','policy_diagnostics':'policy-diagnostics','opening_audits':'opening-audits'}
+OBSERVERS={'checkpoints':'checkpoint-audits','policy_diagnostics':'policy-diagnostics','opening_audits':'opening-audits','recovery_comparison':'control-recovery-comparison'}
 
 def finalization_state(pipeline,observers):
     """No final report while a required dependent stage is still waiting."""
@@ -244,6 +245,15 @@ def render(report):
         'Подгонки проверены вместе с шестью независимыми модельными артефактами.','',
         'Число успешных вычислений не заменяет проверку точности. Порог 0,5% и остальные '
         'зарегистрированные допуски не изменены. Итерационный предел 20 не выдаётся за сходимость.']
+    comparison=report.get('recovery_comparison',{})
+    text+=['','## Изменения после исправления чисел','']
+    if comparison.get('complete'):
+        text.append('Сопоставлены все 5760 одинаковых исходных запросов Q5. Распределение результатов: '
+                    +json.dumps(comparison['dispositions'],ensure_ascii=False)+'.')
+        text.append('Список изменившихся заданий: '+comparison['changed_cases']+'.')
+    else:
+        text.append('Сопоставление не завершено или его свидетельства не проверены: '
+                    +str(comparison.get('failure') or comparison.get('status'))+'.')
     sparse=[r for r in report['stages'] if r.get('accuracy',{}).get('minimum_independent_clusters') is not None
             and r['accuracy']['minimum_independent_clusters']<128]
     if sparse:
@@ -270,6 +280,24 @@ def state_snapshot(base):
         observers[name]=read_json(p) if p.exists() else {}
     return pipeline,observers
 
+def verify_recovery_comparison(base,native_sha):
+    folder=base/'control-recovery-comparison'
+    progress=read_json(folder/'progress.json')
+    if progress.get('status')!='all_cases_compared':
+        return dict(complete=False,status=progress.get('status'),failure=progress.get('failure'))
+    report=read_json(folder/'summary.json')
+    if (report.get('scientific_valid') is not False or report['paired_requests']!=5760
+            or report['changed_request_payloads']!=0 or report['new_native_sha256']!=native_sha
+            or report['new_plan_sha256']!=object_sha256(read_json(base/'pipeline/iteration-05/conditional/plan.json'))
+            or sum(report['dispositions'].values())!=5760):
+        raise ValueError('Recovery comparison differs from the complete corrected cohort')
+    for file,key in [('case-comparisons.jsonl.gz','case_comparisons_sha256'),('changed-cases.csv','changed_cases_sha256')]:
+        if file_sha256(folder/file)!=report[key]:raise ValueError('Recovery comparison artifact changed')
+    return dict(complete=True,summary_sha256=file_sha256(folder/'summary.json'),
+        paired_requests=5760,dispositions=report['dispositions'],
+        old_native_sha256=report['old_native_sha256'],new_native_sha256=report['new_native_sha256'],
+        changed_cases=str(folder/'changed-cases.csv'))
+
 def finalize(base,out,phase,pipeline_state,observer_states):
     recovery,pipeline,specs,economic=source_identity(base)
     rows=[]
@@ -282,12 +310,17 @@ def finalize(base,out,phase,pipeline_state,observer_states):
         rows.append(row)
         _atomic_json(out/'progress.json',dict(status='verifying_retained_evidence',
             checked_stages=len(rows),expected_stages=len(specs),scientific_valid=False,llm_workers=0))
+    try:
+        comparison=verify_recovery_comparison(base,recovery['native_sha256'])
+    except (OSError,ValueError,KeyError,TypeError) as error:
+        comparison=dict(complete=False,status='evidence_validation_failed',failure=str(error))
     report=dict(schema='ai-race-v11/numerical-series-final-audit/1',
         checked_moscow=datetime.datetime.now(ZoneInfo('Europe/Moscow')).isoformat(timespec='seconds'),
         source_commit=recovery['source_commit'],native_sha256=recovery['native_sha256'],
         pipeline_plan_sha256=object_sha256(pipeline),expected_stage_count=len(specs),
         expected_case_count=sum(r['expected'] for r in specs),stages=rows,
-        source_states=dict(pipeline=pipeline_state,**observer_states),conclusion=verdict(rows,phase),
+        source_states=dict(pipeline=pipeline_state,**observer_states),recovery_comparison=comparison,
+        conclusion=verdict(rows,'blocked' if not comparison['complete'] else phase),
         scientific_valid=False,llm_workers=0)
     _atomic_json(out/'report.json',report)
     _atomic_bytes(out/'report.md',render(report).encode())
