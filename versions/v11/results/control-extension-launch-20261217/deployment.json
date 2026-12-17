@@ -1,0 +1,122 @@
+{
+  "schema": "ai-race-v11/control-extension-recovery/1",
+  "status": "running_corrected_development",
+  "created_unix": 1797501685.5185306,
+  "source_commit": "845b64c68b34aee136b1c1bdaf1c7ba394607810",
+  "source": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c",
+  "new_base": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217",
+  "data_root": "/srv/storage/ai-race/runs/v11-numerical-supervision-extended-20261217",
+  "native_binary": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c/out/compiled/v11/v11-native-aa2858f3bcfac8e55e09099e928e4bedcaa274e64752390e98bfa9646a3f08c5",
+  "native_sha256": "2538d5743256d6ac32394866a9cb014404bd68bde4dd292beadb994202c4dcd0",
+  "initial_policy": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/pipeline/iteration-04/conditional",
+  "initial_continuation": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/pipeline/iteration-04/continuation",
+  "earlier_labels_reused": false,
+  "starting_policy_scope": "Initial strategy and continuation only; all Q5 and later labels regenerated",
+  "start_iteration": 5,
+  "iteration_cap": 20,
+  "years": 60,
+  "paths_per_cell": 1,
+  "preserved_prior_audits": "Historical diagnostics iterations 1-4 remain source-bound; no new accuracy claim",
+  "opening_audit_iterations": [
+    4,
+    20
+  ],
+  "opening_family_looks": 2,
+  "opening_audit_scope": "Replacement of the same two declared looks after numerical repair; same sampling addresses, no extra look",
+  "unresolved_holdout_allowed": false,
+  "scientific_valid": false,
+  "llm_workers": 0,
+  "units": {
+    "ai-race-v11-numeric-pipeline.service": {
+      "sha256": "eb95d692c0337aec8dbf8076873201d07550a928c05f6828ec3d3cf11df8e4f0",
+      "command": [
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/venv-v10-width/bin/python",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c/scripts/run_v11_numeric_pipeline.py",
+        "--out",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/pipeline",
+        "--initial-continuation-run",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/pipeline/iteration-04/continuation",
+        "--warm-start-policy-run",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/pipeline/iteration-04/conditional",
+        "--start-iteration",
+        "5",
+        "--native-bin",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c/out/compiled/v11/v11-native-aa2858f3bcfac8e55e09099e928e4bedcaa274e64752390e98bfa9646a3f08c5",
+        "--workers",
+        "60",
+        "--paths",
+        "1",
+        "--iterations",
+        "20"
+      ]
+    },
+    "ai-race-v11-checkpoint-audits.service": {
+      "sha256": "46d450f1833e5e44f3c1ac4e92b062c5cb0dccdc8eff00a588efa4b8d5c383d1",
+      "command": [
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/venv-v10-width/bin/python",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c/scripts/run_v11_checkpoint_audits.py",
+        "--pipeline-run",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/pipeline",
+        "--native-bin",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c/out/compiled/v11/v11-native-aa2858f3bcfac8e55e09099e928e4bedcaa274e64752390e98bfa9646a3f08c5",
+        "--out",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/checkpoint-audits",
+        "--workers",
+        "12",
+        "--paths",
+        "1",
+        "--future-paths",
+        "4",
+        "--iterations",
+        "20",
+        "--start-iteration",
+        "5"
+      ]
+    },
+    "ai-race-v11-policy-diagnostics.service": {
+      "sha256": "a02a7a86be2e6654a2f831efbe44a415c8a128b52d8809093c89c87684dc3892",
+      "command": [
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/venv-v10-width/bin/python",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c/scripts/run_v11_policy_diagnostics.py",
+        "--pipeline-run",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/pipeline",
+        "--native-bin",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c/out/compiled/v11/v11-native-aa2858f3bcfac8e55e09099e928e4bedcaa274e64752390e98bfa9646a3f08c5",
+        "--out",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/policy-diagnostics",
+        "--workers",
+        "4",
+        "--paths",
+        "1",
+        "--iterations",
+        "20",
+        "--start-iteration",
+        "5"
+      ]
+    },
+    "ai-race-v11-opening-audits.service": {
+      "sha256": "9d65202c25ac4dc317584abfaf6d25af1cedca98e8784613f7091f3dafdd950c",
+      "command": [
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/venv-v10-width/bin/python",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c/scripts/run_v11_opening_audits.py",
+        "--pipeline-run",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/pipeline",
+        "--native-bin",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/source-845b64c/out/compiled/v11/v11-native-aa2858f3bcfac8e55e09099e928e4bedcaa274e64752390e98bfa9646a3f08c5",
+        "--out",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/opening-audits",
+        "--workers",
+        "4",
+        "--chunk",
+        "8",
+        "--iterations",
+        "4",
+        "20",
+        "--family-looks",
+        "2"
+      ]
+    }
+  },
+  "started_unix": 1797501746.404906,
+  "verified_native_workers": 60
+}
