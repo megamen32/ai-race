@@ -6,6 +6,7 @@ import "fmt"
 // trust update. Keeping it prevents a later value estimator from forgetting
 // an observed report. It contains no other actor's private type or balance.
 type LearningHistoryPacket struct {
+	ExtendedOwnInvested                             *Extended `json:",omitempty"`
 	PublicDigest                                    string
 	Country, Actor                                  int
 	Owner, Person                                   uint64
@@ -54,6 +55,9 @@ func decodeLearningHistory(node *historyNode, data SimulationDecisionData, publi
 		packet.Owner != data.Own.ID || packet.Person != data.Own.Person || len(packet.Reports) != len(data.Countries[data.Country].Holders) ||
 		!stateFraction(packet.TrustBefore) || !stateFraction(packet.TrustAfter) || packet.OwnInvested < 0 {
 		return packet, fmt.Errorf("learning report has a different causal prefix, person or dimensions")
+	}
+	if packet.ExtendedOwnInvested != nil && (!packet.ExtendedOwnInvested.Valid() || packet.ExtendedOwnInvested.Float64() != packet.OwnInvested) {
+		return packet, fmt.Errorf("extended learning investment projection differs")
 	}
 	for _, v := range append(simulationCopySlice(packet.Reports), packet.Advantage, packet.OwnReturn, packet.OwnInvested) {
 		if !gameFinite(v) {

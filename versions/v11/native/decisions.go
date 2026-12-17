@@ -78,8 +78,15 @@ func investmentDecisionClone(a InvestmentAction) InvestmentAction {
 
 func investmentDecisionPublicTarget(p PoliticalCountry, i int) [3]float64 {
 	h := p.Holders[i]
-	if h.Control <= 0 {
+	if !holderHasControl(h) {
 		return p.Oracle
+	}
+	if h.Extended != nil {
+		var target [3]float64
+		for d := 0; d < 3; d++ {
+			target[d] = h.Extended.Allocation[d].Div(h.Extended.Control).Float64()
+		}
+		return target
 	}
 	target := [3]float64{}
 	for d := 0; d < 3; d++ {
@@ -111,7 +118,7 @@ func investmentDecisionVisible(a InvestmentAction, p PoliticalCountry, observer 
 	out := investmentDecisionClone(a)
 	for i, h := range p.Holders {
 		hide := stage == "rights" || (stage == "autonomy" && i != observer)
-		if stage == "proposal" && (out.OwnMove[i] == 0 || out.Autonomy[i] == 0 || h.Control == 0) {
+		if stage == "proposal" && (out.OwnMove[i] == 0 || out.Autonomy[i] == 0 || !holderHasControl(h)) {
 			hide = true
 		}
 		if hide {
@@ -227,7 +234,7 @@ func investmentDecisionIDUncached(a InvestmentAction, p PoliticalCountry) (strin
 func investmentDecisionOrder(p PoliticalCountry, politicalOnly bool) []int {
 	out := []int{}
 	for i, h := range p.Holders {
-		if h.Control > 0 && (!politicalOnly || h.Political) {
+		if holderHasControl(h) && (!politicalOnly || h.Political) {
 			out = append(out, i)
 		}
 	}
@@ -516,9 +523,9 @@ func investmentDecisionWeights(p PoliticalCountry) []float64 {
 func (c *investmentDecisionContext) consent(baseline, proposed []float64) (CoalitionResult, []bool, error) {
 	members := make([]bool, len(c.p.Holders))
 	for i, h := range c.p.Holders {
-		members[i] = h.Political && h.Control > 0 && proposed[i]-baseline[i] >= -GameUtilityTieTolerance
+		members[i] = h.Political && holderHasControl(h) && proposed[i]-baseline[i] >= -GameUtilityTieTolerance
 	}
-	result, err := CheckCoalition(CoalitionRequest{Weights: investmentDecisionWeights(c.p), Members: members, Proposer: c.p.Leader, CurrentQuorum: c.receipt.EffectiveSupport, Baseline: baseline, Proposed: proposed, UtilityTolerance: GameUtilityTieTolerance})
+	result, err := CheckCoalition(CoalitionRequest{Weights: investmentDecisionWeights(c.p), ExtendedWeights: extendedDecisionWeights(c.p), Members: members, Proposer: c.p.Leader, CurrentQuorum: c.receipt.EffectiveSupport, Baseline: baseline, Proposed: proposed, UtilityTolerance: GameUtilityTieTolerance})
 	return result, members, err
 }
 
@@ -547,14 +554,24 @@ func (c *investmentDecisionContext) counterofferCoalitions(baseline, zero []floa
 			a, b := order[i], order[j]
 			ha, hb := c.p.Holders[a], c.p.Holders[b]
 			if method == 0 {
-				ca := math.Max(0, baseline[a]-zero[a]) / ha.Control
-				cb := math.Max(0, baseline[b]-zero[b]) / hb.Control
-				if ca != cb {
-					return ca < cb
+				if ha.Extended != nil || hb.Extended != nil {
+					ca := extended(math.Max(0, baseline[a]-zero[a])).Div(holderControl(ha))
+					cb := extended(math.Max(0, baseline[b]-zero[b])).Div(holderControl(hb))
+					if cmp := ca.Compare(cb); cmp != 0 {
+						return cmp < 0
+					}
+				} else {
+					ca := math.Max(0, baseline[a]-zero[a]) / ha.Control
+					cb := math.Max(0, baseline[b]-zero[b]) / hb.Control
+					if ca != cb {
+						return ca < cb
+					}
 				}
 			}
-			if method == 1 && ha.Control != hb.Control {
-				return ha.Control > hb.Control
+			if method == 1 {
+				if cmp := holderControl(ha).Compare(holderControl(hb)); cmp != 0 {
+					return cmp > 0
+				}
 			}
 			return ha.ID < hb.ID
 		})

@@ -16,10 +16,11 @@ const ControlWidthContract = "ai-race-v11-control-width/1"
 // The final nonpolitical residual is one grouped record, not another voter or
 // an assertion that the dispersed residual has one ultimate owner.
 type ControlOwnerShare struct {
-	OwnerID   string  `json:"owner_id"`
-	PersonID  string  `json:"person_id"`
-	Political bool    `json:"political"`
-	Control   float64 `json:"control"`
+	ExtendedControl *Extended `json:"extended_control,omitempty"`
+	OwnerID         string    `json:"owner_id"`
+	PersonID        string    `json:"person_id"`
+	Political       bool      `json:"political"`
+	Control         float64   `json:"control"`
 }
 
 type ControlConcentration struct {
@@ -38,15 +39,16 @@ type ControlConcentration struct {
 // annual transitions, including power and stage8 control selection. It is not
 // a pre-power payment record or an observation from a planning world.
 type ControlSnapshot struct {
-	Year          int                  `json:"year"`
-	Country       int                  `json:"country"`
-	CurrentFamily string               `json:"current_family"`
-	NominalWidth  int                  `json:"nominal_width"`
-	LeaderOwnerID string               `json:"leader_owner_id"`
-	LeaderControl float64              `json:"leader_control"`
-	Owners        []ControlOwnerShare  `json:"owners"`
-	Political     ControlConcentration `json:"political"`
-	AllRecords    ControlConcentration `json:"all_records"`
+	ExtendedLeaderControl *Extended            `json:"extended_leader_control,omitempty"`
+	Year                  int                  `json:"year"`
+	Country               int                  `json:"country"`
+	CurrentFamily         string               `json:"current_family"`
+	NominalWidth          int                  `json:"nominal_width"`
+	LeaderOwnerID         string               `json:"leader_owner_id"`
+	LeaderControl         float64              `json:"leader_control"`
+	Owners                []ControlOwnerShare  `json:"owners"`
+	Political             ControlConcentration `json:"political"`
+	AllRecords            ControlConcentration `json:"all_records"`
 }
 
 type ControlPathTelemetry struct {
@@ -157,6 +159,11 @@ func controlFloat(r *big.Rat) float64 { value, _ := r.Float64(); return value }
 // are independently rounded once from their rational values. Minimum/maximum
 // share are normalized within the selected population, just like HHI.
 func controlConcentration(owners []ControlOwnerShare, political bool) (ControlConcentration, error) {
+	for _, o := range owners {
+		if o.ExtendedControl != nil {
+			return extendedControlConcentration(owners, political)
+		}
+	}
 	r := ControlConcentration{Population: "all_owner_records"}
 	if political {
 		r.Population = "political_holders"
@@ -207,7 +214,15 @@ func controlValidateSnapshot(r ControlSnapshot) error {
 			return fmt.Errorf("control endpoint requires political holders followed by one nonvoting residual")
 		}
 		if owner.OwnerID == r.LeaderOwnerID {
-			leaderFound = owner.Political && owner.Control > 0 && owner.Control == r.LeaderControl
+			value, err := controlOwnerValue(owner)
+			if err != nil {
+				return err
+			}
+			leader := extended(r.LeaderControl)
+			if r.ExtendedLeaderControl != nil {
+				leader = *r.ExtendedLeaderControl
+			}
+			leaderFound = owner.Political && value.Positive() && value == leader && leader.Float64() == r.LeaderControl
 		}
 	}
 	if !leaderFound {
@@ -249,8 +264,12 @@ func ControlSnapshotFromState(s SimulationState) ([3]ControlSnapshot, error) {
 			return rows, fmt.Errorf("missing control leader")
 		}
 		r := ControlSnapshot{Year: s.Year, Country: c, CurrentFamily: EffectivePowerFamily(p), NominalWidth: len(p.Holders) - 1, LeaderOwnerID: strconv.FormatUint(p.Holders[p.Leader].ID, 10), LeaderControl: p.Holders[p.Leader].Control}
+		if p.Holders[p.Leader].Extended != nil {
+			x := holderControl(p.Holders[p.Leader])
+			r.ExtendedLeaderControl = &x
+		}
 		for _, h := range p.Holders {
-			r.Owners = append(r.Owners, ControlOwnerShare{OwnerID: strconv.FormatUint(h.ID, 10), PersonID: strconv.FormatUint(h.Person, 10), Political: h.Political, Control: h.Control})
+			r.Owners = append(r.Owners, ControlOwnerShare{OwnerID: strconv.FormatUint(h.ID, 10), PersonID: strconv.FormatUint(h.Person, 10), Political: h.Political, Control: h.Control, ExtendedControl: controlPointer(h)})
 		}
 		var err error
 		r.Political, err = controlConcentration(r.Owners, true)
@@ -342,6 +361,16 @@ func (t *ControlTelemetry) Snapshot() ControlPathTelemetry {
 	p.Records = append([]ControlSnapshot(nil), p.Records...)
 	for i := range p.Records {
 		p.Records[i].Owners = append([]ControlOwnerShare(nil), p.Records[i].Owners...)
+		if p.Records[i].ExtendedLeaderControl != nil {
+			x := *p.Records[i].ExtendedLeaderControl
+			p.Records[i].ExtendedLeaderControl = &x
+		}
+		for j := range p.Records[i].Owners {
+			if p.Records[i].Owners[j].ExtendedControl != nil {
+				x := *p.Records[i].Owners[j].ExtendedControl
+				p.Records[i].Owners[j].ExtendedControl = &x
+			}
+		}
 	}
 	return p
 }

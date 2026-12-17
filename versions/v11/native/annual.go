@@ -323,6 +323,12 @@ func annualPowerBase(prepared SimulationState, inv InvestmentResult) SimulationS
 		base.PreparedObserverPersons[c] = simulationCopySlice(prepared.PreparedObserverPersons[c])
 		base.LastAutonomousReturns[c] = simulationCopySlice(prepared.LastAutonomousReturns[c])
 		base.LastAutonomousInvested[c] = simulationCopySlice(prepared.LastAutonomousInvested[c])
+		if prepared.ExtendedAutonomousInvested[c] != nil {
+			if base.ExtendedAutonomousInvested == nil {
+				base.ExtendedAutonomousInvested = map[int][]Extended{}
+			}
+			base.ExtendedAutonomousInvested[c] = simulationCopySlice(prepared.ExtendedAutonomousInvested[c])
+		}
 		base.LastAutonomousPersons[c] = simulationCopySlice(prepared.LastAutonomousPersons[c])
 		base.LastAutonomousFollowers[c] = simulationCopySlice(prepared.LastAutonomousFollowers[c])
 	}

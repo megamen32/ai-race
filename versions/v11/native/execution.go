@@ -6,6 +6,7 @@ import (
 )
 
 type InvestmentVetoEvent struct {
+	ExtendedLoss          *Extended `json:",omitempty"`
 	Owner                 uint64
 	Object                int
 	LossPerResource, Draw float64
@@ -168,6 +169,7 @@ func investmentGrant(h Holder, row [3]float64, p PoliticalCountry, year int, ena
 }
 
 type investmentWork struct {
+	extended                                                           *extendedInvestmentWork
 	funding                                                            InvestmentFunding
 	autonomous, central, rows, funded, qualityRows, autoQualityRows    [][3]float64
 	qualityMass, autoQualityMass, executedMass, autoMass               []float64
@@ -351,14 +353,23 @@ func ExecuteInvestments(s SimulationState, actions [3]InvestmentAction, m *Simul
 					return InvestmentResult{}, fmt.Errorf("nonfinite proposed resistance")
 				}
 				if lower && h.Vetos > 0 {
-					if h.Control <= 0 && net > 0 {
+					if !holderHasControl(h) && net > 0 {
 						return InvestmentResult{}, fmt.Errorf("owned veto loss has no resource denominator")
 					}
 					loss := 0.
 					if h.Control > 0 {
 						loss = net / (h.Control * budget)
 					}
-					if !econFinite(loss) {
+					var extendedLoss *Extended
+					if h.Extended != nil {
+						value, e := extendedVetoLoss(h, a, i, proposedMove, compTotal, w.compensations[i], budget, specificity, p, s.Year, m, c, lower)
+						if e != nil {
+							return InvestmentResult{}, e
+						}
+						extendedLoss = &value
+						loss = value.Float64()
+					}
+					if !econFinite(loss) && extendedLoss == nil {
 						return InvestmentResult{}, fmt.Errorf("nonfinite owned veto loss per resource")
 					}
 					for object := 0; object < h.Vetos; object++ {
@@ -370,7 +381,11 @@ func ExecuteInvestments(s SimulationState, actions [3]InvestmentAction, m *Simul
 						drawAddress.Index = uint64(object)
 						draw := AddressedUniform(drawAddress)
 						blocked := loss > 0 && draw < -math.Expm1(-vetoSlope*loss)
-						receipt.VetoEvents = append(receipt.VetoEvents, InvestmentVetoEvent{h.ID, object, loss, draw, blocked})
+						reportedLoss := loss
+						if !stateFinite(reportedLoss) {
+							reportedLoss = 0
+						}
+						receipt.VetoEvents = append(receipt.VetoEvents, InvestmentVetoEvent{Owner: h.ID, Object: object, LossPerResource: reportedLoss, Draw: draw, Blocked: blocked, ExtendedLoss: extendedLoss})
 						r.VetoBlocked = r.VetoBlocked || blocked
 					}
 				}
@@ -426,6 +441,9 @@ func ExecuteInvestments(s SimulationState, actions [3]InvestmentAction, m *Simul
 		if w.totalExecution > 1 {
 			w.totalExecution = 1
 		}
+		if extendedCountry(p) {
+			w.extended = newExtendedInvestmentWork(p, a, execution, proposedMove)
+		}
 		optimal := p.Oracle
 		if s.BeliefObserverCountry >= 0 {
 			optimal = s.PerceivedOptimal[c]
@@ -438,6 +456,16 @@ func ExecuteInvestments(s SimulationState, actions [3]InvestmentAction, m *Simul
 			if fundedDirection[d] > 0 && w.totalExecution > 0 {
 				x := fundedDirection[d] / w.totalExecution
 				receipt.DirectionConversion[d] = quality + (1-quality)*math.Min(1, optimal[d]/x)
+			}
+		}
+		if w.extended != nil {
+			for d := 0; d < 3; d++ {
+				if w.extended.fundedDirection[d].Positive() && w.extended.total.Positive() {
+					x := w.extended.fundedDirection[d].Div(w.extended.total).Float64()
+					if x > 0 {
+						receipt.DirectionConversion[d] = quality + (1-quality)*math.Min(1, optimal[d]/x)
+					}
+				}
 			}
 		}
 		qualityLoss := 0.
@@ -629,13 +657,30 @@ func ExecuteInvestments(s SimulationState, actions [3]InvestmentAction, m *Simul
 			next.LastFollowed = a.OwnFollows[i]
 			result.Next.Follows[c][i] = a.OwnFollows[i]
 		}
+		if err := extendedInvestmentOutcomes(p, a, w, physical, &result.Next.Countries[c], r, m, c, s.Year, specificity, attachment); err != nil {
+			return InvestmentResult{}, err
+		}
 		result.Next.ComparisonAvailable[c] = followerMass > 0 && ownMass > 0
+		if r.ExtendedAutonomousInvested != nil {
+			var f, o Extended
+			for i, v := range r.ExtendedAutonomousInvested {
+				if a.OwnFollows[i] {
+					f = f.Add(v)
+				} else {
+					o = o.Add(v)
+				}
+			}
+			result.Next.ComparisonAvailable[c] = f.Positive() && o.Positive()
+		}
 		// Surviving OLD grants/rents are senior. Previously prefunded promised
 		// compensation is next; newly restored grant increments are junior.
 		oldPrograms, oldRents, newPrograms := make([]float64, n), make([]float64, n), make([]float64, n)
 		oldDemand, newDemand, compTotal := 0., 0., 0.
 		for i := range p.Holders {
 			receipt.ProgramRequested[i] = investmentGrant(result.Next.Countries[c].Holders[i], w.rows[i], result.Next.Countries[c], s.Year, lower)
+			if w.extended != nil {
+				receipt.ProgramRequested[i] = extendedGrant(result.Next.Countries[c].Holders[i], w.extended.rows[i], result.Next.Countries[c], s.Year, lower).Float64()
+			}
 			receipt.RentRequested[i] = w.funding.Rents[i]
 			oldPrograms[i] = math.Min(receipt.ProgramRequested[i], w.funding.Programs[i])
 			oldRents[i] = w.funding.Rents[i]
@@ -672,23 +717,23 @@ func ExecuteInvestments(s SimulationState, actions [3]InvestmentAction, m *Simul
 		var assetTotals [3]float64
 		control := 0.
 		for i, h := range p.Holders {
-			receipt.BaseCash[i] = h.Control * physical.C[c]
+			receipt.BaseCash[i] = holderControlProduct(h, physical.C[c])
 			// These are a decomposition of BaseCash, not a second payment.
 			// The same immutable owners/control at execution fund both levies
 			// and receive only the actually paid domestic creditor cash.
 			fiscal := physical.Funding[c]
-			receipt.DebtLevyBaseCash[i] = h.Control * fiscal.PreDebtCash
-			receipt.DebtLevy[i] = h.Control * fiscal.Levy
-			receipt.DebtReceived[i] = h.Control * fiscal.ServicePaid
+			receipt.DebtLevyBaseCash[i] = holderControlProduct(h, fiscal.PreDebtCash)
+			receipt.DebtLevy[i] = holderControlProduct(h, fiscal.Levy)
+			receipt.DebtReceived[i] = holderControlProduct(h, fiscal.ServicePaid)
 			refund := physical.B[c] - physical.O[c] - physical.T[c] - physical.J[c]
-			receipt.ProjectCashReturned[i] = h.Control * (physical.T[c] + refund)
+			receipt.ProjectCashReturned[i] = holderControlProduct(h, physical.T[c]+refund)
 			decomposed := receipt.DebtLevyBaseCash[i] - receipt.DebtLevy[i] + receipt.DebtReceived[i] + receipt.ProjectCashReturned[i]
 			if !econFinite(decomposed) || math.Abs(decomposed-receipt.BaseCash[i]) > 1e-10*math.Max(1, physical.Y[c]) {
 				return InvestmentResult{}, fmt.Errorf("owner debt cash decomposition failed")
 			}
-			receipt.CompensationLevy[i] = h.Control * r.CompensationTotal
-			receipt.ProgramLevy[i] = h.Control * r.ProgramTotal
-			receipt.RentLevy[i] = h.Control * r.RentTotal
+			receipt.CompensationLevy[i] = holderControlProduct(h, r.CompensationTotal)
+			receipt.ProgramLevy[i] = holderControlProduct(h, r.ProgramTotal)
+			receipt.RentLevy[i] = holderControlProduct(h, r.RentTotal)
 			r.Cash[i] = receipt.BaseCash[i] - receipt.CompensationLevy[i] - receipt.ProgramLevy[i] - receipt.RentLevy[i] + receipt.CompensationReceived[i] + receipt.ProgramReceived[i] + receipt.RentReceived[i]
 			if !econFinite(r.Cash[i]) || r.Cash[i] < -1e-10*math.Max(1, physical.C[c]) {
 				return InvestmentResult{}, fmt.Errorf("funded transfers created an invalid owner cash balance")

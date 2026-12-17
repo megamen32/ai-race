@@ -49,6 +49,29 @@ def _fraction(value, label):
     return Fraction.from_float(float(value))
 
 
+def _extended_fraction(value, extended, label):
+    projection = _fraction(value, label)
+    if extended is None:
+        return projection
+    if not isinstance(extended, dict) or set(extended) != {"Mantissa", "Exponent"}:
+        raise ValueError(f"{label} has an invalid extended representation")
+    mantissa, exponent = extended["Mantissa"], extended["Exponent"]
+    _int(exponent, label+" exponent", -10_000_000, 10_000_000)
+    if type(mantissa) not in (int, float) or not math.isfinite(mantissa):
+        raise ValueError(f"{label} has a nonfinite extended significand")
+    if not (mantissa == 0 and exponent == 0) and not .5 <= mantissa < 1:
+        raise ValueError(f"{label} has a noncanonical extended significand")
+    exact = Fraction.from_float(float(mantissa))
+    exact = exact * (1 << exponent) if exponent >= 0 else exact / (1 << -exponent)
+    if not 0 <= exact <= 1 or not _same_float(value, float(exact)):
+        raise ValueError(f"{label} projection differs from its extended value")
+    return exact
+
+
+def _owner_fraction(owner):
+    return _extended_fraction(owner.get("control"), owner.get("extended_control"), "owner control")
+
+
 def _same_float(actual, expected):
     return (type(actual) in (int, float) and math.isfinite(actual) and
             struct.pack(">d", float(actual)) == struct.pack(">d", expected))
@@ -77,7 +100,7 @@ def measure_concentration(owners, population):
         seen_persons.add(person)
         if type(owner.get("political")) is not bool:
             raise ValueError("political membership must be boolean")
-        value = _fraction(owner.get("control"), "owner control")
+        value = _owner_fraction(owner)
         if population == "all_owner_records" or owner["political"]:
             fractions.append(value)
     mass = sum(fractions, Fraction())
@@ -179,9 +202,11 @@ def validate_control_path(path):
         identities[country] = identity
         leader = _uint64(record.get("leader_owner_id"), "leader owner")
         by_id = {x["owner_id"]: x for x in values}
-        if leader not in by_id or not by_id[leader]["political"] or by_id[leader]["control"] <= 0:
+        if leader not in by_id or not by_id[leader]["political"] or _owner_fraction(by_id[leader]) <= 0:
             raise ValueError("leader must be a positive persistent political owner")
-        if not _same_float(record.get("leader_control"), float(by_id[leader]["control"])):
+        leader_value = _extended_fraction(record.get("leader_control"),
+                                          record.get("extended_leader_control"), "leader control")
+        if leader_value != _owner_fraction(by_id[leader]):
             raise ValueError("leader control differs from owner ledger")
         _check_concentration(record.get("political"), political)
         _check_concentration(record.get("all_records"), all_records)
@@ -276,13 +301,16 @@ def aggregate_control_paths(paths):
                 entry = coverage[classification, common[classification+"_family"]]
                 entry["observations"] += 1
                 entry["paths"].add(_path_key(path)+(country,))
-            political_mass = sum((Fraction.from_float(float(x["control"])) for x in record["owners"] if x["political"]), Fraction())
-            total_mass = sum((Fraction.from_float(float(x["control"])) for x in record["owners"]), Fraction())
+            political_mass = sum((_owner_fraction(x) for x in record["owners"] if x["political"]), Fraction())
+            total_mass = sum((_owner_fraction(x) for x in record["owners"]), Fraction())
             for owner in record["owners"]:
-                value = Fraction.from_float(float(owner["control"]))
+                value = _owner_fraction(owner)
                 raw.append(dict(common, **owner,
                                 normalized_political_share=float(value/political_mass) if owner["political"] else None,
                                 normalized_all_record_share=float(value/total_mass)))
+                if owner.get("extended_control") is not None:
+                    raw[-1]["control_mantissa"] = owner["extended_control"]["Mantissa"]
+                    raw[-1]["control_exponent"] = owner["extended_control"]["Exponent"]
     grouped = []
     for key, values in sorted(groups.items()):
         case, world, namespace, country, nominal, classification, family, year, population = key
@@ -312,7 +340,7 @@ def aggregate_control_paths(paths):
                 scope="Descriptive observed control endpoints; no optimizing-policy, regime-superiority, H3 or H6 confirmation claim.",
                 population_note="Political shares are normalized within political holders, including the incumbent. The all-owner-record companion includes one grouped nonvoting residual and is not a count of persons inside that group.",
                 time_note="t=0 is the initial state; t=1..60 are states after full annual finalization. A value already below two at t=0 is not an endogenous collapse.",
-                threshold_note="Strict effective width <2 is evaluated from exact rationals of stored binary64 controls, not rounded displayed widths. Recovery remains visible.",
+                threshold_note="Strict effective width <2 is evaluated from exact rationals of stored significands and binary exponents, including binary64 controls. Recovery remains visible.",
                 inference_note="H6 compares assigned initial n. Realized width is an endogenous outcome and mechanism diagnostic; do not filter, stratify or reselect primary H6 paths by realized width. Collapse is relevant to H3 but does not independently establish its full causal mechanism.",
                 paths=len(validated), complete_paths=sum(p["status"] == "complete" for p in validated),
                 failed_paths=sum(p["status"] == "failed" for p in validated),

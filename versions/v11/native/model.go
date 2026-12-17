@@ -19,10 +19,11 @@ type SimulationModel struct {
 func (m *SimulationModel) Param(name string) float64 { return m.Parameters[name] }
 
 type SimulationState struct {
-	history   [3]countryHistory // persistent, observer-owned information prefixes
-	Year      int
-	Economy   Economy
-	Countries [3]PoliticalCountry
+	ExtendedAutonomousInvested map[int][]Extended `json:",omitempty"`
+	history                    [3]countryHistory  // persistent, observer-owned information prefixes
+	Year                       int
+	Economy                    Economy
+	Countries                  [3]PoliticalCountry
 	// Numerical transfer residuals are diagnostic state, never an observation.
 	LastControlTransfers [3]ControlTransferAudit
 	// PerceivedOptimal is used only in explicitly sampled subjective planning
@@ -55,6 +56,13 @@ func simulationCopySlice[T any](v []T) []T {
 }
 
 func (s SimulationState) Clone() SimulationState {
+	if s.ExtendedAutonomousInvested != nil {
+		copied := map[int][]Extended{}
+		for c, v := range s.ExtendedAutonomousInvested {
+			copied[c] = simulationCopySlice(v)
+		}
+		s.ExtendedAutonomousInvested = copied
+	}
 	for c := 0; c < 3; c++ {
 		s.Countries[c] = s.Countries[c].Clone()
 		s.LastControlTransfers[c].UsageSubnormalResiduals = simulationCopySlice(s.LastControlTransfers[c].UsageSubnormalResiduals)
@@ -90,6 +98,9 @@ type InvestmentAction struct {
 }
 
 type InvestmentCountryResult struct {
+	ExtendedInvested, ExtendedAutonomousInvested   []Extended    `json:",omitempty"`
+	ExtendedInvestedByDirection                    [][3]Extended `json:",omitempty"`
+	ExtendedCentralInvestedByDirection             *[3]Extended  `json:",omitempty"`
 	Ledger                                         InvestmentLedgerReceipt
 	Cash                                           []float64
 	AttachmentCost                                 []float64

@@ -63,6 +63,9 @@ def _snapshots_from_saved_state(state):
         owners = [dict(owner_id=str(h["ID"]), person_id=str(h["Person"]),
                        political=h["Political"], control=h["Control"])
                   for h in value["Holders"]]
+        for owner, holder in zip(owners, value["Holders"]):
+            if holder.get("Extended") is not None:
+                owner["extended_control"] = holder["Extended"]["Control"]
         leader = owners[value["Leader"]]
         rows.append(dict(year=year, country=country, current_family=_family(value),
                          nominal_width=sum(h["political"] for h in owners),
@@ -70,6 +73,8 @@ def _snapshots_from_saved_state(state):
                          owners=owners,
                          political=measure_concentration(owners, "political_holders"),
                          all_records=measure_concentration(owners, "all_owner_records")))
+        if "extended_control" in leader:
+            rows[-1]["extended_leader_control"] = leader["extended_control"]
     return rows
 
 

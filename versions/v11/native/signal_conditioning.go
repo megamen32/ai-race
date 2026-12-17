@@ -36,7 +36,7 @@ func ConditionPreparedSimulationSignal(view PlannerObservation, candidate Simula
 		acceptanceWeight = math.Log(probability)
 	}
 	bias, sigma := decisionReportNoise(p, i, m)
-	reportWeight, err := ObservedReturnLogLikelihood(candidate.LastAutonomousReturns[c], candidate.LastAutonomousInvested[c], candidate.LastAutonomousFollowers[c],
+	reportWeight, err := ObservedExtendedReturnLogLikelihood(candidate.LastAutonomousReturns[c], candidate.LastAutonomousInvested[c], candidate.ExtendedAutonomousInvested[c], candidate.LastAutonomousFollowers[c],
 		experimentObserver(candidate, c, i), bias, sigma, data.Reports, data.OwnSignal, data.ComparisonAvailable)
 	if err != nil {
 		return zero, 0, err

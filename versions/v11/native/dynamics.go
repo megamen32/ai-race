@@ -193,7 +193,7 @@ func PrepareSimulationYear(s SimulationState, m *SimulationModel, address Random
 			a.Index = 0
 			bias, sigma := decisionReportNoise(*p, i, m)
 			observer := experimentObserver(out, c, i)
-			reports, adv, available, err := ObservedReturnReports(out.LastAutonomousReturns[c], out.LastAutonomousInvested[c], oldFollows, observer, bias, sigma, a)
+			reports, adv, available, err := ObservedExtendedReturnReports(out.LastAutonomousReturns[c], out.LastAutonomousInvested[c], out.ExtendedAutonomousInvested[c], oldFollows, observer, bias, sigma, a)
 			if err != nil {
 				return out, err
 			}
@@ -233,6 +233,9 @@ type ControlTransferAudit struct {
 // stored control; subtracting two nearly equal order-one controls would erase
 // real microscopic transfers or invent a one-ulp transfer pool.
 func ApplyControlReceiptAudited(p PoliticalCountry, r ControlSelectionReceipt) (PoliticalCountry, ControlTransferAudit, error) {
+	if r.ExtendedNew != nil || extendedCountry(p) {
+		return applyExtendedControl(p, r)
+	}
 	out := p.Clone()
 	audit := ControlTransferAudit{SelectionBoundaryOwner: r.BoundaryOwner, SelectionBoundaryCorrection: r.BoundaryCorrection}
 	if len(p.Holders) == 0 || len(r.Old) != len(p.Holders) || len(r.New) != len(p.Holders) {
@@ -427,6 +430,11 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 			p.Fear = 0
 			for i := range p.Holders {
 				p.Holders[i].OwnInvestment = [3]float64{}
+				if p.Holders[i].Extended != nil {
+					x := *p.Holders[i].Extended
+					x.OwnInvestment = [3]Extended{}
+					p.Holders[i] = withOwnership(p.Holders[i], x)
+				}
 			}
 		} else {
 			p.Tenure = old.Tenure + 1
@@ -434,6 +442,12 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 		}
 		out.LastAutonomousReturns[c] = append([]float64(nil), result.AutonomousReturns...)
 		out.LastAutonomousInvested[c] = append([]float64(nil), result.AutonomousInvested...)
+		if result.ExtendedAutonomousInvested != nil {
+			if out.ExtendedAutonomousInvested == nil {
+				out.ExtendedAutonomousInvested = map[int][]Extended{}
+			}
+			out.ExtendedAutonomousInvested[c] = simulationCopySlice(result.ExtendedAutonomousInvested)
+		}
 		out.LastAutonomousPersons[c] = make([]uint64, n)
 		out.LastAutonomousFollowers[c] = simulationCopySlice(result.Followers)
 		for i := range p.Holders {
@@ -469,6 +483,7 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 					h.Vetos = 0
 				}
 			}
+			*h = updateExtendedHolderMemory(*h, old.Holders[i], result, i, m)
 			// A replacement head did not choose or observe its predecessor's
 			// private current-year experiment as its own. Preserve the new
 			// person's initialized belief; public outcomes remain available
@@ -486,7 +501,7 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 					sigma *= math.Exp(m.Param("tenure_noise_rate") * tenure)
 					bias = FlatteryBias(p.Fear, p.Transparency, m.Param("learning_scale"), m.Param("fear_bias_ratio"), m.Param("transparency_bias_ratio"), p.Holders[p.Leader].LastFollowed)
 				}
-				reports, adv, available, err := ObservedReturnReports(result.AutonomousReturns, result.AutonomousInvested, result.Followers, i, bias, sigma, a)
+				reports, adv, available, err := ObservedExtendedReturnReports(result.AutonomousReturns, result.AutonomousInvested, result.ExtendedAutonomousInvested, result.Followers, i, bias, sigma, a)
 				if err != nil {
 					return out, err
 				}
@@ -497,15 +512,15 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 				learningPackets = append(learningPackets, LearningHistoryPacket{Country: c, Actor: i, Owner: h.ID, Person: h.Person,
 					Reports: reports, Advantage: adv, Available: available, OwnReturn: result.AutonomousReturns[i],
 					OwnInvested: result.AutonomousInvested[i], TrustBefore: h.Trust, TrustAfter: trust})
+				if result.ExtendedAutonomousInvested != nil {
+					x := result.ExtendedAutonomousInvested[i]
+					learningPackets[len(learningPackets)-1].ExtendedOwnInvested = &x
+				}
 				h.Trust = trust
 			}
 		}
 		if m.MechanismMask&2 != 0 && m.Param("selection_rate") > 0 {
-			records := make([]ControlRecord, n)
-			for i, h := range p.Holders {
-				records[i] = ControlRecord{h.ID, h.Control, result.Returns[i]}
-			}
-			_, receipt, err := SelectControl(records, m.Param("selection_rate"))
+			receipt, err := selectHolderControl(*p, result.Returns, m.Param("selection_rate"))
 			if err != nil {
 				return out, err
 			}
@@ -521,6 +536,15 @@ func FinalizeSimulationMemories(before, after SimulationState, inv InvestmentRes
 			for d := 0; d < 3; d++ {
 				if p.ProgramAuthors[d] == leader.Person {
 					leader.OwnInvestment[d] += result.CentralInvestedByDirection[d]
+					if leader.Extended != nil {
+						x := *leader.Extended
+						amount := extended(result.CentralInvestedByDirection[d])
+						if result.ExtendedCentralInvestedByDirection != nil {
+							amount = result.ExtendedCentralInvestedByDirection[d]
+						}
+						x.OwnInvestment[d] = x.OwnInvestment[d].Add(amount)
+						*leader = withOwnership(*leader, x)
+					}
 				}
 			}
 		}

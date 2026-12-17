@@ -209,7 +209,7 @@ def main(argv=None):
             'run_v11_numeric_pipeline.py','run_v11_value_training.py',
             'fit_v11_continuation.py','run_v11_conditional_training.py','fit_v11_conditional.py','v11_feature_rows.py','v11_conditional_completion.py')},
         purpose='Policy evaluation and improvement before independent solver eligibility audits',
-        unresolved_holdout_handling='Complete fit0/fit1 may continue development; every failed holdout remains unresolved and forces all eligibility flags off',
+        unresolved_holdout_handling='Every failed training or holdout case blocks this series; no unresolved holdout continuation is authorized',
         final_gate='Development models cannot authorize a scientific benchmark, pilot, search or final run')
     with _exclusive_lock(out/'pipeline.lock'):
         _immutable_json(out/'plan.json', plan)
@@ -246,7 +246,7 @@ def main(argv=None):
                     '--continuation-dir',str(continuation_dir),
                     '--iteration',str(iteration),'--paths',str(args.paths),
                     '--workers',str(args.workers),'--candidates-per-stage',str(args.candidates_per_stage),
-                    '--paths-per-label',str(args.paths_per_label),'--years-per-job','1','--fit-after','--allow-unresolved-holdout']
+                    '--paths-per-label',str(args.paths_per_label),'--years-per-job','1','--fit-after']
                 if policy_dir:
                     command += ['--policy-dir',str(policy_dir)]
                 receipt = run_child(command,qfolder,'conditional',state,progress_path)

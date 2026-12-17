@@ -89,6 +89,9 @@ def collect(run):
                     leader_owner_id=record['leader_owner_id'], leader_control=record['leader_control']))
             for owner in record['owners']:
                 owners.append(dict(shared, **owner))
+                if owner.get('extended_control') is not None:
+                    owners[-1]['control_mantissa'] = owner['extended_control']['Mantissa']
+                    owners[-1]['control_exponent'] = owner['extended_control']['Exponent']
         for row in summarize_control_path(control, validated=True):
             passages.append(dict(identity, **row))
         fiscal.append(dict(identity, **value['metrics']))

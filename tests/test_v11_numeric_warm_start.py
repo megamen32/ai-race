@@ -27,6 +27,7 @@ class NumericalWarmStartTests(unittest.TestCase):
             self.assertEqual(result,0)
             self.assertEqual([kind for kind,_ in commands],['conditional','continuation'])
             q=commands[0][1]
+            self.assertNotIn('--allow-unresolved-holdout',q)
             self.assertEqual(q[q.index('--iteration')+1],'4')
             self.assertEqual(q[q.index('--policy-dir')+1],str(p/'q3/fits'))
             self.assertEqual(q[q.index('--continuation-dir')+1],str(p/'v3/fits'))

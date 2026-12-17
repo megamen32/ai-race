@@ -29,6 +29,7 @@ type Institution struct {
 	Rights RightsRuleSpec `json:"rights"`
 }
 type Holder struct {
+	Extended                                           *ExtendedOwnership `json:",omitempty"`
 	ID, Person                                         uint64
 	Control                                            float64
 	Allocation                                         [3]float64
@@ -60,6 +61,7 @@ type PoliticalCountry struct {
 	AutonomyDisabled bool
 }
 type PublicHolderView struct {
+	Extended                *ExtendedPublicOwnership `json:",omitempty"`
 	ID, Person              uint64
 	Control                 float64
 	Allocation              [3]float64
@@ -69,6 +71,7 @@ type PublicHolderView struct {
 	LastFollowed, Political bool
 }
 type PrivateHolderView struct {
+	Extended                   *ExtendedPrivateOwnership `json:",omitempty"`
 	ID, Person                 uint64
 	Trust, Competence, Loyalty float64
 	BaseCompetence             float64
@@ -176,6 +179,12 @@ func (s Institution) Family() string {
 func (s Institution) Canonical() Institution { s.Rights = s.Rights.Canonical(); return s }
 func (p PoliticalCountry) Clone() PoliticalCountry {
 	p.Holders = append([]Holder(nil), p.Holders...)
+	for i, h := range p.Holders {
+		if h.Extended != nil {
+			x := *h.Extended
+			p.Holders[i].Extended = &x
+		}
+	}
 	return p
 }
 func ClonePoliticalCountry(p PoliticalCountry) PoliticalCountry { return p.Clone() }
@@ -210,6 +219,9 @@ func (p PoliticalCountry) Validate() error {
 	ids, persons := map[uint64]bool{}, map[uint64]bool{}
 	mass := 0.
 	for i, h := range p.Holders {
+		if err := extendedValidateHolder(h); err != nil {
+			return err
+		}
 		if h.ID == 0 || h.Person == 0 || ids[h.ID] || persons[h.Person] {
 			return fmt.Errorf("holder/person identities must be nonzero and unique")
 		}
@@ -241,7 +253,7 @@ func (p PoliticalCountry) Validate() error {
 		}
 		mass += h.Control
 	}
-	if math.Abs(mass-1) > 1e-12 || p.Holders[p.Leader].Control <= 0 {
+	if math.Abs(mass-1) > 1e-12 || !holderHasControl(p.Holders[p.Leader]) {
 		return fmt.Errorf("control mass must equal one and incumbent control must be positive")
 	}
 	return nil
@@ -507,10 +519,10 @@ func BuildDecisionView(state PoliticalCountry, actor int, publicReports []float6
 	view = DecisionView{Actor: actor, Leader: state.Leader, Tenure: state.Tenure, Oracle: state.Oracle, Fear: state.Fear, Transparency: state.Transparency, LastGDP: state.LastGDP, Rule: state.Rule, EmergencyRemaining: state.EmergencyRemaining, EmergencyCaptured: state.EmergencyCaptured, ProgramAuthors: state.ProgramAuthors, AutonomyDisabled: state.AutonomyDisabled, PublicReports: append([]float64(nil), publicReports...), OwnSignal: ownSignal}
 	view.Holders = make([]PublicHolderView, len(state.Holders))
 	for i, h := range state.Holders {
-		view.Holders[i] = PublicHolderView{ID: h.ID, Person: h.Person, Control: h.Control, Allocation: h.Allocation, Autonomy: h.Autonomy, Entrenchment: h.Entrenchment, Expiry: h.Expiry, Vetos: h.Vetos, LastFollowed: h.LastFollowed, Political: h.Political}
+		view.Holders[i] = PublicHolderView{Extended: extendedPublic(h), ID: h.ID, Person: h.Person, Control: h.Control, Allocation: h.Allocation, Autonomy: h.Autonomy, Entrenchment: h.Entrenchment, Expiry: h.Expiry, Vetos: h.Vetos, LastFollowed: h.LastFollowed, Political: h.Political}
 	}
 	h := state.Holders[actor]
-	view.Own = PrivateHolderView{ID: h.ID, Person: h.Person, Trust: h.Trust, Competence: h.Competence, BaseCompetence: h.BaseCompetence, Loyalty: h.Loyalty, OwnTarget: h.OwnTarget, Assets: h.Assets, Exposure: h.Exposure, OwnInvestment: h.OwnInvestment, ProgramFunding: h.ProgramFunding, LastReturn: h.LastReturn, LastInvested: h.LastInvested}
+	view.Own = PrivateHolderView{Extended: extendedPrivate(h), ID: h.ID, Person: h.Person, Trust: h.Trust, Competence: h.Competence, BaseCompetence: h.BaseCompetence, Loyalty: h.Loyalty, OwnTarget: h.OwnTarget, Assets: h.Assets, Exposure: h.Exposure, OwnInvestment: h.OwnInvestment, ProgramFunding: h.ProgramFunding, LastReturn: h.LastReturn, LastInvested: h.LastInvested}
 	encoded, err := json.Marshal(view)
 	if err != nil {
 		return DecisionView{}, err

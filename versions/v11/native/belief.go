@@ -40,6 +40,7 @@ type PublicSimulationCountry struct {
 // every stage, including rights and autonomy. A later publicly proposed action
 // belongs in the decision layer's explicitly disclosed action, not here.
 type SimulationDecisionData struct {
+	ExtendedOwnAutonomousInvested              *Extended `json:",omitempty"`
 	Schema, Stage                              string
 	Country, Actor                             int
 	Economy                                    Economy
@@ -126,11 +127,12 @@ func ProjectSimulation(s SimulationState, country, actor int, stage string) (Pla
 		public := PublicSimulationCountry{Holders: make([]PublicHolderView, n), AutonomousExperimentAvailable: make([]bool, n), AutonomousExperimentPersons: make([]uint64, n), AutonomousExperimentFollowers: make([]bool, n), Leader: p.Leader, Tenure: p.Tenure, Oracle: p.Oracle, Fear: p.Fear, Transparency: p.Transparency, LastGDP: p.LastGDP, Rule: p.Rule, EmergencyRemaining: p.EmergencyRemaining, EmergencyCaptured: p.EmergencyCaptured, ProgramAuthors: p.ProgramAuthors, AutonomyDisabled: p.AutonomyDisabled}
 		for i, h := range p.Holders {
 			invested := s.LastAutonomousInvested[c][i]
+			experiment := rememberedExperiment(s, c, i)
 			if !stateFinite(invested) || invested < 0 {
 				return view, fmt.Errorf("invalid remembered experiment availability")
 			}
-			public.AutonomousExperimentAvailable[i] = invested > 0
-			if invested > 0 {
+			public.AutonomousExperimentAvailable[i] = experiment.Positive()
+			if experiment.Positive() {
 				if s.LastAutonomousPersons[c][i] == 0 {
 					return view, fmt.Errorf("completed public experiment has no performer identity")
 				}
@@ -138,7 +140,7 @@ func ProjectSimulation(s SimulationState, country, actor int, stage string) (Pla
 				public.AutonomousExperimentFollowers[i] = s.LastAutonomousFollowers[c][i]
 			}
 			samePerson := s.LastAutonomousPersons[c][i] == h.Person
-			public.Holders[i] = PublicHolderView{ID: h.ID, Person: h.Person, Control: h.Control, Allocation: h.Allocation, Autonomy: h.Autonomy, Entrenchment: h.Entrenchment, Expiry: h.Expiry, Vetos: h.Vetos, LastFollowed: invested > 0 && samePerson && s.LastAutonomousFollowers[c][i], Political: h.Political}
+			public.Holders[i] = PublicHolderView{Extended: extendedPublic(h), ID: h.ID, Person: h.Person, Control: h.Control, Allocation: h.Allocation, Autonomy: h.Autonomy, Entrenchment: h.Entrenchment, Expiry: h.Expiry, Vetos: h.Vetos, LastFollowed: experiment.Positive() && samePerson && s.LastAutonomousFollowers[c][i], Political: h.Political}
 		}
 		data.Countries[c] = public
 	}
@@ -159,15 +161,19 @@ func ProjectSimulation(s SimulationState, country, actor int, stage string) (Pla
 		}
 	}
 	data.OwnSignal = s.ObservedAdvantage[country][actor]
-	if s.LastAutonomousPersons[country][actor] == p.Holders[actor].Person && s.LastAutonomousInvested[country][actor] > 0 {
+	if s.LastAutonomousPersons[country][actor] == p.Holders[actor].Person && rememberedExperiment(s, country, actor).Positive() {
 		data.OwnAutonomousReturn = s.LastAutonomousReturns[country][actor]
 		data.OwnAutonomousInvested = s.LastAutonomousInvested[country][actor]
+		if s.ExtendedAutonomousInvested[country] != nil {
+			x := rememberedExperiment(s, country, actor)
+			data.ExtendedOwnAutonomousInvested = &x
+		}
 	}
 	if !stateFinite(data.OwnSignal) || !stateFinite(data.OwnAutonomousReturn) {
 		return view, fmt.Errorf("nonfinite private observer signal")
 	}
 	h := p.Holders[actor]
-	data.Own = PrivateHolderView{ID: h.ID, Person: h.Person, Trust: h.Trust, Competence: h.Competence, BaseCompetence: h.BaseCompetence, Loyalty: h.Loyalty, OwnTarget: h.OwnTarget, Assets: h.Assets, Exposure: h.Exposure, OwnInvestment: h.OwnInvestment, ProgramFunding: h.ProgramFunding, LastReturn: h.LastReturn, LastInvested: h.LastInvested}
+	data.Own = PrivateHolderView{Extended: extendedPrivate(h), ID: h.ID, Person: h.Person, Trust: h.Trust, Competence: h.Competence, BaseCompetence: h.BaseCompetence, Loyalty: h.Loyalty, OwnTarget: h.OwnTarget, Assets: h.Assets, Exposure: h.Exposure, OwnInvestment: h.OwnInvestment, ProgramFunding: h.ProgramFunding, LastReturn: h.LastReturn, LastInvested: h.LastInvested}
 	data.history = s.history[country].forObserver(h.ID, h.Person)
 	data.HistoryPrefix = data.history.prefix()
 	data.OwnPreviousFollowed, data.OwnCurrentFollows = h.LastFollowed, s.Follows[country][actor]

@@ -316,10 +316,11 @@ type ControlRecord struct {
 	Control, Return float64
 }
 type ControlSelectionReceipt struct {
-	MassTransferred    float64
-	Old, New           map[uint64]float64
-	BoundaryOwner      uint64  `json:",omitempty"`
-	BoundaryCorrection float64 `json:",omitempty"`
+	ExtendedOld, ExtendedNew map[uint64]Extended `json:",omitempty"`
+	MassTransferred          float64
+	Old, New                 map[uint64]float64
+	BoundaryOwner            uint64  `json:",omitempty"`
+	BoundaryCorrection       float64 `json:",omitempty"`
 }
 
 // Selection reallocates the same control mass among the same immutable owners.
@@ -369,6 +370,15 @@ func SelectControl(records []ControlRecord, rate float64) ([]ControlRecord, Cont
 	for _, id := range ids {
 		receipt.New[id] = total * receipt.New[id] / denominator
 		receipt.MassTransferred += math.Abs(receipt.New[id]-receipt.Old[id]) / 2
+	}
+	if rate > 0 {
+		for _, id := range ids {
+			// Enter before component products lose their relative precision.
+			// Shares are not raised to this boundary; their full exponents are kept.
+			if receipt.Old[id] > 0 && receipt.New[id] < math.Ldexp(1, -900) {
+				return selectExtendedControl(records, nil, rate)
+			}
+		}
 	}
 	if rate == 0 {
 		for _, id := range ids {

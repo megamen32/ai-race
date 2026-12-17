@@ -97,7 +97,7 @@ func PowerElectionDue(p PoliticalCountry) bool {
 }
 
 func powerActive(p PoliticalCountry, i int) bool {
-	return i >= 0 && i < len(p.Holders) && p.Holders[i].Political && p.Holders[i].Control > 0
+	return i >= 0 && i < len(p.Holders) && p.Holders[i].Political && holderHasControl(p.Holders[i])
 }
 func powerRulesEqual(a, b Institution) bool { return a == b }
 func powerRuleID(r Institution) string {
@@ -293,9 +293,9 @@ func powerParticipation(p PoliticalCountry, a PowerMove, quorum float64, protect
 		if a.Members[i] && !powerActive(p, i) {
 			return CoalitionResult{Reason: "ineligible_coalition_member"}, nil
 		}
-		dissent[i] = h.Political && h.Control > 0 && !a.Members[i] && a.Proposed[i] <= a.Baseline[i]+GameUtilityTieTolerance
+		dissent[i] = h.Political && holderHasControl(h) && !a.Members[i] && a.Proposed[i] <= a.Baseline[i]+GameUtilityTieTolerance
 	}
-	return CheckCoalition(CoalitionRequest{Weights: weights, Members: a.Members, Proposer: a.Proposer, CurrentQuorum: quorum, Baseline: a.Baseline, Proposed: a.Proposed, ProtectedRepeal: protected, ProtectedDissent: dissent})
+	return CheckCoalition(CoalitionRequest{Weights: weights, ExtendedWeights: extendedDecisionWeights(p), Members: a.Members, Proposer: a.Proposer, CurrentQuorum: quorum, Baseline: a.Baseline, Proposed: a.Proposed, ProtectedRepeal: protected, ProtectedDissent: dissent})
 }
 
 func powerCoupParticipation(p PoliticalCountry, a PowerMove) (CoalitionResult, error) {
@@ -369,6 +369,9 @@ func powerTotals(p PoliticalCountry) (float64, [3]float64) {
 }
 
 func powerTransfer(p *PoliticalCountry, from, to int, fraction float64) (float64, error) {
+	if extendedCountry(*p) {
+		return powerTransferExtended(p, from, to, fraction)
+	}
 	a, b := &p.Holders[from], &p.Holders[to]
 	moved := a.Control * fraction
 	a.Control -= moved
@@ -418,7 +421,17 @@ func powerReplaceLeader(p *PoliticalCountry, target int) {
 	p.Holders[old].Entrenchment = 0
 	p.Holders[target].Entrenchment = 0
 	p.Holders[old].OwnInvestment = [3]float64{}
+	if p.Holders[old].Extended != nil {
+		x := *p.Holders[old].Extended
+		x.OwnInvestment = [3]Extended{}
+		p.Holders[old] = withOwnership(p.Holders[old], x)
+	}
 	p.Holders[target].OwnInvestment = [3]float64{}
+	if p.Holders[target].Extended != nil {
+		x := *p.Holders[target].Extended
+		x.OwnInvestment = [3]Extended{}
+		p.Holders[target] = withOwnership(p.Holders[target], x)
+	}
 	p.Leader = target
 	p.Tenure = 0
 	p.Fear = 0
@@ -524,6 +537,12 @@ func powerNewHead(p *PoliticalCountry, s SimulationState, m *SimulationModel, o 
 	h.LastInvested = 0
 	h.LastFollowed = false
 	h.Vetos = 0
+	if h.Extended != nil {
+		x := *h.Extended
+		x.OwnInvestment = [3]Extended{}
+		x.LastInvested = Extended{}
+		*h = withOwnership(*h, x)
+	}
 	return change, nil
 }
 
@@ -635,7 +654,7 @@ func powerExecute(s SimulationState, a PowerMove, m *SimulationModel, o PowerPha
 		if e != nil {
 			return s, r, e
 		}
-		prob, e := powerContest(pc.Holders[pc.Leader].Control, pc.Holders[a.Target].Control*(1+pc.Holders[a.Target].Entrenchment), exponent)
+		prob, e := powerContestHolders(pc.Holders[pc.Leader], pc.Holders[a.Target], exponent)
 		if e != nil {
 			return s, r, e
 		}
@@ -697,6 +716,9 @@ func powerExecute(s SimulationState, a PowerMove, m *SimulationModel, o PowerPha
 			}
 		}
 		prob, e := powerContest(attack, defense, exponent)
+		if extendedCountry(*pc) {
+			prob, e = powerContestExtendedCoalition(*pc, a, exponent)
+		}
 		if e != nil {
 			return s, r, e
 		}
@@ -775,8 +797,8 @@ func powerRank(p PoliticalCountry, support []float64, exclude int) []int {
 		if si != sj {
 			return si > sj
 		}
-		if p.Holders[i].Control != p.Holders[j].Control {
-			return p.Holders[i].Control > p.Holders[j].Control
+		if cmp := holderControl(p.Holders[i]).Compare(holderControl(p.Holders[j])); cmp != 0 {
+			return cmp > 0
 		}
 		return p.Holders[i].ID < p.Holders[j].ID
 	})
@@ -981,7 +1003,16 @@ func powerSelectLeader(s SimulationState, m *SimulationModel, o PowerPhaseOption
 			if err != nil {
 				return PowerMove{}, r, err
 			}
-			score += p.Holders[i].Control * u / mass
+			if extendedCountry(p) {
+				var denominator Extended
+				for _, j := range selectors {
+					denominator = denominator.Add(holderControl(p.Holders[j]))
+				}
+				weight := holderControl(p.Holders[i]).Div(denominator)
+				score += weight.Scale(math.Abs(u)).Float64() * math.Copysign(1, u)
+			} else {
+				score += p.Holders[i].Control * u / mass
+			}
 		}
 		if !gameFinite(score) {
 			return PowerMove{}, r, fmt.Errorf("nonfinite selector score")

@@ -241,6 +241,7 @@ func RefineDecision(coarse, refined DecisionProblem) (DecisionRefinement, error)
 // rule's threshold and not a regime label. Only consenting members must benefit.
 // ProtectedDissent explicitly identifies holders exercising the protected veto.
 type CoalitionRequest struct {
+	ExtendedWeights    []Extended
 	Weights            []float64
 	Members            []bool
 	Proposer           int
@@ -285,6 +286,16 @@ func CheckCoalition(q CoalitionRequest) (CoalitionResult, error) {
 	if len(q.ProtectedDissent) != 0 && len(q.ProtectedDissent) != n {
 		return r, errors.New("invalid protected dissent dimension")
 	}
+	if q.ExtendedWeights != nil {
+		if len(q.ExtendedWeights) != n {
+			return r, errors.New("extended coalition dimensions differ")
+		}
+		for i, w := range q.ExtendedWeights {
+			if !w.Valid() || w.Float64() != q.Weights[i] {
+				return r, errors.New("extended coalition projection differs")
+			}
+		}
+	}
 	total := 0.0
 	for i, w := range q.Weights {
 		if !gameFinite(w) || w < 0 {
@@ -304,7 +315,7 @@ func CheckCoalition(q CoalitionRequest) (CoalitionResult, error) {
 	if math.Abs(total-1) > GameVoteTolerance {
 		return r, fmt.Errorf("control weights sum to %.17g, not one", total)
 	}
-	if !q.Members[q.Proposer] || q.Weights[q.Proposer] <= 0 {
+	if !q.Members[q.Proposer] || (q.ExtendedWeights == nil && q.Weights[q.Proposer] <= 0) || (q.ExtendedWeights != nil && !q.ExtendedWeights[q.Proposer].Positive()) {
 		r.Reason = "proposer_not_member"
 		return r, nil
 	}
