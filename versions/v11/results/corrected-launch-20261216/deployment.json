@@ -1,0 +1,56 @@
+{
+  "schema": "ai-race-v11/corrected-source-deployment/1",
+  "status": "started",
+  "created_unix": 1797443002.2511644,
+  "source_commit": "2272cf6e99eb6a9d594527f2762cf2feeef90db3",
+  "source": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/source-2272cf6",
+  "source_archive_sha256": "905b019664fc39ba6bcca7700536c5afedf0dd43ffa196dc681c2d78575e04a3",
+  "native_binary": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/source-2272cf6/out/compiled/v11/v11-native-beaaa1a4e23cef3aa4d5426e9393576056c96cfb02b83a4bfb87bf9c473f936f",
+  "native_sha256": "191a3025a67f12f8b750c041eeb1b37cc8e340b99966e5899bbc5d9f49d9cfdf",
+  "old_base": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-anchor-20261216",
+  "new_base": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216",
+  "data_root": "/srv/storage/ai-race/runs/v11-numerical-supervision-history-20261216",
+  "llm_workers": 0,
+  "scientific_valid": false,
+  "starting_policy": "Q3 is a frozen starting strategy, not an optimality or old-label certificate",
+  "initial_continuation": "V3 evaluation of fixed Q3; unaffected annual training path checked by bitwise replay",
+  "conditional_restart": 4,
+  "conditional_end": 20,
+  "prior_q4_labels_reused": false,
+  "historical_links": {
+    "pipeline": [
+      1,
+      2,
+      3
+    ],
+    "policy-diagnostics": [
+      1,
+      2,
+      3
+    ],
+    "checkpoint-audits": [
+      1,
+      2
+    ]
+  },
+  "units": {
+    "ai-race-v11-numeric-pipeline.service": {
+      "sha256": "53eff9fd1201991a8453e171a6a7a0cd478d6fcc23e25bcf19cf5bfcf1e05486",
+      "workers": "60"
+    },
+    "ai-race-v11-checkpoint-audits.service": {
+      "sha256": "f5a8527f2c76200898e4a24cd32db5f6d1e5783977cb2f90e6250a0722e95e47",
+      "workers": "12"
+    },
+    "ai-race-v11-policy-diagnostics.service": {
+      "sha256": "cf33c7dd1cf099a02f7514006ee95c832ffe725028dbe987f133d550d0a6a8b9",
+      "workers": "4"
+    },
+    "ai-race-v11-opening-audits.service": {
+      "sha256": "95ce08aa280c79aa39ccd6fd698bb5a188743f5401d39a19157f884c954c92eb",
+      "workers": "8"
+    }
+  },
+  "started_unix": 1797443027.0339148,
+  "superseded_handover": "ai-race-v11-source-handover.service"
+}

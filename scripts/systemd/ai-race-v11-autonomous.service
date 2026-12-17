@@ -1,0 +1,25 @@
+[Unit]
+Description=AI Race v11 autonomous implementation and scientific study
+After=network-online.target opencodex-proxy.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/roomhacker/worktrees/ai-race/v10-f-width-20261213
+ExecStart=/usr/bin/python3 /home/roomhacker/worktrees/ai-race/v10-f-width-20261213/scripts/continue_v11_autonomous.py --worktree /home/roomhacker/worktrees/ai-race/v10-f-width-20261213 --state-dir /home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-autonomous-20261214 --assignment /home/roomhacker/worktrees/ai-race/v10-f-width-20261213/docs/v11-autonomous-assignment-20261214.md
+Environment=PATH=/home/roomhacker/.local/bin:/home/roomhacker/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+UMask=0077
+Nice=10
+CPUWeight=25
+MemoryHigh=32G
+MemoryMax=48G
+TasksMax=4096
+Restart=on-failure
+RestartSec=30
+KillMode=control-group
+TimeoutStopSec=90
+
+[Install]
+WantedBy=default.target

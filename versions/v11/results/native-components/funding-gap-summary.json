@@ -1,0 +1,182 @@
+{
+  "address": {
+    "Actor": 0,
+    "Country": 0,
+    "Event": "",
+    "Index": 0,
+    "Namespace": "v11/legal-project-funding-support-check",
+    "Path": 2,
+    "World": "c022",
+    "Year": 0
+  },
+  "all_recorded_actions_passed_declared_grid_and_information_checks": true,
+  "economic_input_sha256": "3b8fa10a033454716d9c467972e05df0f05293efde67503a9835010d08d24dbe",
+  "exact_replay": true,
+  "failing_year_index": 15,
+  "failing_year_ordinal": 16,
+  "failure": "negative/nonfinite net budget in country 1",
+  "funding_before_failed_transition": [
+    {
+      "BaseBudget": 361.7860070226987,
+      "BorrowingRoom": 20.741988923510235,
+      "Country": 0,
+      "DomesticService": 273.1940935145378,
+      "ExternalService": 0,
+      "GDP": 18089.300351134934,
+      "HouseholdCashBeforeUnfundedProjectTopup": 14362.106378476277,
+      "NationalResourcesAfterOrdinary": 14471.440280907947,
+      "NetProjectEnvelope": 109.3339024316711,
+      "NewDomestic": 20.741988923510235,
+      "OldDomestic": 1707.4630844658614,
+      "OldExternal": 0,
+      "ResourcesAfterOrdinaryAndDebtService": 14198.24618739341
+    },
+    {
+      "BaseBudget": 136.38621876744133,
+      "BorrowingRoom": 0,
+      "Country": 1,
+      "DomesticService": 143.82939766882848,
+      "ExternalService": 0,
+      "GDP": 6819.310938372067,
+      "HouseholdCashBeforeUnfundedProjectTopup": 5462.891929599041,
+      "NationalResourcesAfterOrdinary": 5455.448750697654,
+      "NetProjectEnvelope": -7.443178901387142,
+      "NewDomestic": 0,
+      "OldDomestic": 898.933735430178,
+      "OldExternal": 0,
+      "ResourcesAfterOrdinaryAndDebtService": 5311.619353028826
+    },
+    {
+      "BaseBudget": 43.81690548526817,
+      "BorrowingRoom": 25.508494308757832,
+      "Country": 2,
+      "DomesticService": 28.906134420622536,
+      "ExternalService": 0,
+      "GDP": 2190.8452742634086,
+      "HouseholdCashBeforeUnfundedProjectTopup": 1712.2569540373233,
+      "NationalResourcesAfterOrdinary": 1752.6762194107268,
+      "NetProjectEnvelope": 40.41926537340346,
+      "NewDomestic": 25.508494308757832,
+      "OldDomestic": 180.66334012889084,
+      "OldExternal": 0,
+      "ResourcesAfterOrdinaryAndDebtService": 1723.7700849901044
+    }
+  ],
+  "initial_debt_zero": true,
+  "interpretation": "Admissible addressed stress-action history; no claim of probability, optimizing choice, or aggregate insolvency. No model output is produced after the funding failure.",
+  "no_outputs_produced_after_failure": true,
+  "proposal_enabled": false,
+  "replay_from_repository_root": "cd versions/v11/native\nV11_DEBT_WORLD=c022 V11_DEBT_PATH=2 go test -v . -run '^TestReachableProjectEnvelopeDeficit$' -count=1",
+  "retained_years": 8,
+  "rules": [
+    {
+      "power": {
+        "purge": false,
+        "r": 0,
+        "s": 0.3,
+        "se": 0,
+        "selector": "all_holders",
+        "tau": 0,
+        "te": 0
+      },
+      "rights": {
+        "a_min": 0,
+        "blocker": "none",
+        "o_min": 0,
+        "q_a": 0.67,
+        "ts": 0
+      }
+    },
+    {
+      "power": {
+        "purge": false,
+        "r": 0,
+        "s": 0.3,
+        "se": 0,
+        "selector": "all_holders",
+        "tau": 0,
+        "te": 0
+      },
+      "rights": {
+        "a_min": 0,
+        "blocker": "none",
+        "o_min": 0,
+        "q_a": 0.67,
+        "ts": 0
+      }
+    },
+    {
+      "power": {
+        "purge": false,
+        "r": 0,
+        "s": 0.3,
+        "se": 0,
+        "selector": "all_holders",
+        "tau": 0,
+        "te": 0
+      },
+      "rights": {
+        "a_min": 0,
+        "blocker": "none",
+        "o_min": 0,
+        "q_a": 0.67,
+        "ts": 0
+      }
+    }
+  ],
+  "schema": "ai-race-v11-project-funding-domain-witness-summary/1",
+  "scientific_trajectories_completed": 0,
+  "source_sha256": {
+    "dynamics.go": "1ec5120da0390599afabb577019156443507442eb2d41d56469d55768b5b6486",
+    "economy.go": "cf8231f9e949c334972285357e50c5b9ee6a9f0ba627220a19f061d20e558313",
+    "execution.go": "28320d16a2b874b764fc333a734e964c3efa3f251896ac57d3c24784fab56c97",
+    "mechanisms.go": "3bf69c6b0de6f0fde02c4fdbf374e4e1e55764a33d9ce09c2c0d40e87a6164df",
+    "model.go": "3205f92bd1a2f5e72ca93a2c1d53886b478b54af23d9ba19fc9485db57d9a33c",
+    "state.go": "77422a93cb087db0cf803eb8395496a4bc3ad6356513f4edc096ccdea3eb7579",
+    "utility.go": "29b948edd97ccd8a05db5fa934c6d966f9ce2156c03c1be80390c3ce9bafd845"
+  },
+  "witness_gzip_sha256": "6f3485e69fbc0203b110f540f113da77063c3d0f30e127c8d549f24f3afe8573",
+  "witness_json_sha256": "0fb3abc9682c3f4b07fa29357de8d6326e8c8e3793b518a6d6937acb0bac6cc3",
+  "world": {
+    "id": "c022",
+    "parameters": {
+      "H": 12,
+      "asset_specificity": 0.75,
+      "attachment_cost": 0.2,
+      "beneficiary_creation": 0,
+      "beneficiary_decay": 0.15,
+      "contest_m": 4,
+      "course_rate": 0,
+      "course_shift_alpha": 2,
+      "course_shift_beta": 8,
+      "discount": 0.97,
+      "entrenchment_delta": 0.3,
+      "fear_bias_ratio": 0.5,
+      "fear_decay": 0.3,
+      "imitation_eta": 0.1,
+      "influence": 0.5,
+      "leader_choice_temperature": 0.1,
+      "learning_scale": 0.05,
+      "learning_tenure_scale": 4,
+      "loyalty_trust_correlation": 0.18961396100411942,
+      "office_value": 0.5,
+      "own_plan_quality": 0.5,
+      "purge_competence_loss": 0.05,
+      "purge_cost": 0.01,
+      "rent_fraction": 0.001,
+      "revision_nu": 0,
+      "sabotage_beta": 2,
+      "selection_rate": 0.1,
+      "signal_noise_ratio": 2,
+      "tenure_noise_rate": 0.01,
+      "transparency_bias_ratio": 0.5,
+      "trust_concentration": 20,
+      "trust_mean": 0.2,
+      "veto_arrival": 0,
+      "veto_loss_slope": 2
+    },
+    "vector_sha256": "8d3f6e0918cb0644be9ebb9f449169edf62d4ef0182605deaf71ef68fc99ed65"
+  },
+  "worlds_sha256": "2b1880883cb523e4a42746471d221cb495c7364722848bbd2269bf4043a017d3",
+  "years_recorded_including_failed_transition": 16
+}

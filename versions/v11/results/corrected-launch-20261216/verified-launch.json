@@ -1,0 +1,78 @@
+{
+  "schema": "ai-race-v11/live-run-checkpoint/1",
+  "captured_unix": 1797443584.227575,
+  "scientific_valid": false,
+  "llm_workers": 0,
+  "progress": {
+    "pipeline/progress.json": {
+      "child_pid": 2397797,
+      "child_process_alive": true,
+      "current_directory": "/srv/storage/ai-race/runs/v11-numerical-supervision-history-20261216/pipeline/iteration-04/conditional",
+      "current_stage": "conditional",
+      "heartbeat_unix": 1797443569.6578476,
+      "iteration": 4,
+      "last_case_id": "fit0-d001-n20-T-r2-p00000-focal-y59to59",
+      "last_path_update_unix": 1797443568.2555897,
+      "llm_workers": 0,
+      "plan_sha256": "ec5e8e3b809d802dd9b9177031e870d9f4a30861bb278bff14187449400b7036",
+      "schema": "ai-race-v11/numerical-pipeline-progress/1",
+      "scientific_valid": false,
+      "stage_progress": {
+        "failed": 0,
+        "finished": 306,
+        "planned": 5760,
+        "status": "running"
+      },
+      "status": "running",
+      "substage": "trajectories",
+      "updated_unix": 1797443569.6578467
+    },
+    "pipeline/iteration-04/conditional/progress.json": {
+      "failed": 0,
+      "finished": 316,
+      "llm_workers": 0,
+      "planned": 5760,
+      "scientific_valid": false,
+      "status": "running",
+      "last": {
+        "case_id": "fit0-d002-n20-H-r0-p00000-focal-y40to40",
+        "status": "complete",
+        "failure": "",
+        "elapsed_seconds": 70.25189260899788
+      }
+    },
+    "checkpoint-audits/progress.json": {
+      "status": "not_written"
+    },
+    "checkpoint-audits/iteration-03/progress.json": {
+      "failed": 0,
+      "finished": 4,
+      "llm_workers": 0,
+      "planned": 90,
+      "scientific_valid": false,
+      "status": "running",
+      "last": {
+        "case_id": "audit-d000-n4-H-r2-p00000-focal-iteration03-y20",
+        "status": "complete",
+        "failure": "",
+        "elapsed_seconds": 545.0906788780121
+      }
+    },
+    "policy-diagnostics/progress.json": {
+      "iteration": 4,
+      "llm_workers": 0,
+      "scientific_valid": false,
+      "source": "/srv/storage/ai-race/runs/v11-numerical-supervision-history-20261216/pipeline/iteration-04/conditional",
+      "status": "waiting_for_fitted_policy",
+      "updated_unix": 1797443575.0172434
+    },
+    "opening-audits-v2/progress.json": {
+      "iteration": 4,
+      "llm_workers": 0,
+      "scientific_valid": false,
+      "status": "waiting_for_policy_and_continuation",
+      "updated_unix": 1797443570.4936583
+    }
+  },
+  "services": "MainPID=2397618\nControlGroup=/system.slice/ai-race-v11-numeric-pipeline.service\nCPUUsageNSec=33074074252000\nTasksCurrent=244\nId=ai-race-v11-numeric-pipeline.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=2397621\nControlGroup=/system.slice/ai-race-v11-checkpoint-audits.service\nCPUUsageNSec=6611811793000\nTasksCurrent=49\nId=ai-race-v11-checkpoint-audits.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=2397624\nControlGroup=/system.slice/ai-race-v11-policy-diagnostics.service\nCPUUsageNSec=516722000\nTasksCurrent=1\nId=ai-race-v11-policy-diagnostics.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=2439773\nControlGroup=/system.slice/ai-race-v11-opening-audits.service\nCPUUsageNSec=1143384000\nTasksCurrent=1\nId=ai-race-v11-opening-audits.service\nActiveState=active\nUnitFileState=enabled\n\nMainPID=0\nControlGroup=\nCPUUsageNSec=[not set]\nTasksCurrent=[not set]\nId=ai-race-v11-source-handover.service\nActiveState=inactive\nUnitFileState=disabled\n\nMainPID=0\nControlGroup=\nCPUUsageNSec=[not set]\nTasksCurrent=[not set]\nId=ai-race-v11-autonomous.service\nActiveState=inactive\nUnitFileState=\n"
+}

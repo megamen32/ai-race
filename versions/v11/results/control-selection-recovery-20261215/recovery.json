@@ -1,0 +1,113 @@
+{
+  "go_tests_passed": 336,
+  "llm_workers": 0,
+  "new_native_sha256": "a03ceaade71ae52f005b9fd64ea3fd43ed0b20632133ced8963a27879999d274",
+  "old_completed": 1150,
+  "old_failed": 2,
+  "old_native_sha256": "07860bbebab6a6e5fbc077877596c8ac34187f62f7a426d9ca65a438a406e982",
+  "old_training_cases": 1152,
+  "replays": [
+    {
+      "case": "fit0-d000-n4-D-r0-p00000-focal",
+      "changed_row_fields": [],
+      "changed_top_fields": [
+        "Seconds",
+        "YearSeconds"
+      ],
+      "failure": "",
+      "new_completed": 127,
+      "old_completed": 127,
+      "returncode": 0,
+      "row_keys": [
+        "Actor",
+        "Country",
+        "CurrentUtility",
+        "Features",
+        "InformationKey",
+        "Owner",
+        "Person",
+        "Potential",
+        "ResidualScale",
+        "Value",
+        "Year"
+      ],
+      "seconds": 166.4629989249952,
+      "status": "complete"
+    },
+    {
+      "case": "fit1-d000-n4-D-r1-p00000-focal",
+      "changed_row_fields": [
+        "Value"
+      ],
+      "changed_top_fields": [
+        "CompletedYears",
+        "Failure",
+        "FailureYear",
+        "Rows",
+        "Seconds",
+        "Status",
+        "Termination",
+        "ValueCalls",
+        "YearSeconds"
+      ],
+      "failure": "",
+      "new_completed": 169,
+      "old_completed": 150,
+      "returncode": 0,
+      "row_keys": [
+        "Actor",
+        "Country",
+        "CurrentUtility",
+        "Features",
+        "InformationKey",
+        "Owner",
+        "Person",
+        "Potential",
+        "ResidualScale",
+        "Value",
+        "Year"
+      ],
+      "seconds": 202.80390070998692,
+      "status": "complete"
+    },
+    {
+      "case": "fit1-d000-n4-H-r2-p00000-focal",
+      "changed_row_fields": [
+        "Value"
+      ],
+      "changed_top_fields": [
+        "CompletedYears",
+        "Failure",
+        "FailureYear",
+        "Rows",
+        "Seconds",
+        "Status",
+        "Termination",
+        "ValueCalls",
+        "YearSeconds"
+      ],
+      "failure": "",
+      "new_completed": 169,
+      "old_completed": 145,
+      "returncode": 0,
+      "row_keys": [
+        "Actor",
+        "Country",
+        "CurrentUtility",
+        "Features",
+        "InformationKey",
+        "Owner",
+        "Person",
+        "Potential",
+        "ResidualScale",
+        "Value",
+        "Year"
+      ],
+      "seconds": 200.0688164440071,
+      "status": "complete"
+    }
+  ],
+  "schema": "ai-race-v11/control-selection-recovery/1",
+  "scientific_valid": false,
+  "scope": "Restore two failed development continuation paths; no regime inference or control floor introduced."
+}

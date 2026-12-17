@@ -1,0 +1,29 @@
+{
+  "schema": "ai-race-v11-direct-history-verification/1",
+  "checked_at": "2026-12-14T16:18:34.219956+00:00",
+  "parent_commit": "08434fb9175f0230d6482a7a6dc8b0346775071c",
+  "external_llm_worker": "stopped_and_masked_by_user",
+  "native_test_pass_events": 279,
+  "native_top_level_tests": 230,
+  "native_failures": 0,
+  "supervisor_safety_tests": 6,
+  "model_calls_in_safety_tests": 0,
+  "history_contract": "ai-race-v11/observer-history/2",
+  "source_sha256": {
+    "versions/v11/native/history.go": "ff666a1abefae5ace9b282b7b252fa185243b0efed72e0bb910749a4c7444067",
+    "versions/v11/native/opening_belief.go": "81446a88ac1cb3fb903ceda3ffad630e31f566f296ab0bef8046298f0fd327ce",
+    "versions/v11/native/history_test.go": "ae54c010fac15bc49ccdfb73777e7f0da8292c87edc99b3827601e5570703246",
+    "versions/v11/native/public_history_test.go": "ee6f3716c1c42d3f3e2093fa3b8dad2c9d364842787953f5f4abb0aaa34a689f",
+    "versions/v11/native/history_observation.go": "e570ef27655d821ef8e56c969cd72a09af5161c8b88b48f2081b7b42d7deb66f",
+    "versions/v11/native/history_observation_test.go": "806d9549c239d9a3a10a870bcc0e2ccb4bdd672ffbcf3ced2d629302ff86b249",
+    "scripts/continue_v11_autonomous.py": "f3cededa3c11e3bcb8b113ae96ce9dea951e710ff30f417ad9617a9f048cefc7",
+    "tests/test_v11_autonomous_supervisor.py": "57dcc0c414179d902c56655cb5f670ce41b8154df8fe7bd8f98d98457823d913"
+  },
+  "frozen_input_sha256": {
+    "versions/v11/worlds.json": "2b1880883cb523e4a42746471d221cb495c7364722848bbd2269bf4043a017d3",
+    "versions/v11/inputs/economic-input.json": "3b8fa10a033454716d9c467972e05df0f05293efde67503a9835010d08d24dbe"
+  },
+  "binary_sha256": "2bdb4f12f8b34f04760b4db6235cdc2a9fee3fada02f0c7536362fa900ea5ff6",
+  "scientific_run_available": false,
+  "scope": "Shared public snapshots, owner/person private packets, causal reconstruction and external-worker revocation. Full production conditional inference and continuation are not yet certified."
+}

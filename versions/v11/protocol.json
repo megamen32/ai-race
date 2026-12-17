@@ -472,6 +472,152 @@
     ],
     "worlds": "Use exactly the existing frozen ID prefixes; no replacement, ranking, resampling or prior reweighting."
   },
+  "control_width_amendment": {
+    "H3": {
+      "confirmation": "The existing matched upper/lower mechanism comparison using C and delta C remains required. Concentration alone, or one prescribed T support path, does not confirm H3.",
+      "interpretation": "Endogenous concentration/collapse is a reported political outcome and mechanism diagnostic for bottom-up hardening; it is retained even when unfavorable to a mode.",
+      "no_new_confirmatory_test_or_alpha_spending": true
+    },
+    "H6": {
+      "collapse_is_an_outcome_not_noise": true,
+      "no_filtering_or_reranking_by_realized_width": true,
+      "primary_estimand": "GDP and the prespecified comparisons across initial nominal political width n, at fixed rivals and the same rights",
+      "publish_separately": [
+        "initial nominal n",
+        "initial effective N_eff(0)",
+        "annual realized N_eff(t)",
+        "first observed t with N_eff<2",
+        "path status and last observed t"
+      ],
+      "worlds_width_grid_neighbors_effect_thresholds_and_multiplicity_unchanged": true
+    },
+    "baseline_source_commit": "5cd1bec146c222b366b887ebcfbdcc42aeadb5ce",
+    "contract": "ai-race-v11-control-width/1",
+    "economic_transition_changed": false,
+    "id": "control-width-observation-20261214",
+    "immutable_inputs_preserved": [
+      "economic-input.json",
+      "worlds.json",
+      "panels.json",
+      "seeds",
+      "sample_sizes",
+      "reporting_horizon"
+    ],
+    "legacy_control_floor": {
+      "authorization_note": "No separate owner approval to remove a positive floor is claimed. The width-study baseline already used zero; restoring that baseline does not justify introducing a positive floor.",
+      "older_coalition_floor_is_not_width_baseline": true,
+      "positive_floor_introduced": false,
+      "source": "PR17 v10_width spec.floor; 291 retained protocol files all explicitly specify control_floor=0.0",
+      "value": 0.0
+    },
+    "native_request_schema": "ai-race-v11-native-request/3",
+    "native_result_schema": "ai-race-v11-native-result/3",
+    "observations": {
+      "censoring": "Retain every observed endpoint and first passage of failed/open paths. If no crossing was observed, right-censor at the last actual endpoint; a missing future is not evidence that width stayed >=2.",
+      "classifications": [
+        "initial assigned power family",
+        "current effective power family"
+      ],
+      "companion_population": "all stored owner records, with a grouped nonpolitical remainder explicitly labelled and raw political/remainder masses retained",
+      "endpoints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "exact_threshold": "2*sum(control_i^2)>sum(control_i)^2, evaluated exactly on the stored binary64 values; do not threshold a rounded N_eff",
+      "first_passage": "minimum observed endpoint t with exact N_eff<2; distinguish already below at t=0 from a later crossing; no epsilon and no interpolation",
+      "formula": "HHI=sum((control_i/sum(control))^2); N_eff=1/HHI",
+      "group_keys": [
+        "case_id",
+        "world_id",
+        "country",
+        "initial_nominal_width",
+        "classification",
+        "family",
+        "year"
+      ],
+      "native_result_requires_observations_even_when_trace_false": true,
+      "primary_population": "political holders, including the leader; normalize their raw control by their summed political control mass",
+      "raw_owner_controls_required": true,
+      "statuses": [
+        "complete",
+        "failed",
+        "open"
+      ],
+      "timing": "t=0 before the first transition, then the state after all annual phases at t=1..60; no unobserved intrayear crossing is inferred"
+    },
+    "owner_instruction": "Audit the legacy control floor; publish annual effective control width and the first strict crossing below two; separate initial and realized width for H6 and retain endogenous collapse as an H3 mechanism outcome.",
+    "protected_control_minimum_axis": {
+      "alongside": [
+        "a_min",
+        "o_min"
+      ],
+      "axis": "rights",
+      "common_across_power_regimes": true,
+      "current_protected_minimum": 0.0,
+      "future_coordinate": "c_min",
+      "positive_floor_requires_explicit_prefinal_amendment": true,
+      "regime_family_never_defined_by_control_minimum": true
+    }
+  },
   "dimensions": {
     "all_countries_width": "separate intervention",
     "candidate_competence": {
@@ -812,6 +958,141 @@
       0.5,
       1.0
     ]
+  },
+  "fiscal_rule": {
+    "activation_logging": {
+      "additional_recorded_values": [
+        "S-(B0+N)",
+        "interest_rate",
+        "project_zero_flag",
+        "current_pre_power_owner_shares",
+        "source_action_seed_provenance"
+      ],
+      "amounts": [
+        "S",
+        "P",
+        "S-P",
+        "Q",
+        "L",
+        "L_next",
+        "A",
+        "A_next",
+        "room",
+        "N"
+      ],
+      "class_attribution": [
+        "initial_class",
+        "current_pre_power_class"
+      ],
+      "classes": [
+        "D",
+        "T",
+        "H"
+      ],
+      "denominators": [
+        "observed_country_years_with_completion_status",
+        "paths_with_any_event_and_complete_path_denominator"
+      ],
+      "diagnostic_probe_is_not_incidence_estimate": true,
+      "events": [
+        "S>F",
+        "A>0",
+        "A_next>0"
+      ],
+      "identity": [
+        "world",
+        "path_id",
+        "global_year",
+        "country",
+        "current_rule_id",
+        "owner_ids"
+      ],
+      "incomplete_paths_flagged": true,
+      "per_country": true,
+      "retain_failed_or_open_observed_country_years": true,
+      "separate_event_types": [
+        "topup_only",
+        "arrears_created",
+        "arrears_carried",
+        "arrears_cleared"
+      ],
+      "separate_scopes": [
+        "realized_trajectory",
+        "counterfactual_continuation"
+      ]
+    },
+    "amendment_document": "docs/v11-step1-fiscal-amendment-20261214.md",
+    "changes_decision_consequences": true,
+    "common_across": [
+      "countries",
+      "initial_and_current_regimes",
+      "worlds",
+      "mechanism_masks",
+      "discount_cells"
+    ],
+    "constraints": {
+      "arrears_included_in_credit_cap": true,
+      "arrears_rate": "All outstanding arrears fall due next year with the inherited r once.",
+      "future_income_not_spendable": true,
+      "if_due_exceeds_project_fund": "If S>F, project spending J, overhead O and legacy project compensation T all equal zero.",
+      "levy_capacity_excludes_creditor_receipts": true,
+      "nonnegative_resource_base": "R>=0 and H>=0",
+      "only_actual_paid_service_is_income": true,
+      "unpaid_service": "Carry A_next explicitly; it is neither forgiven debt nor cash received."
+    },
+    "economic_scope": "Domestic credit only for the new deficit/arrears branch. Legacy admissible external-credit states without deficit retain their original arithmetic; external-credit deficits remain explicitly unsupported.",
+    "equations": {
+      "actual_paid": "P=min(S,R)",
+      "additional_levy": "Q=min(max(S-F,0),H)",
+      "before_creditor_receipt_income": "H=R-F",
+      "closing_arrears": "A_next=S-P",
+      "credit_room": "room=max(debt_cap*Y-((L-p)+A_next),0)",
+      "current_resources": "R=Y-ordinary",
+      "new_credit": "N=unchanged requested/share-capped domestic borrowing within room",
+      "next_regular_principal": "L_next=L-p+N",
+      "payment_identity": "P=min(S,F)+Q",
+      "project_fund": "F=B0+N",
+      "scheduled_regular_principal": "p=a*L",
+      "total_debt_identity": "L_next+A_next=(1+r)*(L+A)+N-P",
+      "total_due": "S=p+r*L+(1+r)*A"
+    },
+    "id": "domestic_senior_cash_arrears_v1",
+    "interpretation": "This changes funded transitions and individual continuation values; it is an economic model amendment, not a numerical precision fix or a measured D/T/H effect.",
+    "no_deficit_compatibility": {
+      "archived_outputs_immutable": true,
+      "condition": "A=0 and the legacy project budget is nonnegative",
+      "historical_deficit_audit_required": true,
+      "requirement": "Retain literal legacy arithmetic and operation order, then verify bitwise on archived inputs and the same actions.",
+      "scope": "Compare physical/fiscal transitions only; v10 and v11 political models are not interchangeable."
+    },
+    "owner_ledger": {
+      "before_receipt_cash": "c_i*H",
+      "creditor_paid_cash": "c_i*P",
+      "deficit_final_cash": "c_i*H-c_i*Q+c_i*P",
+      "extra_levy": "c_i*Q",
+      "no_duplicate_entries": "Never credit S instead of P; never subtract Q twice; subsequent power changes do not reassign earlier payments.",
+      "weights": "One c_i vector fixed before the power phase for every payer and domestic creditor in the annual ledger."
+    },
+    "payment_attribution_priority": [
+      "old_arrears_including_their_current_interest",
+      "current_regular_interest",
+      "scheduled_regular_principal"
+    ],
+    "provenance": {
+      "explicit_fiscal_rule_id_required_in_requests_results_and_manifests": true,
+      "frozen_worlds_catalog_panels_seeds_and_existing_numerical_budgets_unchanged": true,
+      "old_manifests_are_not_amended_model_runs": true
+    },
+    "rates": "Use the inherited domestic rate r, regular amortization fraction a and debt cap; no new rate or extra charge.",
+    "scientific_scope": "Approval and component tests do not close full transition-domain, posterior, annual integration, numerical, benchmark or power-pilot gates.",
+    "state": {
+      "domestic_arrears": "A as a separate state vector, never an overwritten physical stock",
+      "initial_arrears": 0.0,
+      "regular_domestic_principal": "L in the unchanged legacy stock field"
+    },
+    "status": "approved_explicit_step1_fiscal_amendment",
+    "units": "Inherited real-money units; common utility normalization applies separately to actual funded cash.",
+    "version": 1
   },
   "implementation_input_gate": {
     "before_first_v11_evaluation": true,

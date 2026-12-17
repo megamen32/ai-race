@@ -1,0 +1,420 @@
+{
+  "schema": "v11-control-prefix-comparison/1",
+  "interpretation": "Same frozen inputs, addresses and legal action schedule; ownership arithmetic corrected. Neither equality to the known-bug political path nor all-policy numerical certification is claimed. Fixed-action macro parity is verified separately.",
+  "old_receipt_sha256": "f511300c997028d66e460b34a1a3627c2cfbed9abcf767dcd8df6f0349ce54d0",
+  "corrected_receipt_sha256": "2dc9ea310c9e1fb791dda4534d828eb369e257a560c203983e35d35161147c63",
+  "old_source_hashes": {
+    "dynamics.go": "1ec5120da0390599afabb577019156443507442eb2d41d56469d55768b5b6486",
+    "economy.go": "eb81fd8f4c042630d1ed826e5b0cf5e869464486da9535842c9dc75dfa42eaff",
+    "execution.go": "28ee28bf10e1ffe831fed52fb319798b19f8338547ddb349d719b4c1b3e047b0",
+    "fiscal_execution.go": "8dc832dec56da3e508ee47b5f9eb978c814ba3c713ba090a23ed2b7dd8778c31",
+    "fiscal_telemetry.go": "23221c35812ac0ced050cc51a5f481d250c462367f7d098cfe68ac3a22373f45",
+    "funding.go": "f9a33f25b4ed5d66d1dc7c6a12754aba3374e10187967b77c472189c4a5d05bc",
+    "funding_domain_test.go": "feaefbe1e452ac920f6f8d9ab2f5bf6bb832ca5eee78d7ee1f7b691e253410fc",
+    "mechanisms.go": "3bf69c6b0de6f0fde02c4fdbf374e4e1e55764a33d9ce09c2c0d40e87a6164df",
+    "model.go": "3205f92bd1a2f5e72ca93a2c1d53886b478b54af23d9ba19fc9485db57d9a33c",
+    "power.go": "240e108700816688e200e05cea906bfcdd2a0ed1108683bf8b1013247d2f41e3",
+    "state.go": "77422a93cb087db0cf803eb8395496a4bc3ad6356513f4edc096ccdea3eb7579",
+    "utility.go": "29b948edd97ccd8a05db5fa934c6d966f9ce2156c03c1be80390c3ce9bafd845"
+  },
+  "corrected_source_hashes": {
+    "dynamics.go": "67b880d899e5b296934b85a7a5b3cbb509874ec1c48c490dcb5f878d9e7db31b",
+    "economy.go": "eb81fd8f4c042630d1ed826e5b0cf5e869464486da9535842c9dc75dfa42eaff",
+    "execution.go": "28ee28bf10e1ffe831fed52fb319798b19f8338547ddb349d719b4c1b3e047b0",
+    "fiscal_execution.go": "8dc832dec56da3e508ee47b5f9eb978c814ba3c713ba090a23ed2b7dd8778c31",
+    "fiscal_telemetry.go": "23221c35812ac0ced050cc51a5f481d250c462367f7d098cfe68ac3a22373f45",
+    "funding.go": "f9a33f25b4ed5d66d1dc7c6a12754aba3374e10187967b77c472189c4a5d05bc",
+    "funding_domain_test.go": "fcfe7a3cc5713dc21f2dd7ef9cceed0df925c67d5bf56382bff35538bea41b85",
+    "mechanisms.go": "3bf69c6b0de6f0fde02c4fdbf374e4e1e55764a33d9ce09c2c0d40e87a6164df",
+    "model.go": "4b8d39915b28e74accb0d279120d09ba55aa7ceea96181bc9bec67b55bf70ba8",
+    "power.go": "240e108700816688e200e05cea906bfcdd2a0ed1108683bf8b1013247d2f41e3",
+    "state.go": "77422a93cb087db0cf803eb8395496a4bc3ad6356513f4edc096ccdea3eb7579",
+    "utility.go": "29b948edd97ccd8a05db5fa934c6d966f9ce2156c03c1be80390c3ce9bafd845"
+  },
+  "rows": [
+    {
+      "year": 0,
+      "gross_GDP_old": [
+        30769.7,
+        19498.03939,
+        2561.31017
+      ],
+      "gross_GDP_corrected": [
+        30769.7,
+        19498.03939,
+        2561.31017
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 0.0
+    },
+    {
+      "year": 1,
+      "gross_GDP_old": [
+        31172.40468278519,
+        19754.78282734128,
+        2596.1667030153335
+      ],
+      "gross_GDP_corrected": [
+        31172.40468278519,
+        19754.78282734128,
+        2596.1667030153335
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 0.0
+    },
+    {
+      "year": 2,
+      "gross_GDP_old": [
+        31616.16011086913,
+        20001.892259926837,
+        2632.106897178897
+      ],
+      "gross_GDP_corrected": [
+        31616.16011086913,
+        20001.892259926837,
+        2632.106897178897
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 0.0
+    },
+    {
+      "year": 3,
+      "gross_GDP_old": [
+        32099.260058731874,
+        20257.436928420553,
+        2668.6641083523664
+      ],
+      "gross_GDP_corrected": [
+        32099.260058731874,
+        20257.436928420553,
+        2668.6641083523664
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 2.7755575615628914e-17
+    },
+    {
+      "year": 4,
+      "gross_GDP_old": [
+        32609.345633015037,
+        20525.108180848274,
+        2705.743257919781
+      ],
+      "gross_GDP_corrected": [
+        32609.345633015037,
+        20525.108180848274,
+        2705.743257919781
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 5.551115123125783e-17
+    },
+    {
+      "year": 5,
+      "gross_GDP_old": [
+        33143.645921347386,
+        20808.40488427098,
+        2743.4463034068467
+      ],
+      "gross_GDP_corrected": [
+        33143.645921347386,
+        20808.40488427098,
+        2743.4463034068467
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 1.1102230246251565e-16
+    },
+    {
+      "year": 6,
+      "gross_GDP_old": [
+        33686.3090060969,
+        21102.770810522412,
+        2781.1366035468054
+      ],
+      "gross_GDP_corrected": [
+        33686.3090060969,
+        21102.770810522412,
+        2781.1366035468054
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 5.551115123125783e-17
+    },
+    {
+      "year": 7,
+      "gross_GDP_old": [
+        34203.22267880308,
+        21396.26937494798,
+        2817.6474555165537
+      ],
+      "gross_GDP_corrected": [
+        34203.22267880308,
+        21396.26937494798,
+        2817.6474555165537
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 1.1102230246251565e-16
+    },
+    {
+      "year": 8,
+      "gross_GDP_old": [
+        34746.200721952904,
+        21710.527660229196,
+        2855.326210860204
+      ],
+      "gross_GDP_corrected": [
+        34746.200721952904,
+        21710.527660229196,
+        2855.326210860204
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 5.551115123125783e-17
+    },
+    {
+      "year": 9,
+      "gross_GDP_old": [
+        28445.72269986373,
+        18268.377678318673,
+        2470.9072160883898
+      ],
+      "gross_GDP_corrected": [
+        28445.72269986373,
+        18268.377678318673,
+        2470.9072160883898
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_control_absolute_delta": 7.771561172376096e-16
+    },
+    {
+      "year": 10,
+      "gross_GDP_old": [
+        26202.074732655416,
+        17496.259119288814,
+        2382.3284833521516
+      ],
+      "gross_GDP_corrected": [
+        26202.074732655416,
+        17496.259119288814,
+        2382.328483352152
+      ],
+      "GDP_absolute_delta": [
+        0.0,
+        0.0,
+        4.547473508864641e-13
+      ],
+      "GDP_relative_delta": [
+        0.0,
+        0.0,
+        1.9088356373366006e-16
+      ],
+      "max_control_absolute_delta": 3.642919299551295e-14
+    },
+    {
+      "year": 11,
+      "gross_GDP_old": [
+        22587.902429195074,
+        15664.382554577978,
+        2245.370148236506
+      ],
+      "gross_GDP_corrected": [
+        22587.902429194957,
+        15664.382554577975,
+        2245.3701482364977
+      ],
+      "GDP_absolute_delta": [
+        -1.1641532182693481e-10,
+        -3.637978807091713e-12,
+        -8.185452315956354e-12
+      ],
+      "GDP_relative_delta": [
+        -5.15387925868083e-15,
+        -2.3224527327625174e-16,
+        -3.645480154969165e-15
+      ],
+      "max_control_absolute_delta": 1.5382140006181544e-13
+    },
+    {
+      "year": 12,
+      "gross_GDP_old": [
+        19284.74716201524,
+        12861.002067733913,
+        2136.7857758291766
+      ],
+      "gross_GDP_corrected": [
+        19284.747162015035,
+        12861.00206773423,
+        2136.7857758291857
+      ],
+      "GDP_absolute_delta": [
+        -2.0372681319713593e-10,
+        3.183231456205249e-10,
+        9.094947017729282e-12
+      ],
+      "GDP_relative_delta": [
+        -1.056414229782656e-14,
+        2.47510375897648e-14,
+        4.256368195918003e-15
+      ],
+      "max_control_absolute_delta": 7.5861079588401825e-06
+    },
+    {
+      "year": 13,
+      "gross_GDP_old": [
+        19755.387077001113,
+        10510.694519664043,
+        2126.4980763733224
+      ],
+      "gross_GDP_corrected": [
+        19755.34438343395,
+        10510.694519664517,
+        2126.498076373331
+      ],
+      "GDP_absolute_delta": [
+        -0.04269356716395123,
+        4.747562343254685e-10,
+        8.640199666842818e-12
+      ],
+      "GDP_relative_delta": [
+        -2.1611101315070843e-06,
+        4.516887380156144e-14,
+        4.0631119128865686e-15
+      ],
+      "max_control_absolute_delta": 1.9227841541180624e-11
+    },
+    {
+      "year": 14,
+      "gross_GDP_old": [
+        20276.124128032105,
+        8306.791309411376,
+        2145.377164030579
+      ],
+      "gross_GDP_corrected": [
+        20276.033737913585,
+        8306.791309391581,
+        2145.3771640305863
+      ],
+      "GDP_absolute_delta": [
+        -0.0903901185192808,
+        -1.979424268938601e-08,
+        7.275957614183426e-12
+      ],
+      "GDP_relative_delta": [
+        -4.457958431725856e-06,
+        -2.3828987574251027e-12,
+        3.3914584979145973e-15
+      ],
+      "max_control_absolute_delta": 2.567945855957987e-13
+    },
+    {
+      "year": 15,
+      "gross_GDP_old": [
+        18089.300351134934,
+        6819.310938372067,
+        2190.8452742634086
+      ],
+      "gross_GDP_corrected": [
+        18089.21157803348,
+        6819.310938319863,
+        2190.8452742634154
+      ],
+      "GDP_absolute_delta": [
+        -0.0887731014554447,
+        -5.2203176892362535e-08,
+        6.821210263296962e-12
+      ],
+      "GDP_relative_delta": [
+        -4.907492259637064e-06,
+        -7.655198210513729e-12,
+        3.1135061628623426e-15
+      ],
+      "max_control_absolute_delta": 1.8807178037150152e-13
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "countries": [
+    "USA",
+    "CHN",
+    "RUS"
+  ],
+  "financing": {
+    "external_credit_share": 0.0,
+    "loan_request": 1.0,
+    "source": "v10_width/kernel.cpp: fixed domestic financing pol[j*8+4]=1"
+  },
+  "initial_direction_mix": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "initial_political_control": {
+    "leader_share": 0.25,
+    "remaining": "equal split across n-1 holders; inherited width4 equal reference",
+    "residual_share": 0.0
+  },
+  "nominal_prices": true,
+  "physical_configuration": {
+    "access": [
+      1.0,
+      1.0,
+      0.02
+    ],
+    "active_fraction": 0.5,
+    "amort": 0.12,
+    "base_growth": 0.01,
+    "capital_ratio": 5.0,
+    "center_accept": [
+      0.94,
+      0.9
+    ],
+    "center_execute": [
+      0.92,
+      0.89
+    ],
+    "chip_floor": 25.0,
+    "common": 0.0,
+    "comp": 0.12,
+    "consent_cap": 0.99,
+    "discount": 0.97,
+    "domestic_price": false,
+    "energy_cost": 5.0,
+    "energy_intensity": 8.76,
+    "energy_share": 0.025,
+    "external_access": [
+      1.0,
+      1.0,
+      0.25
+    ],
+    "fund": 0.02,
+    "grid_growth": 0.02,
+    "inertia": 0.0,
+    "jumps": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "ordinary": 0.2,
+    "other_execute": 0.94,
+    "over": [
+      0.005,
+      0.025,
+      0.22
+    ],
+    "p": [
+      0.9,
+      0.55
+    ],
+    "persistence": 0.85,
+    "rd": 0.04,
+    "re": 0.07,
+    "research_cost": 10.0,
+    "research_fraction": 0.25,
+    "research_scale": 30.0,
+    "russia_stock": 0.01,
+    "supply0": 6.0,
+    "supply_growth": 0.06,
+    "switch": 0.04,
+    "uplift": 0.2
+  },
+  "schema": "ai-race-v11-economic-freeze/1",
+  "sha256": "3b8fa10a033454716d9c467972e05df0f05293efde67503a9835010d08d24dbe",
+  "source_base_commit": "6a8aa806a65a845f6b558f871a5f7991b0c99012",
+  "source_sha256": {
+    "scripts/freeze_v11_economy.py": "b8640a149cb2c36dc6bc200cfd1fb9a3f2d44d90e336181fb1151ead3c5b2447",
+    "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+    "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+    "versions/v10_width/kernel.cpp": "19a1ba9735ab113efc4c7fb3ebd4295221f159d0bd9c57477bd00de6190ae4c6",
+    "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+  },
+  "symmetric_countries": false,
+  "units": "billion constant-2025 USD",
+  "years": 512
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "ai-race-v11/control-extension-launch-snapshot/1",
+  "checked_moscow": "2026-12-17T13:59:09+03:00",
+  "rows": {
+    "pipeline": {
+      "child_pid": 296930,
+      "child_process_alive": true,
+      "current_directory": "/srv/storage/ai-race/runs/v11-numerical-supervision-extended-20261217/pipeline/iteration-05/conditional",
+      "current_stage": "conditional",
+      "heartbeat_unix": 1797505135.278968,
+      "iteration": 5,
+      "last_case_id": "fit1-d006-n4-D-r3-p00000-focal-y40to40",
+      "last_path_update_unix": 1797505134.0831864,
+      "llm_workers": 0,
+      "plan_sha256": "4d86d46b6dd4953af2803a8d7915669ea93a19a3281b5e3f734ff57663cb2645",
+      "schema": "ai-race-v11/numerical-pipeline-progress/1",
+      "scientific_valid": false,
+      "stage_progress": {
+        "failed": 0,
+        "finished": 2674,
+        "planned": 5760,
+        "status": "running"
+      },
+      "status": "running",
+      "substage": "trajectories",
+      "updated_unix": 1797505135.2789674
+    },
+    "checkpoints": {
+      "iteration": 5,
+      "llm_workers": 0,
+      "scientific_valid": false,
+      "status": "waiting_for_policy_and_continuation",
+      "updated_unix": 1797505141.2635686
+    },
+    "diagnostics": {
+      "iteration": 5,
+      "llm_workers": 0,
+      "scientific_valid": false,
+      "source": "/srv/storage/ai-race/runs/v11-numerical-supervision-extended-20261217/pipeline/iteration-05/conditional",
+      "status": "waiting_for_fitted_policy",
+      "updated_unix": 1797505141.0611215
+    },
+    "opening4": {
+      "failed": 0,
+      "finished": 20,
+      "last": {
+        "case_id": "opening-d000-n20-H-r2-p00000-focal-i04-c0-draw024",
+        "completed_draws": 8,
+        "elapsed_seconds": 645.54246710398,
+        "failure": "",
+        "failure_origin": "native",
+        "gzip_sha256": "4d5a3d2c12f0d77bec36a4341178c101ee69f3eb9e8e34a90c0b438077a006f4",
+        "native_sha256": "2538d5743256d6ac32394866a9cb014404bd68bde4dd292beadb994202c4dcd0",
+        "plan_sha256": "be50d50b3aba8c0330aa0618641eba4cb28928a685591679c854a1001eff2093",
+        "request_sha256": "28e049ca0e04c909d293f8b8a1d20b19d6724f50ff98c29a44047abbd9a6fa61",
+        "requested_draws": 8,
+        "root_id": "opening-d000-n20-H-r2-p00000-focal-i04-c0",
+        "schema": "ai-race-v11/opening-audit-case/1",
+        "scientific_valid": false,
+        "status": "complete"
+      },
+      "llm_workers": 0,
+      "planned": 288,
+      "scientific_valid": false,
+      "status": "running",
+      "updated_unix": 1797505022.294978
+    },
+    "comparison": {
+      "llm_workers": 0,
+      "scientific_valid": false,
+      "status": "waiting_for_corrected_Q5",
+      "updated_unix": 1797505149.5680242
+    },
+    "final_report": {
+      "iteration": 5,
+      "llm_workers": 0,
+      "phase": "waiting",
+      "scientific_valid": false,
+      "stage": "conditional",
+      "status": "waiting_for_numerical_series",
+      "updated_unix": 1797505149.6614363
+    }
+  },
+  "services": {
+    "ai-race-v11-numeric-pipeline.service": {
+      "MainPID": "296494",
+      "ExecMainStatus": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "ai-race-v11-checkpoint-audits.service": {
+      "MainPID": "296493",
+      "ExecMainStatus": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "ai-race-v11-policy-diagnostics.service": {
+      "MainPID": "296496",
+      "ExecMainStatus": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "ai-race-v11-opening-audits.service": {
+      "MainPID": "296495",
+      "ExecMainStatus": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "ai-race-v11-final-numerical-report.service": {
+      "MainPID": "707960",
+      "ExecMainStatus": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "ai-race-v11-control-recovery-comparison.service": {
+      "MainPID": "707944",
+      "ExecMainStatus": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    }
+  },
+  "native_sha256": "2538d5743256d6ac32394866a9cb014404bd68bde4dd292beadb994202c4dcd0",
+  "source_commit": "845b64c68b34aee136b1c1bdaf1c7ba394607810",
+  "scientific_valid": false,
+  "llm_workers": 0
+}

@@ -1,0 +1,159 @@
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"math"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+func TestInformationBoundaryRealPathProbe(t *testing.T) {
+	requestPath := os.Getenv("AI_RACE_BOUNDARY_REQUEST")
+	output := os.Getenv("AI_RACE_BOUNDARY_OUT")
+	fits := os.Getenv("AI_RACE_BOUNDARY_FITS")
+	if requestPath == "" || output == "" || fits == "" {
+		t.Skip("explicit independent probe inputs required")
+	}
+	raw, err := os.ReadFile(requestPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var request EvaluatedPathRequest
+	if err = json.Unmarshal(raw, &request); err != nil {
+		t.Fatal(err)
+	}
+	economic, _, err := BindInheritedEconomicSchedules(request.Economic.Model)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := SimulationModel{Economy: economic, Parameters: request.Parameters, Normalization: FrozenUtilityNormalization(), WorldID: request.WorldID, Years: 60, MechanismMask: request.MechanismMask, OffTrust: request.OffTrust, LeaderPerfectCountry: -1}
+	provider, err := LoadNumericalPolicy(&m, request.Policy)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var tails [2]ContinuationPredictor
+	for k := range tails {
+		path := filepath.Join(fits, fmt.Sprintf("H%d-fit%d.forest.json.gz", int(m.Param("H")), k))
+		var artifact ValueForestArtifact
+		payload, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_ = payload
+		artifact, err = loadBoundaryForest(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if artifact.PolicyID != provider.ID {
+			t.Fatal("future policy binding differs")
+		}
+		tails[k], err = NewFittedContinuation(&m, artifact)
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	address := RandomAddress{Namespace: request.Namespace + "/seed/" + request.Seed, World: m.WorldID}
+	// The archived request path is zero; keep this probe explicitly bound to it.
+	if request.PathID != "0" {
+		t.Fatal("probe fixture must use path zero")
+	}
+	s, err := InitializeSimulation(request.Economic.Initial, request.Widths, request.Policies, &m, address)
+	if err != nil {
+		t.Fatal(err)
+	}
+	type Row struct {
+		Year, Country, FeatureDifferences int
+		Names                             []string
+		Before, After                     [2]float64
+		Relative                          [2]float64
+	}
+	rows := []Row{}
+	maxRelative := 0.
+	changed := 0
+	for year := 0; year < 60; year++ {
+		prepared, err := PrepareSimulationYear(s, &m, address)
+		if err != nil {
+			t.Fatal(err)
+		}
+		completed := prepared.Clone()
+		for c := range completed.Countries {
+			completed.history[c], err = completed.history[c].withObservations(completed, c, "signals")
+			if err != nil {
+				t.Fatal(err)
+			}
+		}
+		for c, p := range prepared.Countries {
+			before, e := ProjectSimulation(prepared, c, p.Leader, "rights")
+			if e != nil {
+				t.Fatal(e)
+			}
+			after, e := ProjectSimulation(completed, c, p.Leader, "rights")
+			if e != nil {
+				t.Fatal(e)
+			}
+			x, n, e := PermittedValueFeatures(before, &m)
+			if e != nil {
+				t.Fatal(e)
+			}
+			y, _, e := PermittedValueFeatures(after, &m)
+			if e != nil {
+				t.Fatal(e)
+			}
+			row := Row{Year: year, Country: c}
+			for j := range x {
+				if math.Float64bits(x[j]) != math.Float64bits(y[j]) {
+					row.FeatureDifferences++
+					row.Names = append(row.Names, n[j])
+				}
+			}
+			for k, tail := range tails {
+				a, e := tail.Predict(before)
+				if e != nil {
+					t.Fatal(e)
+				}
+				b, e := tail.Predict(after)
+				if e != nil {
+					t.Fatal(e)
+				}
+				row.Before[k], row.After[k] = a[0], b[0]
+				row.Relative[k] = math.Abs(a[0]-b[0]) / math.Max(1, math.Abs(b[0]))
+				maxRelative = math.Max(maxRelative, row.Relative[k])
+				if math.Float64bits(a[0]) != math.Float64bits(b[0]) {
+					changed++
+				}
+			}
+			rows = append(rows, row)
+		}
+		step, e := AdvanceSimulationYear(s, &m, AnnualOptions{Mode: AnnualComponentMode, Address: address, Provider: provider, DynamicAmendments: true})
+		if e != nil {
+			t.Fatal(e)
+		}
+		if !step.NextReady {
+			t.Fatal("incomplete path")
+		}
+		s = step.Next
+	}
+	report := map[string]any{"scientific_valid": false, "request_path": requestPath, "fits": fits, "provider": provider.ID, "rows": rows, "predictions_changed": changed, "maximum_relative_representation_difference": maxRelative}
+	raw, err = json.MarshalIndent(report, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(output, append(raw, '\n'), 0644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func loadBoundaryForest(path string) (ValueForestArtifact, error) {
+	var out ValueForestArtifact
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return out, err
+	}
+	hash := sha256.Sum256(raw)
+	err = readFrozenModel(FrozenModelFile{Path: path, SHA256: hex.EncodeToString(hash[:])}, &out)
+	return out, err
+}

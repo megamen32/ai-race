@@ -1,0 +1,22 @@
+{
+  "schema": "ai-race-v11/protected-veto-boundary-evidence/1",
+  "files": {
+    "verification.json": "f3fb4f63e69ef81444fb28e2023f90104036689c1a98e54d140c805d6cb8bb60",
+    "observer-tests.txt": "cfef1f5b80e1a9d170c891dfa640d34de72aef8260a01aa35e5372c31253b436",
+    "native-tests.jsonl.gz": "5ea4c54a38f0190d77ac8439c2e448c4af487b4c5e8fe6f8d2b56ccb6c973726",
+    "before.txt": "d4cfcd268e9b50fd9b85f83a78d794ea2e69d8d24b33857f7548e72b2f6af0c4"
+  },
+  "native_source_game_sha256": "6fe7f0aafe5924dd9c961710b49eafbcf4ef351d116684132959f4bc388bf5ea",
+  "native_test_sha256": "702f2ad1b2e0077d162a747de99dd876617f79d0f90cc1ed6ad86338fb060942",
+  "frozen_numerical_source_commit": "845b64c68b34aee136b1c1bdaf1c7ba394607810",
+  "frozen_numerical_kernel_changed": false,
+  "equivalence_domain": {
+    "quorums": [
+      0.51,
+      0.67,
+      0.8
+    ],
+    "reason": "The only changed predicate requires positive exact dissent whose entire float projection is zero. At each legal quorum, 0 + unchanged GameVoteTolerance < 1 - quorum. The old and corrected protected-veto conditions are both false. For positive projected dissent both predicates are already true."
+  },
+  "scientific_valid": false
+}

@@ -1,0 +1,35 @@
+{
+  "guards": [
+    {
+      "matches": [
+        {
+          "line": 240,
+          "text": "if(r.B[j]<-1e-8)return 201;"
+        }
+      ],
+      "sha256": "19a1ba9735ab113efc4c7fb3ebd4295221f159d0bd9c57477bd00de6190ae4c6",
+      "source": "versions/v10_width/kernel.cpp"
+    },
+    {
+      "matches": [
+        {
+          "line": 145,
+          "text": "if(r.B[j]<-1e-9||r.C[j]<0||(r.next.x[j][LD]+r.next.x[j][LE])/r.Y[j]>c[DEBTCAP]+1e-8"
+        }
+      ],
+      "sha256": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+      "source": "solvers/project_kernel.cpp"
+    },
+    {
+      "matches": [
+        {
+          "line": 262,
+          "text": "raise ArithmeticError(f'width state/accounting invariant failed: {status}')"
+        }
+      ],
+      "sha256": "e1e9c6738a3dbef0a52d65cf191f8bc51d0a50bd10e884719f2f69b8a49f4e7e",
+      "source": "versions/v10_width/engine.py"
+    }
+  ],
+  "interpretation": "These original guards abort an evaluation; they do not pay deficits or create arrears."
+}

@@ -1,0 +1,52 @@
+{
+  "source_commit": "6969c917f30393b18ad156f6514b361c871d8bd1",
+  "source": "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/report-runtime-6969c91",
+  "runtime_files": {
+    "scripts/finalize_v11_numeric_series.py": "bea74d96a67173e99df3a14158fa2920f4a0089a8d8e5bfab1c66f2b9607b010",
+    "scripts/compare_v11_control_recovery.py": "18d36997943d402434154f7704b9b142cd05bc170141cf35288b82d3fe812bfb",
+    "versions/v11/engine.py": "3496b2ad4c60811f7ec5a4ce93454737f694e2cfdbf306fa2175e22423cc300a",
+    "versions/v11/design.py": "83f9cdb1c778146b2907c4ea887e601bc4bc3b5530e2ad6cdf31c41c3afb1636",
+    "versions/v11/control_width.py": "28f21e082b3e518d3fb6ebf890539f9cce00454950e23db0f75c2e9af4556932",
+    "versions/v11/inputs/economic-input.json": "3b8fa10a033454716d9c467972e05df0f05293efde67503a9835010d08d24dbe"
+  },
+  "units": {
+    "ai-race-v11-final-numerical-report.service": {
+      "sha256": "839d6e6eeda762697321ccaf296db9baf2a8c8758eed00ac275912e79f0a8af7",
+      "command": [
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/venv-v10-width/bin/python",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/report-runtime-6969c91/scripts/finalize_v11_numeric_series.py",
+        "--run-base",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217",
+        "--out",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/final-report",
+        "--wait"
+      ]
+    },
+    "ai-race-v11-control-recovery-comparison.service": {
+      "sha256": "1105029c051a175b8fe1e2ad0e5f368410cba5dd20d4fd054fd7e4d6a7e2e8e9",
+      "command": [
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/venv-v10-width/bin/python",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/report-runtime-6969c91/scripts/compare_v11_control_recovery.py",
+        "--old",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-history-20261216/pipeline/iteration-05/conditional",
+        "--new",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/pipeline/iteration-05/conditional",
+        "--out",
+        "/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-extended-20261217/control-recovery-comparison",
+        "--wait"
+      ]
+    }
+  },
+  "expected_stages": 66,
+  "expected_cases": 113472,
+  "comparison_pairs": 5760,
+  "prepared_unix": 1797504966.5022423,
+  "scientific_valid": false,
+  "llm_workers": 0,
+  "started_unix": 1797504988.559116,
+  "systemd_status": {
+    "ai-race-v11-final-numerical-report.service": "MainPID=707960\nActiveState=active\nSubState=running\nUnitFileState=enabled",
+    "ai-race-v11-control-recovery-comparison.service": "MainPID=707944\nActiveState=active\nSubState=running\nUnitFileState=enabled"
+  },
+  "main_pid_unchanged": "296494"
+}

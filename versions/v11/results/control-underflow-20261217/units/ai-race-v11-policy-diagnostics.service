@@ -1,0 +1,19 @@
+[Unit]
+Description=AI Race v11 complete-training development with unresolved validation retained
+After=network.target ai-race-v11-numeric-pipeline.service
+[Service]
+Type=simple
+User=roomhacker
+WorkingDirectory=/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-heldout-20261217/source-315f805
+ExecStart=/home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/venv-v10-width/bin/python /home/roomhacker/worktrees/ai-race/v10-f-width-20261213/out/v11-numerical-supervision-heldout-20261217/resume-policy-diagnostics.py
+Environment=GOMAXPROCS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+CPUQuota=400%
+MemoryMax=12G
+TasksMax=96
+Nice=10
+Restart=on-abnormal
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=30
+[Install]
+WantedBy=multi-user.target
