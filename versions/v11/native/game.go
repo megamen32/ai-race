@@ -297,6 +297,7 @@ func CheckCoalition(q CoalitionRequest) (CoalitionResult, error) {
 		}
 	}
 	total := 0.0
+	dissentHasControl := false
 	for i, w := range q.Weights {
 		if !gameFinite(w) || w < 0 {
 			return r, errors.New("invalid control weight")
@@ -310,6 +311,7 @@ func CheckCoalition(q CoalitionRequest) (CoalitionResult, error) {
 				return r, errors.New("a consenting holder cannot also exercise a dissent veto")
 			}
 			r.ProtectedDissentWeight += w
+			dissentHasControl = dissentHasControl || w > 0 || (q.ExtendedWeights != nil && q.ExtendedWeights[i].Positive())
 		}
 	}
 	if math.Abs(total-1) > GameVoteTolerance {
@@ -325,7 +327,7 @@ func CheckCoalition(q CoalitionRequest) (CoalitionResult, error) {
 	}
 	// An actual positive-control dissent coalition is needed; an empty coalition
 	// does not acquire a veto when a general-purpose caller supplies q=1.
-	if q.ProtectedRepeal && r.ProtectedDissentWeight > 0 && r.ProtectedDissentWeight+GameVoteTolerance >= 1-q.CurrentQuorum {
+	if q.ProtectedRepeal && dissentHasControl && r.ProtectedDissentWeight+GameVoteTolerance >= 1-q.CurrentQuorum {
 		r.Reason = "protected_veto"
 		return r, nil
 	}
