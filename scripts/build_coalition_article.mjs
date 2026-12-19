@@ -5,7 +5,7 @@ import {articleData, summaryMarkup, countryMarkup, countryOptions, objectives,
 
 export const COALITION_MARKER = '<!-- ai-race:coalition-v10 -->';
 const markerNames = ['resources', 'coalition-summary', 'countries'];
-const chapterNames = ['Ресурсы', 'Лидер', 'Четыре системы', 'Гибрид', 'Условия', 'Сравнение', 'Поворот', 'Узкая цель', 'Этажи', 'Главный тест'];
+const chapterNames = ['Ресурсы', 'Отказ', 'Четыре хода', 'Один срок', 'Поворот', 'Тиран и ИИ', 'Коалиции', 'Россия', 'Этажи', 'Главный тест'];
 
 export function buildCoalitionArticle({sourceText, marked, data: source, base, revision, renderResourceExperiment}) {
   if (!sourceText.includes(COALITION_MARKER)) throw new Error('Missing coalition article version marker.');
