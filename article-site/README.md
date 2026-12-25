@@ -1,6 +1,6 @@
 # Article and research laboratory
 
-`article.md` is the authoritative prose. `scripts/build_article_site.mjs` composes it into 21 editorial scenes, alternating text, diagrams, and interactive figures. Every body block is tracked; missing or duplicate prose stops the build. The ossification sequence remains explicitly marked as a hypothesis that has not been fully computed.
+`article.md` is the authoritative prose: the text as published on Habr. `scripts/build_coalition_article.mjs` renders its fifteen chapters and end matter ("На чьих плечах", "Откуда цифры"); `<!-- interactive:NAME -->` markers place the resource experiment, the W and threshold diagrams, the turns and width charts and the country multipliers next to the paragraphs they illustrate, and `<!-- collapse:programmes -->` folds the 37-programme tables under their published title. Unknown, repeated or missing markers and an unexpected chapter count stop the build. `scripts/build_article_site.mjs` keeps the historical v9 scene map for `v9.html`.
 
 `scripts/article_figures.mjs` supplies explanatory diagrams with `article-site/figures.css`; `figures.js` remains an empty compatibility asset. `scripts/article_experiments.mjs`, `article-site/experiments.js` and `site/coalition-state.mjs` implement finite resources, applied control transfers and two sequential reforms with saved attempts. Their manual votes and assumed reliable execution are labelled explicitly.
 
