@@ -39,8 +39,10 @@ def source_hashes():
              "solvers/dynamic_country.py", "solvers/dynamic_exhaustive.py",
              "solvers/project_country.py", "solvers/project_economy.py",
              "solvers/project_exhaustive.py", "solvers/project_coordination.py"]
-    names += [str(p.relative_to(ROOT)) for pattern in ("project*.cpp", "project*.hpp")
+    names += [str(p.relative_to(ROOT)) for pattern in ("project*.py", "project*.cpp", "project*.hpp")
               for p in (ROOT / "solvers").glob(pattern)]
+    # Numerical helpers are part of the executed model, not just its front door.
+    names += [str(p.relative_to(ROOT)) for p in (ROOT / "versions/v9").glob("*.py")]
     return {name: sha(ROOT / name) for name in sorted(set(names))}
 
 

@@ -434,6 +434,8 @@ try {
       if (request) { pending.delete(message.id); message.error ? request.reject(new Error(JSON.stringify(message.error))) : request.resolve(message.result); }
     }
     if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
+    if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error')
+      errors.push(message.params.args.map(argument => argument.value ?? argument.description ?? '').join(' '));
   });
   const target = await call('Target.createTarget', {url: 'about:blank'}, null);
   session = (await call('Target.attachToTarget', {targetId: target.targetId, flatten: true}, null)).sessionId;
