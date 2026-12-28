@@ -1,0 +1,1132 @@
+{
+  "assumptions": {
+    "slice": "all gaps, rivalW=.6, chips=power=1, both focus policies",
+    "ai_productivity": 0.02,
+    "feedback_to_resource_paths": false,
+    "bisection_absolute_w_error": 5.820766091346741e-11
+  },
+  "cases": [
+    {
+      "parameters": {
+        "initial_gap": 2.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": false
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": 0.06350942864082754,
+          "w_dkw95_low": 0.06182551785605028,
+          "w_dkw95_high": 0.06428026926005259,
+          "w_validation_guarded": 0.065,
+          "final_at_point": {
+            "w": 0.06350942864082754,
+            "wins": 444,
+            "n": 8192,
+            "probability": 0.05419921875,
+            "ci95": [
+              0.04950200714154919,
+              0.05931433140058531
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.065,
+            "wins": 985,
+            "n": 8192,
+            "probability": 0.1202392578125,
+            "ci95": [
+              0.11337364215658283,
+              0.1274608674832256
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": 0.06665956054348499,
+          "w_dkw95_low": 0.06636359466938302,
+          "w_dkw95_high": 0.06698673369828612,
+          "w_validation_guarded": 0.068,
+          "final_at_point": {
+            "w": 0.06665956054348499,
+            "wins": 1991,
+            "n": 8192,
+            "probability": 0.2430419921875,
+            "ci95": [
+              0.23387566686410596,
+              0.252449194206867
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.068,
+            "wins": 3087,
+            "n": 8192,
+            "probability": 0.3768310546875,
+            "ci95": [
+              0.3663973683107968,
+              0.38738020167524206
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": 0.06919725093757734,
+          "w_dkw95_low": 0.06895340094342828,
+          "w_dkw95_high": 0.06943091249559075,
+          "w_validation_guarded": 0.07,
+          "final_at_point": {
+            "w": 0.06919725093757734,
+            "wins": 4140,
+            "n": 8192,
+            "probability": 0.50537109375,
+            "ci95": [
+              0.4945443646724155,
+              0.5161927878752697
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.07,
+            "wins": 4881,
+            "n": 8192,
+            "probability": 0.5958251953125,
+            "ci95": [
+              0.5851560076061199,
+              0.6064045548923535
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "initial_gap": 2.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": true
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": 0.18834478128701448,
+          "w_dkw95_low": 0.17697629815666005,
+          "w_dkw95_high": 0.19383917085360736,
+          "w_validation_guarded": 0.196,
+          "final_at_point": {
+            "w": 0.18834478128701448,
+            "wins": 343,
+            "n": 8192,
+            "probability": 0.0418701171875,
+            "ci95": [
+              0.03774327025279585,
+              0.046426422668515974
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.196,
+            "wins": 668,
+            "n": 8192,
+            "probability": 0.08154296875,
+            "ci95": [
+              0.07581105337712438,
+              0.08766715268049802
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": 0.21374413138255477,
+          "w_dkw95_low": 0.21130139526212588,
+          "w_dkw95_high": 0.2158814191352576,
+          "w_validation_guarded": 0.218,
+          "final_at_point": {
+            "w": 0.21374413138255477,
+            "wins": 1973,
+            "n": 8192,
+            "probability": 0.2408447265625,
+            "ci95": [
+              0.23170807966437312,
+              0.25022430990981953
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.218,
+            "wins": 2388,
+            "n": 8192,
+            "probability": 0.29150390625,
+            "ci95": [
+              0.28176234244017934,
+              0.30144091775422527
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": 0.2321051848703064,
+          "w_dkw95_low": 0.23014512850204483,
+          "w_dkw95_high": 0.2342083632829599,
+          "w_validation_guarded": 0.23600000000000002,
+          "final_at_point": {
+            "w": 0.2321051848703064,
+            "wins": 4039,
+            "n": 8192,
+            "probability": 0.4930419921875,
+            "ci95": [
+              0.4822214652768604,
+              0.503869041650002
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.23600000000000002,
+            "wins": 4486,
+            "n": 8192,
+            "probability": 0.547607421875,
+            "ci95": [
+              0.536809428864625,
+              0.5583607868989477
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "initial_gap": 3.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": false
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": 0.20660398056497797,
+          "w_dkw95_low": 0.20312806771835312,
+          "w_dkw95_high": 0.20861921139294282,
+          "w_validation_guarded": 0.20800000000000002,
+          "final_at_point": {
+            "w": 0.20660398056497797,
+            "wins": 436,
+            "n": 8192,
+            "probability": 0.05322265625,
+            "ci95": [
+              0.04856769764394068,
+              0.05829643134406925
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.20800000000000002,
+            "wins": 601,
+            "n": 8192,
+            "probability": 0.0733642578125,
+            "ci95": [
+              0.06791589059399504,
+              0.0792125604478341
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": 0.2144469654886052,
+          "w_dkw95_low": 0.21348247095011175,
+          "w_dkw95_high": 0.2151860644808039,
+          "w_validation_guarded": 0.216,
+          "final_at_point": {
+            "w": 0.2144469654886052,
+            "wins": 2036,
+            "n": 8192,
+            "probability": 0.24853515625,
+            "ci95": [
+              0.2392960760709577,
+              0.25800996374196594
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.216,
+            "wins": 2538,
+            "n": 8192,
+            "probability": 0.309814453125,
+            "ci95": [
+              0.29989202209672106,
+              0.3199151672375192
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": 0.22047007747460157,
+          "w_dkw95_low": 0.21974813676206395,
+          "w_dkw95_high": 0.22109261143486947,
+          "w_validation_guarded": 0.222,
+          "final_at_point": {
+            "w": 0.22047007747460157,
+            "wins": 4168,
+            "n": 8192,
+            "probability": 0.5087890625,
+            "ci95": [
+              0.4979617788339442,
+              0.519608107153177
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.222,
+            "wins": 4710,
+            "n": 8192,
+            "probability": 0.574951171875,
+            "ci95": [
+              0.5642134599943391,
+              0.5856186232847216
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "initial_gap": 3.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": true
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "initial_gap": 5.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": false
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": 0.7279674281016923,
+          "w_dkw95_low": 0.7190250583807938,
+          "w_dkw95_high": 0.7349842427065596,
+          "w_validation_guarded": 0.732,
+          "final_at_point": {
+            "w": 0.7279674281016923,
+            "wins": 411,
+            "n": 8192,
+            "probability": 0.0501708984375,
+            "ci95": [
+              0.04565096817563197,
+              0.05511250595573869
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.732,
+            "wins": 584,
+            "n": 8192,
+            "probability": 0.0712890625,
+            "ci95": [
+              0.0659157661658519,
+              0.07706423957346253
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": 0.7514110935735516,
+          "w_dkw95_low": 0.7492052780580707,
+          "w_dkw95_high": 0.7540797685505822,
+          "w_validation_guarded": 0.754,
+          "final_at_point": {
+            "w": 0.7514110935735516,
+            "wins": 2003,
+            "n": 8192,
+            "probability": 0.2445068359375,
+            "ci95": [
+              0.23532090902830016,
+              0.2539322663738596
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.754,
+            "wins": 2263,
+            "n": 8192,
+            "probability": 0.2762451171875,
+            "ci95": [
+              0.2666690009723432,
+              0.2860309849388651
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": 0.7695182404713705,
+          "w_dkw95_low": 0.7674843171844259,
+          "w_dkw95_high": 0.7714188327663578,
+          "w_validation_guarded": 0.772,
+          "final_at_point": {
+            "w": 0.7695182404713705,
+            "wins": 4146,
+            "n": 8192,
+            "probability": 0.506103515625,
+            "ci95": [
+              0.4952766251313085,
+              0.5169246845819699
+            ]
+          },
+          "final_at_guarded": {
+            "w": 0.772,
+            "wins": 4437,
+            "n": 8192,
+            "probability": 0.5416259765625,
+            "ci95": [
+              0.5308191906745504,
+              0.5523937415700094
+            ]
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 8192,
+            "n": 8192,
+            "probability": 1.0,
+            "ci95": [
+              0.9995312917117791,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "initial_gap": 5.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": true
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "initial_gap": 8.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": false
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "initial_gap": 8.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": true
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "initial_gap": 12.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": false
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "initial_gap": 12.0,
+        "rival_w": 0.6,
+        "chips": 1.0,
+        "power": 1.0,
+        "focus": true
+      },
+      "objective": "overtake both total outputs at some year <=60",
+      "estimates": [
+        {
+          "target_probability": 0.05,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.25,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        },
+        {
+          "target_probability": 0.5,
+          "w_point": null,
+          "w_dkw95_low": null,
+          "w_dkw95_high": null,
+          "w_validation_guarded": null,
+          "final_at_point": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_guarded": {
+            "w": null,
+            "wins": null,
+            "n": 8192,
+            "probability": null,
+            "ci95": null
+          },
+          "final_at_w1": {
+            "w": 1.0,
+            "wins": 0,
+            "n": 8192,
+            "probability": 0.0,
+            "ci95": [
+              0.0,
+              0.00046870828822094806
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

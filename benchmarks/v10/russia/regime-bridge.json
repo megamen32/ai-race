@@ -1,0 +1,1167 @@
+{
+  "scope": "External policy-execution transplant into a separate satellite stress scenario; not calibrated or the same macroeconomic denominator",
+  "denominator_warning": "Source W=min(current funded actual, ramped compensated current plan)/plan. It is not physical capacity normalized. Here it is deliberately reinterpreted as a new abstract execution multiplier, with fresh satellite min(budget,chips,power) constraints.",
+  "horizon_meaning": "Elite project-valuation window in the source political run; not the satellite observation length",
+  "country_order": [
+    "USA label",
+    "CHN label",
+    "RUS label"
+  ],
+  "source_focal_country": 0,
+  "satellite_country_source_indices": [
+    1,
+    2,
+    0
+  ],
+  "mapping": "Selected source focal rule becomes follower; fixed source reference opponents become the two satellite rivals",
+  "rule": "same single-domain threshold; strictly earlier annual crossing; ties counted separately",
+  "satellite_seed": 404210,
+  "satellite_sigma": 0.15,
+  "resource_assumptions": {
+    "initial_gap": 5.0,
+    "second_rival_size": 0.8,
+    "growth": [
+      0.03,
+      0.04,
+      0.07
+    ],
+    "chips": 1.0,
+    "power": 1.0,
+    "domains": 4,
+    "depreciation": 0.03,
+    "stock_threshold": 5.0
+  },
+  "source_traces": [
+    {
+      "horizon": 6,
+      "regime": "D",
+      "path": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h6/trace-D.npz",
+      "sha256": "84b53ea8a8deb982ef4cbd4a7b85c9b7930eac418fc631a46cd09bbabf98aadd",
+      "political_seed": 8378238054870438075,
+      "objective": "gdp",
+      "verified_denominator": true,
+      "shape": [
+        256,
+        60,
+        3
+      ],
+      "fields": [
+        "gdp",
+        "W_annual",
+        "R",
+        "alignment",
+        "captured",
+        "leader",
+        "delegated",
+        "purge",
+        "course_change",
+        "control0",
+        "control1",
+        "control2",
+        "k0",
+        "k1",
+        "k2",
+        "competence",
+        "sigma",
+        "mode",
+        "episode_age",
+        "current_actual",
+        "current_plan",
+        "hit_year",
+        "duration_ok"
+      ]
+    },
+    {
+      "horizon": 6,
+      "regime": "H",
+      "path": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h6/trace-H.npz",
+      "sha256": "f67e2b9b02968c53b0dd35ed83e5c8f6e753a7ee64eb701a1a1da7b7d1118132",
+      "political_seed": 8378238054870438075,
+      "objective": "gdp",
+      "verified_denominator": true,
+      "shape": [
+        256,
+        60,
+        3
+      ],
+      "fields": [
+        "gdp",
+        "W_annual",
+        "R",
+        "alignment",
+        "captured",
+        "leader",
+        "delegated",
+        "purge",
+        "course_change",
+        "control0",
+        "control1",
+        "control2",
+        "k0",
+        "k1",
+        "k2",
+        "competence",
+        "sigma",
+        "mode",
+        "episode_age",
+        "current_actual",
+        "current_plan",
+        "hit_year",
+        "duration_ok"
+      ]
+    },
+    {
+      "horizon": 6,
+      "regime": "T",
+      "path": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h6/trace-T.npz",
+      "sha256": "9c7904f82b8f0a2f5f6ca98a248aa7fd627c52b2ea91b07b053753bc0ed698e5",
+      "political_seed": 8378238054870438075,
+      "objective": "gdp",
+      "verified_denominator": true,
+      "shape": [
+        256,
+        60,
+        3
+      ],
+      "fields": [
+        "gdp",
+        "W_annual",
+        "R",
+        "alignment",
+        "captured",
+        "leader",
+        "delegated",
+        "purge",
+        "course_change",
+        "control0",
+        "control1",
+        "control2",
+        "k0",
+        "k1",
+        "k2",
+        "competence",
+        "sigma",
+        "mode",
+        "episode_age",
+        "current_actual",
+        "current_plan",
+        "hit_year",
+        "duration_ok"
+      ]
+    },
+    {
+      "horizon": 12,
+      "regime": "D",
+      "path": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h12/trace-D.npz",
+      "sha256": "f196c43b60d921980d11cb6d4e155bb918c945f79636a1b48e28ed5f8804699b",
+      "political_seed": 8378238054870438075,
+      "objective": "gdp",
+      "verified_denominator": true,
+      "shape": [
+        256,
+        60,
+        3
+      ],
+      "fields": [
+        "gdp",
+        "W_annual",
+        "R",
+        "alignment",
+        "captured",
+        "leader",
+        "delegated",
+        "purge",
+        "course_change",
+        "control0",
+        "control1",
+        "control2",
+        "k0",
+        "k1",
+        "k2",
+        "competence",
+        "sigma",
+        "mode",
+        "episode_age",
+        "current_actual",
+        "current_plan",
+        "hit_year",
+        "duration_ok"
+      ]
+    },
+    {
+      "horizon": 12,
+      "regime": "H",
+      "path": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h12/trace-H.npz",
+      "sha256": "56f088467b087e12a9e2d252a1c81d90e2fdb1ab072bb7d68caeaf8dc3dd1d58",
+      "political_seed": 8378238054870438075,
+      "objective": "gdp",
+      "verified_denominator": true,
+      "shape": [
+        256,
+        60,
+        3
+      ],
+      "fields": [
+        "gdp",
+        "W_annual",
+        "R",
+        "alignment",
+        "captured",
+        "leader",
+        "delegated",
+        "purge",
+        "course_change",
+        "control0",
+        "control1",
+        "control2",
+        "k0",
+        "k1",
+        "k2",
+        "competence",
+        "sigma",
+        "mode",
+        "episode_age",
+        "current_actual",
+        "current_plan",
+        "hit_year",
+        "duration_ok"
+      ]
+    },
+    {
+      "horizon": 12,
+      "regime": "T",
+      "path": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h12/trace-T.npz",
+      "sha256": "c434b1bac2408e54604ce455e220a73042072ddb744b8bd084fcd5e5dc53aefb",
+      "political_seed": 8378238054870438075,
+      "objective": "gdp",
+      "verified_denominator": true,
+      "shape": [
+        256,
+        60,
+        3
+      ],
+      "fields": [
+        "gdp",
+        "W_annual",
+        "R",
+        "alignment",
+        "captured",
+        "leader",
+        "delegated",
+        "purge",
+        "course_change",
+        "control0",
+        "control1",
+        "control2",
+        "k0",
+        "k1",
+        "k2",
+        "competence",
+        "sigma",
+        "mode",
+        "episode_age",
+        "current_actual",
+        "current_plan",
+        "hit_year",
+        "duration_ok"
+      ]
+    },
+    {
+      "horizon": 24,
+      "regime": "D",
+      "path": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h24/trace-D.npz",
+      "sha256": "b9e0ea68ab851e5125ad9fdd19ec5adeb8717d55b8fc606297bb0a83e337dab4",
+      "political_seed": 8378238054870438075,
+      "objective": "gdp",
+      "verified_denominator": true,
+      "shape": [
+        256,
+        60,
+        3
+      ],
+      "fields": [
+        "gdp",
+        "W_annual",
+        "R",
+        "alignment",
+        "captured",
+        "leader",
+        "delegated",
+        "purge",
+        "course_change",
+        "control0",
+        "control1",
+        "control2",
+        "k0",
+        "k1",
+        "k2",
+        "competence",
+        "sigma",
+        "mode",
+        "episode_age",
+        "current_actual",
+        "current_plan",
+        "hit_year",
+        "duration_ok"
+      ]
+    },
+    {
+      "horizon": 24,
+      "regime": "H",
+      "path": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h24/trace-H.npz",
+      "sha256": "5c3f715bac8ce0fc034929de90f7eba1369a7f5834054efe70b8104c4156770f",
+      "political_seed": 8378238054870438075,
+      "objective": "gdp",
+      "verified_denominator": true,
+      "shape": [
+        256,
+        60,
+        3
+      ],
+      "fields": [
+        "gdp",
+        "W_annual",
+        "R",
+        "alignment",
+        "captured",
+        "leader",
+        "delegated",
+        "purge",
+        "course_change",
+        "control0",
+        "control1",
+        "control2",
+        "k0",
+        "k1",
+        "k2",
+        "competence",
+        "sigma",
+        "mode",
+        "episode_age",
+        "current_actual",
+        "current_plan",
+        "hit_year",
+        "duration_ok"
+      ]
+    },
+    {
+      "horizon": 24,
+      "regime": "T",
+      "path": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h24/trace-T.npz",
+      "sha256": "44adf1c952eacc7b35ba36b496e37132fdf603a7091fcad655bc407f03e0d9b6",
+      "political_seed": 8378238054870438075,
+      "objective": "gdp",
+      "verified_denominator": true,
+      "shape": [
+        256,
+        60,
+        3
+      ],
+      "fields": [
+        "gdp",
+        "W_annual",
+        "R",
+        "alignment",
+        "captured",
+        "leader",
+        "delegated",
+        "purge",
+        "course_change",
+        "control0",
+        "control1",
+        "control2",
+        "k0",
+        "k1",
+        "k2",
+        "competence",
+        "sigma",
+        "mode",
+        "episode_age",
+        "current_actual",
+        "current_plan",
+        "hit_year",
+        "duration_ok"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "horizon": 6,
+      "regime": "D",
+      "focus": false,
+      "selection_objective": "gdp",
+      "wins": 6,
+      "ties": 0,
+      "n": 256,
+      "probability": 0.0234375,
+      "ci95": [
+        0.010784867555857603,
+        0.0501809956000511
+      ],
+      "unattained": 240,
+      "original_macro_W_mean": [
+        0.010146587827098194,
+        0.008227570536863144,
+        0.009834188671627572
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.013111053334722598,
+        0.010640797848215682,
+        0.015993237230958135
+      ],
+      "annual_W_arithmetic_mean": [
+        0.009975031920056776,
+        0.007936051004771034,
+        0.010423425987157257
+      ]
+    },
+    {
+      "horizon": 6,
+      "regime": "D",
+      "focus": true,
+      "selection_objective": "gdp",
+      "wins": 17,
+      "ties": 0,
+      "n": 256,
+      "probability": 0.06640625,
+      "ci95": [
+        0.04187072285916844,
+        0.10376215263514196
+      ],
+      "unattained": 229,
+      "original_macro_W_mean": [
+        0.010146587827098194,
+        0.008227570536863144,
+        0.009834188671627572
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.013111053334722598,
+        0.010640797848215682,
+        0.015993237230958135
+      ],
+      "annual_W_arithmetic_mean": [
+        0.009975031920056776,
+        0.007936051004771034,
+        0.010423425987157257
+      ]
+    },
+    {
+      "horizon": 6,
+      "regime": "H",
+      "focus": false,
+      "selection_objective": "gdp",
+      "wins": 7,
+      "ties": 0,
+      "n": 256,
+      "probability": 0.02734375,
+      "ci95": [
+        0.013307156355121155,
+        0.05535570792246043
+      ],
+      "unattained": 240,
+      "original_macro_W_mean": [
+        0.01014660703594423,
+        0.008227572275168791,
+        0.017522542699651426
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.013111053334722598,
+        0.010640797848215682,
+        0.02362247275634719
+      ],
+      "annual_W_arithmetic_mean": [
+        0.009975031920056776,
+        0.007936051004771034,
+        0.02170024154805185
+      ]
+    },
+    {
+      "horizon": 6,
+      "regime": "H",
+      "focus": true,
+      "selection_objective": "gdp",
+      "wins": 26,
+      "ties": 0,
+      "n": 256,
+      "probability": 0.1015625,
+      "ci95": [
+        0.07025498422463894,
+        0.14465090136472736
+      ],
+      "unattained": 221,
+      "original_macro_W_mean": [
+        0.01014660703594423,
+        0.008227572275168791,
+        0.017522542699651426
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.013111053334722598,
+        0.010640797848215682,
+        0.02362247275634719
+      ],
+      "annual_W_arithmetic_mean": [
+        0.009975031920056776,
+        0.007936051004771034,
+        0.02170024154805185
+      ]
+    },
+    {
+      "horizon": 6,
+      "regime": "T",
+      "focus": false,
+      "selection_objective": "gdp",
+      "wins": 9,
+      "ties": 0,
+      "n": 256,
+      "probability": 0.03515625,
+      "ci95": [
+        0.018604096092635542,
+        0.0654527704282918
+      ],
+      "unattained": 238,
+      "original_macro_W_mean": [
+        0.010146870022016113,
+        0.008227570536863144,
+        0.015363612960011156
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.013111053334722598,
+        0.010640797848215682,
+        0.025514142359564715
+      ],
+      "annual_W_arithmetic_mean": [
+        0.009975031920056776,
+        0.007936051004771034,
+        0.015196638967327366
+      ]
+    },
+    {
+      "horizon": 6,
+      "regime": "T",
+      "focus": true,
+      "selection_objective": "gdp",
+      "wins": 27,
+      "ties": 0,
+      "n": 256,
+      "probability": 0.10546875,
+      "ci95": [
+        0.07350191137657121,
+        0.14910097533446798
+      ],
+      "unattained": 220,
+      "original_macro_W_mean": [
+        0.010146870022016113,
+        0.008227570536863144,
+        0.015363612960011156
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.013111053334722598,
+        0.010640797848215682,
+        0.025514142359564715
+      ],
+      "annual_W_arithmetic_mean": [
+        0.009975031920056776,
+        0.007936051004771034,
+        0.015196638967327366
+      ]
+    },
+    {
+      "horizon": 12,
+      "regime": "D",
+      "focus": false,
+      "selection_objective": "gdp",
+      "wins": 10,
+      "ties": 6,
+      "n": 256,
+      "probability": 0.0390625,
+      "ci95": [
+        0.0213540358427329,
+        0.07039983179986732
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.47060468103084657,
+        0.47661567302438324,
+        0.48972640932834977
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.5953512705818647,
+        0.6317774430382157,
+        0.6965986986058431
+      ],
+      "annual_W_arithmetic_mean": [
+        0.464194108341074,
+        0.4690604488436081,
+        0.4816297894411919
+      ]
+    },
+    {
+      "horizon": 12,
+      "regime": "D",
+      "focus": true,
+      "selection_objective": "gdp",
+      "wins": 214,
+      "ties": 15,
+      "n": 256,
+      "probability": 0.8359375,
+      "ci95": [
+        0.7856696977134597,
+        0.8762723987504079
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.47060468103084657,
+        0.47661567302438324,
+        0.48972640932834977
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.5953512705818647,
+        0.6317774430382157,
+        0.6965986986058431
+      ],
+      "annual_W_arithmetic_mean": [
+        0.464194108341074,
+        0.4690604488436081,
+        0.4816297894411919
+      ]
+    },
+    {
+      "horizon": 12,
+      "regime": "H",
+      "focus": false,
+      "selection_objective": "gdp",
+      "wins": 12,
+      "ties": 13,
+      "n": 256,
+      "probability": 0.046875,
+      "ci95": [
+        0.027014851001628076,
+        0.0801330188843179
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.4928124792334353,
+        0.49593870833026776,
+        0.6849339577358253
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.610098091007855,
+        0.6430095750099015,
+        0.7618873042561556
+      ],
+      "annual_W_arithmetic_mean": [
+        0.48421854181476226,
+        0.48680240110023715,
+        0.6817408119393146
+      ]
+    },
+    {
+      "horizon": 12,
+      "regime": "H",
+      "focus": true,
+      "selection_objective": "gdp",
+      "wins": 253,
+      "ties": 2,
+      "n": 256,
+      "probability": 0.98828125,
+      "ci95": [
+        0.9661184273321177,
+        0.9960067128769923
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.4928124792334353,
+        0.49593870833026776,
+        0.6849339577358253
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.610098091007855,
+        0.6430095750099015,
+        0.7618873042561556
+      ],
+      "annual_W_arithmetic_mean": [
+        0.48421854181476226,
+        0.48680240110023715,
+        0.6817408119393146
+      ]
+    },
+    {
+      "horizon": 12,
+      "regime": "T",
+      "focus": false,
+      "selection_objective": "gdp",
+      "wins": 11,
+      "ties": 7,
+      "n": 256,
+      "probability": 0.04296875,
+      "ci95": [
+        0.024159813300607562,
+        0.07529105546366555
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.48669984691141216,
+        0.4889115291554188,
+        0.5879859408409678
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.6067581469693387,
+        0.6388669124511744,
+        0.6802003681371729
+      ],
+      "annual_W_arithmetic_mean": [
+        0.4791007198589019,
+        0.48017257272260494,
+        0.5888916885466913
+      ]
+    },
+    {
+      "horizon": 12,
+      "regime": "T",
+      "focus": true,
+      "selection_objective": "gdp",
+      "wins": 242,
+      "ties": 8,
+      "n": 256,
+      "probability": 0.9453125,
+      "ci95": [
+        0.9103104192747177,
+        0.9671477085959906
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.48669984691141216,
+        0.4889115291554188,
+        0.5879859408409678
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.6067581469693387,
+        0.6388669124511744,
+        0.6802003681371729
+      ],
+      "annual_W_arithmetic_mean": [
+        0.4791007198589019,
+        0.48017257272260494,
+        0.5888916885466913
+      ]
+    },
+    {
+      "horizon": 24,
+      "regime": "D",
+      "focus": false,
+      "selection_objective": "gdp",
+      "wins": 0,
+      "ties": 0,
+      "n": 256,
+      "probability": 0.0,
+      "ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.7510768858665295,
+        0.7508376701178723,
+        0.7505387835837626
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.7591370531350309,
+        0.7604048818748033,
+        0.7579386363848091
+      ],
+      "annual_W_arithmetic_mean": [
+        0.758012669475408,
+        0.7604688252076008,
+        0.7616802764743101
+      ]
+    },
+    {
+      "horizon": 24,
+      "regime": "D",
+      "focus": true,
+      "selection_objective": "gdp",
+      "wins": 241,
+      "ties": 5,
+      "n": 256,
+      "probability": 0.94140625,
+      "ci95": [
+        0.9055877343822104,
+        0.9641733923668249
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.7510768858665295,
+        0.7508376701178723,
+        0.7505387835837626
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.7591370531350309,
+        0.7604048818748033,
+        0.7579386363848091
+      ],
+      "annual_W_arithmetic_mean": [
+        0.758012669475408,
+        0.7604688252076008,
+        0.7616802764743101
+      ]
+    },
+    {
+      "horizon": 24,
+      "regime": "H",
+      "focus": false,
+      "selection_objective": "gdp",
+      "wins": 0,
+      "ties": 0,
+      "n": 256,
+      "probability": 0.0,
+      "ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.7510052846670678,
+        0.7508442802668676,
+        0.7709254523774625
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.7590429949083575,
+        0.7604257168145112,
+        0.7749158711215698
+      ],
+      "annual_W_arithmetic_mean": [
+        0.7579810466735466,
+        0.7605586051462081,
+        0.7823141442251164
+      ]
+    },
+    {
+      "horizon": 24,
+      "regime": "H",
+      "focus": true,
+      "selection_objective": "gdp",
+      "wins": 245,
+      "ties": 7,
+      "n": 256,
+      "probability": 0.95703125,
+      "ci95": [
+        0.9247089445363343,
+        0.9758401866993924
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.7510052846670678,
+        0.7508442802668676,
+        0.7709254523774625
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.7590429949083575,
+        0.7604257168145112,
+        0.7749158711215698
+      ],
+      "annual_W_arithmetic_mean": [
+        0.7579810466735466,
+        0.7605586051462081,
+        0.7823141442251164
+      ]
+    },
+    {
+      "horizon": 24,
+      "regime": "T",
+      "focus": false,
+      "selection_objective": "gdp",
+      "wins": 0,
+      "ties": 0,
+      "n": 256,
+      "probability": 0.0,
+      "ci95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.7511992335700665,
+        0.7507520506992742,
+        0.7051773015564038
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.7592167488487312,
+        0.7604078711338882,
+        0.7059970049160208
+      ],
+      "annual_W_arithmetic_mean": [
+        0.7581244685508332,
+        0.7605183958191896,
+        0.7195064407761343
+      ]
+    },
+    {
+      "horizon": 24,
+      "regime": "T",
+      "focus": true,
+      "selection_objective": "gdp",
+      "wins": 223,
+      "ties": 13,
+      "n": 256,
+      "probability": 0.87109375,
+      "ci95": [
+        0.8244958864844745,
+        0.9067192200744492
+      ],
+      "unattained": 0,
+      "original_macro_W_mean": [
+        0.7511992335700665,
+        0.7507520506992742,
+        0.7051773015564038
+      ],
+      "satellite_capacity_weighted_W_mean": [
+        0.7592167488487312,
+        0.7604078711338882,
+        0.7059970049160208
+      ],
+      "annual_W_arithmetic_mean": [
+        0.7581244685508332,
+        0.7605183958191896,
+        0.7195064407761343
+      ]
+    }
+  ],
+  "regime_comparisons": [
+    {
+      "horizon": 6,
+      "first": "D",
+      "second": "H",
+      "focus": false,
+      "delta_probability": -0.00390625,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.17366893946757744,
+        0.16585643946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 6,
+      "first": "D",
+      "second": "H",
+      "focus": true,
+      "delta_probability": -0.03515625,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.20491893946757744,
+        0.13460643946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 6,
+      "first": "D",
+      "second": "T",
+      "focus": false,
+      "delta_probability": -0.01171875,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.18148143946757744,
+        0.15804393946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 6,
+      "first": "D",
+      "second": "T",
+      "focus": true,
+      "delta_probability": -0.0390625,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.20882518946757744,
+        0.13070018946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 6,
+      "first": "H",
+      "second": "T",
+      "focus": false,
+      "delta_probability": -0.0078125,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.17757518946757744,
+        0.16195018946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 6,
+      "first": "H",
+      "second": "T",
+      "focus": true,
+      "delta_probability": -0.00390625,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.17366893946757744,
+        0.16585643946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 12,
+      "first": "D",
+      "second": "H",
+      "focus": false,
+      "delta_probability": -0.0078125,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.17757518946757744,
+        0.16195018946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 12,
+      "first": "D",
+      "second": "H",
+      "focus": true,
+      "delta_probability": -0.15234375,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.32210643946757744,
+        0.017418939467577443
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 12,
+      "first": "D",
+      "second": "T",
+      "focus": false,
+      "delta_probability": -0.00390625,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.17366893946757744,
+        0.16585643946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 12,
+      "first": "D",
+      "second": "T",
+      "focus": true,
+      "delta_probability": -0.109375,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.27913768946757744,
+        0.06038768946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 12,
+      "first": "H",
+      "second": "T",
+      "focus": false,
+      "delta_probability": 0.00390625,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.16585643946757744,
+        0.17366893946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 12,
+      "first": "H",
+      "second": "T",
+      "focus": true,
+      "delta_probability": 0.04296875,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.12679393946757744,
+        0.21273143946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 24,
+      "first": "D",
+      "second": "H",
+      "focus": false,
+      "delta_probability": 0.0,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.16976268946757744,
+        0.16976268946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 24,
+      "first": "D",
+      "second": "H",
+      "focus": true,
+      "delta_probability": -0.015625,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.18538768946757744,
+        0.15413768946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 24,
+      "first": "D",
+      "second": "T",
+      "focus": false,
+      "delta_probability": 0.0,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.16976268946757744,
+        0.16976268946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 24,
+      "first": "D",
+      "second": "T",
+      "focus": true,
+      "delta_probability": 0.0703125,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.09945018946757744,
+        0.24007518946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 24,
+      "first": "H",
+      "second": "T",
+      "focus": false,
+      "delta_probability": 0.0,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.16976268946757744,
+        0.16976268946757744
+      ],
+      "n_paired": 256
+    },
+    {
+      "horizon": 24,
+      "first": "H",
+      "second": "T",
+      "focus": true,
+      "delta_probability": 0.0859375,
+      "paired": true,
+      "paired_ci95_hoeffding": [
+        -0.08382518946757744,
+        0.25570018946757744
+      ],
+      "n_paired": 256
+    }
+  ],
+  "confidence_scope": "Wilson 95% marginal outcome intervals; conservative bounded Hoeffding difference intervals using paired observations only for verified common political seeds and shape; no multiple-testing correction",
+  "bridge_source_sha256": "7f2d77fa6e0af3ca07154ca971a733c8a30457b2f2a2ea57ac8a33b8ea560845"
+}

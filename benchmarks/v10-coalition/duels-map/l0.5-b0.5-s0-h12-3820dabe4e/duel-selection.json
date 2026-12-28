@@ -1,0 +1,1135 @@
+{
+  "selection_frozen": true,
+  "seeds": {
+    "search": 10838648919515524177,
+    "validation": 7857821561535221604,
+    "final": 611934662611067284,
+    "bootstrap": 1813268644954415260
+  },
+  "pools": {
+    "gdp": [
+      26,
+      170,
+      687
+    ],
+    "race": [
+      4,
+      24,
+      563
+    ],
+    "p5": [
+      26,
+      213,
+      563
+    ],
+    "catastrophe": [
+      26,
+      213,
+      563
+    ]
+  },
+  "deviations": [
+    {
+      "objective": "gdp",
+      "player": 0,
+      "opponent_family": "D",
+      "opponent": 687,
+      "shortlist_ids": [
+        26,
+        170,
+        687
+      ],
+      "shortlist_search_scores": [
+        109721.36984394115,
+        109345.35072954441,
+        105018.12104562545
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        26,
+        687
+      ],
+      "validation_scores": [
+        110081.14501604428,
+        109730.42147410833,
+        107188.68218017809
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "gdp",
+      "player": 0,
+      "opponent_family": "T",
+      "opponent": 26,
+      "shortlist_ids": [
+        170,
+        26,
+        687
+      ],
+      "shortlist_search_scores": [
+        110391.89699226379,
+        110232.49269714773,
+        105137.30743432278
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        26,
+        26
+      ],
+      "validation_scores": [
+        109653.97532235537,
+        110106.97401473702,
+        107208.3771996421
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "gdp",
+      "player": 0,
+      "opponent_family": "H",
+      "opponent": 170,
+      "shortlist_ids": [
+        170,
+        26,
+        687
+      ],
+      "shortlist_search_scores": [
+        110407.53403250061,
+        110248.28758872396,
+        105531.17617043648
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        26,
+        170
+      ],
+      "validation_scores": [
+        109657.0285894926,
+        110109.84822126395,
+        107187.60910141333
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "gdp",
+      "player": 1,
+      "opponent_family": "D",
+      "opponent": 687,
+      "shortlist_ids": [
+        26,
+        170,
+        687
+      ],
+      "shortlist_search_scores": [
+        111005.02183001432,
+        108232.08394488496,
+        106102.64410359622
+      ],
+      "candidate_id": 170,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.67,
+        "te": 4,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "H"
+      },
+      "candidate_pair": [
+        687,
+        170
+      ],
+      "validation_scores": [
+        108024.10786941575,
+        108808.61948412636,
+        106446.77859244581
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "gdp",
+      "player": 1,
+      "opponent_family": "T",
+      "opponent": 26,
+      "shortlist_ids": [
+        26,
+        170,
+        687
+      ],
+      "shortlist_search_scores": [
+        111013.23699469103,
+        108766.70701857888,
+        105446.79339951542
+      ],
+      "candidate_id": 170,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.67,
+        "te": 4,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "H"
+      },
+      "candidate_pair": [
+        26,
+        170
+      ],
+      "validation_scores": [
+        108036.46576543711,
+        108840.06173058262,
+        106783.92747836304
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "gdp",
+      "player": 1,
+      "opponent_family": "H",
+      "opponent": 170,
+      "shortlist_ids": [
+        26,
+        170,
+        687
+      ],
+      "shortlist_search_scores": [
+        111007.35092019677,
+        108760.83739711372,
+        105932.97449520539
+      ],
+      "candidate_id": 170,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.67,
+        "te": 4,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "H"
+      },
+      "candidate_pair": [
+        170,
+        170
+      ],
+      "validation_scores": [
+        108040.34141927853,
+        108845.8749797207,
+        106704.32706091636
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "race",
+      "player": 0,
+      "opponent_family": "D",
+      "opponent": 563,
+      "shortlist_ids": [
+        4,
+        24,
+        563
+      ],
+      "shortlist_search_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": 4,
+      "candidate_rule": {
+        "s": 0.3,
+        "purge": false,
+        "r": 0.51,
+        "te": 0,
+        "se": 0.0,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "H"
+      },
+      "candidate_pair": [
+        4,
+        563
+      ],
+      "validation_scores": [
+        0.0625,
+        0.0625,
+        0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "race",
+      "player": 0,
+      "opponent_family": "T",
+      "opponent": 24,
+      "shortlist_ids": [
+        4,
+        24,
+        563
+      ],
+      "shortlist_search_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": 4,
+      "candidate_rule": {
+        "s": 0.3,
+        "purge": false,
+        "r": 0.51,
+        "te": 0,
+        "se": 0.0,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "H"
+      },
+      "candidate_pair": [
+        4,
+        24
+      ],
+      "validation_scores": [
+        0.0625,
+        0.0625,
+        0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "race",
+      "player": 0,
+      "opponent_family": "H",
+      "opponent": 4,
+      "shortlist_ids": [
+        4,
+        24,
+        563
+      ],
+      "shortlist_search_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": 4,
+      "candidate_rule": {
+        "s": 0.3,
+        "purge": false,
+        "r": 0.51,
+        "te": 0,
+        "se": 0.0,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "H"
+      },
+      "candidate_pair": [
+        4,
+        4
+      ],
+      "validation_scores": [
+        0.0625,
+        0.0625,
+        0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "race",
+      "player": 1,
+      "opponent_family": "D",
+      "opponent": 563,
+      "shortlist_ids": [
+        4,
+        24,
+        563
+      ],
+      "shortlist_search_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": 4,
+      "candidate_rule": {
+        "s": 0.3,
+        "purge": false,
+        "r": 0.51,
+        "te": 0,
+        "se": 0.0,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "H"
+      },
+      "candidate_pair": [
+        563,
+        4
+      ],
+      "validation_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "race",
+      "player": 1,
+      "opponent_family": "T",
+      "opponent": 24,
+      "shortlist_ids": [
+        4,
+        24,
+        563
+      ],
+      "shortlist_search_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": 4,
+      "candidate_rule": {
+        "s": 0.3,
+        "purge": false,
+        "r": 0.51,
+        "te": 0,
+        "se": 0.0,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "H"
+      },
+      "candidate_pair": [
+        24,
+        4
+      ],
+      "validation_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "race",
+      "player": 1,
+      "opponent_family": "H",
+      "opponent": 4,
+      "shortlist_ids": [
+        4,
+        24,
+        563
+      ],
+      "shortlist_search_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": 4,
+      "candidate_rule": {
+        "s": 0.3,
+        "purge": false,
+        "r": 0.51,
+        "te": 0,
+        "se": 0.0,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "H"
+      },
+      "candidate_pair": [
+        4,
+        4
+      ],
+      "validation_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "p5",
+      "player": 0,
+      "opponent_family": "D",
+      "opponent": 563,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        100818.33152379777,
+        100818.33152379777,
+        94924.20174149198
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        26,
+        563
+      ],
+      "validation_scores": [
+        103425.44790100798,
+        100736.67089161783,
+        96846.77614540266
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "p5",
+      "player": 0,
+      "opponent_family": "T",
+      "opponent": 26,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        103120.03114283239,
+        98350.26601610349,
+        93608.95115950773
+      ],
+      "candidate_id": 213,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.67,
+        "te": 12,
+        "se": 0.3,
+        "tau": 8,
+        "trigger": "behind",
+        "family": "H"
+      },
+      "candidate_pair": [
+        213,
+        26
+      ],
+      "validation_scores": [
+        103568.32865007172,
+        103641.23080741042,
+        93765.44802061413
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "p5",
+      "player": 0,
+      "opponent_family": "H",
+      "opponent": 213,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        103130.56952533868,
+        98350.26601610349,
+        93608.9511595078
+      ],
+      "candidate_id": 213,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.67,
+        "te": 12,
+        "se": 0.3,
+        "tau": 8,
+        "trigger": "behind",
+        "family": "H"
+      },
+      "candidate_pair": [
+        213,
+        213
+      ],
+      "validation_scores": [
+        103570.75978003687,
+        103639.96599963716,
+        93765.44802061413
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "p5",
+      "player": 1,
+      "opponent_family": "D",
+      "opponent": 563,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        98907.1096285494,
+        97846.99231567093,
+        91159.16048016123
+      ],
+      "candidate_id": 213,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.67,
+        "te": 12,
+        "se": 0.3,
+        "tau": 8,
+        "trigger": "behind",
+        "family": "H"
+      },
+      "candidate_pair": [
+        563,
+        213
+      ],
+      "validation_scores": [
+        100884.46417700736,
+        101249.9491422043,
+        98287.7358078194
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "p5",
+      "player": 1,
+      "opponent_family": "T",
+      "opponent": 26,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        98970.65910001725,
+        97887.0941347726,
+        91177.86795381592
+      ],
+      "candidate_id": 213,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.67,
+        "te": 12,
+        "se": 0.3,
+        "tau": 8,
+        "trigger": "behind",
+        "family": "H"
+      },
+      "candidate_pair": [
+        26,
+        213
+      ],
+      "validation_scores": [
+        100859.00092015047,
+        102715.78439112051,
+        98230.37218763473
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "p5",
+      "player": 1,
+      "opponent_family": "H",
+      "opponent": 213,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        98926.37146131718,
+        97850.867522237,
+        91167.14145541744
+      ],
+      "candidate_id": 213,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.67,
+        "te": 12,
+        "se": 0.3,
+        "tau": 8,
+        "trigger": "behind",
+        "family": "H"
+      },
+      "candidate_pair": [
+        213,
+        213
+      ],
+      "validation_scores": [
+        100860.1945913359,
+        101149.56994897907,
+        98234.64445065914
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "catastrophe",
+      "player": 0,
+      "opponent_family": "D",
+      "opponent": 563,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        26,
+        563
+      ],
+      "validation_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "catastrophe",
+      "player": 0,
+      "opponent_family": "T",
+      "opponent": 26,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        26,
+        26
+      ],
+      "validation_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "catastrophe",
+      "player": 0,
+      "opponent_family": "H",
+      "opponent": 213,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        26,
+        213
+      ],
+      "validation_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "catastrophe",
+      "player": 1,
+      "opponent_family": "D",
+      "opponent": 563,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        563,
+        26
+      ],
+      "validation_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "catastrophe",
+      "player": 1,
+      "opponent_family": "T",
+      "opponent": 26,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        26,
+        26
+      ],
+      "validation_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    },
+    {
+      "objective": "catastrophe",
+      "player": 1,
+      "opponent_family": "H",
+      "opponent": 213,
+      "shortlist_ids": [
+        26,
+        213,
+        563
+      ],
+      "shortlist_search_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "candidate_id": 26,
+      "candidate_rule": {
+        "s": 0.4,
+        "purge": false,
+        "r": 0.0,
+        "te": 0,
+        "se": 0.3,
+        "tau": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      },
+      "candidate_pair": [
+        213,
+        26
+      ],
+      "validation_scores": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "search_pool_size": 3,
+      "selection_frozen": true
+    }
+  ],
+  "matrix_pairs": {
+    "gdp": [
+      [
+        [
+          687,
+          687
+        ],
+        [
+          687,
+          26
+        ],
+        [
+          687,
+          170
+        ]
+      ],
+      [
+        [
+          26,
+          687
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          26,
+          170
+        ]
+      ],
+      [
+        [
+          170,
+          687
+        ],
+        [
+          170,
+          26
+        ],
+        [
+          170,
+          170
+        ]
+      ]
+    ],
+    "race": [
+      [
+        [
+          563,
+          563
+        ],
+        [
+          563,
+          24
+        ],
+        [
+          563,
+          4
+        ]
+      ],
+      [
+        [
+          24,
+          563
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          24,
+          4
+        ]
+      ],
+      [
+        [
+          4,
+          563
+        ],
+        [
+          4,
+          24
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ],
+    "p5": [
+      [
+        [
+          563,
+          563
+        ],
+        [
+          563,
+          26
+        ],
+        [
+          563,
+          213
+        ]
+      ],
+      [
+        [
+          26,
+          563
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          26,
+          213
+        ]
+      ],
+      [
+        [
+          213,
+          563
+        ],
+        [
+          213,
+          26
+        ],
+        [
+          213,
+          213
+        ]
+      ]
+    ],
+    "catastrophe": [
+      [
+        [
+          563,
+          563
+        ],
+        [
+          563,
+          26
+        ],
+        [
+          563,
+          213
+        ]
+      ],
+      [
+        [
+          26,
+          563
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          26,
+          213
+        ]
+      ],
+      [
+        [
+          213,
+          563
+        ],
+        [
+          213,
+          26
+        ],
+        [
+          213,
+          213
+        ]
+      ]
+    ]
+  },
+  "stage_scope": {
+    "matrix_strategy_class": "three_frozen_D_T_H_finalists_per_objective",
+    "deviation_candidate_class": "three_frozen_strategies",
+    "wider_than_reduced_game": false,
+    "all_catalog_rules_scanned_on_search": false,
+    "all_catalog_rules_checked_on_final": false,
+    "pure_nash_scope": "empirical_reduced_3_by_3_game_only",
+    "population_equilibrium_proven": false,
+    "local_deviation_search_performed": false
+  },
+  "fingerprint": "0d6cc200864c0433d623f7492efe91063510db70d09ee2f97f4549bab5293365",
+  "final_outcomes_observed": false
+}

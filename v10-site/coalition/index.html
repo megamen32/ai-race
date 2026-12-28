@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Race · Лидер и коалиция</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="coalition.css">
+<script defer src="coalition.js"></script>
+</head><body><main class="shell">
+<aside id="sensitivity-notice" class="notice critical" hidden></aside>
+<header class="hero">
+<a class="eyebrow" href="../../">AI RACE / ИССЛЕДОВАНИЕ</a>
+<div class="version">v10 · пересмотренная модель</div>
+<h1>Власть — это<br><span>коалиция</span></h1>
+<p class="lead">Оракул знает, что делать. Лидер предлагает план. Группы решают, выгодно ли им его поддержать — и выполнять.</p>
+<nav class="links"><a href="../">Исходная модель ↗</a><a href="https://github.com/megamen32/ai-race/blob/main/docs/v10-coalition-model.md">Математика ↗</a><a href="https://github.com/megamen32/ai-race/blob/main/docs/v10-coalition-results.md">Отчёт ↗</a><a href="https://github.com/megamen32/ai-race/blob/main/docs/v10-country-protocol.md">Страновой протокол ↗</a><a href="https://github.com/megamen32/ai-race/tree/main/benchmarks/v10-coalition">Расчёты ↗</a></nav>
+</header>
+<section class="coal-panel" aria-label="Механизм">
+<h2>Одно решение, четыре игрока</h2>
+<div class="coal-flow"><div><b>Оракул</b><span>Определяет технологический курс</span></div><i>→</i><div><b>Лидер</b><span>Проект, союзники и компенсация</span></div><i>→</i><div><b>Группы</b><span>Согласие, отказ или сопротивление</span></div><i>→</i><div><b>Исполнение</b><span>Выпуск, власть и следующий ход</span></div></div>
+<p class="coal-muted">Согласие и исполнение не одно и то же. Даже проигравшая голосование группа сохраняет ресурсы и может тормозить решение. Компенсация доступна всем режимам.</p>
+</section>
+<section class="coal-panel" id="results"><h2>Что получилось</h2>
+<p id="status" role="status">Загрузка вычислений…</p>
+<div class="coal-controls"><label>Цель отбора правила<select id="objective"><option value="gdp">Средний конечный ВВП</option><option value="race">Первое место в гонке</option><option value="p5">5-й процентиль ВВП</option><option value="catastrophe">Минимум катастроф</option></select></label><label>Показатель на графике<select id="metric"><option value="growth">Рост ВВП</option><option value="W">Исполнение W</option><option value="win_probability">Первое место</option><option value="p5_gdp">5-й процентиль ВВП</option><option value="catastrophe">Риск катастрофы</option><option value="capture">Захват полномочий</option></select></label></div>
+<div class="coal-controls"><label>Горизонт<select id="horizon"></select></label><label>Шум информации σ<select id="sigma"></select></label></div>
+<p class="coal-muted">Частота смены курса λ — строки, сопротивление β — столбцы. Нажмите на ячейку, чтобы увидеть её правило и показатели. Буквы показывают численный максимум выбранной цели (не статистическую значимость); равенство отмечено знаком «=». Серые ячейки ещё не рассчитаны.</p>
+<div class="coal-map" id="map"></div>
+<div id="selection" class="coal-muted" aria-live="polite"></div><div id="regime-chart" class="coal-bars"></div><div id="rule-cards" class="coal-rules"></div>
+<p id="risk-note" class="coal-muted"></p><p id="intervals" class="coal-muted"></p>
+</section>
+<section class="coal-panel" id="sensitivity"><h2>Когда правила перестают работать</h2><p id="support-status" role="status"></p><h3>Перестройка после смены курса</h3><div class="coal-controls"><label>Число смен<select id="turn-count"><option value="5">5</option><option value="10">10</option></select></label></div><div id="turn-chart"></div><p class="coal-muted">W по отдельным этапам: исполненная доля плана. Правила заморожены до нового эксперимента.</p><h3>Проигрыш после смены курса</h3><div id="turn-crossings" class="coal-matrix"></div><h3>Цена права на чистку</h3><div class="coal-controls"><label>Показатель силового конкурса m<select id="purge-m"><option value="1">1</option><option value="2">2</option><option value="4">4</option></select></label></div><div id="purge-map" class="coal-matrix"></div><p id="purge-detail" class="coal-muted"></p><h3>Изменение допущений</h3><div class="coal-controls"><label>Повторный отбор правил<select id="ablation"></select></label></div><div id="ablation-chart" class="coal-bars"></div><p class="coal-muted">Здесь правила отбираются заново в изменённой модели. Это не чистый причинный эффект одной политики.</p></section>
+<section class="coal-panel" id="duels"><h2>Дуэль институциональных правил</h2><p id="duel-status" role="status"></p><div class="coal-controls"><label>Цель дуэли<select id="duel-objective"><option value="gdp">ВВП</option><option value="race">Первое место</option><option value="p5">5-й процентиль ВВП</option><option value="catastrophe">Минимум катастроф</option></select></label></div><div id="duel-matrix" class="coal-matrix"></div><p id="duel-notes" class="coal-muted"></p><h3>Дуэли по карте условий</h3><p id="duel-map-notes" class="coal-muted"></p><p id="group-notes" class="coal-muted"></p></section>
+<section class="coal-panel" id="country"><h2>США, Китай, Россия, ЕС</h2>
+<p id="country-status" role="status"></p><p class="coal-muted">Это не прогноз реальных стран. Сопоставляются заранее заданные институциональные шаблоны, а не измеренные национальные параметры. В равном сценарии экономические ресурсы одинаковы; в ресурсном сценарии они изменены отдельно. Порядок игроков меняется внутри каждой парной траектории.</p>
+<div class="coal-controls"><label>Сценарий<select id="country-case"></select></label><label>Пара / вариант правила<select id="country-pair"></select></label><label>Компенсация<select id="compensation"><option value="true">Разрешена</option><option value="false">Запрещена</option></select></label><label>Показатель<select id="country-metric"><option value="mean_growth_multiple">Рост ВВП</option><option value="mean_gdp">Конечный ВВП</option><option value="mean_W">Исполнение W</option><option value="mean_race_win">Первое место</option><option value="p5_gdp">5-й процентиль ВВП</option><option value="mean_capture">Захват полномочий</option></select></label></div>
+<div id="country-chart" class="coal-bars"></div><p id="country-interval" class="coal-muted"></p><p id="country-compensation" class="coal-muted"></p><div id="country-identity" class="coal-muted"></div>
+</section>
+<section class="coal-panel" id="execution-bridge"><h2>Узкая цель при отставании</h2><p id="bridge-status" role="status"></p><p class="coal-muted">Годовое исполнение из этой коалиционной модели перенесено в отдельный сценарий догоняющего. Бюджет, чипы и электричество задают новые ограничения. Знаменатель W меняется; вероятность относится к этому условному сценарию.</p><div class="coal-controls"><label>Горизонт оценки элит<select id="bridge-window"><option value="6">6 лет</option><option value="12" selected>12 лет</option><option value="24">24 года</option></select></label><label>Распределение усилий<select id="bridge-focus"><option value="true">Одна узкая цель</option><option value="false">Все направления</option></select></label></div><div id="bridge-chart" class="coal-bars"></div><p id="bridge-intervals" class="coal-muted"></p></section>
+<section class="coal-panel"><h2>Что мы действительно проверили</h2><p id="audit"></p><p class="coal-muted">Базовый поиск перебирает конечный каталог правил на фиксированной поисковой выборке. Отбор и окончательная оценка разделены. Карта использует эвристический поиск с локальным уточнением; это не доказательство глобального оптимума или равновесия для всех правил. Интервалы показывают неопределённость внутри заданной модели, а не неопределённость реальной политики.</p></section>
+</main></body></html>

@@ -1,0 +1,561 @@
+{
+  "config": {
+    "years": 60,
+    "horizon": 6,
+    "course_rate": 0.25,
+    "beta": 0.5,
+    "delta": 0.15,
+    "sigma": 0.15,
+    "influence": 1.0,
+    "office_value": 0.5,
+    "contest_m": 2.0,
+    "chi": 0.01,
+    "xi": 0.05,
+    "fear_increment": 0.1,
+    "fear_decay": 0.05,
+    "competence_recovery": 0.02,
+    "purge_transfer": 0.5,
+    "control_shift": 0.1,
+    "realignment_speed": 0.25,
+    "delegation_cost": 0.02,
+    "resistance_cost": 0.01,
+    "automatic_return": false,
+    "equal_information": false,
+    "elections_enabled": true,
+    "purges_enabled": true,
+    "forced_turns": -1,
+    "ai_threshold": 2.0,
+    "catastrophe_drawdown": 0.2,
+    "ossification_threshold": 0.5,
+    "ossification_duration": 3,
+    "duration_required": 4,
+    "valuation_scale": 1.0,
+    "tie_epsilon": 1e-10,
+    "symmetric_countries": true,
+    "control_weight": 0.5
+  },
+  "selected": {
+    "gdp": {
+      "D": {
+        "id": 26,
+        "rule": {
+          "decision": "vote",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 8,
+          "trigger": "donor_largest",
+          "family": "D"
+        },
+        "search_shortlist": [
+          26,
+          1474,
+          2922,
+          25,
+          27,
+          1473
+        ],
+        "validation_score": 83530.79493947388
+      },
+      "T": {
+        "id": 0,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        },
+        "search_shortlist": [
+          0,
+          4
+        ],
+        "validation_score": 83533.906386364
+      },
+      "H": {
+        "id": 445,
+        "rule": {
+          "decision": "vote",
+          "q": 0.51,
+          "a": 0.25,
+          "tau": 8,
+          "qr": 0.0,
+          "purge": true,
+          "te": 12,
+          "trigger": "donor_largest",
+          "family": "H"
+        },
+        "search_shortlist": [
+          445,
+          894,
+          2278,
+          2310,
+          2342,
+          2341
+        ],
+        "validation_score": 83788.97989753065
+      }
+    },
+    "race": {
+      "D": {
+        "id": 25,
+        "rule": {
+          "decision": "vote",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "D"
+        },
+        "search_shortlist": [
+          25,
+          26,
+          27,
+          1473,
+          1474,
+          1475
+        ],
+        "validation_score": 0.0
+      },
+      "T": {
+        "id": 0,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        },
+        "search_shortlist": [
+          0,
+          4
+        ],
+        "validation_score": 0.0
+      },
+      "H": {
+        "id": 1,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "H"
+        },
+        "search_shortlist": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "validation_score": 0.0
+      }
+    },
+    "p5": {
+      "D": {
+        "id": 25,
+        "rule": {
+          "decision": "vote",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "D"
+        },
+        "search_shortlist": [
+          25,
+          26,
+          27,
+          1473,
+          1474,
+          1475
+        ],
+        "validation_score": 83494.03851283655
+      },
+      "T": {
+        "id": 0,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        },
+        "search_shortlist": [
+          0,
+          4
+        ],
+        "validation_score": 83494.03851283655
+      },
+      "H": {
+        "id": 2853,
+        "rule": {
+          "decision": "vote",
+          "q": 0.6,
+          "a": 1.0,
+          "tau": 8,
+          "qr": 0.0,
+          "purge": true,
+          "te": 12,
+          "trigger": "donor_largest",
+          "family": "H"
+        },
+        "search_shortlist": [
+          1405,
+          1437,
+          1469,
+          2853,
+          1021,
+          1309
+        ],
+        "validation_score": 83447.67024973064
+      }
+    },
+    "catastrophe": {
+      "D": {
+        "id": 26,
+        "rule": {
+          "decision": "vote",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 8,
+          "trigger": "donor_largest",
+          "family": "D"
+        },
+        "search_shortlist": [
+          26,
+          1474,
+          2922,
+          25,
+          27,
+          1473
+        ],
+        "validation_score": -0.0
+      },
+      "T": {
+        "id": 0,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        },
+        "search_shortlist": [
+          0,
+          4
+        ],
+        "validation_score": -0.0
+      },
+      "H": {
+        "id": 2853,
+        "rule": {
+          "decision": "vote",
+          "q": 0.6,
+          "a": 1.0,
+          "tau": 8,
+          "qr": 0.0,
+          "purge": true,
+          "te": 12,
+          "trigger": "donor_largest",
+          "family": "H"
+        },
+        "search_shortlist": [
+          1405,
+          1437,
+          1469,
+          2853,
+          1021,
+          1309
+        ],
+        "validation_score": -0.0
+      }
+    }
+  },
+  "best_overall_found": {
+    "gdp": {
+      "id": 445,
+      "family": "H",
+      "rule": {
+        "decision": "vote",
+        "q": 0.51,
+        "a": 0.25,
+        "tau": 8,
+        "qr": 0.0,
+        "purge": true,
+        "te": 12,
+        "trigger": "donor_largest",
+        "family": "H"
+      }
+    },
+    "race": {
+      "id": 0,
+      "family": "T",
+      "rule": {
+        "decision": "leader",
+        "q": 0.51,
+        "a": 0.0,
+        "tau": 0,
+        "qr": 0.0,
+        "purge": false,
+        "te": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      }
+    },
+    "p5": {
+      "id": 0,
+      "family": "T",
+      "rule": {
+        "decision": "leader",
+        "q": 0.51,
+        "a": 0.0,
+        "tau": 0,
+        "qr": 0.0,
+        "purge": false,
+        "te": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      }
+    },
+    "catastrophe": {
+      "id": 0,
+      "family": "T",
+      "rule": {
+        "decision": "leader",
+        "q": 0.51,
+        "a": 0.0,
+        "tau": 0,
+        "qr": 0.0,
+        "purge": false,
+        "te": 0,
+        "trigger": "donor_largest",
+        "family": "T"
+      }
+    }
+  },
+  "seeds": {
+    "search": 8800799573808986687,
+    "validation": 11251457943656494877,
+    "final": 8378238054870438075
+  },
+  "search_candidates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    37,
+    41,
+    234,
+    445,
+    468,
+    517,
+    521,
+    702,
+    894,
+    925,
+    937,
+    997,
+    1001,
+    1021,
+    1117,
+    1171,
+    1213,
+    1309,
+    1389,
+    1393,
+    1397,
+    1401,
+    1404,
+    1405,
+    1406,
+    1407,
+    1437,
+    1469,
+    1473,
+    1474,
+    1475,
+    1640,
+    1862,
+    1874,
+    2054,
+    2108,
+    2150,
+    2246,
+    2278,
+    2310,
+    2326,
+    2330,
+    2334,
+    2338,
+    2340,
+    2341,
+    2342,
+    2343,
+    2438,
+    2577,
+    2811,
+    2822,
+    2853,
+    2921,
+    2922,
+    2923,
+    3045,
+    3280,
+    3514,
+    3540,
+    3541,
+    3542,
+    3543,
+    3732,
+    3733,
+    3734,
+    3735,
+    3748,
+    3790,
+    3982,
+    4020,
+    4021,
+    4022,
+    4023,
+    4212,
+    4213,
+    4214,
+    4215,
+    4217,
+    4301,
+    4369,
+    4370,
+    4371,
+    4451,
+    4685,
+    4920,
+    5154,
+    5238,
+    5388,
+    5622,
+    5749,
+    5816,
+    5817,
+    5818,
+    5819,
+    5820,
+    5821,
+    5822,
+    5823,
+    5857,
+    6091,
+    6325,
+    6560,
+    6686,
+    6794,
+    7028,
+    7197,
+    7263
+  ],
+  "validation_candidates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    25,
+    26,
+    27,
+    445,
+    894,
+    1021,
+    1309,
+    1405,
+    1437,
+    1469,
+    1473,
+    1474,
+    1475,
+    2278,
+    2310,
+    2341,
+    2342,
+    2853,
+    2922
+  ],
+  "search_kind": "deterministic coverage plus one-coordinate local refinement",
+  "searched": 140,
+  "catalog": 7264,
+  "selection_frozen": true,
+  "reference": {
+    "decision": "vote",
+    "q": 0.67,
+    "a": 0.0,
+    "tau": 0,
+    "qr": 0.0,
+    "purge": false,
+    "te": 4,
+    "trigger": "donor_largest",
+    "family": "D"
+  },
+  "objective_context": "focal country versus two fixed reference opponents, equal initial economies"
+}

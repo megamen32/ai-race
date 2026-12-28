@@ -1,0 +1,474 @@
+{
+  "scope": "Two symmetric model economies with country-0 economic inputs. Selected institutional rules were frozen in the main experiment against a fixed reference opponent. The 3x3 matrices allow both players to choose among these finalists. Pure Nash is an empirical reduced-game label only; extended tests check frozen candidate deviations, not all population deviations.",
+  "selection_file": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.1-b1-s0.4-h24/selection.json",
+  "selection_sha256": "74ba60022d1a1f2bd799b1eeab36232e8331a16fe8c67dc42564dae83290f0fb",
+  "fingerprint": "41c0165650a75465780274d06fd5c079aabd6db4daaaf0b6f6152a1b11339ac2",
+  "parameters": {
+    "search_paths": 8,
+    "validation_paths": 16,
+    "final_paths": 256,
+    "top_k": 3,
+    "full_deviations": false,
+    "reduced_only": true,
+    "bootstrap": 2000,
+    "workers": 6,
+    "batch_size": 64,
+    "tie_tolerance": 1e-10
+  },
+  "seeds": {
+    "search": 12471257358139787288,
+    "validation": 3798281701821533987,
+    "final": 696026727713276904,
+    "bootstrap": 1122567943229369601
+  },
+  "config": {
+    "years": 60,
+    "horizon": 24,
+    "course_rate": 0.1,
+    "beta": 1.0,
+    "delta": 0.15,
+    "sigma": 0.4,
+    "influence": 1.0,
+    "office_value": 0.5,
+    "contest_m": 2.0,
+    "chi": 0.01,
+    "xi": 0.05,
+    "fear_increment": 0.1,
+    "fear_decay": 0.05,
+    "competence_recovery": 0.02,
+    "purge_transfer": 0.5,
+    "control_shift": 0.1,
+    "realignment_speed": 0.25,
+    "delegation_cost": 0.02,
+    "resistance_cost": 0.01,
+    "automatic_return": false,
+    "equal_information": false,
+    "elections_enabled": true,
+    "purges_enabled": true,
+    "forced_turns": -1,
+    "ai_threshold": 2.0,
+    "catastrophe_drawdown": 0.2,
+    "ossification_threshold": 0.5,
+    "ossification_duration": 3,
+    "duration_required": 4,
+    "valuation_scale": 1.0,
+    "tie_epsilon": 1e-10,
+    "symmetric_countries": true,
+    "control_weight": 0.5
+  },
+  "symmetric_override": false,
+  "selected": {
+    "gdp": {
+      "D": {
+        "id": 25,
+        "selection_id": 25,
+        "rule": {
+          "decision": "vote",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "D"
+        }
+      },
+      "T": {
+        "id": 0,
+        "selection_id": 0,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        }
+      },
+      "H": {
+        "id": 9,
+        "selection_id": 9,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.51,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "H"
+        }
+      }
+    },
+    "race": {
+      "D": {
+        "id": 25,
+        "selection_id": 25,
+        "rule": {
+          "decision": "vote",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "D"
+        }
+      },
+      "T": {
+        "id": 0,
+        "selection_id": 0,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        }
+      },
+      "H": {
+        "id": 1,
+        "selection_id": 1,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "H"
+        }
+      }
+    },
+    "p5": {
+      "D": {
+        "id": 4369,
+        "selection_id": 4369,
+        "rule": {
+          "decision": "vote",
+          "q": 0.8,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "D"
+        }
+      },
+      "T": {
+        "id": 0,
+        "selection_id": 0,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        }
+      },
+      "H": {
+        "id": 17,
+        "selection_id": 17,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.67,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "H"
+        }
+      }
+    },
+    "catastrophe": {
+      "D": {
+        "id": 4369,
+        "selection_id": 4369,
+        "rule": {
+          "decision": "vote",
+          "q": 0.8,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "D"
+        }
+      },
+      "T": {
+        "id": 0,
+        "selection_id": 0,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.0,
+          "purge": false,
+          "te": 0,
+          "trigger": "donor_largest",
+          "family": "T"
+        }
+      },
+      "H": {
+        "id": 17,
+        "selection_id": 17,
+        "rule": {
+          "decision": "leader",
+          "q": 0.51,
+          "a": 0.0,
+          "tau": 0,
+          "qr": 0.67,
+          "purge": false,
+          "te": 4,
+          "trigger": "donor_largest",
+          "family": "H"
+        }
+      }
+    }
+  },
+  "source": {
+    "version": "v10",
+    "config": {
+      "years": 60,
+      "horizon": 24,
+      "course_rate": 0.1,
+      "beta": 1.0,
+      "delta": 0.15,
+      "sigma": 0.4,
+      "influence": 1.0,
+      "office_value": 0.5,
+      "contest_m": 2.0,
+      "chi": 0.01,
+      "xi": 0.05,
+      "fear_increment": 0.1,
+      "fear_decay": 0.05,
+      "competence_recovery": 0.02,
+      "purge_transfer": 0.5,
+      "control_shift": 0.1,
+      "realignment_speed": 0.25,
+      "delegation_cost": 0.02,
+      "resistance_cost": 0.01,
+      "automatic_return": false,
+      "equal_information": false,
+      "elections_enabled": true,
+      "purges_enabled": true,
+      "forced_turns": -1,
+      "ai_threshold": 2.0,
+      "catastrophe_drawdown": 0.2,
+      "ossification_threshold": 0.5,
+      "ossification_duration": 3,
+      "duration_required": 4,
+      "valuation_scale": 1.0,
+      "tie_epsilon": 1e-10,
+      "symmetric_countries": true,
+      "control_weight": 0.5
+    },
+    "paths": 8,
+    "seed": 12471257358139787288,
+    "countries": [
+      "USA",
+      "CHN"
+    ],
+    "country_inputs": [
+      [
+        30769.7,
+        1.0,
+        153848.5,
+        9.7,
+        10.67,
+        5.0,
+        1.0,
+        1.0,
+        0.2,
+        4536.0
+      ],
+      [
+        30769.7,
+        1.0,
+        153848.5,
+        9.7,
+        10.67,
+        5.0,
+        1.0,
+        1.0,
+        0.2,
+        4536.0
+      ]
+    ],
+    "economic_config": {
+      "p": [
+        0.9,
+        0.55
+      ],
+      "common": 0.0,
+      "uplift": 0.2,
+      "consent_cap": 0.99,
+      "comp": 0.12,
+      "over": [
+        0.005,
+        0.025,
+        0.22
+      ],
+      "switch": 0.04,
+      "center_accept": [
+        0.94,
+        0.9
+      ],
+      "center_execute": [
+        0.92,
+        0.89
+      ],
+      "other_execute": 0.94,
+      "persistence": 0.85,
+      "inertia": 0.0,
+      "fund": 0.02,
+      "ordinary": 0.2,
+      "rd": 0.04,
+      "re": 0.07,
+      "amort": 0.12,
+      "discount": 0.97,
+      "active_fraction": 0.5,
+      "russia_stock": 0.01,
+      "energy_share": 0.025,
+      "energy_intensity": 8.76,
+      "chip_floor": 25.0,
+      "energy_cost": 5.0,
+      "research_cost": 10.0,
+      "research_fraction": 0.25,
+      "supply0": 6.0,
+      "supply_growth": 0.06,
+      "access": [
+        1.0,
+        1.0,
+        0.02
+      ],
+      "external_access": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "jumps": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "research_scale": 30.0,
+      "capital_ratio": 5.0,
+      "domestic_price": false,
+      "base_growth": 0.01,
+      "grid_growth": 0.02
+    },
+    "numpy": "1.26.4",
+    "source_sha256": {
+      "versions/v10/engine.py": "4ef38b5c2371ee839b995e988fad97552a1838d3bdd2fe082a130061a037ada2",
+      "versions/v10/politics.py": "392500f84534ea8db95f2f50d57f2cf277b928dc8dc1c19b6ccf171f4cef6a25",
+      "versions/v10/kernel.cpp": "8bdfdf4f251e1cdcb00b37d73e1686b2061326691acfb1439d42a3e3795d4f9b",
+      "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+      "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+      "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+    },
+    "metrics": [
+      "gdp",
+      "W",
+      "R_mean",
+      "capture",
+      "unreturned",
+      "purges",
+      "purge_successes",
+      "turns",
+      "race_win",
+      "hit_year",
+      "catastrophe",
+      "competence_final",
+      "delegations",
+      "resistance",
+      "turnover",
+      "R_final",
+      "misallocated",
+      "lag_events",
+      "lag_censored",
+      "duration_success",
+      "duration_exposure",
+      "ossification_year",
+      "intelligence",
+      "fiscal_error"
+    ],
+    "trace_fields": [
+      "gdp",
+      "W_annual",
+      "R",
+      "alignment",
+      "captured",
+      "leader",
+      "delegated",
+      "purge",
+      "course_change",
+      "control0",
+      "control1",
+      "control2",
+      "k0",
+      "k1",
+      "k2",
+      "competence",
+      "sigma",
+      "mode",
+      "episode_age",
+      "current_actual",
+      "current_plan",
+      "hit_year",
+      "duration_ok"
+    ],
+    "rng": "splitmix64 addressed by seed,path,year,country,event; no branch-dependent draws",
+    "scope": "Finite rule experiments with conditional technical forecasts; not a full Bellman game or country prediction"
+  },
+  "numerical_runtime": {
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "numpy": "1.26.4",
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+    "libc": [
+      "glibc",
+      "2.35"
+    ],
+    "kernel_binary_sha256": "e10ce2947e1b984cf42e197105074b2fe2bd37b36cb7b2d1add8b57a1840b65c",
+    "runner_sha256": "0f0c465b9f5bc7bdc4a7997a3e055650c55d9f88f3ae8ccbb9fa50b6bc41de39"
+  },
+  "players": [
+    "symmetric_economy_0",
+    "symmetric_economy_1"
+  ],
+  "multiple_testing_family_size": 31104,
+  "stage_scope": {
+    "matrix_strategy_class": "three_frozen_D_T_H_finalists_per_objective",
+    "deviation_candidate_class": "three_frozen_strategies",
+    "wider_than_reduced_game": false,
+    "all_7264_rules_scanned_on_search": false,
+    "all_7264_rules_checked_on_final": false,
+    "pure_nash_scope": "empirical_reduced_3_by_3_game_only",
+    "population_equilibrium_proven": false,
+    "local_deviation_search_performed": false
+  },
+  "tie_rule": "highest utility; smallest canonical rule ID within declared absolute tolerance",
+  "deviation_search": "three_frozen_strategies",
+  "search_is_population_best_response_certificate": false
+}

@@ -57,6 +57,14 @@ class Sources:
             self.content[key] = (ROOT / key).read_bytes()
         return self.content[key].decode("utf-8")
 
+    def model_source(self, path: str) -> str:
+        # The published v9 experiment is frozen independently of the v10 engine.
+        # Validate its exact source bytes against the recorded experiment.
+        code = self.read(SOURCE / "provenance-source" / path)
+        expected = self.data("cost-mechanism.json")["provenance.json"]["source_sha256"][path]
+        require(sha256(code.encode()) == expected, f"Archived model source mismatch: {path}")
+        return code
+
     def data(self, name: str) -> dict:
         return json.loads(self.read(SOURCE / name), parse_constant=self.bad_constant)
 
@@ -105,7 +113,7 @@ def validate_fractions(value) -> int:
 
 
 def constitutions(sources: Sources, grid: int) -> list[dict]:
-    tree = ast.parse(sources.read("versions/v9/politics.py"))
+    tree = ast.parse(sources.model_source("versions/v9/politics.py"))
     node = assignment(tree, "CONSTITUTIONS")
     require(isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
             and node.func.id == "tuple" and len(node.args) == 1, "Unexpected constitution declaration")
@@ -248,7 +256,7 @@ def risk_diagnostic(sources: Sources, cost: dict, catalog: list[dict]) -> dict:
     require(all(type(x) is int and x >= 0 for x in counts.values()), "Risk counts must be nonnegative integers")
     # Read the recorded diagnostic's equality threshold without running it.
     path = "scripts/project_cost_mechanism.py"
-    code = sources.read(path)
+    code = sources.model_source(path)
     require(sha256(code.encode()) == cost["provenance.json"]["source_sha256"][path],
             "Risk diagnostic source differs from its saved provenance")
     tree = ast.parse(code)
@@ -324,7 +332,7 @@ def execution_metrics(cost: dict, catalog: list[dict]) -> dict:
 
 def technology(sources: Sources, cost: dict, mechanism: dict, threshold: dict) -> dict:
     path = "versions/v7/economy.py"
-    code = sources.read(path)
+    code = sources.model_source(path)
     digest = sha256(code.encode())
     require(digest == cost["provenance.json"]["source_sha256"][path]
             == mechanism["source_sha256"][path], "Economy source does not match saved configuration provenance")

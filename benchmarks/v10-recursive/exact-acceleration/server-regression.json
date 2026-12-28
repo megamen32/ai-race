@@ -1,0 +1,52 @@
+{
+  "schema": "recursive-f-portable-exact-regression/1",
+  "status": "passed",
+  "source_sha256": {
+    "candidate": "26ac6fb8a2d7086712636c6a17c18ea3b634d6ec42e41f1963bb1dc24fc57366",
+    "header": "412ac19478cba5781e85ef09ceaec85efc38719bc24bdfa18f9422f205e88b0f",
+    "physical_reference": "c1c82b5702ee82bc334864ef116d2513ef0bf0ee8f3bc901b0cc010b2368a8d1"
+  },
+  "baseline_revision": "2ad06a83c6fc78a2d7aac9dfe73139a835b60058",
+  "baseline_sha256": {
+    "physics.cpp": "1935bb27c4b24e4109324dcf4ae48742640d238e87d8b0d780db3e052ab17a5a",
+    "physics.h": "412ac19478cba5781e85ef09ceaec85efc38719bc24bdfa18f9422f205e88b0f"
+  },
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "compiler_flags": [
+    "-O3",
+    "-std=c++17",
+    "-ffp-contract=off"
+  ],
+  "source_market_default": 1,
+  "source_continuation_memo_default": 1,
+  "enabled_compile_flags": [
+    "-DF_MARKET_ANALYTIC=1",
+    "-DF_EXACT_CONTINUATION_MEMO=1"
+  ],
+  "harness_sha256": "d17c06a433032bf06ebaa28bcc98e81d6048c05d2162024cc17fa2b2d51f0b8f",
+  "runner_sha256": "e19e955e962ba402b3fc391af0bf3df752dc0d27284523146d978bf575813e60",
+  "market": {
+    "schema": "recursive-f-exact-cpp-regression/1",
+    "status": "passed",
+    "market_fixtures": 1020,
+    "random_seed": "0x514d41524b455437",
+    "bitwise_mismatches": 0,
+    "context_key_checks": 1900,
+    "adapter_market_enabled": true,
+    "continuation_memo_enabled": true,
+    "certificate_hits": 678,
+    "analytic_fallbacks": 187,
+    "floor_clears": 306
+  },
+  "valuation": {
+    "checks": 328,
+    "status_counts": {
+      "0": 216,
+      "1": 108,
+      "9": 4
+    },
+    "comparison": "status plus all20 output doubles byte-for-byte, including partial failure outputs"
+  },
+  "elapsed_seconds": 15.667264107614756,
+  "scope": "physical C++ regression only; no scientific trajectories, F1 convergence claims, or gate migration"
+}

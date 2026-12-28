@@ -1,0 +1,417 @@
+{
+  "scope": "Two symmetric model economies with country-0 economic inputs. Selected institutional rules were frozen in the main experiment against a fixed reference opponent. The 3x3 matrices allow both players to choose among these finalists. Pure Nash is an empirical reduced-game label only; extended tests check frozen candidate deviations, not all population deviations.",
+  "family_size": 216,
+  "completed_cases": 1,
+  "planned_cases": 1,
+  "cases": [
+    {
+      "case": "l0.25-b1-s0.15-h12-a587586342",
+      "selection": "/home/roomhacker/worktrees/ai-race/v10-regime-search-20261212/benchmarks/v10/study/cases/l0.25-b1-s0.15-h12/selection.json",
+      "config": {
+        "years": 60,
+        "horizon": 12,
+        "course_rate": 0.25,
+        "beta": 1.0,
+        "delta": 0.15,
+        "sigma": 0.15,
+        "influence": 1.0,
+        "office_value": 0.5,
+        "contest_m": 2.0,
+        "chi": 0.01,
+        "xi": 0.05,
+        "fear_increment": 0.1,
+        "fear_decay": 0.05,
+        "competence_recovery": 0.02,
+        "purge_transfer": 0.5,
+        "control_shift": 0.1,
+        "realignment_speed": 0.25,
+        "delegation_cost": 0.02,
+        "resistance_cost": 0.01,
+        "automatic_return": false,
+        "equal_information": false,
+        "elections_enabled": true,
+        "purges_enabled": true,
+        "forced_turns": -1,
+        "ai_threshold": 2.0,
+        "catastrophe_drawdown": 0.2,
+        "ossification_threshold": 0.5,
+        "ossification_duration": 3,
+        "duration_required": 4,
+        "valuation_scale": 1.0,
+        "tie_epsilon": 1e-10,
+        "symmetric_countries": true,
+        "control_weight": 0.5
+      },
+      "matrices": {
+        "gdp": {
+          "row_strategy": [
+            "D",
+            "T",
+            "H"
+          ],
+          "column_strategy": [
+            "D",
+            "T",
+            "H"
+          ],
+          "player0_utility": [
+            [
+              112457.46345125866,
+              113526.46881760778,
+              113896.60105876747
+            ],
+            [
+              116238.93358086447,
+              116870.41512857075,
+              117052.30108737509
+            ],
+            [
+              123088.5144570357,
+              123241.91164636794,
+              123273.39273523176
+            ]
+          ],
+          "player1_utility": [
+            [
+              112353.48769281301,
+              116901.50019073216,
+              123346.78368323277
+            ],
+            [
+              113293.76482159428,
+              117246.02149713451,
+              123593.74846508853
+            ],
+            [
+              113854.20591911855,
+              117291.89612068865,
+              123516.1170709463
+            ]
+          ],
+          "utility_direction": "maximize stated objective",
+          "empirical_pure_nash": [
+            {
+              "row": 2,
+              "column": 2,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "H",
+                "H"
+              ]
+            }
+          ],
+          "nash_scope": "Only these three strategies and these finite final-sample payoffs; not a global or population equilibrium"
+        },
+        "race": {
+          "row_strategy": [
+            "D",
+            "T",
+            "H"
+          ],
+          "column_strategy": [
+            "D",
+            "T",
+            "H"
+          ],
+          "player0_utility": [
+            [
+              0.0791015625,
+              0.0859375,
+              0.0859375
+            ],
+            [
+              0.09814453125,
+              0.10791015625,
+              0.10693359375
+            ],
+            [
+              0.26025390625,
+              0.25439453125,
+              0.2294921875
+            ]
+          ],
+          "player1_utility": [
+            [
+              0.0908203125,
+              0.11328125,
+              0.2734375
+            ],
+            [
+              0.08740234375,
+              0.11279296875,
+              0.26806640625
+            ],
+            [
+              0.08642578125,
+              0.09912109375,
+              0.2451171875
+            ]
+          ],
+          "utility_direction": "maximize stated objective",
+          "empirical_pure_nash": [
+            {
+              "row": 2,
+              "column": 2,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "H",
+                "H"
+              ]
+            }
+          ],
+          "nash_scope": "Only these three strategies and these finite final-sample payoffs; not a global or population equilibrium"
+        },
+        "p5": {
+          "row_strategy": [
+            "D",
+            "T",
+            "H"
+          ],
+          "column_strategy": [
+            "D",
+            "T",
+            "H"
+          ],
+          "player0_utility": [
+            [
+              97558.4791715711,
+              98722.02875128962,
+              98804.68922499273
+            ],
+            [
+              99610.06477162371,
+              100744.9150597485,
+              101146.81995671506
+            ],
+            [
+              108071.77842609321,
+              108511.16246564909,
+              108403.88349082616
+            ]
+          ],
+          "player1_utility": [
+            [
+              96735.47917605638,
+              99914.36928713725,
+              106874.0495492521
+            ],
+            [
+              97707.78257947054,
+              100953.63066735269,
+              107866.37085742505
+            ],
+            [
+              98885.7499780443,
+              100913.19082578739,
+              107869.39920461396
+            ]
+          ],
+          "utility_direction": "maximize stated objective",
+          "empirical_pure_nash": [
+            {
+              "row": 2,
+              "column": 2,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "H",
+                "H"
+              ]
+            }
+          ],
+          "nash_scope": "Only these three strategies and these finite final-sample payoffs; not a global or population equilibrium"
+        },
+        "catastrophe": {
+          "row_strategy": [
+            "D",
+            "T",
+            "H"
+          ],
+          "column_strategy": [
+            "D",
+            "T",
+            "H"
+          ],
+          "player0_utility": [
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          ],
+          "player1_utility": [
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          ],
+          "utility_direction": "minus catastrophe probability",
+          "empirical_pure_nash": [
+            {
+              "row": 0,
+              "column": 0,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "D",
+                "D"
+              ]
+            },
+            {
+              "row": 0,
+              "column": 1,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "D",
+                "T"
+              ]
+            },
+            {
+              "row": 0,
+              "column": 2,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "D",
+                "H"
+              ]
+            },
+            {
+              "row": 1,
+              "column": 0,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "T",
+                "D"
+              ]
+            },
+            {
+              "row": 1,
+              "column": 1,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "T",
+                "T"
+              ]
+            },
+            {
+              "row": 1,
+              "column": 2,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "T",
+                "H"
+              ]
+            },
+            {
+              "row": 2,
+              "column": 0,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "H",
+                "D"
+              ]
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "H",
+                "T"
+              ]
+            },
+            {
+              "row": 2,
+              "column": 2,
+              "sample_regrets": [
+                0.0,
+                0.0
+              ],
+              "families": [
+                "H",
+                "H"
+              ]
+            }
+          ],
+          "nash_scope": "Only these three strategies and these finite final-sample payoffs; not a global or population equilibrium"
+        }
+      },
+      "elapsed_seconds": 218.69582879496738,
+      "stage_scope": {
+        "matrix_strategy_class": "three_frozen_D_T_H_finalists_per_objective",
+        "deviation_candidate_class": "union_of_one_coordinate_neighbors_of_frozen_D_T_H",
+        "wider_than_reduced_game": true,
+        "all_7264_rules_scanned_on_search": false,
+        "all_7264_rules_checked_on_final": false,
+        "pure_nash_scope": "empirical_reduced_3_by_3_game_only",
+        "population_equilibrium_proven": false,
+        "local_deviation_search_performed": true
+      },
+      "p5_reporting": {
+        "expected_tail_observations": 51.2,
+        "minimum_for_decisive_report": 20,
+        "exploratory_by_path_count": false,
+        "familywise_bootstrap_resolution_may_impose_additional_limit": true
+      },
+      "familywise_profitable_deviations": 52,
+      "pointwise_profitable_deviations": 84,
+      "evaluated_profiles": {
+        "search": 135,
+        "validation": 37,
+        "final": 9
+      }
+    }
+  ]
+}

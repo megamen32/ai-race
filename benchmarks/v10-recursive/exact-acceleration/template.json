@@ -1,0 +1,49 @@
+{
+  "case": {
+    "gdp_measure": "nominal",
+    "focal": "USA",
+    "depth": 2,
+    "width": 3,
+    "grouping": "mixed",
+    "world": "independent",
+    "world_leader": "largest",
+    "country_leader": "weighted",
+    "equal_votes": false,
+    "coverage": 0.8,
+    "interest_correlation": 0.2,
+    "missing_players": 32,
+    "pivotal_samples": 512,
+    "action_candidates": 0,
+    "coup_grid": 33,
+    "block_size": 1,
+    "exact_limit": 6,
+    "force_approx": false,
+    "nonlinear_subproject_values": true,
+    "cost_per_stage": false,
+    "small_actors": 6,
+    "trades": 0,
+    "course_rate": 0.25,
+    "trace_state_digest": true,
+    "gdp_resource_model": "empirical",
+    "wealth_resource_model": "empirical",
+    "residual_response": "adaptive",
+    "id": "F1-small-nominal-USA-d2"
+  },
+  "profiles": [
+    {
+      "id": "p-0075-0075",
+      "rule_ids": [
+        75,
+        75
+      ]
+    }
+  ],
+  "paths": 1,
+  "years": 60,
+  "seed": 20261213041,
+  "split": "f1_exact",
+  "workers": 1,
+  "data": "../../../versions/v10_recursive/inputs/empirical.json",
+  "physical": "../../../versions/v10_recursive/inputs/physical_reference.json",
+  "output": "unused-benchmark-output.ndjson"
+}

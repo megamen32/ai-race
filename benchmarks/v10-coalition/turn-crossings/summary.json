@@ -1,0 +1,1851 @@
+{
+  "schema": "v10-course-crossings-v1",
+  "model": "coalition",
+  "paths": 1024,
+  "frozen_selection_sha256": "07271dacd3fcc51090c7e099e0205389c8bd748d692f0aed5f41cb8950df7d81",
+  "runner_sha256": "e3c99d2d262a9378c22f6af374ad0397680830e6fbd8e6e4d1d4bbf6b88d99a3",
+  "rules": {
+    "D": {
+      "s": 0.5,
+      "purge": false,
+      "r": 0.51,
+      "te": 4,
+      "se": 0.0,
+      "tau": 0,
+      "trigger": "donor_largest",
+      "family": "D"
+    },
+    "T": {
+      "s": 0.3,
+      "purge": false,
+      "r": 0.0,
+      "te": 0,
+      "se": 0.0,
+      "tau": 0,
+      "trigger": "donor_largest",
+      "family": "T"
+    },
+    "H": {
+      "s": 0.4,
+      "purge": false,
+      "r": 0.0,
+      "te": 12,
+      "se": 0.3,
+      "tau": 0,
+      "trigger": "near_threshold",
+      "family": "H"
+    }
+  },
+  "rows": [
+    {
+      "turns": 5,
+      "boundaries": [
+        {
+          "turn": 0,
+          "year": 10,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 82.74523186736803,
+                "lower": 69.63978987466247,
+                "upper": 95.8506738600736,
+                "stderr": 6.67866179188528,
+                "n": 1024,
+                "mean_a": 34288.54055188547,
+                "mean_b": 34205.79532001809,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 82.74523186736803,
+                "lower": 61.4464037596294,
+                "upper": 104.04405997510668,
+                "stderr": 6.67866179188528,
+                "n": 1024,
+                "mean_a": 34288.54055188547,
+                "mean_b": 34205.79532001809,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.002419041308446168
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -48.5958313516909,
+                "lower": -57.99220547792437,
+                "upper": -39.19945722545742,
+                "stderr": 4.788484424566853,
+                "n": 1024,
+                "mean_a": 34288.54055188547,
+                "mean_b": 34337.13638323716,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -48.5958313516909,
+                "lower": -63.866720915128916,
+                "upper": -33.32494178825288,
+                "stderr": 4.788484424566853,
+                "n": 1024,
+                "mean_a": 34288.54055188547,
+                "mean_b": 34337.13638323716,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0014152557979590918
+            }
+          },
+          "mean_gdp": {
+            "D": 34205.79532001809,
+            "T": 34288.54055188547,
+            "H": 34337.13638323716
+          }
+        },
+        {
+          "turn": 1,
+          "year": 20,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 253.52961651443178,
+                "lower": 208.2980901923465,
+                "upper": 298.7611428365171,
+                "stderr": 23.05042949364884,
+                "n": 1024,
+                "mean_a": 40381.5355483364,
+                "mean_b": 40128.00593182197,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 253.52961651443178,
+                "lower": 180.0198100751707,
+                "upper": 327.03942295369285,
+                "stderr": 23.05042949364884,
+                "n": 1024,
+                "mean_a": 40381.5355483364,
+                "mean_b": 40128.00593182197,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.00631802180614649
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -134.26610195139025,
+                "lower": -161.14491642927823,
+                "upper": -107.38728747350228,
+                "stderr": 13.69770751452415,
+                "n": 1024,
+                "mean_a": 40381.5355483364,
+                "mean_b": 40515.80165028779,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -134.26610195139025,
+                "lower": -177.94927186072846,
+                "upper": -90.58293204205206,
+                "stderr": 13.69770751452415,
+                "n": 1024,
+                "mean_a": 40381.5355483364,
+                "mean_b": 40515.80165028779,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0033139194211263545
+            }
+          },
+          "mean_gdp": {
+            "D": 40128.00593182197,
+            "T": 40381.5355483364,
+            "H": 40515.80165028779
+          }
+        },
+        {
+          "turn": 2,
+          "year": 30,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 1184.7006481039982,
+                "lower": 987.0045107235316,
+                "upper": 1382.396785484465,
+                "stderr": 100.74789082742308,
+                "n": 1024,
+                "mean_a": 52260.79430916704,
+                "mean_b": 51076.09366106304,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 1184.7006481039982,
+                "lower": 863.4069404996229,
+                "upper": 1505.9943557083734,
+                "stderr": 100.74789082742308,
+                "n": 1024,
+                "mean_a": 52260.79430916704,
+                "mean_b": 51076.09366106304,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.023194817050136596
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -576.4179641174271,
+                "lower": -728.8076520541097,
+                "upper": -424.0282761807445,
+                "stderr": 77.65927977602924,
+                "n": 1024,
+                "mean_a": 52260.79430916704,
+                "mean_b": 52837.212273284465,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999999998792,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -576.4179641174271,
+                "lower": -824.0801010039122,
+                "upper": -328.75582723094203,
+                "stderr": 77.65927977602924,
+                "n": 1024,
+                "mean_a": 52260.79430916704,
+                "mean_b": 52837.212273284465,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999999998792,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.010909318249722966
+            }
+          },
+          "mean_gdp": {
+            "D": 51076.09366106304,
+            "T": 52260.79430916704,
+            "H": 52837.212273284465
+          }
+        },
+        {
+          "turn": 3,
+          "year": 40,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 2005.578548997089,
+                "lower": 1665.733362498089,
+                "upper": 2345.4237354960887,
+                "stderr": 173.1884406104205,
+                "n": 1024,
+                "mean_a": 71096.56814053623,
+                "mean_b": 69090.98959153914,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 2005.578548997089,
+                "lower": 1453.2656842716267,
+                "upper": 2557.891413722551,
+                "stderr": 173.1884406104205,
+                "n": 1024,
+                "mean_a": 71096.56814053623,
+                "mean_b": 69090.98959153914,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.029028076755795773
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -766.6148931612681,
+                "lower": -995.3004592450028,
+                "upper": -537.9293270775335,
+                "stderr": 116.54040767256777,
+                "n": 1024,
+                "mean_a": 71096.56814053623,
+                "mean_b": 71863.1830336975,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999999620494,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -766.6148931612681,
+                "lower": -1138.2722981880806,
+                "upper": -394.9574881344555,
+                "stderr": 116.54040767256777,
+                "n": 1024,
+                "mean_a": 71096.56814053623,
+                "mean_b": 71863.1830336975,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999999620494,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.010667700215864273
+            }
+          },
+          "mean_gdp": {
+            "D": 69090.98959153914,
+            "T": 71096.56814053623,
+            "H": 71863.1830336975
+          }
+        },
+        {
+          "turn": 4,
+          "year": 50,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 2414.7525992216315,
+                "lower": 1932.1400698059604,
+                "upper": 2897.365128637303,
+                "stderr": 245.94407897784583,
+                "n": 1024,
+                "mean_a": 98583.34737718018,
+                "mean_b": 96168.59477795854,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 2414.7525992216315,
+                "lower": 1630.415732720934,
+                "upper": 3199.089465722329,
+                "stderr": 245.94407897784583,
+                "n": 1024,
+                "mean_a": 98583.34737718018,
+                "mean_b": 96168.59477795854,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.025109575582309418
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -947.5687358729145,
+                "lower": -1293.8719252539859,
+                "upper": -601.2655464918433,
+                "stderr": 176.4795022262272,
+                "n": 1024,
+                "mean_a": 98583.34737718018,
+                "mean_b": 99530.91611305308,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999510889427,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -947.5687358729145,
+                "lower": -1510.377079757422,
+                "upper": -384.76039198840715,
+                "stderr": 176.4795022262272,
+                "n": 1024,
+                "mean_a": 98583.34737718018,
+                "mean_b": 99530.91611305308,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999510889427,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.009520345766702243
+            }
+          },
+          "mean_gdp": {
+            "D": 96168.59477795854,
+            "T": 98583.34737718018,
+            "H": 99530.91611305308
+          }
+        },
+        {
+          "turn": 5,
+          "year": 60,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 3238.3973749147253,
+                "lower": 2047.7238188245967,
+                "upper": 4429.070931004854,
+                "stderr": 606.7789236023805,
+                "n": 1024,
+                "mean_a": 146794.006675329,
+                "mean_b": 143555.6093004143,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 5.817548698328068e-08,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 3238.3973749147253,
+                "lower": 1303.3270874945224,
+                "upper": 5173.467662334928,
+                "stderr": 606.7789236023805,
+                "n": 1024,
+                "mean_a": 146794.006675329,
+                "mean_b": 143555.6093004143,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 5.817548698328068e-08,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.02255848720016096
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -2074.2735929681808,
+                "lower": -3075.4948202274627,
+                "upper": -1073.0523657088988,
+                "stderr": 510.2321584760675,
+                "n": 1024,
+                "mean_a": 146794.006675329,
+                "mean_b": 148868.28026829724,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999741810378502,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -2074.2735929681808,
+                "lower": -3701.447924752175,
+                "upper": -447.09926118418684,
+                "stderr": 510.2321584760675,
+                "n": 1024,
+                "mean_a": 146794.006675329,
+                "mean_b": 148868.28026829724,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999741810378502,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.013933616948015315
+            }
+          },
+          "mean_gdp": {
+            "D": 143555.6093004143,
+            "T": 146794.006675329,
+            "H": 148868.28026829724
+          }
+        }
+      ],
+      "first_losses": {
+        "T-D": {
+          "first_confirmed_loss_turn": null,
+          "first_confirmed_loss_year": null,
+          "confirmed_earlier_advantage": false,
+          "interpretation": "no statistically confirmed loss in this schedule"
+        },
+        "T-H": {
+          "first_confirmed_loss_turn": 0,
+          "first_confirmed_loss_year": 10,
+          "confirmed_earlier_advantage": false,
+          "interpretation": "loss observed without a confirmed earlier advantage"
+        }
+      },
+      "simultaneous_family_size": 34,
+      "observation": "GDP in the last observed year of each course, before the next change",
+      "raw_file": "turns-5.npz",
+      "sha256": "ca554d2126ec9848dfc0bdf85de1dd11e142423b68136f7de821755d827ff7a2",
+      "manifest": {
+        "version": "v10-coalition",
+        "config": {
+          "years": 60,
+          "horizon": 12,
+          "course_rate": 0.25,
+          "beta": 1.0,
+          "delta": 0.15,
+          "sigma": 0.15,
+          "influence": 1.0,
+          "office_value": 0.5,
+          "contest_m": 2.0,
+          "chi": 0.01,
+          "xi": 0.05,
+          "fear_increment": 0.1,
+          "fear_decay": 0.05,
+          "competence_recovery": 0.02,
+          "purge_transfer": 0.5,
+          "control_shift": 0.1,
+          "realignment_speed": 0.25,
+          "delegation_cost": 0.02,
+          "resistance_cost": 0.01,
+          "automatic_return": false,
+          "equal_information": false,
+          "elections_enabled": true,
+          "purges_enabled": true,
+          "forced_turns": 5,
+          "ai_threshold": 2.0,
+          "catastrophe_drawdown": 0.2,
+          "ossification_threshold": 0.5,
+          "ossification_duration": 3,
+          "duration_required": 4,
+          "valuation_scale": 1.0,
+          "tie_epsilon": 1e-10,
+          "symmetric_countries": true,
+          "control_weight": 0.5,
+          "groups": 3,
+          "compensation_enabled": true
+        },
+        "paths": 1024,
+        "seed": 8378238056282653429,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "compensation_by_country": null,
+        "actors": 4,
+        "country_inputs": [
+          [
+            30769.7,
+            1.0,
+            153848.5,
+            9.7,
+            10.67,
+            5.0,
+            1.0,
+            1.0,
+            0.2,
+            4536.0
+          ],
+          [
+            30769.7,
+            1.0,
+            153848.5,
+            9.7,
+            10.67,
+            5.0,
+            1.0,
+            1.0,
+            0.2,
+            4536.0
+          ],
+          [
+            30769.7,
+            1.0,
+            153848.5,
+            9.7,
+            10.67,
+            5.0,
+            1.0,
+            1.0,
+            0.2,
+            4536.0
+          ]
+        ],
+        "economic_config": {
+          "p": [
+            0.9,
+            0.55
+          ],
+          "common": 0.0,
+          "uplift": 0.2,
+          "consent_cap": 0.99,
+          "comp": 0.12,
+          "over": [
+            0.005,
+            0.025,
+            0.22
+          ],
+          "switch": 0.04,
+          "center_accept": [
+            0.94,
+            0.9
+          ],
+          "center_execute": [
+            0.92,
+            0.89
+          ],
+          "other_execute": 0.94,
+          "persistence": 0.85,
+          "inertia": 0.0,
+          "fund": 0.02,
+          "ordinary": 0.2,
+          "rd": 0.04,
+          "re": 0.07,
+          "amort": 0.12,
+          "discount": 0.97,
+          "active_fraction": 0.5,
+          "russia_stock": 0.01,
+          "energy_share": 0.025,
+          "energy_intensity": 8.76,
+          "chip_floor": 25.0,
+          "energy_cost": 5.0,
+          "research_cost": 10.0,
+          "research_fraction": 0.25,
+          "supply0": 6.0,
+          "supply_growth": 0.06,
+          "access": [
+            1.0,
+            1.0,
+            0.02
+          ],
+          "external_access": [
+            1.0,
+            1.0,
+            0.25
+          ],
+          "jumps": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "research_scale": 30.0,
+          "capital_ratio": 5.0,
+          "domestic_price": false,
+          "base_growth": 0.01,
+          "grid_growth": 0.02
+        },
+        "numpy": "1.26.4",
+        "metrics": [
+          "gdp",
+          "W",
+          "R_mean",
+          "capture",
+          "unreturned",
+          "purges",
+          "purge_successes",
+          "turns",
+          "race_win",
+          "hit_year",
+          "catastrophe",
+          "competence_final",
+          "delegations",
+          "resistance",
+          "turnover",
+          "R_final",
+          "misallocated",
+          "lag_events",
+          "lag_censored",
+          "duration_success",
+          "duration_exposure",
+          "ossification_year",
+          "intelligence",
+          "fiscal_error",
+          "gdp_potential_next",
+          "cumulative_gdp",
+          "power_output_loss",
+          "purge_output_loss"
+        ],
+        "trace_fields": [
+          "gdp",
+          "W_annual",
+          "R",
+          "alignment",
+          "captured",
+          "leader",
+          "delegated",
+          "purge",
+          "course_change",
+          "control0",
+          "control1",
+          "control2",
+          "k0",
+          "k1",
+          "k2",
+          "competence",
+          "sigma",
+          "mode",
+          "episode_age",
+          "current_actual",
+          "current_plan",
+          "hit_year",
+          "duration_ok",
+          "control3",
+          "control4",
+          "control5",
+          "k3",
+          "k4",
+          "k5",
+          "support_threshold",
+          "coalition_mask",
+          "accepted_mask",
+          "compensation_target",
+          "compensated_donor",
+          "execution_probability",
+          "project_accepted",
+          "project_executed",
+          "purge_target",
+          "purge_success",
+          "power_cost",
+          "leader_before_power",
+          "capture_ever",
+          "emergency_expiry",
+          "current_consumption",
+          "coup_attempt",
+          "ordinary_vote",
+          "ordinary_vote_support",
+          "grant_requested",
+          "support_at_vote",
+          "leader_at_vote",
+          "vote_control0",
+          "vote_control1",
+          "vote_control2",
+          "vote_control3",
+          "vote_control4",
+          "vote_control5"
+        ],
+        "source_sha256": {
+          "versions/v10_coalition/engine.py": "49dec316060e62028431a6412d9d4e737698df0ec4b4606df5553cd991739fa2",
+          "versions/v10_coalition/politics.py": "f427e1b27d5730ffa71756991ef3663b9f6b65163c16d2fed6d9c83e74f4e11d",
+          "versions/v10_coalition/kernel.cpp": "5015c87d9fb0c6fb6f9a585e082840b0b9b5684f7069fc056ea4bce629e64984",
+          "versions/v10/kernel.cpp": "8bdfdf4f251e1cdcb00b37d73e1686b2061326691acfb1439d42a3e3795d4f9b",
+          "versions/v10/engine.py": "4ef38b5c2371ee839b995e988fad97552a1838d3bdd2fe082a130061a037ada2",
+          "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+          "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+          "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+        },
+        "rng": "splitmix64 addressed by seed,path,year,country,event; branch-independent draws",
+        "scope": "Exact current proposal and endorsement game; conditional deterministic technical continuation; no full Bellman solution",
+        "state_space": "continuous control with .1 actor floor; 84/126 states describe positive .1-grid audit only",
+        "ossification_onset": "ossification_threshold applies to R/Rmax, Rmax=(1-(actors-1)*.1)^2+(actors-1)*.1^2; reported R remains raw",
+        "terminal_gdp": "realized output in last simulated year, net of subsequent power-stage destruction; potential following-year output and cumulative losses are separate metrics",
+        "approval": "coalition threshold including incumbent control; alpha=1; technical e0 remains",
+        "compensation": "fixed physical mode-1 transfer; sufficient control-rent compensation suppresses donor sabotage; partial transfer is spent but does not suppress it",
+        "influence": "control_weight*c +(1-control_weight)*exact Shapley pivotal weight in mandatory-incumbent support game",
+        "office": "common finite contest proxy for next office, including challenger chances; actual turnover follows voting/coup game",
+        "power_stage": "after current implementation: purge, expiring emergency, then one legal challenge or costly coup; at most one turnover per year",
+        "ordinary_turnover": "sequential self-interested challenger coalition; scheduled election threshold .51; recall absolute r; no automatic replacement",
+        "capture": "ever won a contested finite emergency extension with no scheduled expiry; subsequent turnover can still end it; active authority at horizon reported separately"
+      }
+    },
+    {
+      "turns": 10,
+      "boundaries": [
+        {
+          "turn": 0,
+          "year": 5,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": -81.2991237105525,
+                "lower": -89.75229915762071,
+                "upper": -72.84594826348427,
+                "stderr": 4.3078211257476395,
+                "n": 1024,
+                "mean_a": 31895.5221149606,
+                "mean_b": 31976.821238671153,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -81.2991237105525,
+                "lower": -95.03713658427883,
+                "upper": -67.56111083682616,
+                "stderr": 4.3078211257476395,
+                "n": 1024,
+                "mean_a": 31895.5221149606,
+                "mean_b": 31976.821238671153,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0025424391969340876
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -20.22897417067158,
+                "lower": -23.64280475570057,
+                "upper": -16.81514358564259,
+                "stderr": 1.7397215526872558,
+                "n": 1024,
+                "mean_a": 31895.5221149606,
+                "mean_b": 31915.75108913127,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -20.22897417067158,
+                "lower": -25.777096153886166,
+                "upper": -14.680852187456995,
+                "stderr": 1.7397215526872558,
+                "n": 1024,
+                "mean_a": 31895.5221149606,
+                "mean_b": 31915.75108913127,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0006338241614360918
+            }
+          },
+          "mean_gdp": {
+            "D": 31976.821238671153,
+            "T": 31895.5221149606,
+            "H": 31915.75108913127
+          }
+        },
+        {
+          "turn": 1,
+          "year": 10,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": -32.23399421044754,
+                "lower": -45.35944100286899,
+                "upper": -19.10854741802609,
+                "stderr": 6.688856434049288,
+                "n": 1024,
+                "mean_a": 34046.99066593096,
+                "mean_b": 34079.22466014141,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999991697096405,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -32.23399421044754,
+                "lower": -53.56533391075326,
+                "upper": -10.902654510141822,
+                "stderr": 6.688856434049288,
+                "n": 1024,
+                "mean_a": 34046.99066593096,
+                "mean_b": 34079.22466014141,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999991697096405,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0009458546821972114
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -32.60435623400777,
+                "lower": -38.61401844881896,
+                "upper": -26.594694019196574,
+                "stderr": 3.0625828139589655,
+                "n": 1024,
+                "mean_a": 34046.99066593096,
+                "mean_b": 34079.59502216497,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -32.60435623400777,
+                "lower": -42.37119680070358,
+                "upper": -22.837515667311955,
+                "stderr": 3.0625828139589655,
+                "n": 1024,
+                "mean_a": 34046.99066593096,
+                "mean_b": 34079.59502216497,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 1.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0009567119624749321
+            }
+          },
+          "mean_gdp": {
+            "D": 34079.22466014141,
+            "T": 34046.99066593096,
+            "H": 34079.59502216497
+          }
+        },
+        {
+          "turn": 2,
+          "year": 16,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 107.62511837515659,
+                "lower": 89.88302228551268,
+                "upper": 125.3672144648005,
+                "stderr": 9.041546201022065,
+                "n": 1024,
+                "mean_a": 37176.5794219184,
+                "mean_b": 37068.95430354324,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 107.62511837515659,
+                "lower": 78.79084822275446,
+                "upper": 136.45938852755873,
+                "stderr": 9.041546201022065,
+                "n": 1024,
+                "mean_a": 37176.5794219184,
+                "mean_b": 37068.95430354324,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.002903376164697269
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -45.07790209990433,
+                "lower": -56.390027908965045,
+                "upper": -33.76577629084361,
+                "stderr": 5.764770273907888,
+                "n": 1024,
+                "mean_a": 37176.5794219184,
+                "mean_b": 37221.657324018306,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999999999934,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -45.07790209990433,
+                "lower": -63.462251385827045,
+                "upper": -26.69355281398161,
+                "stderr": 5.764770273907888,
+                "n": 1024,
+                "mean_a": 37176.5794219184,
+                "mean_b": 37221.657324018306,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999999999934,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0012110664957096784
+            }
+          },
+          "mean_gdp": {
+            "D": 37068.95430354324,
+            "T": 37176.5794219184,
+            "H": 37221.657324018306
+          }
+        },
+        {
+          "turn": 3,
+          "year": 21,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 179.0312610415487,
+                "lower": 153.51680562211692,
+                "upper": 204.5457164609805,
+                "stderr": 13.002416755220066,
+                "n": 1024,
+                "mean_a": 40345.12421060224,
+                "mean_b": 40166.0929495607,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 179.0312610415487,
+                "lower": 137.56543329277775,
+                "upper": 220.49708879031965,
+                "stderr": 13.002416755220066,
+                "n": 1024,
+                "mean_a": 40345.12421060224,
+                "mean_b": 40166.0929495607,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.004457273483541524
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -57.68780406222252,
+                "lower": -74.06528316626279,
+                "upper": -41.31032495818225,
+                "stderr": 8.346123999513605,
+                "n": 1024,
+                "mean_a": 40345.12421060224,
+                "mean_b": 40402.812014664465,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999999957998,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -57.68780406222252,
+                "lower": -84.30431287353827,
+                "upper": -31.071295250906772,
+                "stderr": 8.346123999513605,
+                "n": 1024,
+                "mean_a": 40345.12421060224,
+                "mean_b": 40402.812014664465,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999999957998,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0014278165599287407
+            }
+          },
+          "mean_gdp": {
+            "D": 40166.0929495607,
+            "T": 40345.12421060224,
+            "H": 40402.812014664465
+          }
+        },
+        {
+          "turn": 4,
+          "year": 27,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 374.7516773975788,
+                "lower": 317.2390962637271,
+                "upper": 432.2642585314305,
+                "stderr": 29.30897549164311,
+                "n": 1024,
+                "mean_a": 45175.90171458543,
+                "mean_b": 44801.15003718785,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 374.7516773975788,
+                "lower": 281.28282832830797,
+                "upper": 468.22052646684966,
+                "stderr": 29.30897549164311,
+                "n": 1024,
+                "mean_a": 45175.90171458543,
+                "mean_b": 44801.15003718785,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.008364778071243917
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -157.3299803283739,
+                "lower": -207.5061522935882,
+                "upper": -107.15380836315958,
+                "stderr": 25.570269415839835,
+                "n": 1024,
+                "mean_a": 45175.90171458543,
+                "mean_b": 45333.23169491381,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999994546991,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -157.3299803283739,
+                "lower": -238.87577347188363,
+                "upper": -75.78418718486415,
+                "stderr": 25.570269415839835,
+                "n": 1024,
+                "mean_a": 45175.90171458543,
+                "mean_b": 45333.23169491381,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999994546991,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0034705220529431813
+            }
+          },
+          "mean_gdp": {
+            "D": 44801.15003718785,
+            "T": 45175.90171458543,
+            "H": 45333.23169491381
+          }
+        },
+        {
+          "turn": 5,
+          "year": 32,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 744.9422964441658,
+                "lower": 630.0919719974823,
+                "upper": 859.7926208908492,
+                "stderr": 58.52885191469525,
+                "n": 1024,
+                "mean_a": 50671.448033729546,
+                "mean_b": 49926.50573728538,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 744.9422964441658,
+                "lower": 558.2887429150703,
+                "upper": 931.5958499732612,
+                "stderr": 58.52885191469525,
+                "n": 1024,
+                "mean_a": 50671.448033729546,
+                "mean_b": 49926.50573728538,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.014920777760095483
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -305.0562835615408,
+                "lower": -407.3048426461297,
+                "upper": -202.80772447695188,
+                "stderr": 52.10686867437655,
+                "n": 1024,
+                "mean_a": 50671.448033729546,
+                "mean_b": 50976.50431729108,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999967788968,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -305.0562835615408,
+                "lower": -471.2295790077194,
+                "upper": -138.8829881153622,
+                "stderr": 52.10686867437655,
+                "n": 1024,
+                "mean_a": 50671.448033729546,
+                "mean_b": 50976.50431729108,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999967788968,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.005984252699298143
+            }
+          },
+          "mean_gdp": {
+            "D": 49926.50573728538,
+            "T": 50671.448033729546,
+            "H": 50976.50431729108
+          }
+        },
+        {
+          "turn": 6,
+          "year": 38,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 1296.079613101017,
+                "lower": 1096.5742967785652,
+                "upper": 1495.5849294234688,
+                "stderr": 101.6698661626498,
+                "n": 1024,
+                "mean_a": 59898.78687734575,
+                "mean_b": 58602.70726424473,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 1296.079613101017,
+                "lower": 971.8456466848498,
+                "upper": 1620.3135795171843,
+                "stderr": 101.6698661626498,
+                "n": 1024,
+                "mean_a": 59898.78687734575,
+                "mean_b": 58602.70726424473,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.02211637778536213
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -479.75858640192376,
+                "lower": -646.1310380044232,
+                "upper": -313.3861347994243,
+                "stderr": 84.7850332982554,
+                "n": 1024,
+                "mean_a": 59898.78687734575,
+                "mean_b": 60378.54546374768,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999900931013,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -479.75858640192376,
+                "lower": -750.14536546035,
+                "upper": -209.3718073434975,
+                "stderr": 84.7850332982554,
+                "n": 1024,
+                "mean_a": 59898.78687734575,
+                "mean_b": 60378.54546374768,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999900931013,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.00794584537797427
+            }
+          },
+          "mean_gdp": {
+            "D": 58602.70726424473,
+            "T": 59898.78687734575,
+            "H": 60378.54546374768
+          }
+        },
+        {
+          "turn": 7,
+          "year": 43,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 1539.440050085932,
+                "lower": 1284.024085545431,
+                "upper": 1794.8560146264329,
+                "stderr": 130.1624809269028,
+                "n": 1024,
+                "mean_a": 69471.65019826544,
+                "mean_b": 67932.21014817953,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 1539.440050085932,
+                "lower": 1124.3406793246627,
+                "upper": 1954.5394208472012,
+                "stderr": 130.1624809269028,
+                "n": 1024,
+                "mean_a": 69471.65019826544,
+                "mean_b": 67932.21014817953,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.022661415648452587
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -570.6451296057683,
+                "lower": -774.5673545263976,
+                "upper": -366.72290468513893,
+                "stderr": 103.92076611011571,
+                "n": 1024,
+                "mean_a": 69471.65019826544,
+                "mean_b": 70042.29532787122,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999748147791,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -570.6451296057683,
+                "lower": -902.0574099660619,
+                "upper": -239.23284924547465,
+                "stderr": 103.92076611011571,
+                "n": 1024,
+                "mean_a": 69471.65019826544,
+                "mean_b": 70042.29532787122,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999748147791,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.00814715061713156
+            }
+          },
+          "mean_gdp": {
+            "D": 67932.21014817953,
+            "T": 69471.65019826544,
+            "H": 70042.29532787122
+          }
+        },
+        {
+          "turn": 8,
+          "year": 49,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 1778.2682286066176,
+                "lower": 1451.7133427536232,
+                "upper": 2104.823114459612,
+                "stderr": 166.41557303551923,
+                "n": 1024,
+                "mean_a": 83876.53005577478,
+                "mean_b": 82098.26182716817,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 1778.2682286066176,
+                "lower": 1247.5546223508045,
+                "upper": 2308.981834862431,
+                "stderr": 166.41557303551923,
+                "n": 1024,
+                "mean_a": 83876.53005577478,
+                "mean_b": 82098.26182716817,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.021660242117551576
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -698.0008985867779,
+                "lower": -951.9329434636586,
+                "upper": -444.0688537098972,
+                "stderr": 129.4062609104269,
+                "n": 1024,
+                "mean_a": 83876.53005577478,
+                "mean_b": 84574.53095436157,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999999571736464,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -698.0008985867779,
+                "lower": -1110.688618534688,
+                "upper": -285.3131786388677,
+                "stderr": 129.4062609104269,
+                "n": 1024,
+                "mean_a": 83876.53005577478,
+                "mean_b": 84574.53095436157,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999999571736464,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.008253086250794017
+            }
+          },
+          "mean_gdp": {
+            "D": 82098.26182716817,
+            "T": 83876.53005577478,
+            "H": 84574.53095436157
+          }
+        },
+        {
+          "turn": 9,
+          "year": 54,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 1898.6513606395174,
+                "lower": 1515.986791376919,
+                "upper": 2281.315929902116,
+                "stderr": 195.0096180857418,
+                "n": 1024,
+                "mean_a": 98376.65094630944,
+                "mean_b": 96477.99958566992,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 1898.6513606395174,
+                "lower": 1276.7488801140717,
+                "upper": 2520.553841164963,
+                "stderr": 195.0096180857418,
+                "n": 1024,
+                "mean_a": 98376.65094630944,
+                "mean_b": 96477.99958566992,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.019679630265898806
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -735.6976930613574,
+                "lower": -1030.2719481445317,
+                "upper": -441.1234379781831,
+                "stderr": 150.11792989447363,
+                "n": 1024,
+                "mean_a": 98376.65094630944,
+                "mean_b": 99112.3486393708,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999994454019281,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -735.6976930613574,
+                "lower": -1214.4367105987908,
+                "upper": -256.95867552392406,
+                "stderr": 150.11792989447363,
+                "n": 1024,
+                "mean_a": 98376.65094630944,
+                "mean_b": 99112.3486393708,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999994454019281,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.007422866102570702
+            }
+          },
+          "mean_gdp": {
+            "D": 96477.99958566992,
+            "T": 98376.65094630944,
+            "H": 99112.3486393708
+          }
+        },
+        {
+          "turn": 10,
+          "year": 60,
+          "comparisons": {
+            "T-D": {
+              "pointwise": {
+                "estimate": 2112.367410030989,
+                "lower": 1624.7856414314283,
+                "upper": 2599.94917863055,
+                "stderr": 248.47645200964848,
+                "n": 1024,
+                "mean_a": 120175.75101914286,
+                "mean_b": 118063.38360911187,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": 2112.367410030989,
+                "lower": 1319.954587659226,
+                "upper": 2904.780232402752,
+                "stderr": 248.47645200964848,
+                "n": 1024,
+                "mean_a": 120175.75101914286,
+                "mean_b": 118063.38360911187,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.0,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": 0.017891808158104983
+            },
+            "T-H": {
+              "pointwise": {
+                "estimate": -933.7716695260912,
+                "lower": -1317.5874525261843,
+                "upper": -549.955886525998,
+                "stderr": 195.5962878987232,
+                "n": 1024,
+                "mean_a": 120175.75101914286,
+                "mean_b": 121109.52268866893,
+                "confidence": 0.95,
+                "effective_alpha": 0.050000000000000044,
+                "family_size": 1,
+                "p_value_one_sided": 0.9999989653882685,
+                "method": "paired_student_t"
+              },
+              "simultaneous": {
+                "estimate": -933.7716695260912,
+                "lower": -1557.5450906519236,
+                "upper": -309.9982484002586,
+                "stderr": 195.5962878987232,
+                "n": 1024,
+                "mean_a": 120175.75101914286,
+                "mean_b": 121109.52268866893,
+                "confidence": 0.95,
+                "effective_alpha": 0.001470588235294119,
+                "family_size": 34,
+                "p_value_one_sided": 0.9999989653882685,
+                "method": "paired_student_t_bonferroni"
+              },
+              "relative_difference": -0.0077101424297285615
+            }
+          },
+          "mean_gdp": {
+            "D": 118063.38360911187,
+            "T": 120175.75101914286,
+            "H": 121109.52268866893
+          }
+        }
+      ],
+      "first_losses": {
+        "T-D": {
+          "first_confirmed_loss_turn": 0,
+          "first_confirmed_loss_year": 5,
+          "confirmed_earlier_advantage": false,
+          "interpretation": "loss observed without a confirmed earlier advantage"
+        },
+        "T-H": {
+          "first_confirmed_loss_turn": 0,
+          "first_confirmed_loss_year": 5,
+          "confirmed_earlier_advantage": false,
+          "interpretation": "loss observed without a confirmed earlier advantage"
+        }
+      },
+      "simultaneous_family_size": 34,
+      "observation": "GDP in the last observed year of each course, before the next change",
+      "raw_file": "turns-10.npz",
+      "sha256": "6f6bc01e292a20746131c717425a8de2d3cc2b71558adbdcc2ddc733714ac8ba",
+      "manifest": {
+        "version": "v10-coalition",
+        "config": {
+          "years": 60,
+          "horizon": 12,
+          "course_rate": 0.25,
+          "beta": 1.0,
+          "delta": 0.15,
+          "sigma": 0.15,
+          "influence": 1.0,
+          "office_value": 0.5,
+          "contest_m": 2.0,
+          "chi": 0.01,
+          "xi": 0.05,
+          "fear_increment": 0.1,
+          "fear_decay": 0.05,
+          "competence_recovery": 0.02,
+          "purge_transfer": 0.5,
+          "control_shift": 0.1,
+          "realignment_speed": 0.25,
+          "delegation_cost": 0.02,
+          "resistance_cost": 0.01,
+          "automatic_return": false,
+          "equal_information": false,
+          "elections_enabled": true,
+          "purges_enabled": true,
+          "forced_turns": 10,
+          "ai_threshold": 2.0,
+          "catastrophe_drawdown": 0.2,
+          "ossification_threshold": 0.5,
+          "ossification_duration": 3,
+          "duration_required": 4,
+          "valuation_scale": 1.0,
+          "tie_epsilon": 1e-10,
+          "symmetric_countries": true,
+          "control_weight": 0.5,
+          "groups": 3,
+          "compensation_enabled": true
+        },
+        "paths": 1024,
+        "seed": 8378238056282653429,
+        "countries": [
+          "USA",
+          "CHN",
+          "RUS"
+        ],
+        "compensation_by_country": null,
+        "actors": 4,
+        "country_inputs": [
+          [
+            30769.7,
+            1.0,
+            153848.5,
+            9.7,
+            10.67,
+            5.0,
+            1.0,
+            1.0,
+            0.2,
+            4536.0
+          ],
+          [
+            30769.7,
+            1.0,
+            153848.5,
+            9.7,
+            10.67,
+            5.0,
+            1.0,
+            1.0,
+            0.2,
+            4536.0
+          ],
+          [
+            30769.7,
+            1.0,
+            153848.5,
+            9.7,
+            10.67,
+            5.0,
+            1.0,
+            1.0,
+            0.2,
+            4536.0
+          ]
+        ],
+        "economic_config": {
+          "p": [
+            0.9,
+            0.55
+          ],
+          "common": 0.0,
+          "uplift": 0.2,
+          "consent_cap": 0.99,
+          "comp": 0.12,
+          "over": [
+            0.005,
+            0.025,
+            0.22
+          ],
+          "switch": 0.04,
+          "center_accept": [
+            0.94,
+            0.9
+          ],
+          "center_execute": [
+            0.92,
+            0.89
+          ],
+          "other_execute": 0.94,
+          "persistence": 0.85,
+          "inertia": 0.0,
+          "fund": 0.02,
+          "ordinary": 0.2,
+          "rd": 0.04,
+          "re": 0.07,
+          "amort": 0.12,
+          "discount": 0.97,
+          "active_fraction": 0.5,
+          "russia_stock": 0.01,
+          "energy_share": 0.025,
+          "energy_intensity": 8.76,
+          "chip_floor": 25.0,
+          "energy_cost": 5.0,
+          "research_cost": 10.0,
+          "research_fraction": 0.25,
+          "supply0": 6.0,
+          "supply_growth": 0.06,
+          "access": [
+            1.0,
+            1.0,
+            0.02
+          ],
+          "external_access": [
+            1.0,
+            1.0,
+            0.25
+          ],
+          "jumps": [
+            0.25,
+            0.5,
+            1.0
+          ],
+          "research_scale": 30.0,
+          "capital_ratio": 5.0,
+          "domestic_price": false,
+          "base_growth": 0.01,
+          "grid_growth": 0.02
+        },
+        "numpy": "1.26.4",
+        "metrics": [
+          "gdp",
+          "W",
+          "R_mean",
+          "capture",
+          "unreturned",
+          "purges",
+          "purge_successes",
+          "turns",
+          "race_win",
+          "hit_year",
+          "catastrophe",
+          "competence_final",
+          "delegations",
+          "resistance",
+          "turnover",
+          "R_final",
+          "misallocated",
+          "lag_events",
+          "lag_censored",
+          "duration_success",
+          "duration_exposure",
+          "ossification_year",
+          "intelligence",
+          "fiscal_error",
+          "gdp_potential_next",
+          "cumulative_gdp",
+          "power_output_loss",
+          "purge_output_loss"
+        ],
+        "trace_fields": [
+          "gdp",
+          "W_annual",
+          "R",
+          "alignment",
+          "captured",
+          "leader",
+          "delegated",
+          "purge",
+          "course_change",
+          "control0",
+          "control1",
+          "control2",
+          "k0",
+          "k1",
+          "k2",
+          "competence",
+          "sigma",
+          "mode",
+          "episode_age",
+          "current_actual",
+          "current_plan",
+          "hit_year",
+          "duration_ok",
+          "control3",
+          "control4",
+          "control5",
+          "k3",
+          "k4",
+          "k5",
+          "support_threshold",
+          "coalition_mask",
+          "accepted_mask",
+          "compensation_target",
+          "compensated_donor",
+          "execution_probability",
+          "project_accepted",
+          "project_executed",
+          "purge_target",
+          "purge_success",
+          "power_cost",
+          "leader_before_power",
+          "capture_ever",
+          "emergency_expiry",
+          "current_consumption",
+          "coup_attempt",
+          "ordinary_vote",
+          "ordinary_vote_support",
+          "grant_requested",
+          "support_at_vote",
+          "leader_at_vote",
+          "vote_control0",
+          "vote_control1",
+          "vote_control2",
+          "vote_control3",
+          "vote_control4",
+          "vote_control5"
+        ],
+        "source_sha256": {
+          "versions/v10_coalition/engine.py": "49dec316060e62028431a6412d9d4e737698df0ec4b4606df5553cd991739fa2",
+          "versions/v10_coalition/politics.py": "f427e1b27d5730ffa71756991ef3663b9f6b65163c16d2fed6d9c83e74f4e11d",
+          "versions/v10_coalition/kernel.cpp": "5015c87d9fb0c6fb6f9a585e082840b0b9b5684f7069fc056ea4bce629e64984",
+          "versions/v10/kernel.cpp": "8bdfdf4f251e1cdcb00b37d73e1686b2061326691acfb1439d42a3e3795d4f9b",
+          "versions/v10/engine.py": "4ef38b5c2371ee839b995e988fad97552a1838d3bdd2fe082a130061a037ada2",
+          "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+          "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+          "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+        },
+        "rng": "splitmix64 addressed by seed,path,year,country,event; branch-independent draws",
+        "scope": "Exact current proposal and endorsement game; conditional deterministic technical continuation; no full Bellman solution",
+        "state_space": "continuous control with .1 actor floor; 84/126 states describe positive .1-grid audit only",
+        "ossification_onset": "ossification_threshold applies to R/Rmax, Rmax=(1-(actors-1)*.1)^2+(actors-1)*.1^2; reported R remains raw",
+        "terminal_gdp": "realized output in last simulated year, net of subsequent power-stage destruction; potential following-year output and cumulative losses are separate metrics",
+        "approval": "coalition threshold including incumbent control; alpha=1; technical e0 remains",
+        "compensation": "fixed physical mode-1 transfer; sufficient control-rent compensation suppresses donor sabotage; partial transfer is spent but does not suppress it",
+        "influence": "control_weight*c +(1-control_weight)*exact Shapley pivotal weight in mandatory-incumbent support game",
+        "office": "common finite contest proxy for next office, including challenger chances; actual turnover follows voting/coup game",
+        "power_stage": "after current implementation: purge, expiring emergency, then one legal challenge or costly coup; at most one turnover per year",
+        "ordinary_turnover": "sequential self-interested challenger coalition; scheduled election threshold .51; recall absolute r; no automatic replacement",
+        "capture": "ever won a contested finite emergency extension with no scheduled expiry; subsequent turnover can still end it; active authority at horizon reported separately"
+      }
+    }
+  ],
+  "scope": "No reselection. Paired frozen policies and two fixed schedules. No universal turning-point claim."
+}

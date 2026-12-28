@@ -1,0 +1,43 @@
+{
+  "source_revision": "2ad06a83c6fc78a2d7aac9dfe73139a835b60058",
+  "purpose": "isolated exact memo + continuation + certified market experiment",
+  "flags": {
+    "CGO_CXXFLAGS": "-DF_MARKET_ANALYTIC=1"
+  },
+  "files": {
+    "node.go": "f80c3fd92257da21fe0ebb45a72a76b657eaa1ec61d1c61fefafebed7442c13e",
+    "world.go": "4881def59bf887f65f0374a794ed75a49affccd85807c92cd5f9dc496e21ae58",
+    "observables.go": "077067364995b067f1d325d590f3cb1e5278593c8a9d9e14641ae84de9288014",
+    "physics.go": "9aa8107f1de021dcb96f7dee25a96e6bc05a6745748e7e795fe5d1bc9cfff96d",
+    "main_test.go": "b1bfaabf1ba6202a06989dc93cb7e37b97ea97da4cca2f7e46020b6b042c1247",
+    "optimization_test.go": "9b4c945532ddb2c88c05f8cd35c5f85120253b93f19927e4f7d60f248fb6ca5c",
+    "world_test.go": "93810d3f042e63a0bbe5ba41d5e2fe6afbc36ab2dc526cd6ba0b374e803f573e",
+    "node_test.go": "54a51c0041fb3cb7e2512ea4690294df5d534dc3f095dd2f55fc63c43901dc42",
+    "physics_test.go": "c55e24b9788dc07758581cd3cc37f25b52bad2ade990f5150c201c4de62563d1",
+    "parent_physics.go": "1e86d83b9d7a4b7b9351a8f79120d389436f71e80d6f6ef552a1f000753fbff4",
+    "parent_physics_test.go": "bd9795635c86d9bb795c62eaa435218c8e45d65d163a8ee497c1b20902645246",
+    "physics.cpp": "815b0088db615f251f4f2756d55e62d6d361f70ccb9337a0724d396a3ea433d1",
+    "physics.h": "412ac19478cba5781e85ef09ceaec85efc38719bc24bdfa18f9422f205e88b0f",
+    "tree_test.go": "6b970f89223e235da8d4dcbcc32c6a77496aff82cd4597a414921de1f0afc410",
+    "main_support.go": "bde36ec07ef60f2625ea37a7d0d7dc0dc38bb97f2c54b684db8b6f3853893d6a",
+    "observables_test.go": "01fdba2b5bd81d4538035b9408ab4d8da0b7e34b0df0b771d4527b45dbbc6a8b",
+    "tree.go": "c6ac58f7a438a81ca19518d406343b5609a956b92b0faf09704beb18cc422044",
+    "optimization.go": "9a81a8cdf6ecd1bfb5383089f71681b2cf42fe9e557b72e6ade62440b05efe51",
+    "main.go": "3df89509e5e111b9772176dafbc5039a9b1c802f0701adc7e03436df751a10f6"
+  },
+  "binary": "49063f79d6d73bba7bde635468076db3dbcf5575ed86cad22a5e25bfd6f5588e",
+  "checks": [
+    {
+      "name": "combined-tests",
+      "rc": 0,
+      "seconds": 10.040477338712662,
+      "result": "ok  \tai-race-v10-recursive\t6.594s\n"
+    },
+    {
+      "name": "combined-build",
+      "rc": 0,
+      "seconds": 3.165185548365116,
+      "result": ""
+    }
+  ]
+}

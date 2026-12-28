@@ -1,0 +1,89 @@
+{
+  "status": "completed",
+  "model": "v10 stage E satellite, uncalibrated",
+  "defaults": {
+    "years": 60,
+    "initial_gap": 5.0,
+    "second_rival_size": 0.8,
+    "growth": [
+      0.03,
+      0.04,
+      0.07
+    ],
+    "chips": 1.0,
+    "power": 1.0,
+    "rival_w": 0.6,
+    "domains": 4,
+    "focus": false,
+    "depreciation": 0.03,
+    "stock_threshold": 5.0
+  },
+  "grid": {
+    "initial_gap": [
+      2.0,
+      3.0,
+      5.0,
+      8.0,
+      12.0
+    ],
+    "rival_w": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "chips": [
+      0.3,
+      0.6,
+      1.0
+    ],
+    "power": [
+      0.3,
+      0.6,
+      1.0
+    ],
+    "focus": [
+      false,
+      true
+    ]
+  },
+  "cells": 360,
+  "targets": [
+    0.05,
+    0.25,
+    0.5
+  ],
+  "seeds": {
+    "search": 101210,
+    "validation": 202210,
+    "final": 303210
+  },
+  "paths": {
+    "search": 2048,
+    "validation": 4096,
+    "final": 8192
+  },
+  "shock_sigma": 0.15,
+  "shock_persistence": 0.65,
+  "shock_common_share": 0.5,
+  "split_policy": "search quantiles; validation DKW uniform upper W rounded upward to .001; final never tunes W",
+  "ci_scope": "95% marginal per cell; not a simultaneous certificate over the grid",
+  "victory": "strictly earlier annual crossing of the SAME domain stock threshold; annual ties are not wins",
+  "domain_stock_threshold": 5.0,
+  "domain_capability_threshold": 1.791759469228055,
+  "gdp_diagnostic": {
+    "slice": "all gaps, rivalW=.6, chips=power=1, both focus policies",
+    "ai_productivity": 0.02,
+    "feedback_to_resource_paths": false,
+    "bisection_absolute_w_error": 5.820766091346741e-11
+  },
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.4"
+  },
+  "source_hashes": {
+    "scripts/run_v10_russia.py": "6fda6fff4bbcb63b775a3588a9ef5c32cc7e8441361d8441879c1aabf29a9d89",
+    "versions/v10/russia.py": "8183c42355e58869dae9e1d14bba4d7cbf8b12d425d7f2c80ce67d479f6e760f"
+  },
+  "runtime_seconds": 105.717
+}

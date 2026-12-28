@@ -1,0 +1,236 @@
+{
+  "ppp-CHN-d1-w5-interest-independent|final|gdp|H-D": {
+    "absolute_error": 11757.458106965105,
+    "units": "gdp_input_units",
+    "case_id": "ppp-CHN-d1-w5-interest-independent",
+    "scope": "same_target",
+    "evidence": {
+      "report": "approximation.json",
+      "reference_job": "f3-precision256-75d4330be34fc7254a76",
+      "approximate_job": "f3-precision64-0c03883ac9dc888954c6",
+      "point_absolute_error": 356.59698902638047,
+      "error_interval": {
+        "difference": -356.59698902638047,
+        "lower": -11757.458106965105,
+        "upper": 11044.264128912344,
+        "n": 8,
+        "alpha": 2.0833333333333336e-05,
+        "standard_error": 1135.502142144239,
+        "method": "paired Student; approximate for nonnormal finite samples",
+        "sample_degenerate": false,
+        "absolute_upper_bound": 11757.458106965105,
+        "units": "gdp_input_units",
+        "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+        "eligible_for_error_allowance": true,
+        "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+      },
+      "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+    }
+  },
+  "ppp-CHN-d1-w5-interest-independent|final|gdp|H-T": {
+    "absolute_error": 25152.12031911264,
+    "units": "gdp_input_units",
+    "case_id": "ppp-CHN-d1-w5-interest-independent",
+    "scope": "same_target",
+    "evidence": {
+      "report": "approximation.json",
+      "reference_job": "f3-precision256-75d4330be34fc7254a76",
+      "approximate_job": "f3-precision64-0c03883ac9dc888954c6",
+      "point_absolute_error": 456.7875922504227,
+      "error_interval": {
+        "difference": 456.7875922504227,
+        "lower": -24238.5451346118,
+        "upper": 25152.12031911264,
+        "n": 8,
+        "alpha": 2.0833333333333336e-05,
+        "standard_error": 2459.603965194754,
+        "method": "paired Student; approximate for nonnormal finite samples",
+        "sample_degenerate": false,
+        "absolute_upper_bound": 25152.12031911264,
+        "units": "gdp_input_units",
+        "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+        "eligible_for_error_allowance": true,
+        "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+      },
+      "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+    }
+  },
+  "ppp-CHN-d1-w5-interest-independent|final|race|H-D": {
+    "absolute_error": 2,
+    "units": "probability",
+    "case_id": "ppp-CHN-d1-w5-interest-independent",
+    "scope": "same_target",
+    "evidence": {
+      "report": "approximation.json",
+      "reference_job": "f3-precision256-75d4330be34fc7254a76",
+      "approximate_job": "f3-precision64-0c03883ac9dc888954c6",
+      "point_absolute_error": 0.0,
+      "error_interval": {
+        "difference": 0.0,
+        "lower": -2,
+        "upper": 2,
+        "n": 8,
+        "alpha": 2.0833333333333336e-05,
+        "standard_error": 0.0,
+        "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+        "sample_degenerate": true,
+        "absolute_upper_bound": 2,
+        "units": "probability",
+        "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+        "eligible_for_error_allowance": true,
+        "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+      },
+      "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+    }
+  },
+  "ppp-CHN-d1-w5-interest-independent|final|race|H-T": {
+    "absolute_error": 2,
+    "units": "probability",
+    "case_id": "ppp-CHN-d1-w5-interest-independent",
+    "scope": "same_target",
+    "evidence": {
+      "report": "approximation.json",
+      "reference_job": "f3-precision256-75d4330be34fc7254a76",
+      "approximate_job": "f3-precision64-0c03883ac9dc888954c6",
+      "point_absolute_error": 0.0,
+      "error_interval": {
+        "difference": 0.0,
+        "lower": -2,
+        "upper": 2,
+        "n": 8,
+        "alpha": 2.0833333333333336e-05,
+        "standard_error": 0.0,
+        "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+        "sample_degenerate": true,
+        "absolute_upper_bound": 2,
+        "units": "probability",
+        "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+        "eligible_for_error_allowance": true,
+        "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+      },
+      "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+    }
+  },
+  "ppp-CHN-d1-w5-interest-independent|final|p5|H-D": {
+    "absolute_error": 2679.865817520942,
+    "units": "gdp_input_units",
+    "case_id": "ppp-CHN-d1-w5-interest-independent",
+    "scope": "partial_target_error",
+    "evidence": {
+      "report": "approximation.json",
+      "reference_job": "f3-precision256-75d4330be34fc7254a76",
+      "approximate_job": "f3-precision64-0c03883ac9dc888954c6",
+      "point_absolute_error": 44.59644690938876,
+      "error_interval": {
+        "difference": -44.59644690938876,
+        "lower": -2679.865817520942,
+        "upper": 57.75817663392602,
+        "n": 8,
+        "alpha": 2.0833333333333336e-05,
+        "q": 0.05,
+        "method": "four-arm paired percentile bootstrap; linear quantile; approximate",
+        "repetitions": 4000,
+        "bootstrap_seed": 413066,
+        "expected_tail_observations": 0.4,
+        "tail_exploratory": true,
+        "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+        "bootstrap_resolution_insufficient": true,
+        "absolute_upper_bound": 2679.865817520942,
+        "units": "gdp_input_units",
+        "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+        "eligible_for_error_allowance": false,
+        "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+      },
+      "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+    }
+  },
+  "ppp-CHN-d1-w5-interest-independent|final|p5|H-T": {
+    "absolute_error": 6991.163781331254,
+    "units": "gdp_input_units",
+    "case_id": "ppp-CHN-d1-w5-interest-independent",
+    "scope": "partial_target_error",
+    "evidence": {
+      "report": "approximation.json",
+      "reference_job": "f3-precision256-75d4330be34fc7254a76",
+      "approximate_job": "f3-precision64-0c03883ac9dc888954c6",
+      "point_absolute_error": 3.598079119969043,
+      "error_interval": {
+        "difference": -3.598079119969043,
+        "lower": -454.422013621457,
+        "upper": 6991.163781331254,
+        "n": 8,
+        "alpha": 2.0833333333333336e-05,
+        "q": 0.05,
+        "method": "four-arm paired percentile bootstrap; linear quantile; approximate",
+        "repetitions": 4000,
+        "bootstrap_seed": 413064,
+        "expected_tail_observations": 0.4,
+        "tail_exploratory": true,
+        "bootstrap_expected_draws_per_interval_tail": 0.04166666666666667,
+        "bootstrap_resolution_insufficient": true,
+        "absolute_upper_bound": 6991.163781331254,
+        "units": "gdp_input_units",
+        "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+        "eligible_for_error_allowance": false,
+        "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+      },
+      "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+    }
+  },
+  "ppp-CHN-d1-w5-interest-independent|final|catastrophe|H-D": {
+    "absolute_error": 2,
+    "units": "probability",
+    "case_id": "ppp-CHN-d1-w5-interest-independent",
+    "scope": "same_target",
+    "evidence": {
+      "report": "approximation.json",
+      "reference_job": "f3-precision256-75d4330be34fc7254a76",
+      "approximate_job": "f3-precision64-0c03883ac9dc888954c6",
+      "point_absolute_error": 0.0,
+      "error_interval": {
+        "difference": 0.0,
+        "lower": -2,
+        "upper": 2,
+        "n": 8,
+        "alpha": 2.0833333333333336e-05,
+        "standard_error": 0.0,
+        "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+        "sample_degenerate": true,
+        "absolute_upper_bound": 2,
+        "units": "probability",
+        "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+        "eligible_for_error_allowance": true,
+        "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+      },
+      "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+    }
+  },
+  "ppp-CHN-d1-w5-interest-independent|final|catastrophe|H-T": {
+    "absolute_error": 2,
+    "units": "probability",
+    "case_id": "ppp-CHN-d1-w5-interest-independent",
+    "scope": "same_target",
+    "evidence": {
+      "report": "approximation.json",
+      "reference_job": "f3-precision256-75d4330be34fc7254a76",
+      "approximate_job": "f3-precision64-0c03883ac9dc888954c6",
+      "point_absolute_error": 0.0,
+      "error_interval": {
+        "difference": 0.0,
+        "lower": -2,
+        "upper": 2,
+        "n": 8,
+        "alpha": 2.0833333333333336e-05,
+        "standard_error": 0.0,
+        "method": "paired empirical Bernstein; Maurer-Pontil theorem 4, two-sided union bound",
+        "sample_degenerate": true,
+        "absolute_upper_bound": 2,
+        "units": "probability",
+        "orientation": "approximate-minus-reference error for policy a minus that error for policy b; catastrophe uses risk probability",
+        "eligible_for_error_allowance": true,
+        "bound_scope": "paired statistical upper envelope for this finite precision refinement; not remaining error to an exact game"
+      },
+      "limits": "finite paired refinement envelope with sampling uncertainty; higher-level joint/delivery compression remains unbounded by small-model evidence"
+    }
+  }
+}

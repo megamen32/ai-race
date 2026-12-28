@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "numpy": "1.26.4",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "source_sha256": {
+    "versions/v10/kernel.cpp": "8bdfdf4f251e1cdcb00b37d73e1686b2061326691acfb1439d42a3e3795d4f9b",
+    "versions/v10/engine.py": "4ef38b5c2371ee839b995e988fad97552a1838d3bdd2fe082a130061a037ada2",
+    "versions/v10/politics.py": "392500f84534ea8db95f2f50d57f2cf277b928dc8dc1c19b6ccf171f4cef6a25",
+    "solvers/project_kernel.cpp": "40202a5b9d650cd3f43c6e7201afe94f8b94c23cdb9452dba49366c59d381410",
+    "solvers/fast_country.py": "5fddca19040df0a6af76695fe451252bcd48433202a3ab453b37cdd72da32d26",
+    "versions/v7/economy.py": "65c09a3649461cdf5a662dc09e03cf7a29b4aff0205f6adf7f9446f9b8b2f8f4"
+  },
+  "probe_script_sha256": "61ede6d5d8e5dc46df4b4cdf3db128d3af7520a9dedd1409d441fd74008d9eb5",
+  "results": {
+    "bounded_expectation_vote": {
+      "passed": true,
+      "observed": [
+        -0.010259184350509983,
+        0.012190121890911385,
+        0.0
+      ],
+      "expected": [
+        -0.010259184350509981,
+        0.012190121890911395,
+        0.0
+      ]
+    },
+    "bounded_expectation_leader": {
+      "passed": true,
+      "observed": [
+        -0.005156557033767284,
+        0.007087494574168681,
+        0.0
+      ],
+      "expected": [
+        -0.005156557033767283,
+        0.0070874945741686915,
+        0.0
+      ]
+    },
+    "no_fund_no_progress": {
+      "passed": true,
+      "attempted_projects": 107,
+      "max_alignment": 0.0
+    },
+    "simultaneous_choice_order": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "total_purges": 145
+    },
+    "single_turnover_on_failed_retention_and_election": {
+      "passed": true,
+      "leaders_after_contest": [
+        [
+          2.0,
+          1.0,
+          1.0
+        ],
+        [
+          2.0,
+          1.0,
+          1.0
+        ]
+      ]
+    }
+  }
+}

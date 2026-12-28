@@ -1,0 +1,933 @@
+{
+  "schema_version": "1.0",
+  "numeric_encoding": {
+    "decimal_values": "JSON strings, preserving source decimal tokens without rounding",
+    "counts_and_ranks": "JSON integers",
+    "missing_parameters": "JSON null",
+    "derived_decimal_precision": 50,
+    "derived_rounding": "ROUND_HALF_EVEN"
+  },
+  "no_refitting_performed": true,
+  "gdp": {
+    "source_member": "gdp_results/distribution_fits.csv",
+    "input_scaling": "x = GDP / arithmetic_mean(GDP)",
+    "parameter_unit": "dimensionless",
+    "parameter_order": {
+      "lognormal": [
+        "shape_sigma",
+        "loc",
+        "scale_exp_mu"
+      ],
+      "generalized_pareto": [
+        "shape_xi",
+        "loc",
+        "scale"
+      ],
+      "weibull": [
+        "shape",
+        "loc",
+        "scale"
+      ],
+      "gamma": [
+        "shape",
+        "loc",
+        "scale"
+      ],
+      "pareto": [
+        "survival_beta",
+        "loc",
+        "scale_xmin"
+      ],
+      "exponential": [
+        "loc",
+        "scale"
+      ],
+      "pareto_zipf_b1": [
+        "survival_beta",
+        "loc",
+        "scale_xmin"
+      ]
+    },
+    "datasets": {
+      "world_nominal_2024": [
+        {
+          "model": "lognormal",
+          "k": 2,
+          "log_likelihood": "46.47294443576061",
+          "AIC": "-88.94588887152122",
+          "AICc": "-88.88497516593746",
+          "KS_D": "0.03845858335626984",
+          "params": [
+            "2.337815840940465",
+            "0.0",
+            "0.08204229700634022"
+          ],
+          "delta_AICc": "0.0"
+        },
+        {
+          "model": "generalized_pareto",
+          "k": 2,
+          "log_likelihood": "40.19862785111738",
+          "AIC": "-76.39725570223476",
+          "AICc": "-76.336341996651",
+          "KS_D": "0.06664814103160621",
+          "params": [
+            "1.7631964786524952",
+            "0.0",
+            "0.05160138064901457"
+          ],
+          "delta_AICc": "12.548633169286461"
+        },
+        {
+          "model": "weibull",
+          "k": 2,
+          "log_likelihood": "32.362610062782835",
+          "AIC": "-60.72522012556567",
+          "AICc": "-60.66430641998191",
+          "KS_D": "0.08617922964704594",
+          "params": [
+            "0.4361471123671894",
+            "0.0",
+            "0.26349575580252366"
+          ],
+          "delta_AICc": "28.22066874595555"
+        },
+        {
+          "model": "gamma",
+          "k": 2,
+          "log_likelihood": "-0.8908248790191067",
+          "AIC": "5.781649758038213",
+          "AICc": "5.842563463621969",
+          "KS_D": "0.1874818453735112",
+          "params": [
+            "0.2790425864045826",
+            "0.0",
+            "3.5836823793989088"
+          ],
+          "delta_AICc": "94.72753862955943"
+        },
+        {
+          "model": "pareto",
+          "k": 2,
+          "log_likelihood": "-79.84179451537179",
+          "AIC": "163.68358903074358",
+          "AICc": "163.74450273632732",
+          "KS_D": "0.3249358087732924",
+          "params": [
+            "0.14960910991647572",
+            "0.0",
+            "0.00010260690803499755"
+          ],
+          "delta_AICc": "252.6294779022648"
+        },
+        {
+          "model": "exponential",
+          "k": 1,
+          "log_likelihood": "-200.00000000000006",
+          "AIC": "402.0000000000001",
+          "AICc": "402.02020202020213",
+          "KS_D": "0.49123672390843354",
+          "params": [
+            "0.0",
+            "1.0000000000000002"
+          ],
+          "delta_AICc": "490.9051771861396"
+        },
+        {
+          "model": "pareto_zipf_b1",
+          "k": 1,
+          "log_likelihood": "-836.7129205215376",
+          "AIC": "1675.4258410430753",
+          "AICc": "1675.4460430632773",
+          "KS_D": "0.9044361835162155",
+          "params": [
+            "1.0",
+            "0.0",
+            "0.00010260690803499755"
+          ],
+          "delta_AICc": "1764.3310182292148"
+        }
+      ],
+      "world_ppp_2024": [
+        {
+          "model": "lognormal",
+          "k": 2,
+          "log_likelihood": "-0.9729965990278231",
+          "AIC": "5.945993198055646",
+          "AICc": "6.008493198055646",
+          "KS_D": "0.06720665980620613",
+          "params": [
+            "2.4084037928491617",
+            "0.0",
+            "0.10097190102666402"
+          ],
+          "delta_AICc": "0.0"
+        },
+        {
+          "model": "weibull",
+          "k": 2,
+          "log_likelihood": "-5.728143458874939",
+          "AIC": "15.456286917749878",
+          "AICc": "15.518786917749878",
+          "KS_D": "0.06512504147247777",
+          "params": [
+            "0.45177547484559283",
+            "0.0",
+            "0.32470832292433993"
+          ],
+          "delta_AICc": "9.510293719694232"
+        },
+        {
+          "model": "generalized_pareto",
+          "k": 2,
+          "log_likelihood": "-10.364319896713283",
+          "AIC": "24.728639793426566",
+          "AICc": "24.791139793426566",
+          "KS_D": "0.08347635505922987",
+          "params": [
+            "1.6622866308822801",
+            "0.0",
+            "0.07360156264868431"
+          ],
+          "delta_AICc": "18.78264659537092"
+        },
+        {
+          "model": "gamma",
+          "k": 2,
+          "log_likelihood": "-29.630044043454973",
+          "AIC": "63.260088086909946",
+          "AICc": "63.322588086909946",
+          "KS_D": "0.14445351069624912",
+          "params": [
+            "0.3006341181605734",
+            "0.0",
+            "3.3263024373896397"
+          ],
+          "delta_AICc": "57.3140948888543"
+        },
+        {
+          "model": "pareto",
+          "k": 2,
+          "log_likelihood": "-138.53312214839073",
+          "AIC": "281.06624429678146",
+          "AICc": "281.12874429678146",
+          "KS_D": "0.3406876747350111",
+          "params": [
+            "0.1348841150892242",
+            "0.0",
+            "6.087521484222552e-05"
+          ],
+          "delta_AICc": "275.1202510987258"
+        },
+        {
+          "model": "exponential",
+          "k": 1,
+          "log_likelihood": "-195.0",
+          "AIC": "392.0",
+          "AICc": "392.020725388601",
+          "KS_D": "0.4294708291305182",
+          "params": [
+            "0.0",
+            "1.0000000000000002"
+          ],
+          "delta_AICc": "386.0122321905454"
+        },
+        {
+          "model": "pareto_zipf_b1",
+          "k": 1,
+          "log_likelihood": "-998.5673939129484",
+          "AIC": "1999.1347878258969",
+          "AICc": "1999.155513214498",
+          "KS_D": "0.9206231860144121",
+          "params": [
+            "1.0",
+            "0.0",
+            "6.087521484222552e-05"
+          ],
+          "delta_AICc": "1993.1470200164422"
+        }
+      ]
+    }
+  },
+  "forbes": {
+    "source_member": "forbes_results/distribution_fits.csv",
+    "input_scaling": "w = wealth in USD billions; all fits conditioned on w >= 1",
+    "parameter_conventions": {
+      "generalized_pareto": "P(W >= w) = [1 + xi*(w-xmin)/scale]^(-1/xi); excess is wealth-xmin, not rank",
+      "pareto": "P(W >= w) = (w/xmin)^(-survival_beta)",
+      "pareto_zipf_beta1": "Continuous Pareto with xmin=1 and survival_beta=1; not a deterministic 1/r allocation",
+      "truncated_lognormal": "y=log(w), y>=0: f_y proportional to exp(-a*y-b*y*y); at b=0 this is Pareto, mu/sigma null",
+      "truncated_weibull": "Weibull(shape, scale=exp(log_scale)), conditioned on w>=1; preserve log_scale to avoid underflow",
+      "truncated_gamma": "Gamma(shape, loc=0, scale), conditioned on w>=1",
+      "shifted_exponential": "W = xmin + Exponential(scale)"
+    },
+    "countries": {
+      "USA": {
+        "country": "United States",
+        "fits": [
+          {
+            "model": "generalized_pareto",
+            "k": 2,
+            "log_likelihood": "-2471.058537289811",
+            "AIC": "4946.117074579622",
+            "AICc": "4946.1292080477715",
+            "KS_D": "0.04233870967741935",
+            "params": {
+              "xmin": "1.0",
+              "xi": "0.6863893913525005",
+              "scale": "2.235795406791435",
+              "rank_alpha_asymptotic": "0.6863893913525005"
+            },
+            "delta_AICc": "0.0",
+            "boundary": false
+          },
+          {
+            "model": "truncated_lognormal",
+            "k": 2,
+            "log_likelihood": "-2477.8043191297684",
+            "AIC": "4959.608638259537",
+            "AICc": "4959.620771727687",
+            "KS_D": "0.04233870967741935",
+            "params": {
+              "xmin": "1.0",
+              "a": "0.041783386010560614",
+              "b": "0.17992812985451367",
+              "mu": "-0.116111321904879",
+              "sigma": "1.6669994984944791"
+            },
+            "delta_AICc": "13.491563679915089",
+            "boundary": false
+          },
+          {
+            "model": "truncated_weibull",
+            "k": 2,
+            "log_likelihood": "-2484.1865966831288",
+            "AIC": "4972.3731933662575",
+            "AICc": "4972.385326834407",
+            "KS_D": "0.059251149180018114",
+            "params": {
+              "xmin": "1.0",
+              "shape": "0.2656882159120427",
+              "log_scale": "-2.888937947611458"
+            },
+            "delta_AICc": "26.256118786635852",
+            "boundary": false
+          },
+          {
+            "model": "pareto",
+            "k": 1,
+            "log_likelihood": "-2522.0858663031386",
+            "AIC": "5046.171732606277",
+            "AICc": "5046.175773010317",
+            "KS_D": "0.12063106782528138",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "0.7759448321351504",
+              "rank_alpha_asymptotic": "1.2887514145152843"
+            },
+            "delta_AICc": "100.04656496254574",
+            "boundary": false
+          },
+          {
+            "model": "pareto_zipf_beta1",
+            "k": 0,
+            "log_likelihood": "-2556.882806398324",
+            "AIC": "5113.765612796648",
+            "AICc": "5113.765612796648",
+            "KS_D": "0.20463709677419356",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.0"
+            },
+            "delta_AICc": "167.63640474887688",
+            "boundary": false
+          },
+          {
+            "model": "truncated_gamma",
+            "k": 2,
+            "log_likelihood": "-2593.423527850664",
+            "AIC": "5190.847055701328",
+            "AICc": "5190.859189169478",
+            "KS_D": "0.1388562852342382",
+            "params": {
+              "xmin": "1.0",
+              "shape": "6.144212355194306e-06",
+              "scale": "23.139910215721955"
+            },
+            "delta_AICc": "244.72998112170626",
+            "boundary": false
+          },
+          {
+            "model": "shifted_exponential",
+            "k": 1,
+            "log_likelihood": "-2990.8371282776197",
+            "AIC": "5983.6742565552395",
+            "AICc": "5983.67829695928",
+            "KS_D": "0.28114842990799355",
+            "params": {
+              "xmin": "1.0",
+              "scale": "7.500403225806451"
+            },
+            "delta_AICc": "1037.549088911508",
+            "boundary": false
+          }
+        ]
+      },
+      "CHN": {
+        "country": "China",
+        "fits": [
+          {
+            "model": "generalized_pareto",
+            "k": 2,
+            "log_likelihood": "-1008.9015158676928",
+            "AIC": "2021.8030317353855",
+            "AICc": "2021.825419795087",
+            "KS_D": "0.06773082412380602",
+            "params": {
+              "xmin": "1.0",
+              "xi": "0.6060779394277389",
+              "scale": "1.3043756563586943",
+              "rank_alpha_asymptotic": "0.6060779394277389"
+            },
+            "delta_AICc": "0.0",
+            "boundary": false
+          },
+          {
+            "model": "truncated_lognormal",
+            "k": 2,
+            "log_likelihood": "-1009.7501135387536",
+            "AIC": "2023.5002270775071",
+            "AICc": "2023.5226151372087",
+            "KS_D": "0.07327300273505297",
+            "params": {
+              "xmin": "1.0",
+              "a": "0.46291863367005603",
+              "b": "0.18492357758552425",
+              "mu": "-1.2516484909988383",
+              "sigma": "1.6443295395779431"
+            },
+            "delta_AICc": "1.6971953421216313",
+            "boundary": false
+          },
+          {
+            "model": "truncated_weibull",
+            "k": 2,
+            "log_likelihood": "-1010.3362331580449",
+            "AIC": "2024.6724663160899",
+            "AICc": "2024.6948543757915",
+            "KS_D": "0.07783497242580639",
+            "params": {
+              "xmin": "1.0",
+              "shape": "0.24969928978253145",
+              "log_scale": "-4.901569436812087"
+            },
+            "delta_AICc": "2.8694345807043646",
+            "boundary": false
+          },
+          {
+            "model": "pareto_zipf_beta1",
+            "k": 0,
+            "log_likelihood": "-1021.3688120280361",
+            "AIC": "2042.7376240560723",
+            "AICc": "2042.7376240560723",
+            "KS_D": "0.09802102659245512",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.0"
+            },
+            "delta_AICc": "20.912204260985163",
+            "boundary": false
+          },
+          {
+            "model": "pareto",
+            "k": 1,
+            "log_likelihood": "-1020.5979327688179",
+            "AIC": "2043.1958655376359",
+            "AICc": "2043.2033143272076",
+            "KS_D": "0.10644235071439387",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.055446365020209",
+              "rank_alpha_asymptotic": "0.9474664304527237"
+            },
+            "delta_AICc": "21.377894532120536",
+            "boundary": false
+          },
+          {
+            "model": "truncated_gamma",
+            "k": 2,
+            "log_likelihood": "-1042.3555738388714",
+            "AIC": "2088.7111476777427",
+            "AICc": "2088.733535737444",
+            "KS_D": "0.12422597794434864",
+            "params": {
+              "xmin": "1.0",
+              "shape": "6.144212358562933e-06",
+              "scale": "7.024823656299144"
+            },
+            "delta_AICc": "66.90811594235697",
+            "boundary": false
+          },
+          {
+            "model": "shifted_exponential",
+            "k": 1,
+            "log_likelihood": "-1137.5472666004348",
+            "AIC": "2277.0945332008696",
+            "AICc": "2277.1019819904413",
+            "KS_D": "0.21286048845956057",
+            "params": {
+              "xmin": "1.0",
+              "scale": "3.0358070500927647"
+            },
+            "delta_AICc": "255.27656219535424",
+            "boundary": false
+          }
+        ]
+      },
+      "DEU": {
+        "country": "Germany",
+        "fits": [
+          {
+            "model": "truncated_lognormal",
+            "k": 2,
+            "log_likelihood": "-461.17079165623375",
+            "AIC": "926.3415833124675",
+            "AICc": "926.3989995804101",
+            "KS_D": "0.06254982214239002",
+            "params": {
+              "xmin": "1.0",
+              "a": "-0.05962015624591746",
+              "b": "0.2744128191621894",
+              "mu": "0.10863223596467529",
+              "sigma": "1.3498415879408363"
+            },
+            "delta_AICc": "0.0",
+            "boundary": false
+          },
+          {
+            "model": "generalized_pareto",
+            "k": 2,
+            "log_likelihood": "-461.3448241750888",
+            "AIC": "926.6896483501775",
+            "AICc": "926.7470646181201",
+            "KS_D": "0.06870824587467705",
+            "params": {
+              "xmin": "1.0",
+              "xi": "0.5295532158421743",
+              "scale": "1.9090420518822098",
+              "rank_alpha_asymptotic": "0.5295532158421743"
+            },
+            "delta_AICc": "0.34806503771005737",
+            "boundary": false
+          },
+          {
+            "model": "truncated_weibull",
+            "k": 2,
+            "log_likelihood": "-461.45594494394845",
+            "AIC": "926.9118898878969",
+            "AICc": "926.9693061558395",
+            "KS_D": "0.0613010269736759",
+            "params": {
+              "xmin": "1.0",
+              "shape": "0.39597687436216433",
+              "log_scale": "-1.0725160758473562"
+            },
+            "delta_AICc": "0.570306575429413",
+            "boundary": false
+          },
+          {
+            "model": "truncated_gamma",
+            "k": 2,
+            "log_likelihood": "-465.7089497628899",
+            "AIC": "935.4178995257798",
+            "AICc": "935.4753157937224",
+            "KS_D": "0.08979405298588872",
+            "params": {
+              "xmin": "1.0",
+              "shape": "6.144212369036875e-06",
+              "scale": "9.43552535116973"
+            },
+            "delta_AICc": "9.076316213312339",
+            "boundary": false
+          },
+          {
+            "model": "pareto",
+            "k": 1,
+            "log_likelihood": "-472.445470207776",
+            "AIC": "946.890940415552",
+            "AICc": "946.9099880345996",
+            "KS_D": "0.14016967780744344",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "0.8948874139929023",
+              "rank_alpha_asymptotic": "1.1174590058632017"
+            },
+            "delta_AICc": "20.510988454189487",
+            "boundary": false
+          },
+          {
+            "model": "pareto_zipf_beta1",
+            "k": 0,
+            "log_likelihood": "-473.8026184859975",
+            "AIC": "947.605236971995",
+            "AICc": "947.605236971995",
+            "KS_D": "0.17557651991614254",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.0"
+            },
+            "delta_AICc": "21.206237391584978",
+            "boundary": false
+          },
+          {
+            "model": "shifted_exponential",
+            "k": 1,
+            "log_likelihood": "-494.65148459572623",
+            "AIC": "991.3029691914525",
+            "AICc": "991.3220168105",
+            "KS_D": "0.1963935233164209",
+            "params": {
+              "xmin": "1.0",
+              "scale": "3.7933962264150947"
+            },
+            "delta_AICc": "64.92301723008995",
+            "boundary": false
+          }
+        ]
+      },
+      "IND": {
+        "country": "India",
+        "fits": [
+          {
+            "model": "generalized_pareto",
+            "k": 2,
+            "log_likelihood": "-447.9126220713618",
+            "AIC": "899.8252441427236",
+            "AICc": "899.8783414878563",
+            "KS_D": "0.05156794535912437",
+            "params": {
+              "xmin": "1.0",
+              "xi": "0.5605400862707661",
+              "scale": "1.484993210820741",
+              "rank_alpha_asymptotic": "0.5605400862707661"
+            },
+            "delta_AICc": "0.0",
+            "boundary": false
+          },
+          {
+            "model": "truncated_lognormal",
+            "k": 2,
+            "log_likelihood": "-449.11157390835854",
+            "AIC": "902.2231478167171",
+            "AICc": "902.2762451618498",
+            "KS_D": "0.05987320587690409",
+            "params": {
+              "xmin": "1.0",
+              "a": "0.2851624664309409",
+              "b": "0.2200851600421352",
+              "mu": "-0.6478457392955225",
+              "sigma": "1.5072650266752923"
+            },
+            "delta_AICc": "2.3979036739934827",
+            "boundary": false
+          },
+          {
+            "model": "truncated_weibull",
+            "k": 2,
+            "log_likelihood": "-449.98271779464386",
+            "AIC": "903.9654355892877",
+            "AICc": "904.0185329344205",
+            "KS_D": "0.07161153239149143",
+            "params": {
+              "xmin": "1.0",
+              "shape": "0.2723905690436055",
+              "log_scale": "-3.890404638748085"
+            },
+            "delta_AICc": "4.140191446564131",
+            "boundary": false
+          },
+          {
+            "model": "pareto_zipf_beta1",
+            "k": 0,
+            "log_likelihood": "-455.8420960181379",
+            "AIC": "911.6841920362758",
+            "AICc": "911.6841920362758",
+            "KS_D": "0.11572052401746724",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.0"
+            },
+            "delta_AICc": "11.805850548419471",
+            "boundary": false
+          },
+          {
+            "model": "pareto",
+            "k": 1,
+            "log_likelihood": "-455.83954622122263",
+            "AIC": "913.6790924424453",
+            "AICc": "913.6967135878198",
+            "KS_D": "0.11735847472176075",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.0047338848270306",
+              "rank_alpha_asymptotic": "0.9952884192535761"
+            },
+            "delta_AICc": "13.818372099963426",
+            "boundary": false
+          },
+          {
+            "model": "truncated_gamma",
+            "k": 2,
+            "log_likelihood": "-466.22321248809976",
+            "AIC": "936.4464249761995",
+            "AICc": "936.4995223213323",
+            "KS_D": "0.1388930840549697",
+            "params": {
+              "xmin": "1.0",
+              "shape": "6.144212361433823e-06",
+              "scale": "8.323727902191429"
+            },
+            "delta_AICc": "36.62118083347593",
+            "boundary": false
+          },
+          {
+            "model": "shifted_exponential",
+            "k": 1,
+            "log_likelihood": "-512.6311730428786",
+            "AIC": "1027.2623460857571",
+            "AICc": "1027.2799672311316",
+            "KS_D": "0.2252724892169065",
+            "params": {
+              "xmin": "1.0",
+              "scale": "3.4506550218340615"
+            },
+            "delta_AICc": "127.4016257432753",
+            "boundary": false
+          }
+        ]
+      },
+      "RUS": {
+        "country": "Russia",
+        "fits": [
+          {
+            "model": "pareto_zipf_beta1",
+            "k": 0,
+            "log_likelihood": "-282.42694303435235",
+            "AIC": "564.8538860687047",
+            "AICc": "564.8538860687047",
+            "KS_D": "0.10402684563758391",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.0"
+            },
+            "delta_AICc": "0.0",
+            "boundary": false
+          },
+          {
+            "model": "pareto",
+            "k": 1,
+            "log_likelihood": "-282.21610838148774",
+            "AIC": "566.4322167629755",
+            "AICc": "566.4594276473292",
+            "KS_D": "0.08745501238078257",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.0551401250827315",
+              "rank_alpha_asymptotic": "0.9477414195783636"
+            },
+            "delta_AICc": "1.6055415786245248",
+            "boundary": false
+          },
+          {
+            "model": "truncated_weibull",
+            "k": 2,
+            "log_likelihood": "-281.8302792677848",
+            "AIC": "567.6605585355696",
+            "AICc": "567.7427503163916",
+            "KS_D": "0.10326989183967539",
+            "params": {
+              "xmin": "1.0",
+              "shape": "0.09022876630120197",
+              "log_scale": "-26.3347996372862"
+            },
+            "delta_AICc": "2.888864247686911",
+            "boundary": false
+          },
+          {
+            "model": "truncated_lognormal",
+            "k": 2,
+            "log_likelihood": "-281.89069967522255",
+            "AIC": "567.7813993504451",
+            "AICc": "567.8635911312671",
+            "KS_D": "0.10076120042956271",
+            "params": {
+              "xmin": "1.0",
+              "a": "0.8959600139614847",
+              "b": "0.04466251298777301",
+              "mu": "-10.030335890490155",
+              "sigma": "3.3459036016986934"
+            },
+            "delta_AICc": "3.009705062562375",
+            "boundary": false
+          },
+          {
+            "model": "generalized_pareto",
+            "k": 2,
+            "log_likelihood": "-282.1718225829466",
+            "AIC": "568.3436451658932",
+            "AICc": "568.4258369467152",
+            "KS_D": "0.09143953761857826",
+            "params": {
+              "xmin": "1.0",
+              "xi": "0.9068783592722388",
+              "scale": "0.9869777961951077",
+              "rank_alpha_asymptotic": "0.9068783592722388"
+            },
+            "delta_AICc": "3.5719508780105116",
+            "boundary": false
+          },
+          {
+            "model": "truncated_gamma",
+            "k": 2,
+            "log_likelihood": "-294.99369730823923",
+            "AIC": "593.9873946164785",
+            "AICc": "594.0695863973004",
+            "KS_D": "0.24890521932815657",
+            "params": {
+              "xmin": "1.0",
+              "shape": "6.144212360045577e-06",
+              "scale": "8.10046596059983"
+            },
+            "delta_AICc": "29.215700328595744",
+            "boundary": false
+          },
+          {
+            "model": "shifted_exponential",
+            "k": 1,
+            "log_likelihood": "-330.48714747411566",
+            "AIC": "662.9742949482313",
+            "AICc": "663.001505832585",
+            "KS_D": "0.34795486380076035",
+            "params": {
+              "xmin": "1.0",
+              "scale": "3.3805369127516776"
+            },
+            "delta_AICc": "98.14761976388036",
+            "boundary": false
+          }
+        ]
+      },
+      "JPN": {
+        "country": "Japan",
+        "fits": [
+          {
+            "model": "pareto_zipf_beta1",
+            "k": 0,
+            "log_likelihood": "-78.87474262050655",
+            "AIC": "157.7494852410131",
+            "AICc": "157.7494852410131",
+            "KS_D": "0.1328671328671328",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.0"
+            },
+            "delta_AICc": "0.0",
+            "boundary": false
+          },
+          {
+            "model": "pareto",
+            "k": 1,
+            "log_likelihood": "-78.62043801309456",
+            "AIC": "159.2408760261891",
+            "AICc": "159.33611412142722",
+            "KS_D": "0.11587853483364643",
+            "params": {
+              "xmin": "1.0",
+              "survival_beta": "1.115693022586434",
+              "rank_alpha_asymptotic": "0.8963038934148473"
+            },
+            "delta_AICc": "1.5866288804141107",
+            "boundary": false
+          },
+          {
+            "model": "generalized_pareto",
+            "k": 2,
+            "log_likelihood": "-78.61458489505364",
+            "AIC": "161.22916979010728",
+            "AICc": "161.52185271693654",
+            "KS_D": "0.1194318779375815",
+            "params": {
+              "xmin": "1.0",
+              "xi": "0.9221895499853742",
+              "scale": "0.8732840408516157",
+              "rank_alpha_asymptotic": "0.9221895499853742"
+            },
+            "delta_AICc": "3.7723674759234314",
+            "boundary": false
+          },
+          {
+            "model": "truncated_lognormal",
+            "k": 2,
+            "log_likelihood": "-78.62043801309454",
+            "AIC": "161.24087602618908",
+            "AICc": "161.53355895301834",
+            "KS_D": "0.11587853483364643",
+            "params": {
+              "xmin": "1.0",
+              "a": "1.115693022586434",
+              "b": "0.0",
+              "mu": null,
+              "sigma": null
+            },
+            "delta_AICc": "3.784073712005238",
+            "boundary": true
+          },
+          {
+            "model": "truncated_weibull",
+            "k": 2,
+            "log_likelihood": "-78.62044493284355",
+            "AIC": "161.2408898656871",
+            "AICc": "161.53357279251637",
+            "KS_D": "0.11587768765759734",
+            "params": {
+              "xmin": "1.0",
+              "shape": "6.144255064143654e-06",
+              "log_scale": "-1970859.4474973814"
+            },
+            "delta_AICc": "3.784087551503262",
+            "boundary": true
+          },
+          {
+            "model": "truncated_gamma",
+            "k": 2,
+            "log_likelihood": "-88.7069626050747",
+            "AIC": "181.4139252101494",
+            "AICc": "181.70660813697864",
+            "KS_D": "0.24986936399924237",
+            "params": {
+              "xmin": "1.0",
+              "shape": "6.1442123595421655e-06",
+              "scale": "10.803647289909478"
+            },
+            "delta_AICc": "23.95712289596554",
+            "boundary": false
+          },
+          {
+            "model": "shifted_exponential",
+            "k": 1,
+            "log_likelihood": "-107.16752219689198",
+            "AIC": "216.33504439378396",
+            "AICc": "216.43028248902206",
+            "KS_D": "0.347555511749211",
+            "params": {
+              "xmin": "1.0",
+              "scale": "4.202272727272726"
+            },
+            "delta_AICc": "58.68079724800896",
+            "boundary": false
+          }
+        ]
+      }
+    }
+  }
+}
