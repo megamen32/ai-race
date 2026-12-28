@@ -201,7 +201,8 @@ function veto() {
   const privateGain = game.privateGains[mode][0];
   const atZero = localVeto(data, 0).privateGains[mode][0];
   const atOne = localVeto(data, 1).privateGains[mode][0];
-  $('veto-formula').textContent = 'выигрыш ≈ ' + number(atZero, 3) +
+  const vetoFormula = $('veto-formula');
+  if (vetoFormula) vetoFormula.textContent = 'выигрыш ≈ ' + number(atZero, 3) +
     (atOne >= atZero ? ' + ' : ' − ') + number(Math.abs(atOne - atZero), 3) + ' × цена влияния';
   $('influence-value').textContent = number(game.lambda, state.exactInfluence ? 6 : 3) +
     (state.exactInfluence ? '… · точная граница' : '');
@@ -688,7 +689,8 @@ function researchContext() {
   const rows = data.equilibrium.classes;
   const constant = rows.find(row => row.id === 'constant');
   const flexible = rows.filter(row => row.id !== 'constant');
-  $('equilibrium-status').textContent = 'Для постоянных правил подтверждено ' +
+  const equilibriumStatus = $('equilibrium-status');
+  if (equilibriumStatus) equilibriumStatus.textContent = 'Для постоянных правил подтверждено ' +
     constant.confirmed + ' из ' + constant.cases + ' случаев; для расширенных классов — ' +
     flexible.reduce((sum, row) => sum + row.confirmed, 0) + ' из ' +
     flexible.reduce((sum, row) => sum + row.cases, 0) + '.';
