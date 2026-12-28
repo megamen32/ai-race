@@ -102,11 +102,10 @@ const legacyArticleReady = `document.readyState === 'complete' &&
   !!document.querySelector('#reform-experiment .reform-timeline') &&
   !!document.querySelector('#veto-experiment [data-game-result]')`;
 const coalitionArticleReady = `document.readyState === 'complete' &&
-  document.documentElement.dataset.articleModel === 'v10-coalition' &&
-  document.documentElement.dataset.articleResultsReady === 'true' &&
+  document.documentElement.dataset.articleModel === 'v10-published' &&
   !!document.querySelector('#resource-experiment .resource-cards') &&
-  document.querySelectorAll('#coalition-summary .ca-regime').length === 3 &&
-  document.querySelectorAll('#coalition-countries .ca-country-row').length === 2`;
+  document.querySelectorAll('#turns-figure .pub-bar').length === 6 &&
+  document.querySelectorAll('#countries-figure .country-row').length === 3`;
 const articleReady = `((${legacyArticleReady}) || (${coalitionArticleReady}))`;
 const labReady = `document.readyState === 'complete' && document.documentElement.dataset.ready === 'true' &&
   document.querySelectorAll('#veto-first-actions button').length === 4`;
@@ -176,7 +175,7 @@ async function layout(checks) {
 async function failureSnapshot() {
   return evaluate(`(() => {
     const active = document.activeElement;
-    const panelIds = ['resource-experiment', 'coalition-summary', 'coalition-countries', 'control-experiment', 'reform-experiment',
+    const panelIds = ['resource-experiment', 'turns-figure', 'countries-figure', 'thresholds-figure', 'control-experiment', 'reform-experiment',
       'veto-experiment', 'rules-figure', 'resources', 'control', 'veto', 'finance',
       'technology', 'results', 'risk', 'metrics'];
     return {
@@ -204,7 +203,7 @@ async function failureSnapshot() {
 async function articleScenarios(width, height, page = 'article') {
   const checks = [];
   await navigate(width, height, page);
-  if (await evaluate("document.documentElement.dataset.articleModel === 'v10-coalition'")) {
+  if (await evaluate("document.documentElement.dataset.articleModel === 'v10-published'")) {
     return coalitionArticleScenarios(width, height);
   }
   check(await evaluate("document.querySelectorAll('.article h2').length === 7 && document.querySelectorAll('.scene[data-scene]').length === 20"), 'seven chapters and twenty illustrated scenes', checks);
@@ -284,9 +283,10 @@ async function articleScenarios(width, height, page = 'article') {
 
 async function coalitionArticleScenarios(width, height) {
   const checks = [];
-  check(await evaluate("document.querySelectorAll('.article h2').length === 10 && document.querySelectorAll('.toc a').length === 10"), 'all ten revised chapters and navigation anchors are present', checks);
-  check(await evaluate("!!document.querySelector('#section-9') && document.querySelector('#section-9').textContent.includes('Кто согласует') && !!document.querySelector('a[href=\"v10/recursive/\"]')"), 'recursive section and its result link are present', checks);
-  check(await evaluate("!!document.querySelector('#computed') && !!document.querySelector('#sources') && !document.querySelector('#rules-figure') && !document.querySelector('#veto-experiment')"), 'revised article exposes methods and sources without presenting old v9 games as new evidence', checks);
+  check(await evaluate("document.querySelectorAll('.chapter h2').length === 15 && document.querySelectorAll('.toc a').length === 15"), 'all fifteen published chapters and navigation anchors are present', checks);
+  check(await evaluate("!!document.querySelector('#section-10') && document.querySelector('#section-10').textContent.includes('Что наверху') && !!document.querySelector('a[href=\"v10/recursive/\"]')"), 'recursive section and its result link are present', checks);
+  check(await evaluate("!!document.querySelector('#shoulders') && !!document.querySelector('#sources') && !document.querySelector('#rules-figure') && !document.querySelector('#veto-experiment') && !document.querySelector('#coalition-summary')"), 'published article exposes its end matter without old v9 games or coalition widgets', checks);
+  check(await evaluate("!/\\*Image\\*|\\[image|Diagram:|Chart:/.test(document.querySelector('#article').textContent)"), 'no export placeholders leak into the article', checks);
   check(await evaluate(`document.getElementById('toc-details').open === ${width > 760}`), 'revised contents default follows viewport', checks);
   if (width <= 760) await click('.toc-mobile-summary');
   await click('.toc a[href="#section-4"]');
@@ -305,33 +305,19 @@ async function coalitionArticleScenarios(width, height) {
   await key(resource + '[data-action="launch"]', 'Enter', 'Enter', 13);
   check((await txt(resource + '[data-experiment-status]')).includes('Запуск состоялся'), 'keyboard launch requires both resource allocation and support', checks);
 
-  check((await txt('#article-summary-result')).includes('бессрочно'), 'baseline winning emergency term is explicitly indefinite', checks);
-  await select('#article-objective', 'race');
-  check((await txt('#article-summary-result')).includes('первым достичь общего порога'), 'objective selector changes the displayed outcome and its definition', checks);
-  check(await evaluate(`(() => {
-    const data=JSON.parse(document.getElementById('coalition-article-data').textContent);
-    const expected=(data.baseline.objectives.race.regimes.H.win_probability*100).toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
-    return document.querySelector('[data-summary-value="H"]').textContent===expected;
-  })()`), 'race view reads its own frozen finalist rather than GDP results', checks);
-  await select('#article-objective', 'catastrophe');
-  check((await txt('#article-summary-result')).includes('Верхняя граница Уилсона') && (await txt('#article-summary-result')).includes('не означает отсутствие риска'), 'risk view keeps nonzero uncertainty visible', checks);
-  await select('#article-objective', 'gdp');
-
-  const pairOptions = await evaluate("Array.from(document.querySelector('#article-country-pair').options, x=>x.value)");
-  check(pairOptions.length === 6, 'all six predefined country pairs are available', checks);
-  await select('#article-country-pair', pairOptions.at(-1));
-  const compensated = await txt('#article-country-result');
-  await select('#article-compensation', 'off');
-  check((await txt('#article-country-result')) !== compensated && (await txt('#article-country-result')).includes('отключена у обеих сторон'), 'compensation control switches both participants and changes saved economic outcomes', checks);
-  check((await txt('#article-country-result')).includes('Одновременный 95%-ный интервал'), 'country comparison preserves simultaneous uncertainty', checks);
+  check(await evaluate("document.querySelectorAll('#width-figure .pub-bar').length === 14 && document.querySelectorAll('#thresholds-figure .pub-branch[data-chosen]').length === 2 && document.querySelectorAll('#will-figure .pub-cells i').length === 20"), 'published charts and diagrams are drawn next to their text', checks);
+  check(await evaluate("Array.from(document.querySelectorAll('#countries-figure .country-number')).every(e => e.textContent.includes('×') && e.textContent.includes('%'))"), 'country multiplier and percentage are visible together', checks);
+  check(await evaluate("!document.getElementById('programmes').open"), 'programme tables start collapsed under their published title', checks);
+  await click('#programmes summary');
+  check(await evaluate("document.getElementById('programmes').open && document.querySelectorAll('#programmes tbody tr').length === 37"), 'programme summary opens all 37 rows', checks);
   check(await evaluate(`Array.from(document.querySelectorAll('.coalition-prose a, .coalition-intro a, .coalition-article-appendix a')).every(a=>!String(a.getAttribute('href')).startsWith('docs/')) &&
-    !!document.querySelector('a[href*="github.com/megamen32/ai-race/blob/"][href$="docs/v10-coalition-model.md"]')`), 'Markdown source links resolve to the repository instead of missing Pages files', checks);
+    !!document.querySelector('a[href*="github.com/megamen32/ai-race/blob/"][href$="docs/v10-results.md"]')`), 'Markdown source links resolve to the repository instead of missing Pages files', checks);
   await layout(checks);
-  receipt.checks.push({page: 'coalition-article', width, height, checks});
+  receipt.checks.push({page: 'published-article', width, height, checks});
   if (width === 1440 || width === 390) {
     receipt.captures.push(await screenshot('article-' + width));
-    receipt.captures.push(await screenshot('coalition-summary-' + width, '#coalition-summary'));
-    receipt.captures.push(await screenshot('coalition-countries-' + width, '#coalition-countries'));
+    receipt.captures.push(await screenshot('turns-' + width, '#turns-figure'));
+    receipt.captures.push(await screenshot('thresholds-' + width, '#thresholds-figure'));
   }
   await click('.toplinks a[href="lab/"]');
   await waitFor(labReady, 'Revised article link did not open the initialized laboratory.');

@@ -57,26 +57,33 @@ assert.throws(()=>articleData({...fixture,countries:{...fixture.countries,cases:
 assert.throws(()=>summaryMarkup(reduced,'unknown'),/Unknown/);
 
 const sourceText=await fs.readFile(path.join(root,'article.md'),'utf8');
-const options={sourceText,marked,data:fixture,base:'https://github.com/megamen32/ai-race/blob/'+'a'.repeat(40)+'/',
-  revision:'a'.repeat(40),renderResourceExperiment:()=>'<section id="resource-experiment">Учебный опыт</section>'};
+const turns=[5,10].flatMap(count=>['D','T','H'].map((family,i)=>({turns:count,family,gdp:100000+i*10000-count*1000,W:.5+i*.1})));
+const options={sourceText,marked,base:'https://github.com/megamen32/ai-race/blob/'+'a'.repeat(40)+'/',revision:'a'.repeat(40),turns,
+  visuals:{hero:'<div class="hero-art">Тезис</div>',resources:'<section id="resource-experiment">Учебный опыт</section>',countries:'<section id="countries-figure">Страны</section>'}};
 const built=buildCoalitionArticle(options);
-assert.equal(built.nav.length,10);
-assert.equal((built.html.match(/<h2 id="section-/g)||[]).length,10);
-assert.match(built.html,/data-article-model="v10-coalition"/);
-assert.equal(built.nav[8].short,'Этажи','recursive bridge has its own chapter navigation');
-assert.equal(built.nav[9].text,'Главный тест','closing argument remains the final chapter');
-assert.match(built.html,/<h2 id="section-9">Кто согласует согласующих<\/h2>/);
-assert.match(built.html,/href="https:\/\/github\.com\/megamen32\/ai-race\/blob\/a{40}\/docs\/v10-recursive-model.md"/);
+assert.equal(built.nav.length,15,'published article has fifteen chapters');
+assert.equal((built.html.match(/<h2 id="section-/g)||[]).length,15);
+assert.match(built.html,/data-article-model="v10-published"/);
+assert.equal(built.nav[0].text,'Кассандра: Оракул, который не умеет убеждать','headings read as published');
+assert.equal(built.nav[9].short,'Этажи','recursive bridge has its own chapter navigation');
+assert.equal(built.nav[14].text,'Главный тест','closing argument remains the final chapter');
+assert.match(built.html,/<h2 id="section-10">Что наверху, то и внизу<\/h2>/);
+assert.match(built.html,/<h2 id="shoulders">На чьих плечах<\/h2>/,'related work stays as end matter');
+assert.match(built.html,/<h2 id="sources">Откуда цифры<\/h2>/,'sources anchor stays reachable from the header');
 assert.match(built.html,/<nav class="toplinks"[^>]*>[\s\S]*?href="v10\/recursive\/"[\s\S]*?<\/nav>/,'recursive route is reachable from the header');
+assert.match(built.html,/<nav class="toplinks"[^>]*>[\s\S]*?href="lab\/"[\s\S]*?<\/nav>/,'laboratory stays linked from the header');
 assert.match(built.html,/<footer class="endnote">[\s\S]*?href="v10\/recursive\/"[\s\S]*?<\/footer>/,'recursive route is reachable from the footer');
-assert.match(built.html,/<h3>Компенсация нужна всем<\/h3>/,'internal H3 must not consume later chapters as appendix');
-assert.match(built.html,/<h3 id="sources">Источники и воспроизводимость<\/h3>/);
-assert.match(built.html,/href="https:\/\/github.com\/megamen32\/ai-race\/blob\/a{40}\/docs\/v10-coalition-model.md"/);
-assert.doesNotMatch(built.html,/href="docs\//,'source Markdown links must not404onPages');
-assert.match(built.html,/href="v10\/coalition\/"/,'actual app route remains local');
-assert.doesNotMatch(built.html,/id="article-chart-data"|id="rules-figure"/,'legacy numerical widgets stay out of new article');
+assert.match(built.html,/href="https:\/\/github\.com\/megamen32\/ai-race\/blob\/a{40}\/docs\/v10-results.md"/,'turns figure cites its pinned source');
+assert.doesNotMatch(built.html,/href="docs\//,'source Markdown links must not 404 on Pages');
+for(const id of ['resource-experiment','will-figure','thresholds-figure','turns-figure','width-figure','countries-figure'])assert.match(built.html,new RegExp('id="'+id+'"'),id+' is placed');
+assert.equal((built.html.match(/class="pub-bar" data-family/g)||[]).length,6+14,'turns and width bars');
+assert.match(built.html,/<details class="pub-details" id="programmes"><summary>Все 37 программ: план, факт, W и источники<\/summary>/,'programme tables are collapsed under their published title');
+assert.doesNotMatch(built.html,/\*Image\*|&amp;#91;|\[image|Diagram:|Chart:/,'no export placeholders leak');
+assert.doesNotMatch(built.html,/id="coalition-summary"|id="coalition-countries"|coalition-article-data/,'coalition widgets left with their chapter');
+assert.doesNotMatch(built.html,/id="article-chart-data"|id="rules-figure"|id="veto-experiment"/,'legacy numerical widgets stay out of new article');
 assert.throws(()=>buildCoalitionArticle({...options,sourceText:sourceText.replace('<!-- interactive:countries -->','')}),/required/);
-assert.throws(()=>buildCoalitionArticle({...options,sourceText:sourceText.replace('<!-- interactive:countries -->','<!-- interactive:coalition-summary -->')}),/repeated/);
+assert.throws(()=>buildCoalitionArticle({...options,sourceText:sourceText.replace('<!-- interactive:countries -->','<!-- interactive:resources -->')}),/repeated/);
+assert.throws(()=>buildCoalitionArticle({...options,turns:turns.slice(1)}),/turns figure/);
 // Compile the actual CDP expression after template-literal evaluation. Outer
 // node --check alone cannot detect an escaped slash lost in the inner script.
 const checker=await fs.readFile(path.join(root,'scripts/check_article_site.mjs'),'utf8');
@@ -86,8 +93,8 @@ assert.ok(checkTemplate,'source-link browser assertion is present');
 const evaluatedExpression=new Function('return `'+checkTemplate+'`;')();
 const linksCheck=new Function('document','return ('+evaluatedExpression+');');
 const mockDocument=href=>({querySelectorAll:()=>[{getAttribute:()=>href}],querySelector:()=>({})});
-assert.equal(linksCheck(mockDocument('https://github.com/megamen32/ai-race/blob/main/docs/v10-coalition-model.md')),true);
-assert.equal(linksCheck(mockDocument('docs/v10-coalition-model.md')),false,'broken Pages source link still fails the check');
+assert.equal(linksCheck(mockDocument('https://github.com/megamen32/ai-race/blob/main/docs/v10-results.md')),true);
+assert.equal(linksCheck(mockDocument('docs/v10-results.md')),false,'broken Pages source link still fails the check');
 
 // Exercise the real copied-output postprocessor without loading unrelated
 // legacy experiment archives required by the complete site build.
@@ -133,4 +140,4 @@ try{
 }finally{
   await fs.rm(temporaryOutput,{recursive:true,force:true});
 }
-console.log('Coalition article contracts passed: source isolation, objective data, uncertainty, markers, ten chapters and revision-pinned evidence.');
+console.log('Article contracts passed: coalition view data, published chapters, figure markers and revision-pinned evidence.');
