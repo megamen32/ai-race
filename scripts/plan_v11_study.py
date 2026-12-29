@@ -70,19 +70,40 @@ def read_archived_case(base, key, expected, hashes):
         if actual != receipt["files_sha256"][name]:
             raise ValueError(f"Source checksum mismatch {key}/{name}")
         hashes[str(source.relative_to(base))] = actual
+    manifest = json.loads((base / "manifest.json").read_text())
+    case = expected[key]
+    protocol = json.loads((folder / "protocol.json").read_text())
+    manifest_digest = hashlib.sha256(json.dumps(
+        manifest, sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+        allow_nan=False).encode()).hexdigest()
+    if (protocol.get("manifest_sha256") != manifest_digest
+            or protocol.get("case") != case or protocol.get("refinement") is not False
+            or protocol.get("paths") != manifest["paths"]
+            or protocol.get("seed") != manifest["seed"]):
+        raise ValueError(f"Archived protocol differs from frozen manifest {key}")
     result = json.loads((folder / "result.json").read_text())
     with np.load(folder / "final-paths.npz", allow_pickle=False) as arrays:
         metrics = arrays["metrics"].tolist()
-        index = metrics.index("gdp")
         families = arrays["families"].tolist()
+        ids = arrays["ids"].tolist()
+        index = metrics.index("gdp")
         values = {family: arrays["focal"][i, :, index].copy()
                   for i, family in enumerate(families)}
         identities = arrays["path_indices"].copy()
         seed = int(arrays["seed"])
-    if len(identities) != result["paths"] or seed != int(result["seed"]):
+        shape = arrays["focal"].shape
+    expected_families = list(case["families"])
+    expected_ids = [case["families"][family]["id"] for family in expected_families]
+    if (len(identities) != manifest["paths"] or seed != manifest["seed"]
+            or not np.array_equal(identities, np.arange(manifest["paths"]))
+            or families != expected_families or ids != expected_ids
+            or shape != (len(expected_families), manifest["paths"], len(metrics))
+            or result.get("case") != key or result.get("width") != case["width"]
+            or result.get("paths") != manifest["paths"] or result.get("seed") != manifest["seed"]
+            or set(result.get("families", {})) != set(expected_families)
+            or any(result["families"][family].get("rule_id") != case["families"][family]["id"]
+                   for family in expected_families)):
         raise ValueError(f"Path identity mismatch in {key}")
-    if set(families) != set(expected[key]["families"]):
-        raise ValueError(f"Frozen family mismatch in {key}")
     if not all(np.isfinite(v).all() for v in values.values()):
         raise ValueError(f"Nonfinite archived outcome in {key}")
     return values, identities, seed, result
