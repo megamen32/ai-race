@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import numpy as np
 from solvers.fast_country import CountryEvaluator
 from solvers.project_country import ProjectCountryEvaluator, PROJECT_METRICS
@@ -179,6 +180,90 @@ class ProjectEconomicTests(unittest.TestCase):
         trace=e.trace(p)
         self.assertEqual(len(trace['history']),4)
         np.testing.assert_allclose(trace['result'],a[0,0],atol=3e-8,rtol=2e-9)
+
+    def test_pure_transfer_does_not_change_national_branch_value(self):
+        e=self.evaluator(forecast_horizon=12)
+        state=e.economy.initial_state()
+        state[:,K]*=1.137;state[:,F]=1.23
+        state[:,LD]=.01*e.country[:,0];state[:,LE]=.005*e.country[:,0]
+        p=policies(2);previous=np.array([0,2])
+        # Reject and accept/fail differ in donor compensation, but have the
+        # same national resources, consumption and continuation. This is an
+        # exact accounting equality, not a closeness assertion on large PVs.
+        for compiled in (False,True):
+            value=e.project_values(state,2,previous,p,0,fee=.02,climate=1,compiled=compiled)
+            np.testing.assert_array_equal(value['branch_pv'][:,0],value['branch_pv'][:,1])
+            self.assertGreater(value['branch_transfer'][1,1],value['branch_transfer'][1,0])
+
+    def test_physically_identical_project_and_pause_have_exact_zero_npv(self):
+        e=self.evaluator(env={'over':(0.,0.,0.),'switch':0.},forecast_horizon=12)
+        p=policies(2);p[:,4]=0.
+        state=e.economy.initial_state();previous=np.array([0,2])
+        # The installed fee uses the whole fund, there is no borrowing and
+        # no switching cost. Every current arm has the same physical future.
+        for compiled in (False,True):
+            value=e.project_values(state,0,previous,p,0,fee=1.,climate=1,compiled=compiled)
+            np.testing.assert_array_equal(value['branch_pv'],np.zeros((3,3)))
+            np.testing.assert_array_equal(value['cash'],np.zeros(3))
+            np.testing.assert_array_equal(value['success'],np.zeros(3))
+
+    def test_self_loop_retains_real_subnormal_monetary_preferences(self):
+        e=self.evaluator(political_base={'grid':3,'initial':[1,1,1],'horizon':6})
+        s=e.initial_control
+        self.assertEqual(int(e.politics.transitions[s,0]),s)
+        # Common influence cancels exactly. Even the smallest positive float
+        # is a strict benefit; adding it to a large common payoff loses it.
+        for benefit in (1e-40,np.nextafter(0.,1.)):
+            for favoured in (1,3):
+                cash=np.zeros(4);cash[favoured]=benefit
+                actual=e._compiled_choice(0,0,0,s,0,0,cash,np.zeros(4),np.zeros(3))
+                self.assertEqual(actual,favoured)
+        self.assertEqual(e._compiled_choice(0,0,0,s,0,0,np.zeros(4),np.zeros(4),np.zeros(3)),0)
+
+    def test_one_ulp_preference_and_true_tie_are_distinct(self):
+        e=self.evaluator(rules=[dict(feature='constant',off=6,on=6)],
+            political_base={'grid':4,'initial':[2,1,1],'horizon':1})
+        s=e.initial_control
+        # Unanimity, with the donor moving 2/4 ->1/4. The donor's utility
+        # advantage is cash/2 -1/4. At exactly cash=.5 the old first-action
+        # convention allows the project; one ULP below, the donor vetoes it.
+        for cash0,expected in ((np.nextafter(.5,0.),3),(.5,0),(np.nextafter(.5,1.),0)):
+            cash=np.array([cash0,0.,0.,0.]);transfer=np.zeros(4);success=np.array([1.,0.,0.])
+            self.assertEqual(e.politics.choose_current_exact(0,1,0,s,0,0,cash,transfer,success),expected)
+            self.assertEqual(e._compiled_choice(0,1,0,s,0,0,cash,transfer,success),expected)
+        self.assertGreaterEqual(e.precision_stats['callback_calls'],3)
+
+    def test_overflowing_filter_and_callback_errors_are_not_silent(self):
+        e=self.evaluator(political_base={'grid':4,'initial':[2,1,1],'horizon':1})
+        cash=np.array([np.finfo(float).max,0.,0.,0.]);s=e.initial_control
+        self.assertEqual(e._compiled_choice(0,0,0,s,0,0,cash,np.zeros(4),np.zeros(3)),0)
+        self.assertGreater(e.precision_stats['callback_calls'],0)
+        # A deliberately wide, still valid enclosure forces the kernel's
+        # callback. The Python exception must survive the C ABI boundary.
+        with patch.object(e.politics,'power_gain_lower',np.full_like(e.politics.power_gain_lower,-np.inf)), \
+             patch.object(e.politics,'power_gain_upper',np.full_like(e.politics.power_gain_upper,np.inf)), \
+             patch.object(e.politics,'choose_current_exact',side_effect=RuntimeError('injected exact-vote failure')):
+            with self.assertRaisesRegex(RuntimeError,'injected exact-vote failure'):
+                e.outcomes(policies(2))
+        self.assertIsNone(e._callback_error)
+        self.assertGreater(e.precision_stats['unresolved'],0)
+
+    def test_audit_sequences_match_readable_reference_trace(self):
+        e=self.evaluator(n=3,paths=2,years=6,forecast_horizon=6,
+            rules=[dict(feature='donor_largest',off=3,on=5)])
+        p=policies(3);audit=e.audit_outcomes(p)
+        np.testing.assert_array_equal(audit['outcomes'],e.outcomes(p,pathwise=True))
+        self.assertEqual(audit['decisions'].shape,(1,2,6,3,4))
+        self.assertEqual(audit['decisions'].dtype,np.dtype('int32'))
+        for path in range(2):
+            trace=e.trace(p,path=path)
+            for year,step in enumerate(trace['history']):
+                for country,observed in enumerate(step['observed']):
+                    mode,control,project,constitution=audit['decisions'][0,path,year,country]
+                    self.assertEqual(observed['mode'],mode)
+                    self.assertEqual(observed['constitution'],constitution)
+                    self.assertEqual(observed['control'],e.politics.states[control].tolist())
+                    self.assertEqual(observed['project'],list(e.politics.projects[project]))
 
 
 if __name__=='__main__':unittest.main()

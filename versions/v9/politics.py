@@ -7,10 +7,15 @@ cash NPVs nor claims to solve the full macroeconomic Bellman problem.
 from __future__ import annotations
 
 from functools import lru_cache
+from fractions import Fraction
 import itertools
 import numpy as np
 
 from versions.v7.politics import sequential_outcome
+from versions.v9.exact import (
+    binary_fraction, decimal_fraction, integer_bias, project_arrays,
+    project_fractions, rate_fractions, scaled_floats, scaled_float_bounds, solve_power,
+)
 
 FEATURES = ("constant", "climate", "donor_largest", "hhi_reduces")
 CONSTITUTIONS = tuple(itertools.product((.51, .67, 1.), (0., .25, .5)))
@@ -119,8 +124,13 @@ class ProjectPoliticalTables:
     The proxy assumes a positive reference project budget, hence control success
     uses alpha*execution and does not forecast credit, monetary costs or fees.
     Actual fee memory belongs to the macro state, as previous constitution ID.
+
+    Exact optimization supports integer recipient_bias from 0 to 10000 and
+    rejects workloads above its explicit memory budget. Omitted rates use the
+    decimal configuration's exact consent polynomial. Explicit float rates are
+    their exact binary64 values; pass Fractions to declare exact custom rates.
     """
-    def __init__(self, c, alpha, execution, rules=None, settings=None, rule_cost=0.):
+    def __init__(self, c, alpha=None, execution=None, rules=None, settings=None, rule_cost=0.):
         settings = dict(settings or {})
         self.grid = int(settings.get("grid", 10))
         self.horizon = int(settings.get("horizon", 6))
@@ -129,12 +139,19 @@ class ProjectPoliticalTables:
         self.persistence = float(c["persistence"])
         self.influence = float(settings.get("influence", 1.))
         self.rule_cost = float(rule_cost)
-        bias = float(settings.get("recipient_bias", 1.))
+        self.recipient_bias = integer_bias(settings.get("recipient_bias", 1.))
         if (self.horizon < 1 or not 0 <= self.discount <= 1 or not 0 <= self.persistence <= 1
                 or not np.isfinite(self.influence) or self.influence < 0
-                or not np.isfinite(self.rule_cost) or not 0 <= self.rule_cost <= 1
-                or not np.isfinite(bias) or bias < 0):
+                or not np.isfinite(self.rule_cost) or not 0 <= self.rule_cost <= 1):
             raise ValueError("invalid political horizon/rates/influence/cost")
+        self.exact_discount = decimal_fraction(c['discount'])
+        self.exact_persistence = decimal_fraction(c['persistence'])
+        if not 0 <= self.exact_discount <= 1 or not 0 <= self.exact_persistence <= 1:
+            raise ValueError('exact discount/persistence must be probabilities')
+        if alpha is None and execution is None:
+            alpha, execution = rate_fractions(c)
+        elif alpha is None or execution is None:
+            raise ValueError('supply both alpha and execution, or omit both for canonical rates')
         self.alpha = np.ascontiguousarray(alpha, dtype=float)
         self.execution = np.ascontiguousarray(execution, dtype=float)
         if (self.alpha.shape != (2, 3) or self.execution.shape != (2, 3)
@@ -142,7 +159,15 @@ class ProjectPoliticalTables:
                 or np.any((self.alpha < 0) | (self.alpha > 1))
                 or np.any((self.execution < 0) | (self.execution > 1))):
             raise ValueError("alpha/execution must be probabilities with shape (2, 3)")
-        self.success = self.alpha*self.execution
+        self.exact_alpha = tuple(tuple(binary_fraction(value) for value in row)
+                                 for row in np.asarray(alpha, dtype=object))
+        self.exact_execution = tuple(tuple(binary_fraction(value) for value in row)
+                                     for row in np.asarray(execution, dtype=object))
+        if any(not 0 <= value <= 1 for matrix in (self.exact_alpha, self.exact_execution)
+               for row in matrix for value in row):
+            raise ValueError('exact alpha/execution must be probabilities')
+        self.success = np.array([[float(a*e) for a, e in zip(arow, erow)]
+                                 for arow, erow in zip(self.exact_alpha, self.exact_execution)])
         states, self.index, self.projects, transitions = _geometry(self.grid)
         self.states = states.copy()
         self.transitions = np.ascontiguousarray(transitions)
@@ -161,38 +186,17 @@ class ProjectPoliticalTables:
         if len({s.tobytes() for s in self.selectors}) != len(self.rules):
             raise ValueError("duplicate full institutional selection table")
         self.G = len(self.rules)
-        probability = np.empty((self.S, self.P))
-        for r, (donor, recipient) in enumerate(self.projects):
-            probability[:, r] = self.weights[:, donor]*self.weights[:, recipient]**bias
-        totals = probability.sum(axis=1, keepdims=True)
-        unstable = ((~np.isfinite(totals[:, 0]))
-                    | np.any(probability < np.finfo(float).tiny, axis=1))
-        if unstable.any():
-            # Every mathematical weight is positive. Subnormal/zero weights
-            # lose relative precision even when their sum remains positive.
-            # Normalize these rows in logs; keep the ordinary path bitwise unchanged.
-            # Center recipient logs before multiplying even for huge finite bias.
-            log_weights = np.log(self.weights[unstable])
-            donors, recipients = np.asarray(self.projects).T
-            recipient_logs = log_weights[:, recipients]
-            recipient_logs = recipient_logs-recipient_logs.max(axis=1, keepdims=True)
-            with np.errstate(over='ignore', under='ignore'):
-                log_probability = log_weights[:, donors]+bias*recipient_logs
-                log_probability -= log_probability.max(axis=1, keepdims=True)
-                probability[unstable] = np.exp(log_probability)
-            totals[unstable] = probability[unstable].sum(axis=1, keepdims=True)
-        probability /= totals
-        self.project_probability = np.ascontiguousarray(probability)
-        self.cdf = np.ascontiguousarray(np.cumsum(probability, axis=1))
-        self.cdf[:, -1] = 1.
+        self.exact_project_probability = project_fractions(
+            self.states, self.projects, self.recipient_bias)
+        self.project_probability, self.cdf = project_arrays(self.exact_project_probability)
         self.project_cdf = self.cdf
         self.ballots = np.empty((self.S, 9, 4, 4, 4), dtype=np.int8)
         for vote in itertools.product(range(4), repeat=3):
             totals = np.stack([self.states[:, np.array(vote) == m].sum(axis=1)
                                for m in range(4)], axis=1)
             winner = totals.argmax(axis=1)
-            for cid, quorum in enumerate(self.quorums):
-                valid = totals.max(axis=1) >= quorum*self.grid-1e-10
+            for cid, quorum_numerator in enumerate((51, 51, 51, 67, 67, 67, 100, 100, 100)):
+                valid = totals.max(axis=1)*100 >= quorum_numerator*self.grid
                 self.ballots[(slice(None), cid)+vote] = np.where(valid, winner, 3)
         self.power_values, self.power_policy = self._solve_power()
 
@@ -216,69 +220,61 @@ class ProjectPoliticalTables:
         return int(self.selectors[rule_id, climate, state, project])
 
     def _solve_power(self):
-        # With no financial rewards or costs, previous execution mode has no
-        # effect in this proxy. Solve that exact smaller state, then expose a
-        # repeated old-mode axis for the shared C ABI/current continuation.
-        V = np.zeros((self.G, 3, 2, self.S, 3))
-        policy = np.full((self.G, 3, 2, self.S, self.P), 3, dtype=np.int8)
-        state_ids = np.arange(self.S)[None, :]
-        flat_ids = np.arange(self.G*self.S)
-        w = self.weights
-        for _depth in range(self.future_steps):
-            Vnew = np.zeros_like(V)
-            for rotation in range(3):
-                order = tuple((rotation+i) % 3 for i in range(3))
-                nxt = (rotation+1) % 3
-                for z in range(2):
-                    EV = self.persistence*V[:, nxt, z]+(1-self.persistence)*V[:, nxt, 1-z]
-                    p = self.success[z]
-                    for r in range(self.P):
-                        ns = self.transitions[:, r]
-                        cid = self.selectors[:, z, :, r]
-                        authority = self.authorities[cid]
-                        expected_w = w[:, None, :]+p[None, :, None]*(w[ns]-w)[:, None, :]
-                        rights = np.broadcast_to(expected_w, (self.G, self.S, 3, 3)).copy()
-                        rights[:, :, 2, :] = ((1-authority[:, :, None])*rights[:, :, 2, :]
-                                              + authority[:, :, None]*self.coordinator[None, :, :])
-                        continuation = ((1-p)[None, None, :, None]*EV[:, :, None, :]
-                                        + p[None, None, :, None]*EV[:, ns, None, :])
-                        value = rights+self.discount*continuation
-                        pause = w[None, :, :]+self.discount*EV
-                        value = np.concatenate((value, pause[:, :, None, :]), axis=2)
-                        ballots = self.ballots[state_ids, cid].reshape(self.G*self.S, 4, 4, 4)
-                        flat_value = value.reshape(self.G*self.S, 4, 3)
-                        chosen = sequential_outcome(ballots, flat_value, order)
-                        policy[:, rotation, z, :, r] = chosen.reshape(self.G, self.S)
-                        Vnew[:, rotation, z] += (flat_value[flat_ids, chosen].reshape(self.G, self.S, 3)
-                                                * self.project_probability[None, :, r, None])
-            V = Vnew
+        (self.power_numerators, self.power_denominator, policy,
+         self.exact_gain_numerators, self.exact_gain_denominator) = solve_power(self)
+        self.power_gains = np.ascontiguousarray(
+            scaled_floats(self.exact_gain_numerators, self.exact_gain_denominator))
+        self.power_gain_lower, self.power_gain_upper = scaled_float_bounds(
+            self.exact_gain_numerators, self.exact_gain_denominator, self.power_gains)
+        V = scaled_floats(self.power_numerators, self.power_denominator)
         values = np.ascontiguousarray(np.repeat(V[..., None, :], 3, axis=-2))
         policies = np.ascontiguousarray(np.repeat(policy[..., None, :], 3, axis=-2), dtype=np.int8)
         return values, policies
 
     def power_outcome_values(self, rule_id, rotation, climate, state, old_mode, project,
                              productive_probability):
-        """Current + H−1 future influence units; no influence scale applied."""
-        p = np.asarray(productive_probability, dtype=float)
-        if p.shape == (3,):
-            p = np.r_[p, 0.]
-        if (p.shape != (4,) or not np.isfinite(p).all()
-                or np.any((p < 0) | (p > 1)) or p[3] != 0):
-            raise ValueError("three productive probabilities and a zero pause probability required")
-        w = self.weights[state]
-        ns = int(self.transitions[state, project])
-        rights = w[None, :]+p[:, None]*(self.weights[ns]-w)[None, :]
-        cid = self.current_constitution(rule_id, climate, state, project)
-        a = self.authorities[cid]
-        rights[2] = (1-a)*rights[2]+a*self.coordinator[state]
+        """Rounded display of exact current + H−1 influence; no influence scale."""
+        advantage = self.power_advantages_exact(rule_id, rotation, climate, state,
+                                                 project, productive_probability)
         nxt = (rotation+1) % 3
-        V = self.power_values[rule_id, nxt]
-        EV = self.persistence*V[climate]+(1-self.persistence)*V[1-climate]
-        continuation = np.empty((4, 3))
-        for mode in range(3):
-            continuation[mode] = (1-p[mode])*EV[state, mode]+p[mode]*EV[ns, mode]
-        continuation[3] = EV[state, old_mode]
-        return rights+self.discount*continuation
+        V = self.power_numerators[rule_id, nxt]
+        stay = self.exact_persistence
+        baseline = [Fraction(int(self.states[state, player]), self.grid)+self.exact_discount*Fraction(
+            stay.numerator*int(V[climate, state, player])
+            +(stay.denominator-stay.numerator)*int(V[1-climate, state, player]),
+            stay.denominator*self.power_denominator) for player in range(3)]
+        return np.array([[float(baseline[player]+advantage[mode, player])
+                          for player in range(3)] for mode in range(4)])
+
+    def power_advantages_exact(self, rule_id, rotation, climate, state, project,
+                               productive_probability):
+        """Exact power advantage over pause, with no common baseline to cancel."""
+        p = np.asarray(productive_probability, dtype=object)
+        if p.shape == (3,):
+            p = np.r_[p, 0]
+        if p.shape != (4,):
+            raise ValueError('three productive probabilities and a zero pause probability required')
+        try:
+            p = tuple(binary_fraction(value) for value in p)
+        except (ValueError, OverflowError) as exc:
+            raise ValueError('finite productive probabilities required') from exc
+        if any(value < 0 or value > 1 for value in p) or p[3] != 0:
+            raise ValueError('three productive probabilities and a zero pause probability required')
+        next_state = int(self.transitions[state, project])
+        cid = self.current_constitution(rule_id, climate, state, project)
+        authority = Fraction(cid % 3, 4)
+        nxt = (rotation+1) % 3
+        gain = self.exact_gain_numerators[rule_id, nxt, climate, state, project]
+        result = np.empty((4, 3), dtype=object)
+        for player in range(3):
+            weight = Fraction(int(self.states[state, player]), self.grid)
+            change = Fraction(int(self.states[next_state, player]-self.states[state, player]), self.grid)
+            exact_gain = Fraction(int(gain[player]), self.exact_gain_denominator)
+            for mode in range(4):
+                result[mode, player] = p[mode]*exact_gain
+                if mode == 2:
+                    result[mode, player] += authority*(int(self.coordinator[state, player])-weight-p[mode]*change)
+        return result
 
     def current_values(self, rule_id, rotation, climate, state, old_mode, project,
                        cash_pv, expected_transfers, productive_probability,
@@ -307,9 +303,42 @@ class ProjectPoliticalTables:
     def choose_current(self, rule_id, rotation, climate, state, old_mode, project,
                        cash_pv, expected_transfers, productive_probability,
                        budget=1., influence=None):
-        value = self.current_values(rule_id, rotation, climate, state, old_mode, project,
-                                    cash_pv, expected_transfers, productive_probability,
-                                    budget, influence)
+        return self.choose_current_exact(rule_id, rotation, climate, state, old_mode, project,
+                                          cash_pv, expected_transfers, productive_probability,
+                                          budget, influence)
+
+    def choose_current_exact(self, rule_id, rotation, climate, state, old_mode, project,
+                             cash_pv, expected_transfers, productive_probability,
+                             budget=1., influence=None):
+        """Exact comparison of supplied float atoms and exact continuation gains.
+
+        Float cash/transfer/probability inputs mean their exact binary64 values;
+        Fraction inputs remain exact. No tolerance merges distinct preferences.
+        The first action is retained only when utilities are genuinely equal.
+        """
+        cash = np.asarray(cash_pv, dtype=object)
+        transfer = np.asarray(expected_transfers, dtype=object)
+        if cash.shape != (4,) or transfer.shape != (4,):
+            raise ValueError('four-outcome cash/transfer vectors required')
+        try:
+            cash = tuple(binary_fraction(value) for value in cash)
+            transfer = tuple(binary_fraction(value) for value in transfer)
+            budget = binary_fraction(budget)
+            scale = binary_fraction(self.influence if influence is None else influence)
+        except (ValueError, OverflowError) as exc:
+            raise ValueError('finite cash/transfer vectors, positive budget and nonnegative influence required') from exc
+        if any(value < 0 for value in transfer) or budget <= 0 or scale < 0:
+            raise ValueError('nonnegative transfer/influence and positive budget required')
+        value = self.power_advantages_exact(rule_id, rotation, climate, state, project,
+                                            productive_probability)
+        donor = self.projects[project][0]
+        for mode in range(4):
+            for player in range(3):
+                weight = Fraction(int(self.states[state, player]), self.grid)
+                incidence = int(player == donor)-weight
+                money = ((cash[mode]-cash[3])*weight
+                         +(transfer[mode]-transfer[3])*incidence)/budget
+                value[mode, player] = money+scale*value[mode, player]
         cid = self.current_constitution(rule_id, climate, state, project)
         order = tuple((rotation+i) % 3 for i in range(3))
         return int(sequential_outcome(self.ballots[state, cid][None], value[None], order)[0])

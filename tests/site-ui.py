@@ -2,22 +2,38 @@
 """Optional real-browser acceptance check; requires the Playwright Python package.
 
 python tests/site-ui.py --browser /path/to/chromium
-python tests/site-ui.py --url https://megamen32.github.io/ai-race/
+python tests/site-ui.py --url https://megamen32.github.io/ai-race/lab/
 
 Without --url, serve the site under /ai-race/, as on GitHub Pages.
 Screenshots and the report go to ignored out/site-qa/.
 """
 import argparse
+from decimal import Decimal, ROUND_HALF_UP
+from fractions import Fraction
 import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from urllib.parse import urljoin
+from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def numeric_text(text):
+    return Decimal(''.join(text.replace('\N{MINUS SIGN}', '-').replace('%', '').split()).replace(',', '.'))
+
+
+def rounded(value, digits):
+    return Decimal(str(value)).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP)
+
+
+def fraction(value):
+    return Fraction(int(value['numerator']), int(value['denominator']))
 
 
 class PagesHandler(SimpleHTTPRequestHandler):
@@ -46,6 +62,12 @@ def main():
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(PagesHandler, directory=ROOT / "site"))
         Thread(target=server.serve_forever, daemon=True).start()
         url = "http://127.0.0.1:" + str(server.server_port) + "/ai-race/"
+    # Expected scientific values come from the saved artifact, never from the
+    # DOM or an invocation of the browser's own mathematical implementation.
+    with urlopen(urljoin(url, 'data/research.json')) as handle:
+        research = json.load(handle)
+    cells = [cell for cell in research['sharedRules']['cells'] if cell['n'] == 3]
+    veto = research['veto']
     errors = []
     checks = []
 
@@ -78,12 +100,26 @@ def main():
                     str(value_),
                 )
 
+            def saved_number(id_, expected, digits):
+                return numeric_text(value(id_)) == rounded(expected, digits)
+
+            def formatted(expected, digits):
+                # Intl only formats an independently loaded expected number.
+                return page.evaluate("([value, digits]) => new Intl.NumberFormat('ru-RU', {maximumFractionDigits: digits}).format(value)",
+                                     [expected, digits])
+
             open_page()
             check("Six SVG charts and a canvas", page.locator(".chart svg").count() == 6 and page.locator("canvas").count() == 1)
             check("No load error", not page.locator("#data-error").is_visible())
             page.screenshot(path=str(output / "desktop.png"))
             page.locator('[data-perspective="holder"]').click()
-            check("Holder loses while country gains", "0,068" in value("hero-number") and "negative" in page.locator("#hero-number").get_attribute("class"))
+            mode = veto['public_best_mode']
+            money, power = veto['partition']['money'], veto['partition']['power']
+            private_gain = float(fraction(money[mode][0])-fraction(money[3][0])
+                                 +fraction(power[mode][0])-fraction(power[3][0]))
+            check("Holder's displayed loss follows the saved exact coefficients", private_gain < 0
+                  and saved_number("hero-number", private_gain, 3)
+                  and "negative" in page.locator("#hero-number").get_attribute("class"))
 
             page.locator("#more-money").click()
             check("Extra money does not remove power bottleneck", value("resource-title-capacity") == "3")
@@ -100,11 +136,16 @@ def main():
             check("Control total remains ten at extreme", value("control-b-value") == "1" and value("control-c-value") == "1")
 
             slider("influence", 0)
-            check("Low price of influence allows project", "Проект принят" in value("veto-decision"))
+            check("Zero-influence vote follows the saved game",
+                  ("Проект остановлен" in value("veto-decision")) == (veto['vote_at_zero']['outcome'] == 3))
             slider("influence", 1)
-            check("High price of influence stops project", "Проект остановлен" in value("veto-decision"))
+            check("Reference-influence vote follows the saved game",
+                  ("Проект остановлен" in value("veto-decision")) == (veto['reference_vote']['outcome'] == 3))
             page.locator("#exact-threshold").click()
-            check("Exact rational boundary is handled", value("private-gain") == "0" and "Проект принят" in value("veto-decision"))
+            threshold = fraction(veto['veto_groups'][0]['weakly_prefers_pause_region']['lower'])
+            boundary = next(point for point in veto['partition']['points'] if fraction(point['influence']) == threshold)
+            check("Exact rational boundary is handled", value("private-gain") == "0"
+                  and ("Проект остановлен" in value("veto-decision")) == (boundary['outcome'] == 3))
             page.locator("#influence").focus()
             page.keyboard.press("Home")
             check("Slider works from keyboard", value("influence-value") == "0")
@@ -118,26 +159,39 @@ def main():
             slider("compensation", 50)
             check("Compensation reduces productive investment", value("budget-investment") == "60")
 
-            page.locator("#next-milestone").click()
-            check("First technology milestone", "×1,35" in value("frontier-summary"))
-            page.locator("#next-milestone").click()
-            check("Second technology milestone", "×1,95" in value("frontier-summary"))
-            page.locator("#next-milestone").click()
-            check("Third technology milestone", "×3,05" in value("frontier-summary") and page.locator("#next-milestone").is_disabled())
+            jumps = research['technology']['jumps']
+            for level in range(1, len(jumps)+1):
+                page.locator("#next-milestone").click()
+                productivity = 1+.1*level+sum(jumps[:level])
+                check("Saved technology milestone " + str(level), "×"+formatted(productivity, 2) in value("frontier-summary"))
+            check("Last milestone disables the next button", page.locator("#next-milestone").is_disabled())
             page.locator('[data-horizon="24"]').click()
-            check("Forecast horizon selects saved result", "+8,84" in value("threshold-explanation"))
+            threshold_rows = [row for row in research['threshold']['rows'] if row['horizon'] == 24 and row['offset'] == -1]
+            check("Forecast horizon selects both saved counterfactual values", len(threshold_rows) == 2
+                  and all(formatted(row['value'], 2) in value("threshold-explanation") for row in threshold_rows))
 
-            check("Nine saved three-country regimes", page.locator("[data-cell]").count() == 9)
-            page.locator('[data-cell="24:0"]').click()
-            check("Noise is identified", "включает ноль" in value("rule-confidence"))
-            page.locator('[data-cell="12:0.1"]').click()
-            check("Constant regime is identified", "постоянное" in value("rule-gain-meaning"))
+            check("All saved three-country regimes have controls", len(cells) == 9
+                  and page.locator("[data-cell]").count() == len(cells))
+            for cell in cells:
+                key = str(cell['horizon']) + ':' + format(cell['fee'], 'g')
+                page.locator('[data-cell="' + key + '"]').click()
+                check("Reported advantage follows saved cell " + key,
+                      saved_number("rule-gain", cell['gainPercent'], 3 if cell['noise'] else 2))
+                check("Constant-rule label follows saved cell " + key,
+                      ("постоянное" in value("rule-gain-meaning")) == cell['selectedConstant'])
+                check("Noise label follows saved cell " + key,
+                      ("включает ноль" in value("rule-confidence")) == (cell['noise'] and not cell['selectedConstant']))
+                if not cell['selectedConstant']:
+                    check("Confidence interval follows saved cell " + key,
+                          all(formatted(endpoint, 3) in value("rule-confidence") for endpoint in cell['ciPercent']))
             page.locator('[data-cell="12:0"]').click()
-            check("Default reported advantage", "+2,07" in value("rule-gain"))
             page.locator('[data-risk="positive"]').click()
-            check("Risk counts are saved paired paths", "975" in value("risk-detail"))
+            shown_counts = [numeric_text(part) for part in page.locator('#risk-detail strong').inner_text().split('/')]
+            check("Risk counts are saved paired paths", shown_counts == [research['risk']['counts']['positive'], research['risk']['paths']])
             page.locator('[data-metric="fundInvested"]').click()
-            check("Investment metric uses available fund", "39,8" in value("metric-value") and "среднем на одну историю" in value("metric-context"))
+            investment = next(item for item in research['execution']['metrics'] if item['id'] == 'fundInvested')
+            check("Investment metric uses saved available-fund ratio", saved_number("metric-value", investment['percent'], 1)
+                  and "среднем на одну историю" in value("metric-context"))
             check("No JavaScript errors during interactions", not errors)
 
             # Start from clean controls for each layout. Check real DOM bounds,
@@ -163,7 +217,10 @@ def main():
     finally:
         if server:
             server.shutdown()
-    report = {"status": "PASS", "url": url, "checks": checks, "errors": errors}
+    report = {"status": "PASS", "url": url, "checks": checks, "errors": errors,
+              "research_source": research['metadata'].get('researchSource', 'benchmarks/solver/project-valued-20261212'),
+              "saved_regimes": {"noisy_adaptation": sum(cell['noise'] and not cell['selectedConstant'] for cell in cells),
+                                "constant": sum(cell['selectedConstant'] for cell in cells)}}
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"status": "PASS", "checks": len(checks), "screenshots": str(output), "errors": errors}))
 

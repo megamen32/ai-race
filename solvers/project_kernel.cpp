@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <limits>
 #include <array>
+#include <vector>
 namespace {
 constexpr int NMAX=3, FIELDS=10, METRICS=12, DYNAMIC_METRICS=15;
 enum Const { FUND, COMP, SWITCH, INERTIA, RD, RE, AMORT, PERSIST, DEBTCAP,
@@ -81,20 +82,54 @@ struct Model {
     const double *c,*country,*supply,*growth,*gridcap,*targets;
     double discount,influence,roi,rule_cost;
 };
+using VoteRefiner=int (*)(int,int,int,int,int,int,const double*,const double*,const double*);
 struct Political {
     int G,S,P,initial;
     const int8_t *selectors,*ballots;
     const int32_t *transitions,*project_pairs;
     const double *cdf,*weights,*coordinator,*authorities,*power;
+    int grid;
+    const int32_t *units;
+    const double *gain_lower,*gain_upper;
+    VoteRefiner refine;
 };
 struct Step {
     World next;
     double Y[NMAX],C[NMAX],T[NMAX],J[NMAX],B[NMAX],B0[NMAX],O[NMAX],fee[NMAX];
+    double external_borrowing[NMAX],external_service[NMAX];
     bool productive[NMAX],near[NMAX];
 };
 struct Valuation {
     double cash[3],transfer[3],success[3],branch_pv[3][3],branch_t[3][3],branch_productive[3][3],baseline,pause_cash;
+    double pause_transfer=0.;
 };
+struct CompensatedSum {
+    double total=0.,correction=0.;
+    void add(double value) {
+        const double updated=total+value;
+        correction+=std::abs(total)>=std::abs(value)?(total-updated)+value:(value-updated)+total;
+        total=updated;
+    }
+    double value() const {return total+correction;}
+};
+inline double event_mixture(double rejected,double failed,double succeeded,double acceptance,double execution) {
+    return rejected+acceptance*((failed-rejected)+execution*(succeeded-failed));
+}
+inline bool same_world(const World &a,const World &b,int n) {
+    for(int j=0;j<n;++j) {
+        if(a.previous[j]!=b.previous[j])return false;
+        for(int k=0;k<7;++k)if(a.x[j][k]!=b.x[j][k])return false;
+    }
+    return true;
+}
+inline double cash_difference(const Step &a,const Step &b,int j,const Model &m) {
+    CompensatedSum result;
+    result.add((1-m.country[j*FIELDS+ORDINARY])*(a.Y[j]-b.Y[j]));
+    result.add(a.external_borrowing[j]-b.external_borrowing[j]);
+    result.add(b.external_service[j]-a.external_service[j]);
+    result.add(b.O[j]-a.O[j]);result.add(b.J[j]-a.J[j]);
+    return result.value();
+}
 inline double output(const World &w,int j,int t,const Model &m) {
     const double *v=m.country+j*FIELDS;
     return v[GDP]*std::pow(w.x[j][K]/v[K0],.65)*w.x[j][F]*m.growth[t];
@@ -139,8 +174,10 @@ inline int advance(const World &w,int t,const int *modes,const bool *accepted_in
         r.O[j]=std::min(r.B[j],r.fee[j]+execution);
         r.T[j]=accepted[j]*(mode[j]==1)*std::min(c[COMP]*r.B[j],std::max(r.B[j]-r.O[j],0.));
         r.J[j]=executed[j]*std::max(r.B[j]-r.O[j]-r.T[j],0.);
-        double refund=r.B[j]-r.O[j]-r.T[j]-r.J[j];
-        r.C[j]=r.Y[j]-ordinary[j]-r.B0[j]-nd[j]+sd[j]+r.T[j]+refund;
+        // National transfers and domestic borrowing cancel algebraically.
+        // A purely distributive transfer cannot alter aggregate consumption.
+        r.C[j]=r.Y[j]-ordinary[j]+ne[j]-se[j]-r.O[j]-r.J[j];
+        r.external_borrowing[j]=ne[j];r.external_service[j]=se[j];
         r.next.x[j][LD]+=nd[j]-pd[j];r.next.x[j][LE]+=ne[j]-pe[j];
         if(r.B[j]<-1e-9||r.C[j]<0||(r.next.x[j][LD]+r.next.x[j][LE])/r.Y[j]>c[DEBTCAP]+1e-8
           ||!std::isfinite(r.C[j])||std::abs(r.Y[j]+ne[j]-se[j]-r.C[j]-ordinary[j]-r.O[j]-r.J[j])>1e-7*std::max(1.,r.Y[j]))return 1;
@@ -183,14 +220,36 @@ inline int continuation(World state,int year,int steps,const double *pol,const M
     }
     return 0;
 }
+inline int paired_present_value(const Step &first,const std::vector<Step> &baseline,int year,
+                                const double *future_pol,int country,const Model &m,double &value) {
+    CompensatedSum result;result.add(cash_difference(first,baseline[0],country,m));
+    Step step=first;double discount=1.;
+    int modes[NMAX]={1,1,1};bool yes[NMAX]={true,true,true};double fees[NMAX]={};
+    for(int k=1;k<m.horizon;++k) {
+        // From an identical full world the declared continuation is identical.
+        if(same_world(step.next,baseline[k-1].next,m.n))break;
+        Step next;if(advance(step.next,year+k,modes,yes,yes,fees,future_pol,m,next))return 1;
+        step=next;discount*=m.discount;
+        result.add(discount*cash_difference(step,baseline[k],country,m));
+    }
+    value=result.value();return 0;
+}
 inline int project_values(const World &w,int year,int country,double fee,const double *pol,
                           const double *alpha,const double *execute,const Model &m,Valuation &v) {
     int modes[NMAX]={1,1,1};bool a[NMAX]={true,true,true},ex[NMAX]={true,true,true};
     double fees[NMAX]={};fees[country]=fee;
     modes[country]=3;a[country]=ex[country]=false;
     Step pause;if(advance(w,year,modes,a,ex,fees,pol,m,pause))return 1;
-    double pv[NMAX];if(continuation(pause.next,year+1,m.horizon-1,pol,m,pv))return 1;
-    v.baseline=pause.C[country]+m.discount*pv[country];v.pause_cash=0.;
+    double future_pol[NMAX*8];std::copy(pol,pol+m.n*8,future_pol);
+    if(!m.forecast_credit)for(int j=0;j<m.n;++j)future_pol[j*8+4]=future_pol[j*8+5]=0.;
+    std::vector<Step> baseline(m.horizon);baseline[0]=pause;
+    int future_modes[NMAX]={1,1,1};bool yes[NMAX]={true,true,true};double no_fees[NMAX]={};
+    CompensatedSum baseline_pv;baseline_pv.add(pause.C[country]);double discount=1.;
+    for(int k=1;k<m.horizon;++k) {
+        if(advance(baseline[k-1].next,year+k,future_modes,yes,yes,no_fees,future_pol,m,baseline[k]))return 1;
+        discount*=m.discount;baseline_pv.add(discount*baseline[k].C[country]);
+    }
+    v.baseline=baseline_pv.value();v.pause_cash=0.;
     const double B0=pause.B0[country];
     for(int mode=0;mode<3;++mode) {
         modes[country]=mode;
@@ -198,28 +257,23 @@ inline int project_values(const World &w,int year,int country,double fee,const d
         // cash and donor transfer are separately evaluated, with no tape.
         a[country]=ex[country]=false;
         Step rejected;if(advance(w,year,modes,a,ex,fees,pol,m,rejected))return 1;
-        if(continuation(rejected.next,year+1,m.horizon-1,pol,m,pv))return 1;
-        const double failure_continuation=m.discount*pv[country];
-        v.branch_pv[mode][0]=rejected.C[country]+failure_continuation-v.baseline;
+        if(paired_present_value(rejected,baseline,year,future_pol,country,m,v.branch_pv[mode][0]))return 1;
         v.branch_t[mode][0]=rejected.T[country];
         v.branch_productive[mode][0]=rejected.productive[country];
         a[country]=true;ex[country]=false;
         Step failed;if(advance(w,year,modes,a,ex,fees,pol,m,failed))return 1;
-        for(int j=0;j<m.n;++j)for(int k=0;k<7;++k)
-            if(rejected.next.x[j][k]!=failed.next.x[j][k])return 2;
-        v.branch_pv[mode][1]=failed.C[country]+failure_continuation-v.baseline;
+        if(!same_world(rejected.next,failed.next,m.n)||cash_difference(rejected,failed,country,m)!=0.)return 2;
+        v.branch_pv[mode][1]=v.branch_pv[mode][0];
         v.branch_t[mode][1]=failed.T[country];
         v.branch_productive[mode][1]=failed.productive[country];
         ex[country]=true;
         Step success;if(advance(w,year,modes,a,ex,fees,pol,m,success))return 1;
-        if(continuation(success.next,year+1,m.horizon-1,pol,m,pv))return 1;
-        v.branch_pv[mode][2]=success.C[country]+m.discount*pv[country]-v.baseline;
+        if(paired_present_value(success,baseline,year,future_pol,country,m,v.branch_pv[mode][2]))return 1;
         v.branch_t[mode][2]=success.T[country];
         v.branch_productive[mode][2]=success.productive[country];
-        double probabilities[3]={1-alpha[mode],alpha[mode]*(1-execute[mode]),alpha[mode]*execute[mode]};
-        v.cash[mode]=v.transfer[mode]=0.;
-        for(int b=0;b<3;++b) {v.cash[mode]+=probabilities[b]*v.branch_pv[mode][b]/B0;v.transfer[mode]+=probabilities[b]*v.branch_t[mode][b]/B0;}
-        v.success[mode]=probabilities[2]*success.productive[country];
+        v.cash[mode]=event_mixture(v.branch_pv[mode][0],v.branch_pv[mode][1],v.branch_pv[mode][2],alpha[mode],execute[mode])/B0;
+        v.transfer[mode]=event_mixture(v.branch_t[mode][0],v.branch_t[mode][1],v.branch_t[mode][2],alpha[mode],execute[mode])/B0;
+        v.success[mode]=event_mixture(v.branch_productive[mode][0],v.branch_productive[mode][1],v.branch_productive[mode][2],alpha[mode],execute[mode]);
     }
     return 0;
 }
@@ -231,66 +285,103 @@ inline int constant_values(const World &w,int year,int country,double fee,const 
     const double B0=pause.B0[country];v.pause_cash=-pause.O[country]/B0;v.baseline=-pause.O[country];
     for(int mode=0;mode<3;++mode) {
         modes[country]=mode;v.cash[mode]=v.transfer[mode]=v.success[mode]=0.;
-        const double probability[3]={1-alpha[mode],alpha[mode]*(1-execute[mode]),alpha[mode]*execute[mode]};
         for(int b=0;b<3;++b) {
             accepted[country]=b>0;executed[country]=b==2;
             Step r;if(advance(w,year,modes,accepted,executed,fees,pol,m,r))return 1;
             v.branch_pv[mode][b]=(m.roi-1)*r.J[country]-r.O[country];v.branch_t[mode][b]=r.T[country];
             v.branch_productive[mode][b]=r.productive[country];
-            v.cash[mode]+=probability[b]*v.branch_pv[mode][b]/B0;
-            v.transfer[mode]+=probability[b]*v.branch_t[mode][b]/B0;
-            v.success[mode]+=probability[b]*r.productive[country];
         }
+        v.cash[mode]=event_mixture(v.branch_pv[mode][0],v.branch_pv[mode][1],v.branch_pv[mode][2],alpha[mode],execute[mode])/B0;
+        v.transfer[mode]=event_mixture(v.branch_t[mode][0],v.branch_t[mode][1],v.branch_t[mode][2],alpha[mode],execute[mode])/B0;
+        v.success[mode]=event_mixture(v.branch_productive[mode][0],v.branch_productive[mode][1],v.branch_productive[mode][2],alpha[mode],execute[mode]);
     }
     return 0;
 }
-inline double expected_power(const Political &p,int g,int rotation,int z,int s,int mode,int player,double persistence) {
-    size_t i=(((((size_t)g*3+rotation)*2+z)*p.S+s)*3+mode)*3+player;
-    size_t j=(((((size_t)g*3+rotation)*2+1-z)*p.S+s)*3+mode)*3+player;
-    return persistence*p.power[i]+(1-persistence)*p.power[j];
+struct Bounds {
+    double lo,hi;
+    static Bounds atom(double value) {return {value,value};}
+    bool zero() const {return lo==0.&&hi==0.;}
+};
+inline double downward(double x) {return std::nextafter(x,-std::numeric_limits<double>::infinity());}
+inline double upward(double x) {return std::nextafter(x,std::numeric_limits<double>::infinity());}
+inline Bounds operator+(Bounds a,Bounds b) {
+    if(a.zero())return b;if(b.zero())return a;
+    return {downward(a.lo+b.lo),upward(a.hi+b.hi)};
 }
-inline int vote(const double values[4][3],const int8_t *ballots,int rotation) {
+inline Bounds operator-(Bounds a,Bounds b) {
+    if(b.zero())return a;
+    if(a.lo==a.hi&&b.lo==b.hi&&a.lo==b.lo)return Bounds::atom(0.);
+    return {downward(a.lo-b.hi),upward(a.hi-b.lo)};
+}
+inline Bounds operator*(Bounds a,Bounds b) {
+    if(a.zero()||b.zero())return Bounds::atom(0.);
+    if(a.lo==1.&&a.hi==1.)return b;if(b.lo==1.&&b.hi==1.)return a;
+    const double values[4]={a.lo*b.lo,a.lo*b.hi,a.hi*b.lo,a.hi*b.hi};
+    return {downward(*std::min_element(values,values+4)),upward(*std::max_element(values,values+4))};
+}
+inline int vote(const Bounds values[4][3],const int8_t *ballots,int rotation,
+                const double *cash,const double *transfer,const double *success,double authority) {
+    // This filter encloses only the small current utility polynomial. Cash,
+    // transfers and productive probabilities are canonical binary64 inputs;
+    // it does not claim an interval certificate for the economic forecast.
+    auto prefer=[&](int candidate,int incumbent,int player)->int {
+        if(incumbent<0)return 1;if(candidate==incumbent)return 0;
+        if(cash[candidate]==cash[incumbent]&&transfer[candidate]==transfer[incumbent]
+           &&success[candidate]==success[incumbent]
+           &&(authority==0.||(candidate==2)==(incumbent==2)))return 0;
+        const Bounds a=values[candidate][player],b=values[incumbent][player];
+        if(!std::isfinite(a.lo)||!std::isfinite(a.hi)||!std::isfinite(b.lo)||!std::isfinite(b.hi))return -1;
+        if(a.lo>b.hi)return 1;if(a.hi<b.lo)return 0;
+        return -1; // Overlap is resolved exactly, never declared a tie.
+    };
     int order[3]={rotation,(rotation+1)%3,(rotation+2)%3};
-    int votes[3]={},first=3;double firstvalue=-std::numeric_limits<double>::infinity();
+    int votes[3]={},first=-1;
     for(int a=0;a<4;++a) {
-        votes[order[0]]=a;int middle=3;double middlevalue=-std::numeric_limits<double>::infinity();
+        votes[order[0]]=a;int middle=-1;
         for(int b=0;b<4;++b) {
-            votes[order[1]]=b;int last=3;double lastvalue=-std::numeric_limits<double>::infinity();
+            votes[order[1]]=b;int last=-1;
             for(int c=0;c<4;++c) {
                 votes[order[2]]=c;int outcome=ballots[(votes[0]*4+votes[1])*4+votes[2]];
-                double x=values[outcome][order[2]];
-                if(x>lastvalue){lastvalue=x;last=outcome;}
+                int better=prefer(outcome,last,order[2]);if(better<0)return -1;
+                if(better)last=outcome;
             }
-            double x=values[last][order[1]];
-            if(x>middlevalue){middlevalue=x;middle=last;}
+            int better=prefer(last,middle,order[1]);if(better<0)return -1;
+            if(better)middle=last;
         }
-        double x=values[middle][order[0]];
-        if(x>firstvalue){firstvalue=x;first=middle;}
+        int better=prefer(middle,first,order[0]);if(better<0)return -1;
+        if(better)first=middle;
     }
     return first;
 }
-inline int choose(const World &w,int t,int country,int g,int z,int s,int project,int cid,
+inline int choose(int rotation,int old_mode,int g,int z,int s,int project,int cid,
                   const Valuation &v,const Political &p,const Model &m) {
     int ns=p.transitions[s*p.P+project],donor=p.project_pairs[project*2];
-    double values[4][3];int next=(t+1)%3;
+    Bounds values[4][3];int next=(rotation+1)%3;
+    const double cash[4]={v.cash[0],v.cash[1],v.cash[2],v.pause_cash};
+    const double transfer[4]={v.transfer[0],v.transfer[1],v.transfer[2],v.pause_transfer};
+    const double success[4]={v.success[0],v.success[1],v.success[2],0.};
+    // Multiply every utility by the same positive control grid. Shares and
+    // their changes are now exact small integers, not rounded decimal weights.
     for(int mode=0;mode<3;++mode)for(int player=0;player<3;++player) {
-        double share=p.weights[s*3+player],expected=share+v.success[mode]*(p.weights[ns*3+player]-share);
-        if(mode==2)expected=(1-p.authorities[cid])*expected+p.authorities[cid]*p.coordinator[s*3+player];
-        double continuation=(1-v.success[mode])*expected_power(p,g,next,z,s,mode,player,m.c[PERSIST])+
-                             v.success[mode]*expected_power(p,g,next,z,ns,mode,player,m.c[PERSIST]);
-        values[mode][player]=share*v.cash[mode]+((donor==player)-share)*v.transfer[mode]+
-                            m.influence*(expected+m.discount*continuation);
+        const double units=p.units[s*3+player],change=p.units[ns*3+player]-units;
+        const size_t index=(((((size_t)g*3+next)*2+z)*p.S+s)*p.P+project)*3+player;
+        const Bounds gain{p.gain_lower[index],p.gain_upper[index]};
+        const Bounds probability=Bounds::atom(v.success[mode]);
+        Bounds power=probability*(Bounds::atom(p.grid)*gain);
+        if(mode==2)power=power+Bounds::atom(p.authorities[cid])*(
+            Bounds::atom(p.coordinator[s*3+player]*p.grid-units)-probability*Bounds::atom(change));
+        const Bounds money=Bounds::atom(units)*(Bounds::atom(v.cash[mode])-Bounds::atom(v.pause_cash))
+            +Bounds::atom((donor==player?p.grid:0)-units)*(Bounds::atom(v.transfer[mode])-Bounds::atom(v.pause_transfer));
+        values[mode][player]=money+Bounds::atom(m.influence)*power;
     }
-    for(int player=0;player<3;++player) {
-        double share=p.weights[s*3+player];
-        values[3][player]=share*v.pause_cash+m.influence*(share+m.discount*
-            expected_power(p,g,next,z,s,w.previous[country],player,m.c[PERSIST]));
-    }
-    return vote(values,p.ballots+((size_t)s*9+cid)*64,t%3);
+    for(int player=0;player<3;++player)values[3][player]=Bounds::atom(0.);
+    const int result=vote(values,p.ballots+((size_t)s*9+cid)*64,rotation,cash,transfer,success,p.authorities[cid]);
+    if(result>=0)return result;
+    return p.refine?p.refine(g,rotation,z,s,old_mode,project,cash,transfer,success):-1;
 }
 inline int run_project_path(const double *pol,int paths,int years,int path,const double *discount_weights,
                            const int32_t *initial,const double *tape,const double *project_tape,
-                           const Model &m,const Political &p,double *out) {
+                           const Model &m,const Political &p,double *out,int32_t *audit) {
     World world{};int z[NMAX],state[NMAX],lastcid[NMAX],rule[NMAX];double streak[NMAX]={};
     double sums[NMAX][PMETRICS]={};
     for(int j=0;j<m.n;++j) {
@@ -317,7 +408,12 @@ inline int run_project_path(const double *pol,int paths,int years,int path,const
             if(m.valuation) {
                 int status=project_values(world,t,j,fees[j],pol,alphas[j],exec[j],m,values[j]);if(status)return status;
             } else {int status=constant_values(world,t,j,fees[j],pol,alphas[j],exec[j],m,values[j]);if(status)return status;}
-            modes[j]=choose(world,t,j,g,z[j],s,k,cid[j],values[j],p,m);
+            modes[j]=choose(t%3,world.previous[j],g,z[j],s,k,cid[j],values[j],p,m);
+            if(modes[j]<0||modes[j]>3)return 3;
+            if(audit) {
+                int32_t *record=audit+(((size_t)path*years+t)*m.n+j)*4;
+                record[0]=modes[j];record[1]=s;record[2]=k;record[3]=cid[j];
+            }
             int mode=modes[j]==3?world.previous[j]:modes[j];
             accepted[j]=modes[j]!=3&&tape[off+j]<alphas[j][mode];
             executed[j]=accepted[j]&&tape[off+(size_t)paths*m.n+j]<exec[j][mode];
@@ -365,17 +461,20 @@ extern "C" int evaluate_project_country(const double *policies,int64_t profiles,
  int groups,int states,int nprojects,int initial_control,const int8_t *selectors,const int8_t *ballots,
  const int32_t *transitions,const int32_t *project_pairs,const double *cdf,const double *weights,
  const double *coordinator,const double *authorities,const double *power,const double *settings,
- int horizon,int forecast_credit,int valuation,int analytic,int pathwise,double *output_array) {
+ int grid,const int32_t *control_units,const double *gain_lower,const double *gain_upper,VoteRefiner refiner,
+ int horizon,int forecast_credit,int valuation,int analytic,int pathwise,double *output_array,int32_t *audit) {
     Model m{n,horizon,forecast_credit,analytic,valuation,c,country,supply,growth,gridcap,targets,
             settings[0],settings[1],settings[2],settings[3]};
-    Political p{groups,states,nprojects,initial_control,selectors,ballots,transitions,project_pairs,cdf,weights,coordinator,authorities,power};
+    Political p{groups,states,nprojects,initial_control,selectors,ballots,transitions,project_pairs,cdf,weights,coordinator,authorities,power,
+        grid,control_units,gain_lower,gain_upper,refiner};
     int status=0;
     #pragma omp parallel for num_threads(workers) schedule(static) reduction(max:status)
     for(int64_t profile=0;profile<profiles;++profile) {
         double sum[NMAX*PMETRICS]={};
         for(int path=0;path<paths;++path) {
             double result[NMAX*PMETRICS];
-            int failed=run_project_path(policies+profile*n*8,paths,years,path,discount_weights,initial,tape,project_tape,m,p,result);
+            int failed=run_project_path(policies+profile*n*8,paths,years,path,discount_weights,initial,tape,project_tape,m,p,result,
+                audit?audit+(size_t)profile*paths*years*n*4:nullptr);
             status=std::max(status,failed);if(failed)continue;
             if(pathwise)std::copy(result,result+n*PMETRICS,output_array+(profile*paths+path)*n*PMETRICS);
             else for(int j=0;j<n*PMETRICS;++j)sum[j]+=result[j];
@@ -383,6 +482,18 @@ extern "C" int evaluate_project_country(const double *policies,int64_t profiles,
         if(!pathwise)for(int j=0;j<n*PMETRICS;++j)output_array[profile*n*PMETRICS+j]=sum[j]/paths;
     }
     return status;
+}
+extern "C" int project_vote(int grid,int states,int projects,int g,int rotation,int climate,int state,int old_mode,
+ int project,int cid,const int32_t *control_units,const int32_t *transitions,const int32_t *project_pairs,
+ const int8_t *ballots,const double *coordinator,const double *authorities,const double *gain_lower,const double *gain_upper,
+ const double *cash,const double *transfer,const double *success,double influence,VoteRefiner refiner) {
+    Political p{};p.grid=grid;p.S=states;p.P=projects;p.units=control_units;p.transitions=transitions;
+    p.project_pairs=project_pairs;p.ballots=ballots;p.coordinator=coordinator;p.authorities=authorities;
+    p.gain_lower=gain_lower;p.gain_upper=gain_upper;p.refine=refiner;
+    Model m{};m.influence=influence;
+    Valuation v{};std::copy(cash,cash+3,v.cash);v.pause_cash=cash[3];
+    std::copy(transfer,transfer+3,v.transfer);v.pause_transfer=transfer[3];std::copy(success,success+3,v.success);
+    return choose(rotation,old_mode,g,climate,state,project,cid,v,p,m);
 }
 extern "C" int project_valuation(const double *state,const int32_t *previous,int n,int year,int target,
  const double *policies,const double *alpha,const double *execution,double fee,
