@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -446,4 +447,87 @@ func TestWriteRolloutExampleFixtures(t *testing.T) {
 	}
 	write("tiny-conditional-H6.policy.json", artifact)
 	write("tiny-conditional-H6.continuation.json", continuation(provider.ID))
+}
+
+// Timing harness (not a behaviour test): the first V11_ROLLOUT_TIMING_YEARS
+// years of a run-evaluated-path request of kind rollout_decision_v1, through
+// the same engine and hooks, with per-year receipts. A complete 60-year path
+// is far too long for a check. Example:
+// V11_ROLLOUT_TIMING_REQUEST=req.json V11_ROLLOUT_TIMING_YEARS=1 GOMAXPROCS=1 go test -run RolloutDecisionTiming -v -timeout 10h
+func TestRolloutDecisionTimingFromRequest(t *testing.T) {
+	file := os.Getenv("V11_ROLLOUT_TIMING_REQUEST")
+	if file == "" {
+		t.Skip("set V11_ROLLOUT_TIMING_REQUEST to a rollout_decision_v1 evaluated-path request")
+	}
+	years := 1
+	if v := os.Getenv("V11_ROLLOUT_TIMING_YEARS"); v != "" {
+		if err := json.Unmarshal([]byte(v), &years); err != nil || years < 1 || years > 60 {
+			t.Fatal("V11_ROLLOUT_TIMING_YEARS must be 1..60")
+		}
+	}
+	raw, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var request EvaluatedPathRequest
+	if err = json.Unmarshal(raw, &request); err != nil {
+		t.Fatal(err)
+	}
+	economic, _, err := BindInheritedEconomicSchedules(request.Economic.Model)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path, err := strconv.ParseUint(request.PathID, 10, 64)
+	if err != nil {
+		t.Fatal(err)
+	}
+	model := SimulationModel{Economy: economic, Parameters: request.Parameters, Normalization: FrozenUtilityNormalization(), WorldID: request.WorldID, Years: 60,
+		MechanismMask: request.MechanismMask, OffTrust: request.OffTrust, LeaderPerfect: request.LeaderPerfect, LeaderPerfectCountry: request.LeaderPerfectCountry}
+	identity := strings.Join([]string{request.Namespace, request.Seed, request.WorldID, request.PathID}, "\x00")
+	e, provider, err := newRolloutDecisionEngine(&model, request.Policy, identity, request.AmendmentFinalists)
+	if err != nil {
+		t.Fatal(err)
+	}
+	address := RandomAddress{Namespace: request.Namespace + "/seed/" + request.Seed, World: request.WorldID, Path: path}
+	state, err := InitializeSimulation(request.Economic.Initial, request.Widths, request.Policies, &model, address)
+	if err != nil {
+		t.Fatal(err)
+	}
+	hooks := e.hooks()
+	calls := 0
+	progress := func() {
+		if calls++; calls%100 == 0 {
+			r := e.snapshot()
+			t.Logf("  %d decisions, %d rollout paths, %.0f s", r.Decisions, r.TotalRolloutPaths, r.Seconds)
+		}
+	}
+	options := AnnualOptions{Mode: AnnualComponentMode, Address: address, Provider: provider, Audit: request.Audit, DynamicAmendments: true, AmendmentFinalists: request.AmendmentFinalists,
+		DecisionRollout: &AnnualDecisionRollout{
+			Investment: func(s TrainingInvestmentSample, c *rolloutDecisionCache) (float64, error) {
+				defer progress()
+				return hooks.Investment(s, c)
+			},
+			Power: func(s TrainingPowerSample, c *rolloutDecisionCache) (float64, error) {
+				defer progress()
+				return hooks.Power(s, c)
+			}}}
+	var before RolloutDecisionReceipt
+	for year := 0; year < years; year++ {
+		step, err := AdvanceSimulationYear(state, &model, options)
+		if err != nil {
+			t.Fatal(err)
+		}
+		state = step.Next
+		r := e.snapshot()
+		value := 0
+		for c := 0; c < 3; c++ {
+			value += step.InvestmentDecisions[c].ValueCalls + step.Power[c].ValueCalls
+		}
+		t.Logf("year %d: planner value calls %d, decisions %d, trivial %d, candidate paths %d, baseline paths %d, Kmax %d, exact %d, %.1f s",
+			year, value, r.Decisions-before.Decisions, r.TrivialDecisions-before.TrivialDecisions, r.CandidatePaths-before.CandidatePaths,
+			r.BaselinePaths-before.BaselinePaths, r.KmaxDecisions-before.KmaxDecisions, r.ExactDecisions-before.ExactDecisions, r.Seconds-before.Seconds)
+		before = r
+	}
+	r := e.snapshot()
+	t.Logf("total: %.3f s per decision, %.4f s per rollout path, %.5f s per rollout year, mean K %.2f", r.SecondsPerDecision, r.SecondsPerRolloutPath, r.SecondsPerNominalYear, r.MeanK)
 }

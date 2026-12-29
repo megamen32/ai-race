@@ -1,0 +1,67 @@
+{
+  "schema": "ai-race-v11/rollout-decision-example-timing/1",
+  "scientific_valid": false,
+  "setup": {
+    "world": "d001",
+    "H": 6,
+    "path": "0",
+    "widths": [
+      4,
+      4,
+      4
+    ],
+    "focal_policy": "D, rights cell 2",
+    "rivals": "protocol reference",
+    "namespace": "ai-race-v11/rollout-example-20261229",
+    "seed": "20261229",
+    "K0": 4,
+    "z": 2.5,
+    "Kmax": 16,
+    "GOMAXPROCS": 1,
+    "cpu": "4-core cloud container, one core per process, two processes at once",
+    "harness": "in-process loop identical to RunEvaluatedPath (same engine and hooks) for year 0; a complete 60-year binary run was not feasible here"
+  },
+  "actual_path_value_calls": {
+    "note": "planner value calls of the same request under bootstrap_indifference_v1 and the tiny conditional policy (60 years, binary run-evaluated-path)",
+    "total": 187740,
+    "per_year_min": 3117,
+    "per_year_max": 3165,
+    "seconds_bootstrap_path": 1.72,
+    "seconds_tiny_conditional_path": 3.33
+  },
+  "bootstrap_future": {
+    "future_policy": "bootstrap_indifference_v1",
+    "continuation": "zero-residual fixture (potential)",
+    "year": 0,
+    "seconds": 1950.9,
+    "planner_value_calls": 3117,
+    "decisions": 3066,
+    "trivial": 51,
+    "candidate_paths": 12867,
+    "baseline_paths": 468,
+    "total_rollout_paths": 13335,
+    "kmax_decisions": 47,
+    "exact_zero_decisions": 1705,
+    "significant_decisions": 1314,
+    "mean_k": 4.197,
+    "seconds_per_decision": 0.6363,
+    "seconds_per_rollout_path": 0.1463,
+    "seconds_per_rollout_year": 0.02438,
+    "rollout_value_calls": 233992634
+  },
+  "tiny_conditional_future": {
+    "future_policy": "conditional_private_value_v1 tiny fixture (zero gains, constant baseline)",
+    "continuation": "zero-residual fixture",
+    "year": 0,
+    "partial": "first 1500 planner value calls of year 0",
+    "seconds": 1728,
+    "decisions": 1470,
+    "trivial": 30,
+    "total_rollout_paths": 6507,
+    "kmax_decisions": 34,
+    "exact_zero_decisions": 526,
+    "seconds_per_decision": 1.1755,
+    "seconds_per_rollout_path": 0.2656,
+    "seconds_per_rollout_year": 0.04426
+  }
+}
