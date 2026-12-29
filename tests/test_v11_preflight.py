@@ -10,6 +10,22 @@ spec.loader.exec_module(module)
 
 
 class PowerPlanningTests(unittest.TestCase):
+    def test_comparison_rows_match_manifest_identity_and_endpoints(self):
+        expected = [
+            dict(comparison_id='ab', left_case='a', right_case='b',
+                 left_family='D', right_family='T'),
+            dict(comparison_id='ac', left_case='a', right_case='c',
+                 left_family='D', right_family='H'),
+        ]
+        module.validate_comparisons(expected, expected, 2)
+        for rows in (
+            [expected[0], expected[0]],
+            [expected[0]],
+            [expected[0], dict(expected[1], right_case='b')],
+        ):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                module.validate_comparisons(rows, expected, 2)
+
     def test_currency_units_do_not_change_sample_requirement(self):
         a = module.normal_sample_size(5000, 1000, alpha=.02, family_size=960, power=.9)
         b = module.normal_sample_size(5, 1, alpha=.02, family_size=960, power=.9)

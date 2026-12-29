@@ -97,4 +97,5 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_v11*.py' -v
           python scripts/freeze_v11_design.py --protocol versions/v11/protocol.json --out "${{ runner.temp }}/v11-worlds.json"
+          cmp versions/v11/worlds.json "${{ runner.temp }}/v11-worlds.json"
           python scripts/plan_v11_study.py --source versions/v10_width/results/confirmation-run --out "${{ runner.temp }}/v11-preflight"

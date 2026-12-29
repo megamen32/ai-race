@@ -94,6 +94,24 @@ def quantiles(values):
             for name, q in [("min", 0), ("median", .5), ("p90", .9), ("p95", .95), ("max", 1)]}
 
 
+def validate_comparisons(rows, declared, family_size):
+    fields = ("comparison_id", "kind", "cohort", "left_case", "left_family",
+              "left_width", "right_case", "right_family", "right_width")
+    expected = {row["comparison_id"]: row for row in declared}
+    if len(expected) != len(declared) or len(rows) != family_size or len(expected) != family_size:
+        raise ValueError("Incomplete or duplicate archived contrast family")
+    observed = {}
+    for row in rows:
+        identifier = row.get("comparison_id")
+        if identifier in observed or identifier not in expected:
+            raise ValueError("Duplicate or unknown archived comparison")
+        if any(str(row.get(field)) != str(expected[identifier].get(field)) for field in fields):
+            raise ValueError(f"Archived comparison metadata mismatch {identifier}")
+        observed[identifier] = row
+    if observed.keys() != expected.keys():
+        raise ValueError("Missing archived comparisons")
+
+
 def analyze(base, destination, effect_fraction=.01):
     from versions.v11.design import catalog_summary, stage_budgets
 
@@ -107,8 +125,7 @@ def analyze(base, destination, effect_fraction=.01):
     expected = {case["key"]: case for case in manifest["cases"]}
     with (base / "comparisons.csv").open() as stream:
         comparisons = list(csv.DictReader(stream))
-    if len(comparisons) != manifest["primary_family_size"]:
-        raise ValueError("Incomplete archived contrast family")
+    validate_comparisons(comparisons, manifest["comparisons"], manifest["primary_family_size"])
     hashes = {"manifest.json": sha(manifest_path), "comparisons.csv": sha(base / "comparisons.csv")}
     cache = {key: read_archived_case(base, key, expected, hashes) for key in expected}
     protocol_path = ROOT / "versions/v11/protocol.json"

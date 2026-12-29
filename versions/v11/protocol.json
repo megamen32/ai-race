@@ -1208,7 +1208,7 @@
       12,
       20
     ],
-    "inference": "A D interior candidate must beat both endpoints materially; unique optimum requires beating every tested width. T no-benefit requires equivalence within±1%.",
+    "inference": "A D interior candidate must beat both endpoints and every checked neighbor materially; unique optimum requires beating every tested width. T no-benefit requires equivalence within±1%.",
     "neighbor_refinement": "Use versions.v11.design.freeze_width_neighbors on the complete seven-width validation GDP grid per frozen comparison. Persist its receipt plus source-validation hash before any final outcome. Add eligible n_star-1 and n_star+1 integers within[2,20], deduplicate existing widths; endpoints remain endpoints and are not called an interior optimum.",
     "reference_actors": [
       4,
@@ -1716,7 +1716,7 @@
       },
       "transparency_bias_ratio": {
         "kind": "categorical",
-        "reason": "Common capacity of transparency to reduce bias magnitude.",
+        "reason": "Clip report bias at max(0, gamma_f*fear - gamma_o*transparency): transparency reduces positive fear-induced bias but cannot reverse its sign.",
         "relative_weights": [
           1,
           1,

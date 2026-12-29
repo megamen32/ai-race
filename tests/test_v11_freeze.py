@@ -192,6 +192,5 @@ class InputAnchors(unittest.TestCase):
         self.assertTrue(set(anchors['world_ids']) < set(expected))
         self.assertTrue(set(expected) <= set(manifest['primary_world_mass_ids']))
 
-
 if __name__ == '__main__':
     unittest.main()
