@@ -44,7 +44,10 @@ type PowerPhaseOptions struct {
 	Phase           string // ordinary/amendment; RunPowerPhase supplies the public sequence
 	commit          func(stage string, receipt PowerReceipt) error
 	trainingCapture func(SimulationState, []float64, PlannerObservation, PowerMove, PowerValueContext) error
-	proposerScreen  bool
+	// Development rollout-decision mode only: replaces Value for actual
+	// political decisions with paired rollouts from the generative root.
+	rolloutValue   func(SimulationState, []float64, PlannerObservation, PowerMove, PowerValueContext, *rolloutDecisionCache) (float64, error)
+	proposerScreen bool
 }
 
 type PowerHeadReplacement struct {
@@ -875,6 +878,8 @@ type powerEvaluator struct {
 	views  map[int]PlannerObservation
 	values map[string]float64
 	calls  int
+	// Baseline rollouts are shared only within this evaluator, whose state is fixed.
+	rollout *rolloutDecisionCache
 }
 
 func (e *powerEvaluator) value(actor int, a PowerMove) (float64, error) {
@@ -921,7 +926,15 @@ func (e *powerEvaluator) value(actor int, a PowerMove) (float64, error) {
 			return 0, err
 		}
 	}
-	u, err := e.o.Value(view, clean, context)
+	var u float64
+	if e.o.rolloutValue != nil {
+		if e.rollout == nil {
+			e.rollout = newRolloutDecisionCache()
+		}
+		u, err = e.o.rolloutValue(e.s, e.o.AvailableCash, view, clean, context, e.rollout)
+	} else {
+		u, err = e.o.Value(view, clean, context)
+	}
 	if err != nil {
 		return 0, err
 	}

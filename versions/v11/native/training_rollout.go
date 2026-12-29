@@ -16,6 +16,10 @@ type TrainingRolloutOptions struct {
 	Year                                         PlanningYearOptions
 	Continuation                                 ContinuationPredictor
 	Checkpoints                                  []TrainingCheckpointSpec
+	// Optional planning-stream phase; empty keeps the training-label stream.
+	// The development rollout-decision mode uses its own phase, so decision
+	// rollouts never reuse the future events of fitted training labels.
+	DrawPhase string
 }
 type TrainingCheckpointSpec struct {
 	Name         string
@@ -41,7 +45,11 @@ type TrainingRolloutResult struct {
 func trainingRolloutDraws(o TrainingRolloutOptions, key TrainingSampleKey, path uint64, year int) PlanningDraws {
 	// CandidateID and the numerical horizon are deliberately absent: paired
 	// alternatives and H/2H audits share the complete future-event prefix.
-	return plannerDraws(o.Seed, "generative-training-label/"+key.Stage, -1, key.InformationKey, o.PathStart+path, year)
+	phase := "generative-training-label"
+	if o.DrawPhase != "" {
+		phase = o.DrawPhase
+	}
+	return plannerDraws(o.Seed, phase+"/"+key.Stage, -1, key.InformationKey, o.PathStart+path, year)
 }
 
 func trainingRolloutOptions(m *SimulationModel, key TrainingSampleKey, o TrainingRolloutOptions) error {

@@ -16,6 +16,8 @@ type FrozenModelFile struct{ Path, SHA256 string }
 type NumericalPolicySource struct {
 	Kind     string
 	Artifact FrozenModelFile
+	// Only for Kind rollout_decision_v1, which run-evaluated-path alone executes.
+	Rollout *RolloutDecisionConfig `json:",omitempty"`
 }
 
 func readFrozenModel(file FrozenModelFile, target any) error {
@@ -63,6 +65,9 @@ func readFrozenModel(file FrozenModelFile, target any) error {
 }
 
 func LoadNumericalPolicy(m *SimulationModel, source NumericalPolicySource) (AnnualValueProvider, error) {
+	if source.Rollout != nil || source.Kind == RolloutDecisionKind {
+		return AnnualValueProvider{}, fmt.Errorf("rollout decision policy is executable only as an evaluated-path decision mode")
+	}
 	switch source.Kind {
 	case "bootstrap_indifference_v1":
 		if source.Artifact.Path != "" || source.Artifact.SHA256 != "" {

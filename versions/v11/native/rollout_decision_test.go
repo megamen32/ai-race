@@ -1,0 +1,449 @@
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/binary"
+	"encoding/json"
+	"math"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+)
+
+// Deterministic pseudo-random paired gains: gain(i) = mu + noise(i).
+func syntheticGains(mu, spread float64, calls *[][2]int) func(int, int) ([]float64, error) {
+	return func(start, count int) ([]float64, error) {
+		if calls != nil {
+			*calls = append(*calls, [2]int{start, count})
+		}
+		out := make([]float64, count)
+		for i := range out {
+			digest := sha256.Sum256([]byte{byte(start + i), byte((start + i) >> 8), 7})
+			u := (float64(binary.LittleEndian.Uint64(digest[:8])>>11) + .5) / (1 << 53)
+			out[i] = mu + spread*(2*u-1)
+		}
+		return out, nil
+	}
+}
+
+func TestRolloutStopRuleStopsOnSignificanceExactnessOrCap(t *testing.T) {
+	rule := rolloutStopRule{Initial: 4, Max: 256, Z: 2.5}
+	var calls [][2]int
+	clear, err := sequentialPairedGain(rule, syntheticGains(1, .5, &calls))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !clear.Significant || len(clear.Gains) != 4 || clear.Mean <= 0 || !reflect.DeepEqual(calls, [][2]int{{0, 4}}) {
+		t.Fatal("a clear gain did not stop after the initial paths", len(clear.Gains), calls)
+	}
+	calls = nil
+	noisy, err := sequentialPairedGain(rule, syntheticGains(.05, 1, &calls))
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Paths are requested contiguously: K0 first, then one at a time.
+	next := 0
+	for i, c := range calls {
+		if c[0] != next || (i == 0 && c[1] != 4) || (i > 0 && c[1] != 1) {
+			t.Fatal("paths requested out of order", calls)
+		}
+		next += c[1]
+	}
+	if next != len(noisy.Gains) {
+		t.Fatal("stopping point differs from requested paths")
+	}
+	// The rule did not fire at any earlier K >= K0, and fires (or caps) at K.
+	for k := 4; k < len(noisy.Gains); k++ {
+		mean, se := pairedMeanStdError(noisy.Gains[:k])
+		if math.Abs(mean) > 2.5*se || se == 0 {
+			t.Fatal("sequential rule ignored an earlier stopping point", k)
+		}
+	}
+	mean, se := pairedMeanStdError(noisy.Gains)
+	if noisy.Mean != mean || noisy.StdError != se || !(noisy.HitMax || math.Abs(mean) > 2.5*se) {
+		t.Fatal("reported stop disagrees with the rule")
+	}
+	zero, err := sequentialPairedGain(rule, func(start, count int) ([]float64, error) { return make([]float64, count), nil })
+	if err != nil || !zero.Exact || len(zero.Gains) != 4 || zero.Mean != 0 {
+		t.Fatal("identical outcomes should stop at K0 with an exact zero gain")
+	}
+	alternating := func(start, count int) ([]float64, error) {
+		out := make([]float64, count)
+		for i := range out {
+			out[i] = float64(1 - 2*((start+i)%2))
+		}
+		return out, nil
+	}
+	capped, err := sequentialPairedGain(rolloutStopRule{Initial: 4, Max: 16, Z: 2.5}, alternating)
+	if err != nil || !capped.HitMax || len(capped.Gains) != 16 || capped.Significant || capped.Exact {
+		t.Fatal("a zero-mean noisy comparison must stop at Kmax", len(capped.Gains))
+	}
+	for _, bad := range []rolloutStopRule{{1, 8, 2.5}, {8, 4, 2.5}, {4, 8, 0}, {4, 8, math.NaN()}, {4, rolloutDecisionPathCap + 1, 2.5}} {
+		if _, err := sequentialPairedGain(bad, alternating); err == nil {
+			t.Fatal("invalid stopping rule accepted", bad)
+		}
+	}
+	nonfinite := func(start, count int) ([]float64, error) { return []float64{math.Inf(1), 0, 0, 0}[:count], nil }
+	if _, err := sequentialPairedGain(rule, nonfinite); err == nil {
+		t.Fatal("nonfinite paired gains accepted")
+	}
+}
+
+func TestRolloutStopRuleIsDeterministicAndMatchesExactSign(t *testing.T) {
+	rule := rolloutStopRule{Initial: 4, Max: 256, Z: 2.5}
+	for _, mu := range []float64{-.4, -.15, .15, .4} {
+		a, err := sequentialPairedGain(rule, syntheticGains(mu, 1, nil))
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, _ := sequentialPairedGain(rule, syntheticGains(mu, 1, nil))
+		if !reflect.DeepEqual(a, b) {
+			t.Fatal("sequential comparison is not reproducible")
+		}
+		exact, _ := syntheticGains(mu, 1, nil)(0, 4096)
+		m, _ := pairedMeanStdError(exact)
+		if (a.Mean > 0) != (m > 0) {
+			t.Fatal("sequential choice differs from the exact comparison", mu, a.Mean, m)
+		}
+	}
+}
+
+func TestRolloutDecisionSeedsDependOnDecisionIdentityNotCandidate(t *testing.T) {
+	e := &rolloutDecisionEngine{identity: "ai-race-v11/x\x00123\x00d000\x007"}
+	key := TrainingSampleKey{Stage: "proposal", Country: 1, Actor: 2, GlobalYear: 17, InformationKey: "abc", CandidateID: "one"}
+	seed := e.seed(key)
+	other := key
+	other.CandidateID = "two"
+	if e.seed(other) != seed {
+		t.Fatal("candidate identity broke common random numbers")
+	}
+	for _, change := range []func(*TrainingSampleKey){
+		func(k *TrainingSampleKey) { k.GlobalYear++ }, func(k *TrainingSampleKey) { k.Country = 0 },
+		func(k *TrainingSampleKey) { k.Actor = 3 }, func(k *TrainingSampleKey) { k.Stage = "rights" },
+	} {
+		k := key
+		change(&k)
+		if e.seed(k) == seed {
+			t.Fatal("decision identity omitted from the rollout seed")
+		}
+	}
+	f := &rolloutDecisionEngine{identity: "ai-race-v11/x\x00123\x00d000\x008"}
+	if f.seed(key) == seed {
+		t.Fatal("path identity omitted from the rollout seed")
+	}
+}
+
+// A noisy continuation: a deterministic function of the terminal observation
+// whose information key differs between paths and between alternatives.
+func noisyPotentialContinuation(m *SimulationModel, spread float64) ContinuationFunc {
+	return func(v PlannerObservation) ([]float64, error) {
+		p, err := PermittedContinuationPotential(v, m)
+		digest := sha256.Sum256([]byte(v.InformationKey))
+		u := (float64(binary.LittleEndian.Uint64(digest[:8])>>11) + .5) / (1 << 53)
+		return []float64{p + spread*(2*u-1)}, err
+	}
+}
+
+func rolloutTestEngine(t *testing.T, m *SimulationModel, future AnnualValueProvider, cont ContinuationPredictor, k0, kmax int) *rolloutDecisionEngine {
+	t.Helper()
+	e, provider, err := newRolloutDecisionEngineWith(m, future, cont, RolloutDecisionConfig{FuturePolicy: NumericalPolicySource{Kind: "bootstrap_indifference_v1"},
+		InitialPaths: k0, MaxPaths: kmax, Z: 2.5, MaxValueCalls: 1000000}, "ai-race-v11/test\x001\x00fixture\x000", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = provider.Investment(PlannerObservation{}, InvestmentAction{}, AnnualInvestmentValueContext{}); err == nil {
+		t.Fatal("rollout provider accepted a call without its latent root")
+	}
+	return e
+}
+
+func TestRolloutDecisionPicksTheExactChoiceOnAClearPoliticalGain(t *testing.T) {
+	_, power, m, annual := capturedTrainingRoots(t)
+	m.Parameters["H"] = 6
+	cont := noisyPotentialContinuation(m, 20)
+	e := rolloutTestEngine(t, m, annual.Provider, cont, 4, 16)
+	baseline := power
+	var err error
+	baseline.Action, baseline.Context, err = ConditionalPowerBaseline(power.View, power.Action, power.Context)
+	if err != nil {
+		t.Fatal(err)
+	}
+	baseline.Key.CandidateID = baseline.Context.CandidateID
+	if baseline.Key.CandidateID == power.Key.CandidateID {
+		t.Fatal("fixture candidate equals its stage baseline")
+	}
+	cache := newRolloutDecisionCache()
+	vb, err := e.power(baseline, cache)
+	if err != nil {
+		t.Fatal(err)
+	}
+	vc, err := e.power(power, cache)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := e.snapshot()
+	if r.TrivialDecisions != 1 || r.Decisions != 1 || r.CandidatePaths < 4 || r.BaselinePaths != r.CandidatePaths || r.Scientific || r.PosteriorCalibrated || r.FullSolverBenchmark {
+		t.Fatal("rollout receipt counts are wrong", r.TrivialDecisions, r.Decisions, r.CandidatePaths, r.BaselinePaths)
+	}
+	// Exact comparison: a fixed larger number of paired paths, same stream.
+	exact := 32
+	o := e.options(power.Key, 0, exact)
+	base, err := EvaluateTrainingPower(baseline, m, o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cand, err := EvaluateTrainingPower(power, m, o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	gains, mean, se, err := conditionalPairedResult(base, cand)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if math.Abs(mean) < 3*se || se == 0 {
+		t.Fatal("fixture gain is not clear and noisy", mean, se)
+	}
+	if (vc > vb) != (mean > 0) {
+		t.Fatal("rollout decision differs from the exact comparison", vc-vb, mean)
+	}
+	// The sequential estimate is the prefix of the same paired paths.
+	k := r.CandidatePaths
+	prefix, _ := pairedMeanStdError(gains[:k])
+	if math.Abs((vc-vb)-prefix) > 1e-9*math.Max(1, math.Abs(prefix)) {
+		t.Fatal("sequential estimate is not the prefix of the paired stream", vc-vb, prefix)
+	}
+	// Memoized at the same root, reproducible in a fresh engine.
+	if again, _ := e.power(power, cache); again != vc || e.snapshot().MemoHits != 1 {
+		t.Fatal("repeated candidate was re-estimated")
+	}
+	f := rolloutTestEngine(t, m, annual.Provider, cont, 4, 16)
+	if again, err := f.power(power, newRolloutDecisionCache()); err != nil || again != vc {
+		t.Fatal("rollout decision is not reproducible", err)
+	}
+}
+
+func rolloutYearFixture(t *testing.T) (SimulationState, *SimulationModel, AnnualOptions) {
+	t.Helper()
+	s, m, o := annualFixture(t)
+	m.Parameters["discount"] = .97
+	m.Parameters["H"] = 6
+	for len(m.Economy.Growth) < 32 {
+		m.Economy.Growth = append(m.Economy.Growth, m.Economy.Growth[len(m.Economy.Growth)-1])
+	}
+	for len(m.Economy.Supply) < 31 {
+		m.Economy.Supply = append(m.Economy.Supply, m.Economy.Supply[len(m.Economy.Supply)-1])
+		m.Economy.GridCap = append(m.Economy.GridCap, m.Economy.GridCap[len(m.Economy.GridCap)-1])
+	}
+	o.DynamicAmendments = true
+	return s, m, o
+}
+
+// Plumbing: every actual private decision reaches the hooks with a root that
+// round-trips its observation, and the year is a pure function of the hooks.
+func TestRolloutHooksReceiveEveryActualDecisionRoot(t *testing.T) {
+	s, m, o := rolloutYearFixture(t)
+	run := func() (AnnualStep, map[string]int) {
+		seen := map[string]int{}
+		caches := map[*rolloutDecisionCache]bool{}
+		fake := func(key TrainingSampleKey, cache *rolloutDecisionCache) float64 {
+			caches[cache] = true
+			digest := sha256.Sum256([]byte(key.InformationKey + "/" + key.CandidateID))
+			return float64(digest[0]) / 255
+		}
+		local := o
+		local.Provider = AnnualValueProvider{ID: "hook-fixture", Investment: func(PlannerObservation, InvestmentAction, AnnualInvestmentValueContext) (float64, error) {
+			return 0, os.ErrInvalid
+		}, Power: func(PlannerObservation, PowerMove, PowerValueContext) (float64, error) { return 0, os.ErrInvalid }}
+		local.DecisionRollout = &AnnualDecisionRollout{
+			Investment: func(sample TrainingInvestmentSample, cache *rolloutDecisionCache) (float64, error) {
+				if err := CheckSimulationBeliefKnownFacts(sample.View, sample.Prepared); err != nil || sample.Key != trainingInvestmentKey(sample.View, sample.Context) {
+					t.Fatal("investment root does not reproduce its observation", err)
+				}
+				seen[sample.Key.Stage]++
+				return fake(sample.Key, cache), nil
+			},
+			Power: func(sample TrainingPowerSample, cache *rolloutDecisionCache) (float64, error) {
+				if err := CheckSimulationBeliefKnownFacts(sample.View, sample.Start.Current); err != nil || sample.Key != trainingPowerKey(sample.View, sample.Context) ||
+					sample.Context.OwnAvailableCash != sample.Start.Cash[sample.Context.Country][sample.Context.Actor] {
+					t.Fatal("political root does not reproduce its observation or funding", err)
+				}
+				seen[sample.Key.Stage]++
+				return fake(sample.Key, cache), nil
+			},
+		}
+		step, err := AdvanceSimulationYear(s, m, local)
+		if err != nil {
+			t.Fatal(err)
+		}
+		seen["caches"] = len(caches)
+		return step, seen
+	}
+	a, seenA := run()
+	b, seenB := run()
+	xa, _ := json.Marshal(a.Next)
+	xb, _ := json.Marshal(b.Next)
+	if string(xa) != string(xb) || !reflect.DeepEqual(seenA, seenB) {
+		t.Fatal("rollout-hook year is not reproducible")
+	}
+	investment, power := 0, 0
+	for stage, n := range seenA {
+		if strings.HasPrefix(stage, "power:") {
+			power += n
+		} else if stage != "caches" {
+			investment += n
+		}
+	}
+	if investment == 0 || power == 0 || seenA["caches"] < 2 || a.Scientific {
+		t.Fatal("rollout hooks missed investment or political decisions", seenA)
+	}
+	bad := o
+	bad.DecisionRollout = &AnnualDecisionRollout{}
+	if _, err := AdvanceSimulationYear(s, m, bad); err == nil {
+		t.Fatal("incomplete rollout hooks accepted")
+	}
+	training := o
+	training.DecisionRollout = &AnnualDecisionRollout{Investment: func(TrainingInvestmentSample, *rolloutDecisionCache) (float64, error) { return 0, nil },
+		Power: func(TrainingPowerSample, *rolloutDecisionCache) (float64, error) { return 0, nil }}
+	training.Address.Namespace = NumericTrainingNamespace + "x"
+	if _, err := AdvanceSimulationYear(s, m, training); err == nil {
+		t.Fatal("rollout decisions accepted inside a training stream")
+	}
+}
+
+// One full annual transition with the real rollout engine. Slow (minutes):
+// V11_ROLLOUT_SLOW_TESTS=1 go test -run RolloutDecisionYear
+func TestRolloutDecisionYearIsReproducibleAndCountsDecisions(t *testing.T) {
+	if os.Getenv("V11_ROLLOUT_SLOW_TESTS") == "" {
+		t.Skip("slow: set V11_ROLLOUT_SLOW_TESTS=1")
+	}
+	s, m, o := rolloutYearFixture(t)
+	run := func() (AnnualStep, RolloutDecisionReceipt) {
+		e, provider, err := newRolloutDecisionEngineWith(m, bootstrapTrainingProvider(), noisyPotentialContinuation(m, 5),
+			RolloutDecisionConfig{FuturePolicy: NumericalPolicySource{Kind: "bootstrap_indifference_v1"}, InitialPaths: 2, MaxPaths: 3, Z: 2.5, MaxValueCalls: 1000000}, "ai-race-v11/test\x001\x00fixture\x000", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		local := o
+		local.Provider, local.DecisionRollout = provider, e.hooks()
+		step, err := AdvanceSimulationYear(s, m, local)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return step, e.snapshot()
+	}
+	a, ra := run()
+	b, rb := run()
+	xa, _ := json.Marshal(a.Next)
+	xb, _ := json.Marshal(b.Next)
+	if string(xa) != string(xb) {
+		t.Fatal("rollout-decision year is not reproducible")
+	}
+	ra.Seconds, rb.Seconds, ra.SecondsPerDecision, rb.SecondsPerDecision = 0, 0, 0, 0
+	ra.SecondsPerRolloutPath, rb.SecondsPerRolloutPath, ra.SecondsPerNominalYear, rb.SecondsPerNominalYear = 0, 0, 0, 0
+	if !reflect.DeepEqual(ra, rb) || ra.Decisions+ra.TrivialDecisions == 0 || ra.TotalRolloutPaths != ra.CandidatePaths+ra.BaselinePaths || ra.MaxK > 3 || a.ProviderID != ra.ProviderID {
+		t.Fatal("rollout receipts are inconsistent", ra.Decisions, ra.TrivialDecisions, ra.TotalRolloutPaths)
+	}
+	t.Logf("decisions %d trivial %d memo %d paths %d (cand %d base %d) kmax %d by stage %v", ra.Decisions, ra.TrivialDecisions, ra.MemoHits, ra.TotalRolloutPaths, ra.CandidatePaths, ra.BaselinePaths, ra.KmaxDecisions, ra.ByStage)
+}
+
+func TestRolloutDecisionPolicyIsOnlyAnEvaluatedPathMode(t *testing.T) {
+	m := &SimulationModel{Normalization: FrozenUtilityNormalization(), Parameters: map[string]float64{"H": 6}}
+	rollout := NumericalPolicySource{Kind: RolloutDecisionKind, Rollout: &RolloutDecisionConfig{FuturePolicy: NumericalPolicySource{Kind: "bootstrap_indifference_v1"}, InitialPaths: 4, MaxPaths: 16, Z: 2.5, MaxValueCalls: 1000}}
+	if _, err := LoadNumericalPolicy(m, rollout); err == nil {
+		t.Fatal("rollout mode loaded as an ordinary fitted provider")
+	}
+	smuggled := NumericalPolicySource{Kind: "bootstrap_indifference_v1", Rollout: rollout.Rollout}
+	if _, err := LoadNumericalPolicy(m, smuggled); err == nil {
+		t.Fatal("rollout parameters accepted on another policy kind")
+	}
+	request := evaluatedPathFixture(t)
+	for name, mutate := range map[string]func(*NumericalPolicySource){
+		"no parameters": func(p *NumericalPolicySource) { p.Rollout = nil },
+		"own artifact": func(p *NumericalPolicySource) {
+			p.Artifact = FrozenModelFile{Path: "/x", SHA256: strings.Repeat("a", 64)}
+		},
+		"recursive": func(p *NumericalPolicySource) {
+			p.Rollout.FuturePolicy = NumericalPolicySource{Kind: RolloutDecisionKind}
+		},
+		"small K0":        func(p *NumericalPolicySource) { p.Rollout.InitialPaths = 1 },
+		"no z":            func(p *NumericalPolicySource) { p.Rollout.Z = 0 },
+		"no work bound":   func(p *NumericalPolicySource) { p.Rollout.MaxValueCalls = 0 },
+		"no continuation": func(p *NumericalPolicySource) {},
+	} {
+		policy := rollout
+		config := *rollout.Rollout
+		policy.Rollout = &config
+		mutate(&policy)
+		request.Policy = policy
+		result, err := RunEvaluatedPath(request)
+		if err == nil || result.Status != "failed" || result.CompletedYears != 0 {
+			t.Fatal("invalid rollout decision request accepted:", name)
+		}
+	}
+	// Existing kinds serialize exactly as before: no rollout fields appear.
+	plain, _ := json.Marshal(NumericalPolicySource{Kind: "bootstrap_indifference_v1"})
+	if string(plain) != `{"Kind":"bootstrap_indifference_v1","Artifact":{"Path":"","SHA256":""}}` {
+		t.Fatal("policy source wire format changed for existing kinds", string(plain))
+	}
+	row, _ := json.Marshal(EvaluatedPathYear{})
+	if strings.Contains(string(row), "Rollout") {
+		t.Fatal("rollout telemetry leaked into ordinary evaluated years")
+	}
+}
+
+// Writes tiny in-repo-free fixtures for the runnable example (not a test of
+// behaviour): V11_ROLLOUT_FIXTURE_DIR=/dir go test -run WriteRolloutExample
+func TestWriteRolloutExampleFixtures(t *testing.T) {
+	dir := os.Getenv("V11_ROLLOUT_FIXTURE_DIR")
+	if dir == "" {
+		t.Skip("set V11_ROLLOUT_FIXTURE_DIR to write example fixtures")
+	}
+	investment, power, m, _ := capturedTrainingRoots(t)
+	m.Parameters["H"] = 6
+	_, names, err := PermittedValueFeatures(investment.View, m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	continuation := func(policyID string) ValueForestArtifact {
+		return ValueForestArtifact{Schema: ValueForestSchema, Scope: "development", FeatureSchema: PermittedFeatureSchema, FeatureNamesSHA256: featureNamesDigest(names),
+			Target: "continuation_relative_residual", TrainingSplit: "fit0", TrainingManifestSHA256: strings.Repeat("e", 64), PolicyID: policyID,
+			FeatureCount: len(names), BehavioralHorizon: 6, Trees: [][]ValueForestNode{{{Feature: -1, Left: -1, Right: -1, Value: 0, Samples: 1}}}}
+	}
+	write := func(name string, value any) {
+		raw, err := json.Marshal(value)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = os.WriteFile(filepath.Join(dir, name), raw, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("bootstrap-H6.continuation.json", continuation(bootstrapTrainingProvider().ID))
+	// A tiny conditional policy (zero gains, constant baseline) and its continuation.
+	artifact := conditionalPolicyFixture(t, investment.View, m, investment.Action)
+	base, bnames, err := ConditionalBaseFeatures(power.View, m, power.Context)
+	if err != nil {
+		t.Fatal(err)
+	}
+	af, anames, err := ConditionalPowerFeatures(power.View, m, power.Action, power.Context)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, stage := range conditionalStages {
+		pair := artifact.Stages[stage]
+		pair.Gain.Trees = [][]ValueForestNode{{{Feature: -1, Left: -1, Right: -1, Value: 0, Samples: 20}}}
+		if strings.HasPrefix(stage, "power:") {
+			pair.Gain.FeatureCount = len(base) + len(af)
+			pair.Gain.FeatureNamesSHA256 = featureNamesDigest(append(simulationCopySlice(bnames), anames...))
+		}
+		artifact.Stages[stage] = pair
+	}
+	provider, err := NewConditionalValueProvider(m, artifact)
+	if err != nil {
+		t.Fatal(err)
+	}
+	write("tiny-conditional-H6.policy.json", artifact)
+	write("tiny-conditional-H6.continuation.json", continuation(provider.ID))
+}

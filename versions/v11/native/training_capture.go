@@ -71,36 +71,64 @@ func captureTrainingInvestment(s SimulationState, view PlannerObservation, actio
 	if capture == nil {
 		return nil
 	}
-	key := TrainingSampleKey{Stage: context.Stage, Country: context.Country, Actor: context.Actor, GlobalYear: context.GlobalYear, InformationKey: view.InformationKey, CandidateID: context.CandidateID}
+	key := trainingInvestmentKey(view, context)
 	if !capture.Select(key) {
 		return nil
 	}
-	sample, err := trainingSubjectiveState(s, view)
+	sample, err := trainingInvestmentSample(s, view, action, context)
 	if err != nil {
 		return err
+	}
+	return capture.Investment(sample)
+}
+
+func trainingInvestmentKey(view PlannerObservation, context AnnualInvestmentValueContext) TrainingSampleKey {
+	return TrainingSampleKey{Stage: context.Stage, Country: context.Country, Actor: context.Actor, GlobalYear: context.GlobalYear, InformationKey: view.InformationKey, CandidateID: context.CandidateID}
+}
+
+// The generative root of a captured investment decision. Training capture and
+// the development rollout-decision mode build exactly the same detached root.
+func trainingInvestmentSample(s SimulationState, view PlannerObservation, action InvestmentAction, context AnnualInvestmentValueContext) (TrainingInvestmentSample, error) {
+	sample, err := trainingSubjectiveState(s, view)
+	if err != nil {
+		return TrainingInvestmentSample{}, err
 	}
 	detached, err := annualDetachedObservation(view)
 	if err != nil {
-		return err
+		return TrainingInvestmentSample{}, err
 	}
-	return capture.Investment(TrainingInvestmentSample{Key: key, View: detached, Prepared: sample, Action: investmentDecisionClone(action), Context: context})
+	return TrainingInvestmentSample{Key: trainingInvestmentKey(view, context), View: detached, Prepared: sample, Action: investmentDecisionClone(action), Context: context}, nil
 }
 
 func captureTrainingPower(prepared SimulationState, current SimulationState, inv InvestmentResult, cash []float64, view PlannerObservation, action PowerMove, context PowerValueContext, capture *AnnualTrainingCapture) error {
 	if capture == nil {
 		return nil
 	}
-	key := TrainingSampleKey{Stage: "power:" + context.AgendaStage, Country: context.Country, Actor: context.Actor, GlobalYear: context.GlobalYear, InformationKey: view.InformationKey, CandidateID: context.CandidateID}
+	key := trainingPowerKey(view, context)
 	if !capture.Select(key) {
 		return nil
 	}
-	sample, err := trainingSubjectiveState(current, view)
+	sample, err := trainingPowerSample(prepared, current, inv, cash, view, action, context)
 	if err != nil {
 		return err
 	}
+	return capture.Power(sample)
+}
+
+func trainingPowerKey(view PlannerObservation, context PowerValueContext) TrainingSampleKey {
+	return TrainingSampleKey{Stage: "power:" + context.AgendaStage, Country: context.Country, Actor: context.Actor, GlobalYear: context.GlobalYear, InformationKey: view.InformationKey, CandidateID: context.CandidateID}
+}
+
+// The generative within-year root of a captured political decision, shared by
+// training capture and the development rollout-decision mode.
+func trainingPowerSample(prepared SimulationState, current SimulationState, inv InvestmentResult, cash []float64, view PlannerObservation, action PowerMove, context PowerValueContext) (TrainingPowerSample, error) {
+	sample, err := trainingSubjectiveState(current, view)
+	if err != nil {
+		return TrainingPowerSample{}, err
+	}
 	detached, err := annualDetachedObservation(view)
 	if err != nil {
-		return err
+		return TrainingPowerSample{}, err
 	}
 	start := PlanningPowerStart{Prepared: prepared.Clone(), Current: sample, Investment: cloneTrainingInvestmentResult(inv)}
 	for c := range start.Cash {
@@ -109,7 +137,7 @@ func captureTrainingPower(prepared SimulationState, current SimulationState, inv
 	start.Cash[context.Country] = simulationCopySlice(cash)
 	action.Members = simulationCopySlice(action.Members)
 	action.Baseline, action.Proposed = nil, nil
-	return capture.Power(TrainingPowerSample{Key: key, View: detached, Start: start, Action: action, Context: context})
+	return TrainingPowerSample{Key: trainingPowerKey(view, context), View: detached, Start: start, Action: action, Context: context}, nil
 }
 
 func cloneTrainingInvestmentResult(inv InvestmentResult) InvestmentResult {

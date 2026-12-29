@@ -55,7 +55,11 @@ type AnnualOptions struct {
 	DynamicAmendments  bool
 	AmendmentFinalists []Institution
 	TrainingCapture    *AnnualTrainingCapture
-	trainingPrepared   *SimulationState
+	// Development rollout-decision mode: actual private decisions are valued
+	// from the same generative roots as training labels. Nil for every other
+	// policy kind, whose provider callbacks are used unchanged.
+	DecisionRollout  *AnnualDecisionRollout
+	trainingPrepared *SimulationState
 	// Explicit current public prior support; nil uses the power module's
 	// deterministic public control/ID ranking. No actual future draw is used.
 	PublicSupport [3][]float64
@@ -119,6 +123,9 @@ func annualOrder(order []int) ([]int, error) {
 
 func annualValidate(s SimulationState, m *SimulationModel, o AnnualOptions) error {
 	if err := validateTrainingCapture(o); err != nil {
+		return err
+	}
+	if err := validateDecisionRollout(o); err != nil {
 		return err
 	}
 	if o.Mode != AnnualComponentMode && o.Mode != AnnualProductionMode {
@@ -210,7 +217,7 @@ func annualCloneVerifiedObservation(view PlannerObservation, data SimulationDeci
 }
 
 func annualInvestmentValue(s *SimulationState, country int, provider AnnualValueProvider, capture *AnnualTrainingCapture) func(int, string, InvestmentAction) (float64, error) {
-	known := annualInvestmentKnownValue(s, country, provider, capture)
+	known := annualInvestmentKnownValue(s, country, provider, capture, nil, nil)
 	return func(actor int, stage string, candidate InvestmentAction) (float64, error) {
 		if stage != "rights" && stage != "autonomy" && stage != "proposal" {
 			return 0, fmt.Errorf("unknown annual investment stage %s", stage)
@@ -227,7 +234,7 @@ func annualInvestmentValue(s *SimulationState, country int, provider AnnualValue
 // Only the native decision adapter may supply this already sanitized action and
 // its canonical identity. The same observer projection and callback isolation
 // apply as in the standalone boundary above.
-func annualInvestmentKnownValue(s *SimulationState, country int, provider AnnualValueProvider, capture *AnnualTrainingCapture) func(int, string, InvestmentAction, string) (float64, error) {
+func annualInvestmentKnownValue(s *SimulationState, country int, provider AnnualValueProvider, capture *AnnualTrainingCapture, rollout *AnnualDecisionRollout, cache *rolloutDecisionCache) func(int, string, InvestmentAction, string) (float64, error) {
 	type key struct {
 		Actor                  int
 		Stage, Public, Private string
@@ -256,7 +263,17 @@ func annualInvestmentKnownValue(s *SimulationState, country int, provider Annual
 		if err := captureTrainingInvestment(*s, view, visible, context, capture); err != nil {
 			return 0, err
 		}
-		value, err := provider.Investment(view, investmentDecisionClone(visible), context)
+		var value float64
+		var err error
+		if rollout != nil {
+			var sample TrainingInvestmentSample
+			sample, err = trainingInvestmentSample(*s, view, visible, context)
+			if err == nil {
+				value, err = rollout.Investment(sample, cache)
+			}
+		} else {
+			value, err = provider.Investment(view, investmentDecisionClone(visible), context)
+		}
 		if err != nil {
 			return 0, err
 		}
@@ -345,12 +362,19 @@ func annualInvestmentCountry(prepared SimulationState, m *SimulationModel, o Ann
 
 func annualConditionalInvestmentCountry(prepared SimulationState, m *SimulationModel, o AnnualOptions, country int, funding InvestmentFunding, condition *PlanningInvestmentCondition) (InvestmentAction, InvestmentDecisionReceipt, countryHistory, error) {
 	local := prepared
+	// Rollout roots are copies of this local state; a commit changes it, so
+	// shared baseline rollouts never outlive the stage that produced them.
+	var cache *rolloutDecisionCache
+	if o.DecisionRollout != nil {
+		cache = newRolloutDecisionCache()
+	}
 	options := InvestmentDecisionOptions{
-		Country: country, knownValue: annualInvestmentKnownValue(&local, country, o.Provider, o.TrainingCapture), Audit: o.Audit,
+		Country: country, knownValue: annualInvestmentKnownValue(&local, country, o.Provider, o.TrainingCapture, o.DecisionRollout, cache), Audit: o.Audit,
 		AvailableConsumption: funding.AvailableConsumption, FundingProvided: true, condition: condition,
 		commit: func(stage string, action InvestmentAction) error {
 			var err error
 			local.history[country], err = local.history[country].withInvestment(local, country, stage, action)
+			cache.reset()
 			return err
 		},
 	}
@@ -388,6 +412,19 @@ func annualConditionalPowerCountry(base SimulationState, inv InvestmentResult, m
 		options.AvailableCash = simulationCopySlice(cash)
 	}
 	options.proposerScreen = o.Provider.proposerScreen
+	if o.DecisionRollout != nil {
+		if o.trainingPrepared == nil {
+			return base, PowerReceipt{}, history, fmt.Errorf("rollout decision omitted the prepared annual state")
+		}
+		options.rolloutValue = func(current SimulationState, cash []float64, view PlannerObservation, action PowerMove, context PowerValueContext, cache *rolloutDecisionCache) (float64, error) {
+			current.history[country] = history
+			sample, err := trainingPowerSample(*o.trainingPrepared, current, inv, cash, view, action, context)
+			if err != nil {
+				return 0, err
+			}
+			return o.DecisionRollout.Power(sample, cache)
+		}
+	}
 	if o.TrainingCapture != nil {
 		if o.trainingPrepared == nil {
 			return base, PowerReceipt{}, history, fmt.Errorf("training capture omitted the prepared annual state")
@@ -485,7 +522,7 @@ func AdvanceSimulationYear(s SimulationState, m *SimulationModel, o AnnualOption
 		}
 	}
 	result.Prepared = prepared
-	if o.TrainingCapture != nil {
+	if o.TrainingCapture != nil || o.DecisionRollout != nil {
 		o.trainingPrepared = &prepared
 	}
 	complete(2, "signals")
