@@ -45,3 +45,8 @@ Published evidence: `docs/v10-width-results.md`, `docs/figures/v10-width/`, and 
 Findings: after measured finite refinement the baseline D/T/H candidate sets all retain n = 6, 8, 12, 20. The focal fully trusting T incumbent has the interior candidate set {8, 12}; no unique width or exact-large-game convergence is certified. Baseline D-T separation largely disappears with equal autonomous budget fractions, and removing imitation leaves the separately selected baseline gap almost unchanged. These are conditional synthetic-model findings for frozen best-found policies.
 
 A separate PR is the delivery target. The working copy, original pilot and completed full run remain preserved until review/merge; they contain the scientific source data. No additional worktrees were created. Merge remains manual by the repository owner.
+
+
+## v11: шаг 2, отдельный вычислительный протокол
+
+Шаг 1 согласован в новом задании. Шаг 2 оформлен в [v11-computation-protocol.md](v11-computation-protocol.md); литературный поиск в [v11-related-work.md](v11-related-work.md). Исправлены persistent-incumbent override и полнота экспорта PR17. Каталог, входные миры и power-preflight воспроизводимы; экономических прогонов v11 ещё нет. Следующий этап: физический журнал z/активов, информационные состояния и динамический решатель, затем ворота G1–G3. Повторное согласование шага 1 не требуется.

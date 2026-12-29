@@ -18,7 +18,9 @@ struct Rule { double s,r,se; bool purge; int te,tau,trigger,compensation; };
 struct State {
  double c[ACTORS]{},k[ACTORS]{},alignment=0,skill=1,fear=0;
  double trust[ACTORS]{},private_alignment=0,actor_alignment[ACTORS]{},actor_private_alignment[ACTORS]{},returns[ACTORS]{};
- bool adopt[ACTORS]{}; double autonomy=0; const WidthConfig* spec=nullptr;
+ // Persist natural choices, not the current office's forced choice. adopt
+ // remains the observed choice for this decision frame and its forecasts.
+ bool natural_adopt[ACTORS]{},adopt[ACTORS]{}; double autonomy=0; const WidthConfig* spec=nullptr;
  bool proposal_oracle=true,leader_perfect=false;
  int n=4,leader=0,expiry=-1,donor=0,recipient=1,age=0,turns=0;
  bool active=false,captured=false,capture_ever=false,lag_done=false,duration_ok=true,compensation=true;
@@ -195,8 +197,8 @@ inline void update_adoption(State&s,uint64_t seed,int path,int year,int country,
  const double joint=uniform(seed,path,year,country,1001);
  for(int i=0;i<s.n;++i){
   bool retain=!reset&&uniform(seed,path,year,country,1100+i)<s.spec->persistence;
-  if(!retain)s.adopt[i]=(common?joint:uniform(seed,path,year,country,1200+i))<effective_trust(s,i);
-  if(s.leader_perfect&&i==s.leader)s.adopt[i]=true;
+  if(!retain)s.natural_adopt[i]=(common?joint:uniform(seed,path,year,country,1200+i))<s.trust[i];
+  s.adopt[i]=s.natural_adopt[i]||(s.leader_perfect&&i==s.leader);
  }
  s.proposal_oracle=s.adopt[s.leader];
 }

@@ -60,6 +60,78 @@ def verify_completion(directory):
             raise ValueError(f"Source artifact checksum mismatch: {path}")
 
 
+def verify_confirmation_evidence(folder, manifest, summary):
+    """Check actual cases/policies against the frozen plan before exporting.
+
+    Saved summary counters are claims, not evidence that a copied directory
+    contains its refinements. Reuse the runner's receipt, protocol, NPZ path
+    identity and frozen-policy checks without evaluating the model. The
+    runner's status covers primary cases only; publication_status below also
+    requires every planned refinement and never promotes an explicit partial.
+    """
+    from scripts.confirm_v10_width import load_cases
+
+    folder = Path(folder)
+    cases = {case["key"]: case for case in manifest["cases"]}
+    if len(cases) != len(manifest["cases"]):
+        raise ValueError("Duplicate case identity in confirmation manifest")
+    verified, refined_policies = {}, set()
+    for collection, refinement, planned_key, completed_key in (
+            ("cases", False, "planned_cases", "completed_cases"),
+            ("audit", True, "planned_refinement_cases", "completed_refinement_cases")):
+        planned = {key: case for key, case in cases.items()
+                   if not refinement or case["width"] > case["config"]["exact_limit"]}
+        arrays, results = load_cases(folder, manifest, refinement=refinement)
+        available = {result["case"] for result in results}
+        expected_policies = {(key, family) for key in available if key in planned
+                             for family in planned[key]["families"]}
+        if not available <= planned.keys() or set(arrays) != expected_policies:
+            raise ValueError(f"Unexpected or incomplete frozen policies in {collection}")
+        if (summary.get(planned_key) != len(planned)
+                or summary.get(completed_key) != len(available)):
+            raise ValueError(f"Saved {collection} completion counts disagree with manifest/source receipts")
+        if not refinement and summary.get("status") == "completed" and available != planned.keys():
+            raise ValueError("Completed confirmation is missing planned primary cases")
+        paths = manifest["audit"]["paths"] if refinement else manifest["paths"]
+        for result in results:
+            case = planned[result["case"]]
+            directory = folder / collection / case["key"]
+            protocol = load(directory / "protocol.json")
+            config = dict(case["config"])
+            if refinement:
+                config.update({key: manifest["audit"][key]
+                               for key in ("shapley_samples", "coup_orderings")})
+            if (protocol.get("config") != config or protocol.get("paths") != paths
+                    or protocol.get("seed") != manifest["seed"]):
+                raise ValueError(f"Source protocol differs from frozen configuration: {directory}")
+            expected = dict(case=case["key"], cohort=case["cohort"], width=case["width"],
+                            paths=paths, seed=manifest["seed"], refinement=refinement)
+            if (any(result.get(key) != value for key, value in expected.items())
+                    or set(result.get("families", {})) != set(case["families"])):
+                raise ValueError(f"Source result differs from frozen cases/policies: {directory}")
+            for family, selected in case["families"].items():
+                observed = result["families"][family]
+                if observed.get("rule_id") != selected["id"] or observed.get("rule") != selected["rule"]:
+                    raise ValueError(f"Source result names a different frozen policy: {directory}/{family}")
+        verified[collection] = [folder / collection / key for key in sorted(available)]
+        if refinement:
+            refined_policies = set(arrays)
+    for comparison in summary.get("comparisons", []):
+        if str(comparison.get("numerical_scope", "")).startswith("finite_joint_refinement"):
+            for side in ("left", "right"):
+                key, family = comparison[f"{side}_case"], comparison[f"{side}_family"]
+                case = cases[key]
+                if (case["width"] > case["config"]["exact_limit"]
+                        and (key, family) not in refined_policies):
+                    raise ValueError(f"Finite-refinement claim lacks its source: {key}/{family}")
+    expected_refinements = sum(case["width"] > case["config"]["exact_limit"] for case in cases.values())
+    verified["publication_status"] = (
+        "completed" if summary.get("status") == "completed"
+        and len(verified["cases"]) == len(cases)
+        and len(verified["audit"]) == expected_refinements else "partial")
+    return verified
+
+
 def atomic(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -154,11 +226,12 @@ def read_confirmation(folder):
     folder = Path(folder)
     summary = load(folder / "summary.json")
     manifest = load(folder / "manifest.json")
+    sources = verify_confirmation_evidence(folder, manifest, summary)
+    summary = dict(summary, primary_status=summary.get("primary_status", summary.get("status")),
+                   status=sources["publication_status"])
     rows, hashes = [], {}
-    for path in sorted((folder / "cases").glob("*/result.json")):
-        if not (path.parent / "completed.json").exists():
-            continue
-        verify_completion(path.parent)
+    for directory in sources["cases"]:
+        path = directory / "result.json"
         result = load(path)
         hashes[str(path.relative_to(folder))] = sha(path)
         arrays = None
@@ -346,15 +419,15 @@ def interior_checks(summary, comparisons):
 def markdown(report, *, pilot_manifest, pilot_rows, confirmation_summary, confirmation_rows,
              comparisons, interior, outputs, figures):
     summary = confirmation_summary
-    primary_complete = summary.get("status") == "completed"
+    primary_complete = summary.get("primary_status", summary.get("status")) == "completed"
     refinement_complete = summary.get("completed_refinement_cases", 0) == summary.get("planned_refinement_cases", 0)
-    complete = primary_complete and refinement_complete
+    complete = summary.get("status") == "completed" and primary_complete and refinement_complete
     paths = summary.get("paths")
     family_size = summary.get("primary_family_size")
     pilot_cases = len({row["case"] for row in pilot_rows})
     csets = summary.get("width_confidence_sets", [])
     status = ("Независимая оценка и запланированное численное уточнение завершены" if complete else
-              "Основная независимая оценка завершена; численное уточнение ещё не завершено" if primary_complete else
+              "Основная независимая оценка завершена; численное уточнение ещё не завершено" if primary_complete and not refinement_complete else
               "Независимая проверка ещё не завершена")
     lines = ["# AI Race: ширина одного политического уровня", "", f"**{status}.**",
              "", "Этот расчёт проверяет механизм, которого не было в PR №16: доверие групп к ИИ, "
@@ -526,8 +599,12 @@ def markdown(report, *, pilot_manifest, pilot_rows, confirmation_summary, confir
     Path(report).write_text("\n".join(lines))
 
 
-def copy_reproduction_inputs(pilot, confirmation, manifest, destination, compatibility=None):
+def copy_reproduction_inputs(pilot, confirmation, manifest, destination, compatibility=None, *,
+                             allow_partial=False):
     """Preserve exactly the inputs used by freeze_panel, plus completed paths."""
+    sources = verify_confirmation_evidence(confirmation, manifest, load(confirmation / "summary.json"))
+    if sources["publication_status"] != "completed" and not allow_partial:
+        raise ValueError("Incomplete confirmation/refinement requires explicit allow_partial=True")
     input_root = destination / "pilot-inputs"
     input_root.mkdir(parents=True, exist_ok=True)
     source_files = manifest.get("source_files_sha256", {})
@@ -544,12 +621,11 @@ def copy_reproduction_inputs(pilot, confirmation, manifest, destination, compati
         if (confirmation / name).is_file():
             shutil.copyfile(confirmation / name, raw_root / name)
     for collection in ("cases", "audit"):
-        for complete in sorted((confirmation / collection).glob("*/completed.json")):
-            verify_completion(complete.parent)
-            target = raw_root / collection / complete.parent.name
+        for directory in sources[collection]:
+            target = raw_root / collection / directory.name
             target.mkdir(parents=True, exist_ok=True)
             for name in ("protocol.json", "final-paths.npz", "result.json", "completed.json"):
-                shutil.copyfile(complete.parent / name, target / name)
+                shutil.copyfile(directory / name, target / name)
     if compatibility is not None:
         if not compatibility.is_file():
             raise FileNotFoundError(compatibility)
@@ -573,7 +649,7 @@ def main():
     refinement_complete = summary.get("completed_refinement_cases", 0) == summary.get("planned_refinement_cases", 0)
     if not refinement_complete and not args.allow_partial:
         parser.error("planned numerical refinement is incomplete; use --allow-partial for a labelled interim report")
-    if summary.get("status") == "completed":
+    if summary.get("primary_status", summary.get("status")) == "completed":
         if len({row["case"] for row in crows}) != summary.get("planned_cases"):
             parser.error("completed confirmation summary disagrees with available case files")
         if len(comparisons) != summary.get("primary_family_size"):
@@ -588,7 +664,8 @@ def main():
         primary_family_size=summary.get("primary_family_size"),
         width_confidence_sets=summary.get("width_confidence_sets", []), interior_checks=interior,
         limits="Frozen rules and finite tested grid; finite refinement is not a rigorous error bound."))
-    copy_reproduction_inputs(args.pilot, args.confirmation, cmanifest, args.out, args.compatibility)
+    copy_reproduction_inputs(args.pilot, args.confirmation, cmanifest, args.out, args.compatibility,
+                             allow_partial=args.allow_partial)
     # Keep frozen provenance and the source summary with the compact export.
     for source, name in ((args.confirmation / "manifest.json", "confirmation-manifest.json"),
                          (args.confirmation / "summary.json", "confirmation-summary.json"),
