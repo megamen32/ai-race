@@ -35,6 +35,11 @@ type EvaluatedPathYear struct {
 	InvestmentCandidateCap, InvestmentIterationCap, InvestmentCycle, PowerCandidateCap [3]bool
 	LargestFoundInvestmentDeviation                                                    [3]float64
 	Families                                                                           [3]string
+	// Rollout-decision mode only (omitted for every other policy kind).
+	RolloutDecisions     int     `json:",omitempty"`
+	RolloutPaths         int     `json:",omitempty"`
+	RolloutKmaxDecisions int     `json:",omitempty"`
+	RolloutSeconds       float64 `json:",omitempty"`
 }
 type EvaluatedPathResult struct {
 	Schema              string               `json:"schema"`
@@ -58,6 +63,8 @@ type EvaluatedPathResult struct {
 	Metrics             map[string]float64   `json:"metrics"`
 	Control             ControlPathTelemetry `json:"control_path"`
 	Fiscal              FiscalPathTelemetry  `json:"fiscal_path"`
+	// Present only for policy kind rollout_decision_v1.
+	RolloutDecision *RolloutDecisionReceipt `json:"rollout_decision,omitempty"`
 }
 
 func evaluatedEndpoint(s SimulationState, m *SimulationModel) (EvaluatedPathYear, error) {
@@ -87,7 +94,7 @@ func evaluatedEndpoint(s SimulationState, m *SimulationModel) (EvaluatedPathYear
 // A complete60-year execution of a frozen numerical decision policy, with all
 // three interacting economies and lossless fiscal/control observations.
 // Development execution never self-certifies independent scientific gates.
-func RunEvaluatedPath(request EvaluatedPathRequest) (EvaluatedPathResult, error) {
+func RunEvaluatedPath(request EvaluatedPathRequest) (report EvaluatedPathResult, cause error) {
 	result := EvaluatedPathResult{Schema: EvaluatedPathSchema, Scope: "complete reporting-horizon numerical policy evaluation; independent scientific eligibility is not asserted", CaseID: request.CaseID, WorldID: request.WorldID, PathID: request.PathID, Namespace: request.Namespace, Status: "open", FailureYear: -1}
 	start := time.Now()
 	failure := func(year int, cause error) (EvaluatedPathResult, error) {
@@ -127,7 +134,15 @@ func RunEvaluatedPath(request EvaluatedPathRequest) (EvaluatedPathResult, error)
 		return failure(-1, fmt.Errorf("registered behavioral horizon required"))
 	}
 	model := SimulationModel{Economy: economic, Parameters: params, Normalization: FrozenUtilityNormalization(), WorldID: request.WorldID, Years: 60, MechanismMask: request.MechanismMask, OffTrust: request.OffTrust, LeaderPerfect: request.LeaderPerfect, LeaderPerfectCountry: request.LeaderPerfectCountry}
-	provider, err := LoadNumericalPolicy(&model, request.Policy)
+	var provider AnnualValueProvider
+	var rollout *rolloutDecisionEngine
+	if request.Policy.Kind == RolloutDecisionKind {
+		// Decision identity of every rollout seed: actual stream, world and path.
+		identity := strings.Join([]string{request.Namespace, request.Seed, request.WorldID, request.PathID}, "\x00")
+		rollout, provider, err = newRolloutDecisionEngine(&model, request.Policy, identity, request.AmendmentFinalists)
+	} else {
+		provider, err = LoadNumericalPolicy(&model, request.Policy)
+	}
 	if err != nil {
 		return failure(-1, err)
 	}
@@ -160,6 +175,15 @@ func RunEvaluatedPath(request EvaluatedPathRequest) (EvaluatedPathResult, error)
 	}
 	result.Years = append(result.Years, row)
 	options := AnnualOptions{Mode: AnnualComponentMode, Address: address, Provider: provider, Audit: request.Audit, DynamicAmendments: true, AmendmentFinalists: request.AmendmentFinalists}
+	var before RolloutDecisionReceipt
+	if rollout != nil {
+		options.DecisionRollout = rollout.hooks()
+		// Named results: every return, failed paths included, carries the receipt.
+		defer func() {
+			receipt := rollout.snapshot()
+			report.RolloutDecision = &receipt
+		}()
+	}
 	maximumFiscal, unresolvedYears := 0., 0
 	for year := 0; year < 60; year++ {
 		tick := time.Now()
@@ -186,6 +210,14 @@ func RunEvaluatedPath(request EvaluatedPathRequest) (EvaluatedPathResult, error)
 			return failure(year, err)
 		}
 		row.Seconds = time.Since(tick).Seconds()
+		if rollout != nil {
+			after := rollout.snapshot()
+			row.RolloutDecisions = after.Decisions - before.Decisions
+			row.RolloutPaths = after.TotalRolloutPaths - before.TotalRolloutPaths
+			row.RolloutKmaxDecisions = after.KmaxDecisions - before.KmaxDecisions
+			row.RolloutSeconds = after.Seconds - before.Seconds
+			before = after
+		}
 		unresolved := false
 		for c := 0; c < 3; c++ {
 			d := step.InvestmentDecisions[c]
