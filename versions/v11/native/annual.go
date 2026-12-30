@@ -361,6 +361,9 @@ func annualInvestmentCountry(prepared SimulationState, m *SimulationModel, o Ann
 }
 
 func annualConditionalInvestmentCountry(prepared SimulationState, m *SimulationModel, o AnnualOptions, country int, funding InvestmentFunding, condition *PlanningInvestmentCondition) (InvestmentAction, InvestmentDecisionReceipt, countryHistory, error) {
+	if r := o.DecisionRollout; r != nil && r.FocalOnly && country != 0 {
+		o.Provider, o.DecisionRollout = r.Model, nil
+	}
 	local := prepared
 	// Rollout roots are copies of this local state; a commit changes it, so
 	// shared baseline rollouts never outlive the stage that produced them.
@@ -378,6 +381,10 @@ func annualConditionalInvestmentCountry(prepared SimulationState, m *SimulationM
 			return err
 		},
 	}
+	if r := o.DecisionRollout; r != nil && (r.TopN > 0 || r.OwnChoicesOnly) {
+		options.modelKnownValue = annualInvestmentKnownValue(&local, country, r.Model, nil, nil, nil)
+		options.rolloutTopN, options.rolloutOwnOnly = r.TopN, r.OwnChoicesOnly
+	}
 	action, receipt, err := ChooseInvestments(prepared, m, options)
 	return action, receipt, local.history[country], err
 }
@@ -387,6 +394,9 @@ func annualPowerCountry(base SimulationState, inv InvestmentResult, m *Simulatio
 }
 
 func annualConditionalPowerCountry(base SimulationState, inv InvestmentResult, m *SimulationModel, o AnnualOptions, address RandomAddress, country int, condition *planningPowerCondition, cash []float64) (SimulationState, PowerReceipt, countryHistory, error) {
+	if r := o.DecisionRollout; r != nil && r.FocalOnly && country != 0 {
+		o.Provider, o.DecisionRollout = r.Model, nil
+	}
 	history := base.history[country]
 	options := PowerPhaseOptions{Country: country, Rules: simulationCopySlice(o.AmendmentRules[country]), PublicSupport: simulationCopySlice(o.PublicSupport[country]), AvailableCash: simulationCopySlice(inv.Countries[country].Cash), ProjectBudget: inv.Physical.B0[country], Audit: o.Audit, DrawNamespace: address.Namespace,
 		Project: func(state SimulationState, c, a int) (PlannerObservation, error) {
@@ -413,6 +423,10 @@ func annualConditionalPowerCountry(base SimulationState, inv InvestmentResult, m
 	}
 	options.proposerScreen = o.Provider.proposerScreen
 	if o.DecisionRollout != nil {
+		if r := o.DecisionRollout; r.TopN > 0 || r.OwnChoicesOnly {
+			options.Value = annualPowerValue(r.Model)
+			options.rolloutTopN, options.rolloutOwnOnly = r.TopN, r.OwnChoicesOnly
+		}
 		if o.trainingPrepared == nil {
 			return base, PowerReceipt{}, history, fmt.Errorf("rollout decision omitted the prepared annual state")
 		}
