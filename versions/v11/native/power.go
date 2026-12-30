@@ -1554,20 +1554,36 @@ func runPowerPhaseAfter(s SimulationState, m *SimulationModel, o PowerPhaseOptio
 				}
 				if powerFund(costs, o) {
 					e := powerNewEvaluator(next, m, o)
-					base, err := e.value(pc.Leader, ret)
-					if err != nil {
-						return s, result, err
+					// The binary emergency decision also has a stage baseline.
+					// When fitted return is top one, no rolled alternative remains.
+					roll := true
+					if o.rolloutTopN == 1 {
+						base, err := e.fitted(pc.Leader, ret)
+						if err != nil {
+							return s, result, err
+						}
+						value, err := e.fitted(pc.Leader, refuse)
+						if err != nil {
+							return s, result, err
+						}
+						roll = value > base+GameUtilityTieTolerance
 					}
-					value, err := e.value(pc.Leader, refuse)
-					if err != nil {
-						return s, result, err
+					if roll {
+						base, err := e.value(pc.Leader, ret)
+						if err != nil {
+							return s, result, err
+						}
+						value, err := e.value(pc.Leader, refuse)
+						if err != nil {
+							return s, result, err
+						}
+						if value > base+GameUtilityTieTolerance {
+							selected = refuse
+						}
 					}
 					choice.ValueCalls = e.calls
 					choice.CandidateCount = 2
 					choice.MaxCandidatesPerDecision = 2
-					if value > base+GameUtilityTieTolerance {
-						selected = refuse
-					}
 				}
 			}
 			if err := apply("power_emergency_expiry", selected, choice); err != nil {

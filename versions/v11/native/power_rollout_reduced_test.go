@@ -173,3 +173,42 @@ func TestReducedPowerTopOneSelectorKeepsBestFittedIncumbent(t *testing.T) {
 		t.Fatalf("fitted incumbent lost: %+v %+v %v", a, r, e)
 	}
 }
+
+func TestReducedPowerEmergencyTopOneUsesFittedRank(t *testing.T) {
+	for _, tc := range []struct {
+		n                    int
+		fitCapture, wantRoll bool
+	}{
+		{1, false, false}, {1, true, true}, {2, false, true}, {0, false, true},
+	} {
+		s, m, o := powerTestFixture(t, 4, .25)
+		p := &s.Countries[0]
+		p.Rule.Power.Se = .3
+		p.Rule.Power.Tau = 4
+		p.EmergencyRemaining = 1
+		o.rolloutTopN = tc.n
+		o.rolloutOwnOnly = true
+		rolled := map[string]bool{}
+		o.Value = func(_ PlannerObservation, a PowerMove, c PowerValueContext) (float64, error) {
+			if tc.fitCapture && a.Kind == "emergency_capture" {
+				return 1, nil
+			}
+			return 0, nil
+		}
+		o.rolloutValue = func(_ SimulationState, _ []float64, _ PlannerObservation, a PowerMove, c PowerValueContext, _ *rolloutDecisionCache) (float64, error) {
+			if c.AgendaStage == "emergency_expiry" {
+				rolled[a.Kind] = true
+				if a.Kind == "emergency_capture" {
+					return 1, nil
+				}
+			}
+			return 0, nil
+		}
+		_, r, e := RunPowerPhase(s, m, o)
+		if e != nil || len(r.Moves) == 0 || (r.Moves[0].Kind == "emergency_capture") != tc.wantRoll ||
+			(tc.wantRoll && (!rolled["emergency_return"] || !rolled["emergency_capture"])) ||
+			(!tc.wantRoll && len(rolled) != 0) {
+			t.Fatalf("emergency top%d fitted capture %v rolled %v receipt %+v err %v", tc.n, tc.fitCapture, rolled, r, e)
+		}
+	}
+}
