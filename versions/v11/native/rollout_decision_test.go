@@ -619,7 +619,22 @@ func TestRolloutRestrictedReceiptAndPairedSeed(t *testing.T) {
 
 func TestRestrictedInvestmentHooksOnlyFocalOwnChoices(t *testing.T) {
 	s, m, o := rolloutYearFixture(t)
+	// Use the existing training-capture floor fixture so the autonomy stage
+	// actually presents candidates instead of being skipped at zero rights.
+	for c := range s.Countries {
+		s.Countries[c].Rule.Rights.Blocker = "opposition_quorum"
+		s.Countries[c].Rule.Rights.AMin = .5
+		for i := range s.Countries[c].Holders {
+			s.Countries[c].Holders[i].Autonomy = .5
+		}
+	}
 	fitted := bootstrapTrainingProvider()
+	referenceOptions := o
+	referenceOptions.Provider = fitted
+	reference, err := AdvanceSimulationYear(s, m, referenceOptions)
+	if err != nil {
+		t.Fatal(err)
+	}
 	seen := map[string]int{}
 	o.Provider = AnnualValueProvider{ID: "restricted-fixture", Investment: func(PlannerObservation, InvestmentAction, AnnualInvestmentValueContext) (float64, error) {
 		return 0, os.ErrInvalid
@@ -643,5 +658,12 @@ func TestRestrictedInvestmentHooksOnlyFocalOwnChoices(t *testing.T) {
 	}
 	if step.Scientific || seen["rights"] == 0 || seen["autonomy"] == 0 || seen["proposal"] == 0 {
 		t.Fatal("restricted focal stages missing", seen)
+	}
+	// A hook returning precisely the frozen model's scores cannot alter an
+	// otherwise identical deterministic indifference path or rival choices.
+	a, _ := json.Marshal(reference.Next)
+	b, _ := json.Marshal(step.Next)
+	if string(a) != string(b) {
+		t.Fatal("fitted-equivalent restricted hook changed the actual state")
 	}
 }
