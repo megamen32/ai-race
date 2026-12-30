@@ -33,19 +33,29 @@ type RolloutDecisionConfig struct {
 	Z                      float64
 	// Work bound of one rollout path (all planning-year value calls).
 	MaxValueCalls int
+	// Zero values preserve the unrestricted historical rollout policy.
+	FocalOnly, OwnChoicesOnly bool
+	TopN                      int
 }
 
 // Hooks for actual private decisions. They receive the same generative root
 // as training capture: the actual latent snapshot seen through the observer's
 // subjective belief fields. No calibrated posterior exists (see belief.go).
 type AnnualDecisionRollout struct {
-	Investment func(TrainingInvestmentSample, *rolloutDecisionCache) (float64, error)
-	Power      func(TrainingPowerSample, *rolloutDecisionCache) (float64, error)
+	FocalOnly, OwnChoicesOnly bool
+	TopN                      int
+	Model                     AnnualValueProvider
+	Investment                func(TrainingInvestmentSample, *rolloutDecisionCache) (float64, error)
+	Power                     func(TrainingPowerSample, *rolloutDecisionCache) (float64, error)
 }
 
 func validateDecisionRollout(o AnnualOptions) error {
 	if o.DecisionRollout == nil {
 		return nil
+	}
+	r := o.DecisionRollout
+	if r.TopN < 0 || ((r.FocalOnly || r.OwnChoicesOnly || r.TopN > 0) && (r.Model.Investment == nil || r.Model.Power == nil)) {
+		return fmt.Errorf("restricted rollout decisions require a nonnegative TopN and fitted policy callbacks")
 	}
 	if o.Mode != AnnualComponentMode || o.TrainingCapture != nil || o.DecisionRollout.Investment == nil || o.DecisionRollout.Power == nil ||
 		strings.HasPrefix(o.Address.Namespace, NumericTrainingNamespace) {
@@ -183,6 +193,9 @@ type RolloutDecisionReceipt struct {
 	MaxPaths           int     `json:"max_paths"`
 	Z                  float64 `json:"z"`
 	MaxValueCalls      int     `json:"max_value_calls_per_rollout_path"`
+	FocalOnly          bool    `json:"focal_only"`
+	OwnChoicesOnly     bool    `json:"own_choices_only"`
+	TopN               int     `json:"top_n"`
 	// Candidate-vs-stage-baseline comparisons estimated by paired rollouts.
 	Decisions int `json:"decisions"`
 	// Candidate equal to the stage baseline: gain exactly zero, no rollouts.
@@ -231,7 +244,10 @@ func rolloutDecisionProviderID(futureID string, c RolloutDecisionConfig) (string
 		Schema, FuturePolicyID, Continuation  string
 		InitialPaths, MaxPaths, MaxValueCalls int
 		Z                                     float64
-	}{RolloutDecisionSchema, futureID, c.Continuation.SHA256, c.InitialPaths, c.MaxPaths, c.MaxValueCalls, c.Z})
+		FocalOnly                             bool `json:",omitempty"`
+		OwnChoicesOnly                        bool `json:",omitempty"`
+		TopN                                  int  `json:",omitempty"`
+	}{RolloutDecisionSchema, futureID, c.Continuation.SHA256, c.InitialPaths, c.MaxPaths, c.MaxValueCalls, c.Z, c.FocalOnly, c.OwnChoicesOnly, c.TopN})
 	if err != nil {
 		return "", err
 	}
@@ -249,6 +265,9 @@ func newRolloutDecisionEngine(m *SimulationModel, source NumericalPolicySource, 
 		return nil, AnnualValueProvider{}, fmt.Errorf("rollout decision policy requires explicit rollout parameters and no own artifact")
 	}
 	c := *source.Rollout
+	if c.TopN < 0 {
+		return nil, AnnualValueProvider{}, fmt.Errorf("rollout decision TopN must be nonnegative")
+	}
 	if c.FuturePolicy.Kind == RolloutDecisionKind || c.FuturePolicy.Rollout != nil {
 		return nil, AnnualValueProvider{}, fmt.Errorf("rollout decision future policy cannot itself decide by rollout")
 	}
@@ -276,6 +295,9 @@ func newRolloutDecisionEngine(m *SimulationModel, source NumericalPolicySource, 
 
 // Shared constructor; tests supply in-memory future policies and continuations.
 func newRolloutDecisionEngineWith(m *SimulationModel, future AnnualValueProvider, continuation ContinuationPredictor, c RolloutDecisionConfig, identity string, finalists []Institution) (*rolloutDecisionEngine, AnnualValueProvider, error) {
+	if c.TopN < 0 {
+		return nil, AnnualValueProvider{}, fmt.Errorf("rollout decision TopN must be nonnegative")
+	}
 	rule := rolloutStopRule{Initial: c.InitialPaths, Max: c.MaxPaths, Z: c.Z}
 	if err := rule.validate(); err != nil {
 		return nil, AnnualValueProvider{}, err
@@ -297,7 +319,7 @@ func newRolloutDecisionEngineWith(m *SimulationModel, future AnnualValueProvider
 		RootSource: "actual_latent_snapshot_with_observer_belief_fields (generative training root; information-respecting posterior not implemented)",
 		ProviderID: id, FuturePolicyKind: c.FuturePolicy.Kind, FuturePolicyID: future.ID, FuturePolicySHA256: c.FuturePolicy.Artifact.SHA256,
 		ContinuationSHA256: c.Continuation.SHA256, Horizon: h,
-		InitialPaths: c.InitialPaths, MaxPaths: c.MaxPaths, Z: c.Z, MaxValueCalls: c.MaxValueCalls, ByStage: map[string]RolloutStageCounts{},
+		InitialPaths: c.InitialPaths, MaxPaths: c.MaxPaths, Z: c.Z, MaxValueCalls: c.MaxValueCalls, FocalOnly: c.FocalOnly, OwnChoicesOnly: c.OwnChoicesOnly, TopN: c.TopN, ByStage: map[string]RolloutStageCounts{},
 		ChoiceRule:              "value = frozen future-policy value of the stage baseline + mean paired rollout gain; the existing planner chooses the highest value; a zero gain equals the baseline value",
 		CommonRandomNumbersNote: "baseline and all candidates of one decision share the same future draws; seeds from (namespace, seed, world, path, year, country, actor, stage) and the observer information key"}
 	refuse := func() error {
@@ -314,7 +336,7 @@ func newRolloutDecisionEngineWith(m *SimulationModel, future AnnualValueProvider
 }
 
 func (e *rolloutDecisionEngine) hooks() *AnnualDecisionRollout {
-	return &AnnualDecisionRollout{Investment: e.investment, Power: e.power}
+	return &AnnualDecisionRollout{Investment: e.investment, Power: e.power, Model: e.future, FocalOnly: e.config.FocalOnly, OwnChoicesOnly: e.config.OwnChoicesOnly, TopN: e.config.TopN}
 }
 
 func (e *rolloutDecisionEngine) seed(key TrainingSampleKey) uint64 {

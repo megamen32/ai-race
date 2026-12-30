@@ -103,6 +103,80 @@ type gameDecisionEvaluation struct {
 	feasible bool
 }
 
+// Rank by the fitted policy before evaluating any rollout candidates. Keep the
+// status quo as comparator; no unselected action can subsequently win. Reuse
+// Solve's current-action tie preference and stable semantic ID ordering.
+func rolloutShortlist(p DecisionProblem, topN int) ([]DecisionAction, error) {
+	if topN <= 0 || topN >= len(p.Candidates) {
+		return p.Candidates, nil
+	}
+	actions, err := gameActions(p.Candidates)
+	if err != nil {
+		return nil, err
+	}
+	tol, err := gameTieTolerance(p.TieTolerance)
+	if err != nil {
+		return nil, err
+	}
+	rows := make([]gameDecisionEvaluation, 0, len(actions))
+	var current DecisionAction
+	for _, a := range actions {
+		u, err := p.Evaluate(p.InformationKey, a)
+		if err != nil {
+			return nil, err
+		}
+		if err = gameUtilityVector(u, p.Players); err != nil {
+			return nil, err
+		}
+		ok := true
+		if p.Feasible != nil {
+			ok, err = p.Feasible(a, gameCopy(u))
+			if err != nil {
+				return nil, err
+			}
+		}
+		if a.ID == p.CurrentID {
+			current = a
+			if !ok {
+				return nil, errors.New("current candidate is not feasible")
+			}
+		}
+		if ok {
+			rows = append(rows, gameDecisionEvaluation{a, gameCopy(u), true})
+		}
+	}
+	if current.ID == "" {
+		return nil, errors.New("current candidate is missing")
+	}
+	out := make([]DecisionAction, 0, topN+1)
+	for len(out) < topN && len(rows) > 0 {
+		maximum := math.Inf(-1)
+		for _, row := range rows {
+			maximum = math.Max(maximum, row.values[p.Player])
+		}
+		chosen := -1
+		for i, row := range rows {
+			if maximum-row.values[p.Player] <= tol {
+				if chosen < 0 {
+					chosen = i
+				}
+				if row.action.ID == current.ID {
+					chosen = i
+					break
+				}
+			}
+		}
+		out = append(out, rows[chosen].action)
+		rows = append(rows[:chosen], rows[chosen+1:]...)
+	}
+	for _, a := range out {
+		if a.ID == current.ID {
+			return out, nil
+		}
+	}
+	return append(out, current), nil
+}
+
 // Solve selects the decision maker's best feasible candidate, not the action
 // with greatest aggregate utility. Near ties retain the current action; other
 // ties use stable lexical IDs. No result from this function is a global bound.

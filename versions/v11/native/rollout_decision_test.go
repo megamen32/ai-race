@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/binary"
 	"encoding/json"
+	"fmt"
 	"math"
 	"os"
 	"path/filepath"
@@ -369,6 +370,7 @@ func TestRolloutDecisionPolicyIsOnlyAnEvaluatedPathMode(t *testing.T) {
 			p.Rollout.FuturePolicy = NumericalPolicySource{Kind: RolloutDecisionKind}
 		},
 		"small K0":        func(p *NumericalPolicySource) { p.Rollout.InitialPaths = 1 },
+		"negative top N":  func(p *NumericalPolicySource) { p.Rollout.TopN = -1 },
 		"no z":            func(p *NumericalPolicySource) { p.Rollout.Z = 0 },
 		"no work bound":   func(p *NumericalPolicySource) { p.Rollout.MaxValueCalls = 0 },
 		"no continuation": func(p *NumericalPolicySource) {},
@@ -530,4 +532,116 @@ func TestRolloutDecisionTimingFromRequest(t *testing.T) {
 	}
 	r := e.snapshot()
 	t.Logf("total: %.3f s per decision, %.4f s per rollout path, %.5f s per rollout year, mean K %.2f", r.SecondsPerDecision, r.SecondsPerRolloutPath, r.SecondsPerNominalYear, r.MeanK)
+}
+
+func TestRolloutShortlistRanksFittedCandidatesWithStableTies(t *testing.T) {
+	values := map[string]float64{"stay": 1, "b": 3, "a": 3, "unrolled": 2, "ineligible": 100}
+	candidates := []DecisionAction{{ID: "unrolled"}, {ID: "b"}, {ID: "stay"}, {ID: "ineligible"}, {ID: "a"}}
+	p := DecisionProblem{Players: 1, Player: 0, InformationKey: "fixture", CurrentID: "stay", Candidates: candidates,
+		Evaluate: func(_ string, a DecisionAction) ([]float64, error) { return []float64{values[a.ID]}, nil },
+		Feasible: func(a DecisionAction, _ []float64) (bool, error) { return a.ID != "ineligible", nil }}
+	for n, want := range map[int][]string{1: {"a", "stay"}, 2: {"a", "b", "stay"}} {
+		shortlisted, err := rolloutShortlist(p, n)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids := []string{}
+		for _, a := range shortlisted {
+			ids = append(ids, a.ID)
+		}
+		if !reflect.DeepEqual(ids, want) {
+			t.Fatalf("top%d got %v want %v", n, ids, want)
+		}
+		actual := p
+		actual.Candidates = shortlisted
+		calls := 0
+		actual.Evaluate = func(_ string, a DecisionAction) ([]float64, error) {
+			calls++
+			if a.ID == "unrolled" || a.ID == "ineligible" {
+				t.Fatal("unselected action evaluated by rollout")
+			}
+			return []float64{values[a.ID]}, nil
+		}
+		result, err := Solve(actual)
+		if err != nil || result.Action.ID != "a" || calls != len(want) {
+			t.Fatalf("top%d result %v calls %d err %v", n, result.Action.ID, calls, err)
+		}
+	}
+	values["stay"] = 3
+	shortlist, err := rolloutShortlist(p, 1)
+	if err != nil || len(shortlist) != 1 || shortlist[0].ID != "stay" {
+		t.Fatal("near tie must keep the incumbent", shortlist, err)
+	}
+	shortlist, err = rolloutShortlist(p, 0)
+	if err != nil || !reflect.DeepEqual(shortlist, candidates) {
+		t.Fatal("zero topN changed historical candidates", shortlist, err)
+	}
+}
+
+func TestRolloutRestrictedReceiptAndPairedSeed(t *testing.T) {
+	_, m, _ := rolloutYearFixture(t)
+	config := RolloutDecisionConfig{FuturePolicy: NumericalPolicySource{Kind: "bootstrap_indifference_v1"}, InitialPaths: 2, MaxPaths: 3, Z: 2.5, MaxValueCalls: 1000}
+	future, cont := bootstrapTrainingProvider(), noisyPotentialContinuation(m, 5)
+	legacy, _, err := newRolloutDecisionEngineWith(m, future, cont, config, "fixture", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	legacyPayload, _ := json.Marshal(struct {
+		Schema, FuturePolicyID, Continuation  string
+		InitialPaths, MaxPaths, MaxValueCalls int
+		Z                                     float64
+	}{RolloutDecisionSchema, future.ID, config.Continuation.SHA256, config.InitialPaths, config.MaxPaths, config.MaxValueCalls, config.Z})
+	digest := sha256.Sum256(legacyPayload)
+	if legacy.receipt.ProviderID != fmt.Sprintf("rollout-decision-v1/%x", digest) {
+		t.Fatal("legacy provider identity changed")
+	}
+	config.FocalOnly, config.OwnChoicesOnly, config.TopN = true, true, 2
+	restricted, _, err := newRolloutDecisionEngineWith(m, future, cont, config, "fixture", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	key := TrainingSampleKey{GlobalYear: 2, Country: 0, Actor: 1, Stage: "autonomy", CandidateID: "fixture"}
+	if restricted.receipt.ProviderID == legacy.receipt.ProviderID || restricted.seed(key) != legacy.seed(key) {
+		t.Fatal("restricted identity must differ without changing paired stream")
+	}
+	raw, _ := json.Marshal(restricted.snapshot())
+	var receipt map[string]any
+	if err = json.Unmarshal(raw, &receipt); err != nil || receipt["focal_only"] != true || receipt["own_choices_only"] != true || receipt["top_n"] != float64(2) {
+		t.Fatal("receipt lost restricted options", err)
+	}
+	raw, _ = json.Marshal(legacy.snapshot())
+	receipt = map[string]any{}
+	_ = json.Unmarshal(raw, &receipt)
+	if receipt["focal_only"] != false || receipt["own_choices_only"] != false || receipt["top_n"] != float64(0) {
+		t.Fatal("receipt lost explicit unrestricted options")
+	}
+}
+
+func TestRestrictedInvestmentHooksOnlyFocalOwnChoices(t *testing.T) {
+	s, m, o := rolloutYearFixture(t)
+	fitted := bootstrapTrainingProvider()
+	seen := map[string]int{}
+	o.Provider = AnnualValueProvider{ID: "restricted-fixture", Investment: func(PlannerObservation, InvestmentAction, AnnualInvestmentValueContext) (float64, error) {
+		return 0, os.ErrInvalid
+	}, Power: func(PlannerObservation, PowerMove, PowerValueContext) (float64, error) { return 0, os.ErrInvalid }}
+	o.DecisionRollout = &AnnualDecisionRollout{FocalOnly: true, OwnChoicesOnly: true, TopN: 1, Model: fitted,
+		Investment: func(sample TrainingInvestmentSample, _ *rolloutDecisionCache) (float64, error) {
+			if sample.Key.Country != 0 || sample.Key.Stage == "proposal" && sample.Key.Actor != sample.Prepared.Countries[0].Leader {
+				t.Fatal("restricted investment rolled a rival or voter", sample.Key)
+			}
+			seen[sample.Key.Stage]++
+			return fitted.Investment(sample.View, sample.Action, sample.Context)
+		}, Power: func(sample TrainingPowerSample, _ *rolloutDecisionCache) (float64, error) {
+			if sample.Key.Country != 0 {
+				t.Fatal("restricted power rolled a rival", sample.Key)
+			}
+			return fitted.Power(sample.View, sample.Action, sample.Context)
+		}}
+	step, err := AdvanceSimulationYear(s, m, o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if step.Scientific || seen["rights"] == 0 || seen["autonomy"] == 0 || seen["proposal"] == 0 {
+		t.Fatal("restricted focal stages missing", seen)
+	}
 }
