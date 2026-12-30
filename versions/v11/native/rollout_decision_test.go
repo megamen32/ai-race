@@ -667,3 +667,23 @@ func TestRestrictedInvestmentHooksOnlyFocalOwnChoices(t *testing.T) {
 		t.Fatal("fitted-equivalent restricted hook changed the actual state")
 	}
 }
+
+// Compatibility witness captured by running this same synthetic fixture at
+// a82390f before the rollout restrictions, with only wall-clock seconds erased.
+func TestModelOnlyWireRemainsHistorical(t *testing.T) {
+	result, err := RunEvaluatedPath(evaluatedPathFixture(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	result.Seconds = 0
+	for i := range result.Years {
+		result.Years[i].Seconds = 0
+	}
+	raw, err := json.Marshal(result)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := fmt.Sprintf("%x", sha256.Sum256(raw)); got != "71af509a07514c1bc5ce9cf884d3bb4a8b154794196bb9800a8fdd57e848306c" {
+		t.Fatal("ordinary model-only wire result changed", got, len(raw))
+	}
+}
