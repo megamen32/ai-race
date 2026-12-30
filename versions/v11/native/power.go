@@ -966,6 +966,10 @@ func (e *powerEvaluator) valueMode(actor int, a PowerMove, fitted bool) (float64
 }
 
 func (e *powerEvaluator) utilities(a PowerMove, baseline PowerMove) (PowerMove, error) {
+	return e.utilitiesMode(a, baseline, e.o.rolloutOwnOnly)
+}
+
+func (e *powerEvaluator) utilitiesMode(a PowerMove, baseline PowerMove, fittedVote bool) (PowerMove, error) {
 	p := e.s.Countries[e.o.Country]
 	n := len(p.Holders)
 	a.Baseline = make([]float64, n)
@@ -975,9 +979,6 @@ func (e *powerEvaluator) utilities(a PowerMove, baseline PowerMove) (PowerMove, 
 			continue
 		}
 		var err error
-		// The proposer compares their own decision by rollout. Other
-		// holders' consent is evaluated by their own fitted model when requested.
-		fittedVote := e.o.rolloutOwnOnly && i != a.Proposer
 		a.Baseline[i], err = e.valueMode(i, baseline, fittedVote)
 		if err != nil {
 			return a, err
@@ -1075,14 +1076,19 @@ func powerSelectLeader(s SimulationState, m *SimulationModel, o PowerPhaseOption
 	// Own-only means all collective selector votes are fitted; leave their
 	// original choice set intact. Otherwise screen the rollout alternatives
 	// by fitted votes and keep the eligible incumbent as the election baseline.
+	// The baseline occupies a shortlist slot if it ranks within TopN.
 	if o.rolloutTopN > 0 && !o.rolloutOwnOnly {
-		eligible := make([]int, 0, len(candidates))
-		for j, target := range candidates {
-			if kind != "election" || target != p.Leader {
-				eligible = append(eligible, j)
-			}
+		eligible := make([]int, len(candidates))
+		for j := range candidates {
+			eligible[j] = j
 		}
 		selected := powerTopIndices(eligible, scores, o.rolloutTopN, func(i, j int) bool {
+			if candidates[i] == p.Leader {
+				return true
+			}
+			if candidates[j] == p.Leader {
+				return false
+			}
 			return p.Holders[candidates[i]].ID < p.Holders[candidates[j]].ID
 		})
 		keptCandidates, keptMoves, keptScores := []int{}, []PowerMove{}, []float64{}
@@ -1336,10 +1342,12 @@ func ChoosePowerMove(s SimulationState, m *SimulationModel, o PowerPhaseOptions)
 		bestApproval := CoalitionResult{}
 		var selected map[int]bool
 		if o.rolloutTopN > 0 {
-			// Screen only structurally permitted, currently funded proposals.
-			// The separate retain baseline is still evaluated by rollout below.
-			scores := make([]float64, len(candidates))
-			eligible := []int{}
+			// Screen structural permission, current funding and fitted holder
+			// consent. Retain occupies one shortlist slot when ranked within TopN;
+			// it remains the rolled comparator for every selected proposal.
+			baselineIndex := len(candidates)
+			scores := make([]float64, len(candidates)+1)
+			eligible := []int{baselineIndex}
 			for j, a := range candidates {
 				if powerStructural(p, a, m) != "" {
 					continue
@@ -1351,15 +1359,18 @@ func ChoosePowerMove(s SimulationState, m *SimulationModel, o PowerPhaseOptions)
 				if !powerFund(costs, o) {
 					continue
 				}
-				base, err := e.fitted(proposer, baseline)
+				fitted, err := e.utilitiesMode(a, baseline, true)
 				if err != nil {
 					return PowerMove{}, r, err
 				}
-				value, err := e.fitted(proposer, a)
+				approval, err := powerApproval(p, fitted)
 				if err != nil {
 					return PowerMove{}, r, err
 				}
-				gain := value - base
+				if !approval.Passed {
+					continue
+				}
+				gain := fitted.Proposed[proposer] - fitted.Baseline[proposer]
 				if !gameFinite(gain) {
 					return PowerMove{}, r, fmt.Errorf("nonfinite fitted power deviation")
 				}
@@ -1367,6 +1378,12 @@ func ChoosePowerMove(s SimulationState, m *SimulationModel, o PowerPhaseOptions)
 				eligible = append(eligible, j)
 			}
 			selected = powerTopIndices(eligible, scores, o.rolloutTopN, func(i, j int) bool {
+				if i == baselineIndex {
+					return true
+				}
+				if j == baselineIndex {
+					return false
+				}
 				return PowerMoveID(candidates[i]) < PowerMoveID(candidates[j])
 			})
 		}
@@ -1401,6 +1418,7 @@ func ChoosePowerMove(s SimulationState, m *SimulationModel, o PowerPhaseOptions)
 					continue
 				}
 			}
+			candidate := a
 			a, err = e.utilities(a, baseline)
 			if err != nil {
 				return PowerMove{}, r, err
@@ -1413,6 +1431,19 @@ func ChoosePowerMove(s SimulationState, m *SimulationModel, o PowerPhaseOptions)
 				continue
 			}
 			gain := a.Proposed[proposer] - a.Baseline[proposer]
+			if o.rolloutOwnOnly {
+				// All approval vectors (including the proposer) are fitted. The
+				// proposer ranks their own eligible action using paired rollouts.
+				base, err := e.value(proposer, baseline)
+				if err != nil {
+					return PowerMove{}, r, err
+				}
+				value, err := e.value(proposer, candidate)
+				if err != nil {
+					return PowerMove{}, r, err
+				}
+				gain = value - base
+			}
 			if !gameFinite(gain) {
 				return PowerMove{}, r, fmt.Errorf("nonfinite power deviation")
 			}

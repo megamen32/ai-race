@@ -44,7 +44,7 @@ func TestReducedPowerProposerShortlistAndFittedVotes(t *testing.T) {
 	if e != nil || !r.Accepted || a.NewRule.Power.Te != 8 {
 		t.Fatalf("shortlist/private gain did not govern choice: %+v %v", a, e)
 	}
-	if len(rolled) != 2 || !rolled[8] || !rolled[12] || len(fittedVoters) != 3 {
+	if len(rolled) != 2 || !rolled[8] || !rolled[12] || len(fittedVoters) != 3 || a.Baseline[0] != 100 || a.Proposed[0] != 108 {
 		t.Fatalf("wrong rolled candidates or votes: %v %v", rolled, fittedVoters)
 	}
 }
@@ -96,5 +96,80 @@ func TestPowerTopIndicesTieOrder(t *testing.T) {
 	chosen := powerTopIndices([]int{0, 1, 2, 3}, scores, 2, func(i, j int) bool { return i > j })
 	if len(chosen) != 2 || !chosen[3] || !chosen[1] {
 		t.Fatalf("wrong top tie order: %v", chosen)
+	}
+}
+
+func TestReducedPowerTopOneRetainsFittedBaseline(t *testing.T) {
+	s, m, o := powerTestFixture(t, 4, .25)
+	o.Phase = "amendment"
+	rule := s.Countries[0].Rule
+	rule.Power.Te = 12
+	o.Rules = []Institution{rule}
+	o.rolloutTopN = 1
+	o.rolloutOwnOnly = true
+	o.Value = func(_ PlannerObservation, a PowerMove, c PowerValueContext) (float64, error) { return 0, nil }
+	o.rolloutValue = func(_ SimulationState, _ []float64, _ PlannerObservation, a PowerMove, c PowerValueContext, _ *rolloutDecisionCache) (float64, error) {
+		t.Fatal("rolled an excluded proposal or unnecessary retain comparator")
+		return 0, nil
+	}
+	a, r, e := ChoosePowerMove(s, m, o)
+	if e != nil || r.Accepted || a.Kind != "retain" {
+		t.Fatalf("fitted baseline lost: %+v %v", a, e)
+	}
+}
+
+func TestReducedPowerTopOneScreensFittedConsent(t *testing.T) {
+	s, m, o := powerTestFixture(t, 4, .25)
+	o.Phase = "amendment"
+	o.rolloutOwnOnly = true
+	o.rolloutTopN = 1
+	for _, term := range []int{8, 12} {
+		rule := s.Countries[0].Rule
+		rule.Power.Te = term
+		o.Rules = append(o.Rules, rule)
+	}
+	o.Value = func(_ PlannerObservation, a PowerMove, c PowerValueContext) (float64, error) {
+		if a.Kind == "retain" {
+			return 0, nil
+		}
+		if a.NewRule.Power.Te == 12 && c.Actor != 0 {
+			return -10, nil
+		}
+		return float64(a.NewRule.Power.Te), nil
+	}
+	o.rolloutValue = func(_ SimulationState, _ []float64, _ PlannerObservation, a PowerMove, c PowerValueContext, _ *rolloutDecisionCache) (float64, error) {
+		if a.Kind == "retain" {
+			return 0, nil
+		}
+		if c.Actor != 0 || a.NewRule.Power.Te != 8 {
+			t.Fatalf("rolled nonconsenting or nonproposer candidate: %+v %+v", a, c)
+		}
+		return 1, nil
+	}
+	a, r, e := ChoosePowerMove(s, m, o)
+	if e != nil || !r.Accepted || a.NewRule.Power.Te != 8 || a.Proposed[0] != 8 {
+		t.Fatalf("fitted consent/choice lost: %+v %v", a, e)
+	}
+}
+
+func TestReducedPowerTopOneSelectorKeepsBestFittedIncumbent(t *testing.T) {
+	s, m, o := powerTestFixture(t, 4, .25)
+	o.rolloutTopN = 1
+	m.Parameters["leader_choice_temperature"] = 0
+	o.Value = func(_ PlannerObservation, a PowerMove, c PowerValueContext) (float64, error) {
+		if a.Target == 0 {
+			return 1, nil
+		}
+		return 0, nil
+	}
+	o.rolloutValue = func(_ SimulationState, _ []float64, _ PlannerObservation, a PowerMove, c PowerValueContext, _ *rolloutDecisionCache) (float64, error) {
+		if a.Target != 0 {
+			t.Fatal("rolled alternative outside fitted top one")
+		}
+		return 0, nil
+	}
+	a, r, e := powerSelectLeader(s, m, o, "election", false)
+	if e != nil || a.Target != 0 || r.CandidateCount != 1 {
+		t.Fatalf("fitted incumbent lost: %+v %+v %v", a, r, e)
 	}
 }
