@@ -455,6 +455,46 @@ func TestWriteRolloutExampleFixtures(t *testing.T) {
 // years of a run-evaluated-path request of kind rollout_decision_v1, through
 // the same engine and hooks, with per-year receipts. A complete 60-year path
 // is far too long for a check. Example:
+func timingProgressHooks(hooks *AnnualDecisionRollout, progress func()) *AnnualDecisionRollout {
+	// The actual annual entry sees every option, including the fitted provider.
+	// Wrap just the callbacks; do not reconstruct an unrestricted hook set.
+	wrapped := *hooks
+	wrapped.Investment = func(s TrainingInvestmentSample, c *rolloutDecisionCache) (float64, error) {
+		defer progress()
+		return hooks.Investment(s, c)
+	}
+	wrapped.Power = func(s TrainingPowerSample, c *rolloutDecisionCache) (float64, error) {
+		defer progress()
+		return hooks.Power(s, c)
+	}
+	return &wrapped
+}
+
+func TestTimingProgressHooksPreserveRestrictedSelection(t *testing.T) {
+	model := bootstrapTrainingProvider()
+	original := &AnnualDecisionRollout{FocalOnly: true, OwnChoicesOnly: true, TopN: 2, Model: model,
+		Investment: func(TrainingInvestmentSample, *rolloutDecisionCache) (float64, error) { return 11, nil },
+		Power:      func(TrainingPowerSample, *rolloutDecisionCache) (float64, error) { return 12, os.ErrInvalid },
+	}
+	count := 0
+	wrapped := timingProgressHooks(original, func() { count++ })
+	if wrapped == original || !wrapped.FocalOnly || !wrapped.OwnChoicesOnly || wrapped.TopN != 2 || wrapped.Model.ID != model.ID || wrapped.Model.Investment == nil || wrapped.Model.Power == nil {
+		t.Fatal("timing wrapper lost selection or fitted policy")
+	}
+	iv, ierr := wrapped.Investment(TrainingInvestmentSample{}, nil)
+	pv, perr := wrapped.Power(TrainingPowerSample{}, nil)
+	if iv != 11 || ierr != nil || pv != 12 || perr != os.ErrInvalid || count != 2 {
+		t.Fatal("timing wrappers changed callback results/progress")
+	}
+	_, _ = original.Investment(TrainingInvestmentSample{}, nil)
+	if count != 2 {
+		t.Fatal("timing wrapper changed the original callback")
+	}
+	if v, e := wrapped.Model.Investment(PlannerObservation{}, InvestmentAction{}, AnnualInvestmentValueContext{}); v != 0 || e != nil {
+		t.Fatal("timing wrapper changed fitted policy")
+	}
+}
+
 // V11_ROLLOUT_TIMING_REQUEST=req.json V11_ROLLOUT_TIMING_YEARS=1 GOMAXPROCS=1 go test -run RolloutDecisionTiming -v -timeout 10h
 func TestRolloutDecisionTimingFromRequest(t *testing.T) {
 	file := os.Getenv("V11_ROLLOUT_TIMING_REQUEST")
@@ -504,15 +544,7 @@ func TestRolloutDecisionTimingFromRequest(t *testing.T) {
 		}
 	}
 	options := AnnualOptions{Mode: AnnualComponentMode, Address: address, Provider: provider, Audit: request.Audit, DynamicAmendments: true, AmendmentFinalists: request.AmendmentFinalists,
-		DecisionRollout: &AnnualDecisionRollout{
-			Investment: func(s TrainingInvestmentSample, c *rolloutDecisionCache) (float64, error) {
-				defer progress()
-				return hooks.Investment(s, c)
-			},
-			Power: func(s TrainingPowerSample, c *rolloutDecisionCache) (float64, error) {
-				defer progress()
-				return hooks.Power(s, c)
-			}}}
+		DecisionRollout: timingProgressHooks(hooks, progress)}
 	var before RolloutDecisionReceipt
 	for year := 0; year < years; year++ {
 		step, err := AdvanceSimulationYear(state, &model, options)
