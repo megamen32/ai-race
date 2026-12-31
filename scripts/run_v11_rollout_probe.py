@@ -13,7 +13,9 @@ reference rivals, the reference D/T/H families at --rights-cells, and for every
 such cell both policies on the same actual event stream:
   rollout      rollout_decision_v1, future decisions inside rollouts by the
                frozen iteration-20 conditional fit0 policy, its fit0
-               continuation at H, sequential stopping K0/z/Kmax;
+               continuation at H, sequential stopping K0/z/Kmax. By default,
+               only focal-country own decisions and the fitted top two
+               candidates are rolled out;
   conditional  the same frozen conditional policy deciding directly.
 
 Nothing runs unless a subcommand is given; nothing here contacts any server.
@@ -57,6 +59,31 @@ NS = 'ai-race-v11/rollout-probe-20261229'
 SEED = '20261229'
 WIDTH = 4
 MODES = ('rollout', 'conditional')
+SELECTION_RECEIPT_FIELDS = {'FocalOnly': 'focal_only', 'OwnChoicesOnly': 'own_choices_only', 'TopN': 'top_n'}
+
+
+def nonnegative_int(text):
+    n = int(text)
+    if n < 0:
+        raise argparse.ArgumentTypeError('top-n must be nonnegative (0 means unrestricted)')
+    return n
+
+
+def rollout_selection(args):
+    if type(args.top_n) is not int or args.top_n < 0:
+        raise ValueError('top-n must be nonnegative (0 means unrestricted)')
+    return dict(FocalOnly=args.focal_only, OwnChoicesOnly=args.own_choices_only, TopN=args.top_n)
+
+
+def selection_id(selection):
+    return f"fo{int(selection['FocalOnly'])}oo{int(selection['OwnChoicesOnly'])}tn{selection['TopN']}"
+
+
+def case_cell(key):
+    # The optional selector token is shared by both modes; old saved plans
+    # have no token. Keep differently selected cases disjoint in summaries.
+    world, _, family, rights, path, *selection = key.split('-')
+    return world, family, rights, path, tuple(selection)
 
 
 def h6_worlds():
@@ -88,10 +115,12 @@ def requests(args, run):
         raise ValueError('no H6 development worlds')
     future = model_ref(run, args.policy)
     continuation = model_ref(run, args.continuation)
+    selection = rollout_selection(args)
+    selector = selection_id(selection)
     rollout = dict(Kind='rollout_decision_v1', Artifact=dict(Path='', SHA256=''),
                    Rollout=dict(FuturePolicy=dict(Kind='conditional_private_value_v1', Artifact=future),
                                 Continuation=continuation, InitialPaths=args.k0, MaxPaths=args.kmax, Z=args.z,
-                                MaxValueCalls=args.max_value_calls))
+                                MaxValueCalls=args.max_value_calls, **selection))
     direct = dict(Kind='conditional_private_value_v1', Artifact=future)
     out = []
     for k in range(args.pairs):
@@ -100,7 +129,7 @@ def requests(args, run):
         for p in chosen:
             for mode in MODES:
                 out.append(dict(Schema='ai-race-v11/evaluated-path/1', Scope='development',
-                    CaseID=f"{w['id']}-n{WIDTH}-{p['family']}-r{p['rights_cell']}-p{path:05d}-{mode}",
+                    CaseID=f"{w['id']}-n{WIDTH}-{p['family']}-r{p['rights_cell']}-p{path:05d}-{selector}-{mode}",
                     WorldID=w['id'], PathID=str(path), Seed=SEED, Namespace=NS,  # same actual stream in both modes
                     Years=60, Widths=[WIDTH, *rw],
                     Policies=[{key: p[key] for key in ('power', 'rights')}, rival, rival],
@@ -149,6 +178,13 @@ def check_result(req, wire, result):
         if not receipt or any(receipt.get(k) is not False for k in ('scientific', 'posterior_calibrated', 'full_solver_benchmark')) \
                 or receipt.get('provider_id') != result.get('provider_id'):
             raise ValueError('rollout-decision receipt missing or misclassified')
+        for request_key, receipt_key in SELECTION_RECEIPT_FIELDS.items():
+            options = req['Policy']['Rollout']
+            if request_key in options:
+                expected = options[request_key]
+                actual = receipt.get(receipt_key)
+                if type(actual) is not type(expected) or actual != expected:
+                    raise ValueError('rollout-decision receipt selection differs: ' + receipt_key)
     elif receipt is not None:
         raise ValueError('conditional case carries a rollout receipt')
     return result
@@ -192,6 +228,7 @@ def run_case(req, native, run, plan_sha, timeout, nice):
         r['rollout'] = {k: d[k] for k in ('decisions', 'trivial_decisions', 'memo_hits', 'candidate_paths', 'baseline_paths',
                                           'total_rollout_paths', 'kmax_decisions', 'mean_k', 'max_k', 'seconds',
                                           'seconds_per_decision', 'seconds_per_rollout_path', 'seconds_per_nominal_rollout_year')}
+        r['rollout'].update({k: d[k] for k in SELECTION_RECEIPT_FIELDS.values() if k in d})
     _atomic_json(rec, r)
     return r
 
@@ -222,6 +259,7 @@ def cmd_plan(args):
                 protocol_sha256=file_sha256(ROOT / 'versions/v11/protocol.json'),
                 pairs=args.pairs, path_start=args.path_start, families=list(args.families), rights_cells=list(args.rights_cells),
                 width=WIDTH, horizon=6, k0=args.k0, z=args.z, kmax=args.kmax, max_value_calls=args.max_value_calls,
+                focal_only=args.focal_only, own_choices_only=args.own_choices_only, top_n=args.top_n,
                 policy=args.policy, continuation=args.continuation, namespace=NS, seed=SEED,
                 requests=[{k: v for k, v in r.items() if k != 'Economic'} for r in cases],
                 scientific_valid=False,
@@ -339,9 +377,9 @@ def cmd_summary(args):
     families = plan['families']
     by_mode = {mode: {} for mode in MODES}
     for key, modes in cell.items():
-        world, _, family, rc, path = key.split('-')
+        world, family, rc, path, selection = case_cell(key)
         for mode, value in modes.items():
-            by_mode[mode].setdefault((world, rc, path), {})[family] = value
+            by_mode[mode].setdefault((world, rc, path, selection), {})[family] = value
     contrasts = {}
     for mode in MODES:
         for a in families:
@@ -390,6 +428,12 @@ def main(argv=None):
     p.add_argument('--k0', type=int, default=4)
     p.add_argument('--z', type=float, default=2.5)
     p.add_argument('--kmax', type=int, default=256)
+    p.add_argument('--focal-only', action=argparse.BooleanOptionalAction, default=True,
+                   help='roll out only the focal country decisions')
+    p.add_argument('--own-choices-only', action=argparse.BooleanOptionalAction, default=True,
+                   help='keep holder votes with the fitted model')
+    p.add_argument('--top-n', type=nonnegative_int, default=2,
+                   help='roll out only the fitted top N candidates (0: unrestricted)')
     p.add_argument('--max-value-calls', type=int, default=10000000, help='per rollout path')
     p.add_argument('--policy', type=Path, default=Path('models/H6-fit0.policy.json.gz'))
     p.add_argument('--continuation', type=Path, default=Path('models/H6-fit0.continuation.json.gz'))

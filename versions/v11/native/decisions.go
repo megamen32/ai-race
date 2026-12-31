@@ -32,7 +32,10 @@ type InvestmentDecisionOptions struct {
 	condition    *PlanningInvestmentCondition
 	// Native annual adapter consumes the already sanitized move and its
 	// original identity. Public callbacks retain the defensive clone boundary.
-	knownValue func(int, string, InvestmentAction, string) (float64, error)
+	knownValue      func(int, string, InvestmentAction, string) (float64, error)
+	modelKnownValue func(int, string, InvestmentAction, string) (float64, error)
+	rolloutTopN     int
+	rolloutOwnOnly  bool
 }
 
 type InvestmentStageDecisionReceipt struct {
@@ -243,17 +246,26 @@ func investmentDecisionOrder(p PoliticalCountry, politicalOnly bool) []int {
 }
 
 func (c *investmentDecisionContext) value(actor int, stage string, a InvestmentAction) (float64, error) {
+	return c.valueMode(actor, stage, a, c.opts.rolloutOwnOnly && stage == "proposal" && actor != c.p.Leader)
+}
+
+func (c *investmentDecisionContext) valueMode(actor int, stage string, a InvestmentAction, model bool) (float64, error) {
 	visible := investmentDecisionVisible(a, c.p, actor, stage)
 	id, err := investmentDecisionID(visible, c.p)
 	if err != nil {
 		return 0, err
 	}
 	key := fmt.Sprintf("%s/%d/%s", stage, c.p.Holders[actor].ID, id)
+	if model && c.opts.modelKnownValue != nil {
+		key = "model/" + key
+	}
 	if cached, ok := c.cache[key]; ok {
 		return cached, nil
 	}
 	var v float64
-	if c.opts.knownValue != nil {
+	if model && c.opts.modelKnownValue != nil {
+		v, err = c.opts.modelKnownValue(actor, stage, visible, id)
+	} else if c.opts.knownValue != nil {
 		v, err = c.opts.knownValue(actor, stage, visible, id)
 	} else {
 		v, err = c.opts.Value(actor, stage, investmentDecisionClone(visible))
@@ -271,9 +283,13 @@ func (c *investmentDecisionContext) value(actor int, stage string, a InvestmentA
 }
 
 func (c *investmentDecisionContext) values(stage string, a InvestmentAction) ([]float64, error) {
+	return c.valuesMode(stage, a, false)
+}
+
+func (c *investmentDecisionContext) valuesMode(stage string, a InvestmentAction, model bool) ([]float64, error) {
 	out := make([]float64, len(c.p.Holders))
 	for i := range out {
-		v, err := c.value(i, stage, a)
+		v, err := c.valueMode(i, stage, a, model || (c.opts.rolloutOwnOnly && stage == "proposal" && i != c.p.Leader))
 		if err != nil {
 			return nil, err
 		}
@@ -320,12 +336,24 @@ func (c *investmentDecisionContext) single(stage string, actor int, current Inve
 	if err != nil {
 		return DecisionResult{}, err
 	}
-	return Solve(DecisionProblem{Players: 1, Player: 0, InformationKey: fmt.Sprintf("investment/%s/%d", stage, c.p.Holders[actor].ID), CurrentID: id, Candidates: g.rows,
+	problem := DecisionProblem{Players: 1, Player: 0, InformationKey: fmt.Sprintf("investment/%s/%d", stage, c.p.Holders[actor].ID), CurrentID: id, Candidates: g.rows,
 		Evaluate: func(_ string, a DecisionAction) ([]float64, error) {
 			v, e := c.value(actor, stage, a.Data.(InvestmentAction))
 			return []float64{v}, e
 		},
-		TieTolerance: GameUtilityTieTolerance, Exhaustive: false})
+		TieTolerance: GameUtilityTieTolerance, Exhaustive: false}
+	if c.opts.rolloutTopN > 0 {
+		rank := problem
+		rank.Evaluate = func(_ string, a DecisionAction) ([]float64, error) {
+			v, e := c.valueMode(actor, stage, a.Data.(InvestmentAction), true)
+			return []float64{v}, e
+		}
+		problem.Candidates, err = rolloutShortlist(rank, c.opts.rolloutTopN)
+		if err != nil {
+			return DecisionResult{}, err
+		}
+	}
+	return Solve(problem)
 }
 
 func (c *investmentDecisionContext) record(r InvestmentStageDecisionReceipt) {
@@ -699,7 +727,8 @@ func (c *investmentDecisionContext) proposals(a InvestmentAction) (InvestmentAct
 	for i := range a.Compensations {
 		a.Compensations[i] = 0
 	}
-	baseline, err := c.values("proposal", a)
+	screenModel := c.opts.rolloutTopN > 0 || c.opts.rolloutOwnOnly
+	baseline, err := c.valuesMode("proposal", a, screenModel)
 	if err != nil {
 		return a, err
 	}
@@ -757,7 +786,7 @@ func (c *investmentDecisionContext) proposals(a InvestmentAction) (InvestmentAct
 			return a, e
 		}
 		_, ordinary := ordinaryProfiles[profileID]
-		zero, e := c.values("proposal", profile)
+		zero, e := c.valuesMode("proposal", profile, screenModel)
 		if e != nil {
 			return a, e
 		}
@@ -859,11 +888,20 @@ func (c *investmentDecisionContext) proposals(a InvestmentAction) (InvestmentAct
 	if err != nil {
 		return a, err
 	}
-	result, err := Solve(DecisionProblem{Players: len(c.p.Holders), Player: leader, InformationKey: fmt.Sprintf("investment/proposal/%d", c.p.Holders[leader].ID), CurrentID: currentID, Candidates: g.rows, TieTolerance: GameUtilityTieTolerance, Exhaustive: false,
+	problem := DecisionProblem{Players: len(c.p.Holders), Player: leader, InformationKey: fmt.Sprintf("investment/proposal/%d", c.p.Holders[leader].ID), CurrentID: currentID, Candidates: g.rows, TieTolerance: GameUtilityTieTolerance, Exhaustive: false,
 		Evaluate: func(_ string, candidate DecisionAction) ([]float64, error) {
 			return c.values("proposal", candidate.Data.(InvestmentAction))
 		},
-		Feasible: func(candidate DecisionAction, values []float64) (bool, error) {
+	}
+	voteBase := baseline
+	if screenModel && !c.opts.rolloutOwnOnly {
+		voteBase, err = c.values("proposal", a)
+		if err != nil {
+			return a, err
+		}
+	}
+	feasible := func(base []float64, modelVotes bool) func(DecisionAction, []float64) (bool, error) {
+		return func(candidate DecisionAction, values []float64) (bool, error) {
 			action := candidate.Data.(InvestmentAction)
 			if investmentDecisionRetention(action) {
 				return true, nil
@@ -878,16 +916,44 @@ func (c *investmentDecisionContext) proposals(a InvestmentAction) (InvestmentAct
 			if total > c.receipt.CompensationPool+1e-12*math.Max(1, c.receipt.CompensationPool) {
 				return false, fmt.Errorf("proposed compensation exceeds stage1 funding")
 			}
-			response, _, e := c.consent(baseline, values)
+			if modelVotes {
+				var e error
+				values, e = c.valuesMode("proposal", action, true)
+				if e != nil {
+					return false, e
+				}
+			}
+			response, _, e := c.consent(base, values)
 			return response.Passed, e
-		}})
+		}
+	}
+	problem.Feasible = feasible(voteBase, c.opts.rolloutOwnOnly)
+	if c.opts.rolloutTopN > 0 {
+		rank := problem
+		rank.Evaluate = func(_ string, candidate DecisionAction) ([]float64, error) {
+			return c.valuesMode("proposal", candidate.Data.(InvestmentAction), true)
+		}
+		rank.Feasible = feasible(baseline, false)
+		problem.Candidates, err = rolloutShortlist(rank, c.opts.rolloutTopN)
+		if err != nil {
+			return a, err
+		}
+	}
+	result, err := Solve(problem)
 	if err != nil {
 		return a, err
 	}
 	a = investmentDecisionClone(result.Action.Data.(InvestmentAction))
 	a.CentralApproved = true
 	if !investmentDecisionRetention(a) {
-		response, members, e := c.consent(baseline, result.Values)
+		voteValues := result.Values
+		if c.opts.rolloutOwnOnly {
+			voteValues, err = c.valuesMode("proposal", a, true)
+			if err != nil {
+				return a, err
+			}
+		}
+		response, members, e := c.consent(voteBase, voteValues)
 		if e != nil {
 			return a, e
 		}
